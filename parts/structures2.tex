@@ -1266,7 +1266,7 @@ Denote the subspace of sections of $E$ that are parallel w.r.t.\ $\calH E$ by $\
     
     Now consider a setup with zero magnetic field but nontrivial monodromy, i.e., $M$ must have nontrivial fundamental group. In electromagnetism, such monodromy is described as ``flux tubes'' inserted through the holes in $M$. Now $\omega$ is a flat connection, so each local vector potential $\bbA$ is a closed form. A quantum-mechanical particle on $M$ is described by a wave function $\psi\in \Gamma^\infty(E)$, where $E=P\times^{\U_1}\bbC$ is the associated complex line bundle. The wave function has to be, for instance, an eigenvector of some Hermitian Hamiltonian operator. If in the absence of the fluxes (trivial monodromy) the wave function is $\psi=\psi_0$, then upon adding the magnetic field, the new wave function has to satisfy the same Schr\"odinger equation but with momentum $\bf{p}$ replaced by the ``canonical momentum'', which is simply the covariant derivative $\bf{p}=-\i (\dd-\i \bbA)=-\i\nabla^\omega$. It is easy to see that $\psi(m)=\rme^{\i \int_{m_0}^m \bbA }\psi_0$ locally solves the new equation, where the integral is along an arbitrary path from a basepoint $m_0$ to $m$. The value of the integral doesn't depend on the path unless it changes its homotopy class. To make sure that the wave function is globally well defined, the monodromy must be trivial, i.e., we must have $\int_\gamma \bbA\in 2\pi\bbZ$ for any closed loop $\gamma$. This is another form of the \emph{Dirac quantization condition} (cf.\ Example~\ref{ex connection on monopole bundles}). The regular quantization condition on the sphere comes by applying the Stokes-Cartan Theorem to the integral along the equator in both hemispheres and comparing. Note that the bundle $P$ itself need not be trivial. 
 
-    Alternatively, let the magnetic field be nonzero and suppose the Hamiltonian is such that $\psi$ is compactly supported (e.g., it is an infinite potential well). Now treat the location of the potential well as a parameter and imagine continuously transporting this well along a loop $\gamma:[0,1]\to M$. By the Adiabatic Theorem of quantum mechanics, at each moment of this process there is a well-defined wave function $\psi(t)$. At the end of the loop, we must get a wave function that differs from $\psi(0)$ only by a phase factor. From the above, it is easy to see that this factor is exactly $\exp(\i\int_\gamma \bbA)$, called the \emph{Berry phase} or \emph{adiabatic phase} or \emph{geometric phase}.\index{Berry phase}\index{Adiabatic phase!see {Berry phase}}\index{Geometric phase!see {Berry phase}} In particular, if $\gamma$ is contractible, then this phase is equal to $\int_\gamma\bbA=\iint_S \bbF$, the total flux through any surface $S$ with boundary $\gamma$ such that $\gamma$ is contractible within $S$. In this case, there is no quantization condition because this phase describes the dependence of the state on an external parameter, not the existence of the state itself. The ability of the quantum-mechanical charged particle to ``detect'' the presence of magnetic fluxes even away from itself is called the \emph{Aharonov-Bohm effect}\index{Aharonov-Bohm effect} and is the fundamental piece of evidence for the fact that the structure group (``gauge group'') of electromagnetism is not $\bbR$, but $\U_1$ (in an $\bbR$-gauge theory, the adiabatic phase would have to be zero even in the presence of fluxes, which contradicts experiment).
+    Alternatively, let the magnetic field be nonzero and suppose the Hamiltonian is such that $\psi$ is compactly supported (e.g., it is an infinite potential well). Now treat the location of the potential well as a parameter and imagine continuously transporting this well along a loop $\gamma:[0,1]\to M$. By the Adiabatic Theorem of quantum mechanics, at each moment of this process there is a well-defined wave function $\psi(t)$. At the end of the loop, we must get a wave function that differs from $\psi(0)$ only by a phase factor. From the above, it is easy to see that this factor is exactly $\exp\left(\i\int_\gamma \bbA\right)$, called the \emph{Berry phase} or \emph{adiabatic phase} or \emph{geometric phase}.\index{Berry phase}\index{Adiabatic phase!see {Berry phase}}\index{Geometric phase!see {Berry phase}} In particular, if $\gamma$ is contractible, then this phase is equal to $\int_\gamma\bbA=\iint_S \bbF$, the total flux through any surface $S$ with boundary $\gamma$ such that $\gamma$ is contractible within $S$. In this case, there is no quantization condition because this phase describes the dependence of the state on an external parameter, not the existence of the state itself. The ability of the quantum-mechanical charged particle to ``detect'' the presence of magnetic fluxes even away from itself is called the \emph{Aharonov-Bohm effect}\index{Aharonov-Bohm effect} and is the fundamental piece of evidence for the fact that the structure group (``gauge group'') of electromagnetism is not $\bbR$, but $\U_1$ (in an $\bbR$-gauge theory, the adiabatic phase would have to be zero even in the presence of fluxes, which contradicts experiment).
 
 \end{example}
 
@@ -2999,6 +2999,10 @@ This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: sp
     In particular, as we have already seen in the previous example, a torsion-free absolute parallelism is equivalent to a structure of an affine space.
 \end{example}
 
+\begin{rem}[Cartan-Schouten {{\cite{AgricolaFriedrich}}}]
+    The hypothesis that the torsion be covariantly constant cannot be replaced by the more natural metric condition that the parallelism be orthonormal for some Riemannian metric and its torsion be totally skew-symmetric. For a compact Lie group with a bi-invariant metric, the flat canonical connections $\omega^{\pm}$ satisfy both conditions, their torsion being given by the Lie bracket (Example~\ref{ex connections on G, part 4}). But the orthonormal parallelism of $\bbS^7$ given by octonionic multiplication (Proposition~\ref{prop parallelizable spheres}) also satisfies the metric condition, while $\bbS^7$ is not a Lie group; by the above example, its torsion cannot be covariantly constant. Cartan and Schouten (1926) showed that these are essentially the only examples: a Riemannian manifold with a flat metric connection with totally skew-symmetric torsion is locally isometric to a product of compact Lie groups with bi-invariant metrics and round $\bbS^7$'s.
+\end{rem}
+
 \begin{example}[Almost symplectic structure]\label{ex almost symplectic structures}
     Consider $G=\Sp_{2n}(\bbR)$, which is the group of linear transformations of $\bbR^{2n}$ that preserve the standard symplectic form $\omega_n$, cf.\ Example~\ref{ex linear G-structures}(9). There is a one-to-one correspondence between $\Sp_{2n}(\bbR)$-structures and almost symplectic manifolds, i.e., even-dimensional manifolds $M$ with a non-degenerate $2$-form $\omega\in \Omega^2(M)$. The non-degeneracy condition is equivalent to saying that the $2n$-form $\omega^{\wedge n}=\omega\wedge\cdots\wedge\omega$ is nowhere vanishing.
     % Since for every symplectic matrix there are coordinates in which it takes the form $\sfJ_{2n}$, there always exist local coordinates $(q^1,\ldots,q^n,p_1,\ldots,p_n)$ in which the symplectic form takes the canonical form $\omega=\sum_i \dd q^i\wedge\dd p_i$. 
@@ -3256,7 +3260,7 @@ If we consider the tangent bundle $\T(G\slash H)\cong G\times^{H}(\frakg\slash\f
 \[\Hom_H(\frakg\slash\frakh,\End(\frakg\slash\frakh))=\Hom_H((\frakg\slash\frakh)\otimes (\frakg\slash\frakh),\frakg\slash\frakh)\]
 to get the following classical theorem.
 
-\begin{cor}[Wang (1958)]
+\begin{cor}[Wang (1958)]\label{cor Wang}
     Invariant affine connections $\nabla$ on the space $G\slash H$ of a reductive Klein geometry $(G,H)$, with a fixed reductive decomposition $\frakg=\frakh\oplus\frakm$, are in one-to-one correspondence with $\Ad(H)$-equivariant bilinear maps $\nu:\frakm\otimes\frakm\to \frakm$ given by $\nu(A,B)=(\nabla_{A_\ast}B_\ast)_{[e]}$, where $A_\ast$ is the Killing vector field generated on $G\slash H$ by $A\in\frakm\subset\frakg$ via the $G$-action $\wh{\rmL}$. The map $\nu$ is called the Nomizu map. The corresponding torsion and curvature tensors are induced by their values at the basepoint $[e]$:
     \begin{align}
         \sfT^\nu(A,B)&=\nu(A,B)-\nu(B,A)-\pr_{\frakm}([A,B]),\\
@@ -3298,7 +3302,7 @@ The most basic example deals with \emph{simple} Lie groups $G$. In this case $\f
 
 
 
-\section{Distinguished curves}
+\section{Distinguished curves}\label{sec: distinguished curves}
 
 
 The question of existence of invariant linear connections is particularly important in the case of the tangent bundle $\T(G\slash H)$. From Example~\ref{ex 1.4.3 Cap} we know that this bundle corresponds to the representation $\underline{\Ad}:H\to \GL(\frakg\slash\frakh)$ induced by the adjoint representation. By Theorem~\ref{thm 1.4.7 Cap}, invariant affine connections on $\T(G\slash H)$ correspond to linear maps $\varLambda:\frakg\to \End(\frakg\slash\frakh)$ such that $\restr{\varLambda}{\frakh}=\underline{\ad}$ and $\varLambda(\Ad_h A)=\underline{\Ad}_h\circ\varLambda(A)\circ \underline{\Ad}_h^{-1}$ for all $A\in\frakg$ and $h\in H$.
@@ -3726,7 +3730,7 @@ Various useful subcategories in $\Car_{(G,H)}$ can be defined by restrictions on
 \begin{defn}[$\Car_{(G,H)}^\frakM$]\label{def category of cartan geom}
     Consider the category $\Car_{(G,H)}$. If $\frakM\subset \bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\frakg$ is an $H$-submodule, then we denote the full subcategory of Cartan geometries whose curvature functions take values in $\frakM$ by $\Car_{(G,H)}^\frakM$.
 
-    In particular, if $\frakM=0$, such Cartan geometries are called \emph{locally flat}, and if $\frakM=\bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\frakh$, then they are called \emph{torsion-free}. Finally, if $\frakM=\Hom_\frakh(\bigwedge\nolimits^2(\frakg\slash\frakh), \frakh)$, i.e., the set of $\ad(\frakh)$-invariants, then we say the geometry has \emph{constant curvature}.
+    In particular, if $\frakM=0$, such Cartan geometries are called \emph{locally flat}, and if $\frakM=\bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\frakh$, then they are called \emph{torsion-free}. Finally, if $\frakM=\Hom_\frakh\left(\bigwedge\nolimits^2(\frakg\slash\frakh), \frakh\right)$, i.e., the set of $\ad(\frakh)$-invariants, then we say the geometry has \emph{constant curvature}.
 \end{defn}
 
 More generally, the \emph{torsion} of a Cartan geometry is the composition of its curvature function with the quotient map $\frakg\to \frakg\slash\frakh$. Only in reductive geometries, where there is a chosen decomposition of $H$-modules $\frakg=\frakh\oplus\frakm$, torsion can be seen as a literal ``component'' of curvature.
@@ -4277,7 +4281,7 @@ Therefore, in the case of reductive Cartan geometries all of covariant calculus 
 
 
 
-\section{Development of paths}
+\section{Development of paths}\label{sec: development of paths}
 
 Fix a Cartan geometry $(P\to M,\eta)$. Recall from \S\ref{sec: Cartan's fundamental} that paths in $P$ can be developed into paths in the group $G$ by matching up their velocities using the Cartan connection $\eta$. It turns out that the projections of paths in $P$ to $M$ can be similarly developed into paths in $G\slash H$. This requires showing that the development thus defined is independent of the lift of the path in $M$ to $P$. The following natural bundle will be useful for describing this procedure in abstract terms.
 
@@ -4551,27 +4555,27 @@ In the last corollary we answer the question \emph{when is a connected Cartan ge
     Since both connections are torsion-free, we have 
     $\gamma_X Y=\gamma_Y X$.
     The components $\gamma^i{}_{jk}$ of $\gamma$ coincide with the Christoffel symbols $\varGamma^i{}_{jk}$ of $\nabla$ in the local affine coordinates. The condition for $\sfg$ to be Hessian is, in fact, equivalent to the coordinate-free \emph{Codazzi equation} \index{Equation!Codazzi}
-    \[(\wb\nabla_X\sfg)(Y,Z)=(\wb\nabla_Y\sfg)(X,Z),\quad \text{or}\quad \sfg(\gamma_X Y,Z)=\sfg(Y,\gamma_X Z),\]
+    \[\left(\wb\nabla_X\sfg\right)(Y,Z)=\left(\wb\nabla_Y\sfg\right)(X,Z),\quad \text{or}\quad \sfg(\gamma_X Y,Z)=\sfg(Y,\gamma_X Z),\]
     which in local affine coordinates $\bf{x}$, with $\partial_i\coloneqq \partial_{x^i}$, takes the form 
     \[\partial_{k}\sfg_{ij}=\partial_{i}\sfg_{kj},\quad \text{or}\quad \gamma_{ijk}=\gamma_{jik}.\]
     Indeed, setting $h_j\coloneqq \sfg_{ij}\dd x^i$, we have $\dd h_j=(\partial_k\sfg_{ij}-\partial_i\sfg_{kj})\dd x^k\wedge\dd x^i$, so, by the Poincar\'e Lemma, the Codazzi equation $\dd h_j=0$ is equivalent to the existence of local functions $\varphi_j$ such that $h_j=\dd\varphi_j$. Putting $h\coloneqq \varphi_j\dd x^j$ and noticing that $\dd h=\dd\varphi_j\wedge\dd x^j=\sfg_{ij}\dd x^i\wedge\dd x^j=0$, we can apply the Poincar\'e Lemma again to conclude that there exists a local function $\varphi$ such that $h=\dd\varphi$. Thus $\varphi_j=\partial_{j}\varphi$ and $\partial_{i}\partial_{j}\varphi=\partial_{i}\varphi_j=\sfg_{ij}$. The second form of the Codazzi equation in terms of $\gamma$ follows from the local formulas for Christoffel symbols, which, combined with $\partial_{k}\sfg_{ij}=\partial_{i}\sfg_{kj}$, imply that 
     \[\gamma^i{}_{jk}=\frac12\sfg^{ir}\partial_k\sfg_{rj}.\]
     Note that 
-    \[\sfg(\gamma_X Y,Z)=\frac12(\wb\nabla_X\sfg)(Y,Z).\]
+    \[\sfg(\gamma_X Y,Z)=\frac12\left(\wb\nabla_X\sfg\right)(Y,Z).\]
     From here, it is also easy to see that the Riemann curvature tensor of a Hessian metric $\sfg$ (i.e., of its Levi-Civita connection $\nabla$) is 
     \[\sfR(X,Y)=-[\gamma_X,\gamma_Y],\quad\text{or}\quad \sfR^i{}_{jkl}=\gamma^i{}_{lr}\gamma^r{}_{jk}-\gamma^i{}_{kr}\gamma^r{}_{jl}.\]
     While we have $\wb\nabla=\nabla-\gamma$, we can define a \emph{dual affine structure} by 
-    \[\wb\nabla'\coloneqq \nabla+\gamma=2\nabla-\wb\nabla,\quad \text{or}\quad \sfg(\wb\nabla_X Y,Z)=\sfg(Y,\wb\nabla_X'Z).\]
+    \[\wb\nabla'\coloneqq \nabla+\gamma=2\nabla-\wb\nabla,\quad \text{or}\quad \sfg\left(\wb\nabla_X Y,Z\right)=\sfg\left(Y,\wb\nabla_X'Z\right).\]
     Then the Codazzi equation is equivalent to 
-    \[\Lie_X(\sfg(Y,Z))=\sfg(\wb\nabla_X Y,Z)+\sfg(Y,\wb\nabla'_X Z)\label{eq 1385}\]
+    \[\Lie_X(\sfg(Y,Z))=\sfg\left(\wb\nabla_X Y,Z\right)+\sfg\left(Y,\wb\nabla'_X Z\right)\label{eq 1385}\]
     which is also an alternative definition of $\wb\nabla'$.
     $\wb\nabla'$ is still flat and torsion-free, and it can be shown (see \cite{Shima}) that the local functions $x_i'\coloneqq \partial_{x^i}\varphi$ define local affine charts for $\wb\nabla'$. Moreover, 
     \[\sfg\left(\partial_{x_i'},\partial_{x^j}\right)=\delta^i_j,\quad \sfg\left(\partial_{x_i'},\partial_{x_j'}\right)=\sfg^{ij},\]
-    where $\delta^i_j$ is the Kronecker symbol and $\sfg^{ij}$ are the components of the dual metric $\sfg^{-1}$. The second equation means that $(\sfg,\wb{\nabla}')$ is also a Hessian structure, called the \emph{dual Hessian structure} of $(\sfg,\wb\nabla)$. One can further show that the local potential $\varphi'$ for the dual structure is related to the local potential $\varphi$ by the \emph{Legendre transform}:
+    where $\delta^i_j$ is the Kronecker symbol and $\sfg^{ij}$ are the components of the dual metric $\sfg^{-1}$. The second equation means that $\left(\sfg,\wb{\nabla}'\right)$ is also a Hessian structure, called the \emph{dual Hessian structure} of $\left(\sfg,\wb\nabla\right)$. One can further show that the local potential $\varphi'$ for the dual structure is related to the local potential $\varphi$ by the \emph{Legendre transform}:
     \[\varphi'=x^i\partial_{x^i}\varphi-\varphi.\]
-    With this, the alternative definition of a Hessian structure is as a pair of flat affine connections $(\wb\nabla,\wb\nabla')$ that are \emph{$\sfg$-dual} in the sense that $\wb\nabla+\wb\nabla'=2\nabla$. In other words, a Hessian manifold is a tuple $(M,\sfg,\wb\nabla,\wb\nabla')$ consisting of a Riemannian structure and a pair of $\sfg$-dual flat and torsion-free affine connections -- three related Cartan geometries. Moreover, the Codazzi equation for $\wb\nabla$ is equivalent to $\wb\nabla'$ being torsion-free, so a $(\sfg,\wb\nabla)$ with $\wb\nabla$ flat and torsion-free is a Hessian structure iff it satisfies the Codazzi equation. More generally, for $\wb\nabla$ torsion-free but not necessarily flat, such structures $(\sfg,\wb\nabla)$ are called \emph{Codazzi structures} and possess \emph{dual Codazzi structures} $(\sfg,\wb\nabla')$ defined by \eqref{eq 1385}.
+    With this, the alternative definition of a Hessian structure is as a pair of flat affine connections $\left(\wb\nabla,\wb\nabla'\right)$ that are \emph{$\sfg$-dual} in the sense that $\wb\nabla+\wb\nabla'=2\nabla$. In other words, a Hessian manifold is a tuple $\left(M,\sfg,\wb\nabla,\wb\nabla'\right)$ consisting of a Riemannian structure and a pair of $\sfg$-dual flat and torsion-free affine connections -- three related Cartan geometries. Moreover, the Codazzi equation for $\wb\nabla$ is equivalent to $\wb\nabla'$ being torsion-free, so a $\left(\sfg,\wb\nabla\right)$ with $\wb\nabla$ flat and torsion-free is a Hessian structure iff it satisfies the Codazzi equation. More generally, for $\wb\nabla$ torsion-free but not necessarily flat, such structures $\left(\sfg,\wb\nabla\right)$ are called \emph{Codazzi structures} and possess \emph{dual Codazzi structures} $\left(\sfg,\wb\nabla'\right)$ defined by \eqref{eq 1385}.
 
-    If $M$ is simply connected and the Riemannian structure $(M,\sfg)$ is complete, then the developing map $M\to \bbR^n$ of the affine structure establishes a diffeomorphism of $M$ with an open domain $\Omega\subset \bbR^n$ on which there is a global function $\varphi\in C^\infty(\Omega)$ such that $\sfg^0\coloneqq \partial_{x^i}\partial_{x^j}\varphi$ is a Riemannian metric on $\Omega$ and $(\Omega,\sfg^0,\nabla^0)$ is isomorphic to $(M,\sfg,\wb\nabla)$, where $\nabla^0$ is the standard flat connection on $\bbR^n$. In \cite{Shima95} it is shown that if the Riemannian metric on the simply connected $M$ is complete, then its affine development $\Omega\subset\bbR^n$ must be convex. Other simple examples of complete Hessian manifolds include the $n$-torus ($\varphi$ can be chosen on $\bbR^n$ so that its Hessian is periodic w.r.t.\ the lattice defining the torus), and the Hopf circle $S=\bbR_+\slash (x\sim \lambda x)$ (cf.\ Example~\ref{ex uniformization of closed curves}) with potential $\varphi=-\ln x$ defined on the affine universal cover $\bbR\to S$.
+    If $M$ is simply connected and the Riemannian structure $(M,\sfg)$ is complete, then the developing map $M\to \bbR^n$ of the affine structure establishes a diffeomorphism of $M$ with an open domain $\Omega\subset \bbR^n$ on which there is a global function $\varphi\in C^\infty(\Omega)$ such that $\sfg^0\coloneqq \partial_{x^i}\partial_{x^j}\varphi$ is a Riemannian metric on $\Omega$ and $(\Omega,\sfg^0,\nabla^0)$ is isomorphic to $\left(M,\sfg,\wb\nabla\right)$, where $\nabla^0$ is the standard flat connection on $\bbR^n$. In \cite{Shima95} it is shown that if the Riemannian metric on the simply connected $M$ is complete, then its affine development $\Omega\subset\bbR^n$ must be convex. Other simple examples of complete Hessian manifolds include the $n$-torus ($\varphi$ can be chosen on $\bbR^n$ so that its Hessian is periodic w.r.t.\ the lattice defining the torus), and the Hopf circle $S=\bbR_+\slash (x\sim \lambda x)$ (cf.\ Example~\ref{ex uniformization of closed curves}) with potential $\varphi=-\ln x$ defined on the affine universal cover $\bbR\to S$.
 
     Hessian geometry is closely related to K\"ahler and symplectic geometry, since every K\"ahler metric has local real-valued \emph{K\"ahler potentials}: $\sfh=\partial_{z^i}\partial_{\wb{z}^j}\varphi \dd z^i\otimes\dd\wb{z}^j$. Hessian manifolds play an important role in information geometry, and via K\"ahler geometry, in string theory. Manifolds with a Codazzi structure are also called \emph{statistical manifolds},\index{Statistical manifold} because such structures arise naturally in probability theory via the \emph{Fisher-Rao metric}\index{Fisher-Rao metric} $\sfg_{\mathrm{FR}}$ defined for any (sufficiently non-degenerate) smooth parametric family $\{p_\theta\mid \theta\in M\}$ of probability measures on a measurable space $(X,\varSigma)$ (where $\varSigma$ is a fixed $\sigma$-algebra on $X$):
     \[\sfg_{\mathrm{FR}}(\partial_{\theta^i},\partial_{\theta^j})\coloneqq \bbE_\theta\left(\frac{\partial_{\theta^i} p_\theta}{p_\theta} \frac{\partial_{\theta^j} p_\theta}{p_\theta}\right)=\bbE_\theta\left[\partial_{\theta^i} \partial_{\theta^j}(-\ln p_\theta)\right],\]
@@ -4588,7 +4592,7 @@ In the last corollary we answer the question \emph{when is a connected Cartan ge
 
 
 
-\section{Infinitesimal models and mutations}
+\section{Infinitesimal models and mutations}\label{sec: mutations}
 
 
 We now consider how we can use morphisms of Klein geometries (cf.\ \S\ref{sec: morphisms of klein geom}) to induce Cartan geometries of new types. We want to leave the base manifold the same, so the dimension of the homogeneous model must be preserved. Take a morphism $\lambda:(G,H)\to (G',H')$ of homogeneous spaces. By equivariance, the base map $\underline{\lambda}$ is a local diffeomorphism and a covering map to its image iff its differential at any one point is an isomorphism. If so, then every $(G,H)$-geometry $(P\to M,\eta)$ induces a $(G',H')$-geometry $(P'\to M,\eta')$ on the bundle $P'\coloneqq P\times^H H'$ with $\eta'$ the form which pulls back to $P\times H'$ to be, at each point $(p,h')\in P\times H'$, 
@@ -4647,7 +4651,7 @@ With this, a useful notion for the next \sect is that of \emph{mutation} of Cart
     It is notable that, in the case when the identity component $H_0$ is maximal among proper connected closed subgroups of $G$ (such geometries are called \emph{primitive}), mutation is entirely a first-order phenomenon (De Paepe, 1996) in the sense that $\varLambda$ has to be an isomorphism if the geometry is higher-order (that is, if the isotropy representation $\underline{\Ad}:H\to \GL(\frakg\slash\frakh)$ is not injective).
 \end{rem}
 
-\begin{example}
+\begin{example}\label{ex mutation space forms}
     Take $H=\SO_n$. Now define $\frakg^-,\frakg^0,\frakg^+$ as follows:
     \[\frakg^\epsilon=\left\{
         \begin{pmatrix}
@@ -4676,7 +4680,7 @@ With this, a useful notion for the next \sect is that of \emph{mutation} of Cart
 
 Mutation of models gives rise to mutation of geometries.
 
-\begin{prop}[{{\cite[Prop.~5.6.3]{Sharpe}}}]
+\begin{prop}[{{\cite[Prop.~5.6.3]{Sharpe}}}]\label{prop 5.6.3 Sharpe}
     Let $(P\to M,\eta)$ be a Cartan geometry of type $(\frakg,H)$. Let $\varLambda:\frakg\to\frakg'$ be a mutation and let $\eta'\coloneqq \varLambda\circ\eta$. Then $(P\to M,\eta')$ is a Cartan geometry of type $(\frakg',H)$. Moreover, 
     \begin{enumerate}[label=(\roman*)]
         \item the curvatures of these geometries are related by 
@@ -4728,7 +4732,7 @@ If, in addition to being reductive, the geometry is first-order ($\underline{\Ad
 
 
 
-\section{Cartan space forms}
+\section{Cartan space forms}\label{sec: cartan space forms}
 
 
 Having classified flat Cartan geometries, we now study Cartan geometries of constant curvature (the classic example are \emph{symmetric spaces} in Riemannian geometry). The existence of non-flat examples of these is governed by the $H$-module $\Hom_H\left(\bigwedge\nolimits^2(\frakg\slash\frakh),\frakh\right)$, which depends only on the model geometry. Recall that the torsion of a Cartan geometry is the projection of the values of its curvature function $\scrK$ to $\frakg\slash\frakh$, so a Cartan geometry is torsion-free exactly when $\scrK$, which normally takes values in $\Hom_H\left(\bigwedge\nolimits^2(\frakg\slash\frakh),\frakg\right)$, actually takes values in the smaller module $\Hom_H\left(\bigwedge\nolimits^2(\frakg\slash\frakh),\frakh\right)$.
@@ -4785,13 +4789,13 @@ The following result describes all Cartan space forms with a given connected mod
 
 The classical concept of locally symmetric spaces in Riemannian geometry has the following natural generalization to all reductive Cartan geometries.
 
-\begin{defn}[Locally symmetric Cartan geometry]\index{Locally symmetric!Cartan geometry}
+\begin{defn}[Locally symmetric Cartan geometry]\label{defn locally symmetric cartan}\index{Locally symmetric!Cartan geometry}
     Let $(P\to M,\eta)$ be a reductive Cartan geometry modeled on $(\frakg,H)$ with a reductive decomposition $\frakg=\frakh\oplus\frakm$. The geometry is called locally symmetric if the curvature function $\scrK$ is covariantly constant, or parallel: $\rmD^\eta_\frakm \scrK=0$.
 \end{defn}
 
 The following shows that locally symmetric spaces are bundle extensions of constant-curvature geometries.
 
-\begin{prop}[{{\cite[Prop.~5.7.2]{Sharpe}}}]
+\begin{prop}[{{\cite[Prop.~5.7.2]{Sharpe}}}]\label{prop 5.7.2 Sharpe}
     Let $(P\to M,\eta)$ be a locally symmetric Cartan geometry modeled on $(\frakg,H)$ with reductive decomposition $\frakg=\frakh\oplus\frakm$. Then there is a reduction of the bundle $P$ to a connected principal bundle $P_1$ with structure group $H_1<H$ such that $(P_1\to M,\eta_1=\restr{\eta}{P_1})$ is a constant-curvature Cartan geometry modeled on $(\frakh_1\oplus\frakm,H_1)$. 
     
     Moreover, if $\eta$ is complete, then so is $\eta_1$, and $M\cong \varGamma\bslash G'\slash H_1$ by Theorem~\ref{thm uniformization of cartan space forms}.
@@ -4993,7 +4997,7 @@ Now let us consider the case of torsion with no regular curvature, i.e., $A=0$ b
 \end{smallmatrix}\right)$, $b\in \bbC$, i.e., the group of translations. Once again, this confirms the interpretation of torsion as translation after ``rolling'' around a loop.
 
 It is possible to locally solve for all such ``torsion only'' surfaces. Note that $\dd\omega=0$. By the Poincar\'e Lemma, we can locally construct a complex valued function $Z$ so that $\omega=Z^{-1}\dd Z$. Compute 
-\[\dd (Z\theta)=Z^{-1}\dd Z\wedge Z\theta+Z \dd\theta=\frac{\i \wb{B}}{2\wb{Z}}(Z\theta)\wedge(\wb{Z}\wb{\theta}).\]
+\[\dd (Z\theta)=Z^{-1}\dd Z\wedge Z\theta+Z \dd\theta=\frac{\i \wb{B}}{2\wb{Z}}(Z\theta)\wedge\left(\wb{Z}\wb{\theta}\right).\]
 So $Z\theta$ is basic (pullback of a form on $\varSigma$), say $Z\theta=w(z)\dd z$ for some local complex coordinate $z$ on $\varSigma$, so 
 \[\theta=\frac{w}{Z}\dd z,\]
 and we compute 
@@ -5028,9 +5032,9 @@ We have found all local forms of affine torsion-only geometries, and they have h
 Hence an interesting subclass to consider is when $B=0$ and $A(p_1)$ is a real multiple of $A(p_0)$. When this multiple $r$ is positive and the holonomy group is not all of $G$, such a geometry is called \emph{nondegenerate}. Every such geometry is nondegenerate at least on a nonempty open set. So $A=r\rme^{\i \alpha_0}$ for a real constant $\alpha_0$ and a smooth function $r>0$ on $P$. Under the principal $H$-action, one can check that 
 \[\Phi_h^\ast r=|a|^2 r.\]
 Therefore, the equality $r=1$ holds on a circle of points in each fiber of $P$ -- the orbit of the unit circle $\U_1\subset H=\bbC^\times$. Differentiate $\dd\omega=r\rme^{\i\alpha_0}\frac{\i}{2}\theta\wedge\wb{\theta}$ to find that 
-\[0=(\dd r-r(\omega+\wb{\omega}))\wedge\theta\wedge\wb{\theta},\]
+\[0=\left(\dd r-r\left(\omega+\wb{\omega}\right)\right)\wedge\theta\wedge\wb{\theta},\]
 so by Cartan's Lemma~\ref{lem cartan},
-\[\dd r=r(\omega+\wb{\omega})-2\i s\theta+2\i \wb{s}\wb{\theta}\]
+\[\dd r=r\left(\omega+\wb{\omega}\right)-2\i s\theta+2\i \wb{s}\wb{\theta}\]
 for some complex function $s$. Therefore, the set of points with $r=1$ is a smooth principal $\U_1$-bundle $P_0\subset P$. On that fundle, write $\omega=\alpha-\i \beta$ with real and imaginary parts $\alpha,\beta$. Compute 
 \[\omega+\wb{\omega}=2\i s\theta-2\i \wb{s}\wb{\theta},\]
 so that $\alpha=\i s\theta-\i \wb{s}\wb{\theta}$. Let 
@@ -5042,7 +5046,7 @@ So $\beta'$ is the Levi-Civita connection of an oriented Riemannian metric on $\
 so 
 \[\dd\alpha=\cos(\alpha_0)\sfv,\quad \dd\beta=-\sin(\alpha_0)\sfv.\]
 On the other hand, we can differentiate $\alpha=\i s\theta-\i\wb{s}\wb{\theta}$ to find that 
-\[\dd\alpha=\i(\dd s+\i s\beta')\wedge\theta-\i(\dd\wb{s}-\i\wb{s}\wb{\beta}')\wedge\wb{\theta}.\]
+\[\dd\alpha=\i(\dd s+\i s\beta')\wedge\theta-\i\left(\dd\wb{s}-\i\wb{s}\wb{\beta}'\right)\wedge\wb{\theta}.\]
 Thus, $\dd s+\i s\beta'$ is horizontal. It is convenient to write it, for some complex $p,q$, as 
 \[\dd s+\i s\beta'=p\theta-\frac{q}{4}\wb{\theta}\]
 (since $\theta,\wb\theta$ comprise a basis of horizontal forms at a point). 
@@ -5063,7 +5067,7 @@ Suppose we start with any oriented Riemannian surface $(\varSigma,\sfg)$. Denote
 where again $\sfv=\frac{\i}{2}\theta'\wedge\wb{\theta}'$. Pick any unit complex number $\rme^{\i \alpha_0}$. Suppose we can find a $(1,0)$-form $\xi$ on $\varSigma$ such that 
 \[\dd\xi=\frac{1}{2}\left(K'-\i\rme^{\i\alpha_0}\right)\sfv.\]
 Consider the bundle $G\coloneqq P_0\times\bbR_+$ with $r$ the coordinate on the $\bbR_+$. On this bundle, we let 
-\[\alpha\coloneqq r^{-1}\dd r+\i(\xi-\wb{\xi}),\quad \beta\coloneqq \beta'-\xi-\wb{\xi},\quad \omega\coloneqq \alpha-\i\beta,\quad \theta\coloneqq r\theta'.\]
+\[\alpha\coloneqq r^{-1}\dd r+\i\left(\xi-\wb{\xi}\right),\quad \beta\coloneqq \beta'-\xi-\wb{\xi},\quad \omega\coloneqq \alpha-\i\beta,\quad \theta\coloneqq r\theta'.\]
 Tracing back our steps, we see that we have constructed the torsion-free affine geometry with restricted holonomy group  precisely the set of matrices 
 \[\begin{pmatrix}
     \rme^{t\rme^{\i\alpha_0}} & B\\ 0 & 1
@@ -6492,13 +6496,13 @@ There is a nice description in terms of linear connections. Take a linear connec
 
 If $F\to M$ is another \gls{vb} and $D:\PDO^{\leq k}(E,F)$ is a differential operator corresponding to a bundle map $\wt D:\rmJ^k E\to F$, then the $k$-th order symbol of $D$ is the vector bundle map $\sigma_D:\bigodot\nolimits^k \T^\ast M\otimes E\to F$ given by the restriction of $\wt D$ to the kernel of $\pi^k_{k-1}$.
 
-Returning to the case of a homogeneous \gls{vb} $E\to G\slash H$, the projections $\pi^k_l$ are by construction morphisms of homogeneous \glspl{vb}, and the inclusions $\bigodot\nolimits^k\T^\ast M\otimes E\hookrightarrow \rmJ^k E$ are as well. In particular, for any invariant linear differential operator $D$ the symbol $\sigma_D$ is a morphism of homogeneneous \glspl{vb}. Hence, it corresponds to a $G$-invariant section of the bundle $\End(\bigodot\nolimits^k T^\ast M\otimes E,F)$, which we know to be a very restricted set. It is crucial that the representation corresponding to this bundle is as manageable as $\frakg\slash\frakh$ and the representations $V$ and $W$ inducing $E$ and $F$. If there exist invariant linear connections on $E$ and $\T (G\slash H)$, things become easy:
+Returning to the case of a homogeneous \gls{vb} $E\to G\slash H$, the projections $\pi^k_l$ are by construction morphisms of homogeneous \glspl{vb}, and the inclusions $\bigodot\nolimits^k\T^\ast M\otimes E\hookrightarrow \rmJ^k E$ are as well. In particular, for any invariant linear differential operator $D$ the symbol $\sigma_D$ is a morphism of homogeneneous \glspl{vb}. Hence, it corresponds to a $G$-invariant section of the bundle $\End\left(\bigodot\nolimits^k T^\ast M\otimes E,F\right)$, which we know to be a very restricted set. It is crucial that the representation corresponding to this bundle is as manageable as $\frakg\slash\frakh$ and the representations $V$ and $W$ inducing $E$ and $F$. If there exist invariant linear connections on $E$ and $\T (G\slash H)$, things become easy:
 
 \begin{prop}[{{\cite[Prop.~1.4.9]{Cap}}}]\label{prop 1.4.9 Cap}
     Let $E$ and $F$ be homogeneous \glspl{vb} over a homogeneous space $G\slash H$, and suppose that there exist $G$-invariant linear connections on $E$ and $\T(G\slash H)$. Fixing such connections, we can construct for each invariant bundle map $\Phi:\bigodot\nolimits^k\T^\ast M\otimes E\to F$ a canonical invariant differential operator $D_\Phi:\Gamma^\infty(E)\to \Gamma^\infty(F)$ with symbol $\sigma_{D_{\Phi}}=\Phi$. Any $G$-invariant differential operator $D:\Gamma^\infty(E)\to \Gamma^\infty(F)$ can be written as a finite sum of operators obtained in this way.
 \end{prop}
 \begin{proof}
-    Let us denote the invariant linear connections on $E$ and $\T (G\slash H)$ by $\nabla$. Then for each $k\geq 0$ we get an induced invariant linear connection on the bundle $\bbT^0_k(G\slash H)\otimes E$, so we can define interated covariant derivatives $\nabla^k s\in\Gamma^\infty(\bbT^0_k (G\slash H)\otimes E)$. We can then symmetrize this section to obtain a section $\nabla^{(k)}s\in \Gamma^\infty(\bigodot\nolimits^k \T^\ast (G\slash H)\otimes E)$.
+    Let us denote the invariant linear connections on $E$ and $\T (G\slash H)$ by $\nabla$. Then for each $k\geq 0$ we get an induced invariant linear connection on the bundle $\bbT^0_k(G\slash H)\otimes E$, so we can define interated covariant derivatives $\nabla^k s\in\Gamma^\infty(\bbT^0_k (G\slash H)\otimes E)$. We can then symmetrize this section to obtain a section $\nabla^{(k)}s\in \Gamma^\infty\left(\bigodot\nolimits^k \T^\ast (G\slash H)\otimes E\right)$.
 
     By construction, $s\mapsto \nabla^{(k)}s$ is an invariant differential operator. Given a morphism $\Phi:\bigodot\nolimits^k\T^\ast (G\slash H)\otimes E\to F$ of homogeneous \glspl{vb} we put $D_\Phi(s)\coloneqq \Phi(\nabla^{(k)}s)$. By construction, this is an invariant differential operator with symbol $\sigma_{D_\Phi}=\Phi$.
 
@@ -6559,7 +6563,7 @@ At the level of Lie algebras, we have an obvious projection $\frakg\slash\frakk\
         \item $\calC(P)$ is the total space of a natural fiber bundle over $M$ with fiber $H\slash K$, and it carries a canonical Cartan geometry $(P\to \calC(P),\eta)$ of type $(G,K)$.
         \item The curvature functions $\scrK^M$ of $(P\to M,\eta)$ and $\scrK^{\calC(P)}$ of $(P\to \calC(P),\eta)$ are related as follows. For $p\in P$ and $A,B\in\frakg$ we have 
         \[\scrK^{\calC(P)}(p)(A+\frakk,B+\frakk)=\scrK^M(p)(A+\frakh,B+\frakh),\]
-        so $\scrK^M$ and $\scrK^{\calC(P)}$ are induced by the same function $P\to \Lin(\bigwedge\nolimits^2\frakg,\frakg)$. In particular, $(P\to \calC(P),\eta)$ is locally flat iff $(P\to M,\eta)$ is locally flat.
+        so $\scrK^M$ and $\scrK^{\calC(P)}$ are induced by the same function $P\to \Lin\left(\bigwedge\nolimits^2\frakg,\frakg\right)$. In particular, $(P\to \calC(P),\eta)$ is locally flat iff $(P\to M,\eta)$ is locally flat.
         \item The subspace $\frakh\slash\frakk< \frakg\slash \frakk$ is a $K$-submodule, which gives rise to a distribution $\calV\calC(P)<\T \calC(P)$. This is exactly the vertical subbundle of the projection $\calC(P)\to M$. The Cartan curvature $\scrK^{\calC(P)}$ has the property that $i_X \scrK^{\calC(P)}=0$ for any $X\in\Gamma^\infty(\calV\calC(P))<\fX(\calC(P))$.
         \item The construction of correspondence spaces defines a functor $\Car_{(G,H)}\to \Car_{(G,K)}$. If $H\slash K$ is connected, then this is an equivalence onto a subcategory, i.e., any morphism between two correspondence spaces comes from a morphism of the original geometries.
     \end{enumerate}

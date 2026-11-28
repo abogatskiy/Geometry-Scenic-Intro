@@ -1089,7 +1089,7 @@ The set of all open coverings of $M$ is a directed set with the refinement relat
 \section{Hodge theory}
 
 
-\section{Cohomology of Lie groups}
+\section{Cohomology of Lie groups}\label{sec: cohomology of Lie groups}
 
 
 \section{Dolbeault cohomology}
@@ -1683,7 +1683,7 @@ Unlike with simplicial homology, here it is immediately obvious that homeomorphi
      \[\epsilon\left(\sum_i n_i p_i\right)=\sum_i n_i.\]
      It is surjective as long as $X\neq\varnothing$. The claim is that $\ker\epsilon\cong\im\partial_1$ if $X$ is path-connected, so $\epsilon $ induces an isomorphism $\rmH_0(X)\cong \bbZ$.
      
-     First, it is clear by definition of $\partial$ that $\im\partial_1\subset\ker\epsilon$. For the reverse inclusion, suppose $\epsilon(\sum_i n_i p_i)=0$. Choose a path $\gamma_i$ connecting a base point $x_0$ to $p_i$. We can view $\gamma_i$ as a singular 1-simplex and have $\partial\gamma_i=p_i-x_0$. Hence $\partial(\sum_i n_i\gamma_i)=\sum_i n_i p_i$ since $\sum_i n_i=0$. Therefore $\sum n_i p_i$ is a boundary, which shows $\ker\epsilon\subset\im\partial_1$.
+     First, it is clear by definition of $\partial$ that $\im\partial_1\subset\ker\epsilon$. For the reverse inclusion, suppose $\epsilon\left(\sum_i n_i p_i\right)=0$. Choose a path $\gamma_i$ connecting a base point $x_0$ to $p_i$. We can view $\gamma_i$ as a singular 1-simplex and have $\partial\gamma_i=p_i-x_0$. Hence $\partial\left(\sum_i n_i\gamma_i\right)=\sum_i n_i p_i$ since $\sum_i n_i=0$. Therefore $\sum n_i p_i$ is a boundary, which shows $\ker\epsilon\subset\im\partial_1$.
 \end{proof}
 
 \begin{prop}
@@ -1780,7 +1780,7 @@ The same sequence exists in reduced homology. This exact sequence has a natural 
 \end{cor}
 
 \begin{example}[Homology of a bouquet of circles]
-    Consider $X=\bbR$ and $A\subset \bbR$ a finite subset of size $(k+1)$. Then $X/A$ is homotopy equivalent to a wedge sum of $k$ circles (a.k.a.\ a bouquet of circles). We will later show that $\rmH_1(X,A)\cong \wt{\rmH}_1(X/A)= \rmH_1(X/A)$, so we have $\rmH_1(\bigvee_{i=1}^{k}\bbS^1)=\wt{\rmH}_0(A)=\bbZ^{k}$. We also see that all higher homologies of the bouquet vanish. Another way to obtain this result will be from the Hurewicz theorem.
+    Consider $X=\bbR$ and $A\subset \bbR$ a finite subset of size $(k+1)$. Then $X/A$ is homotopy equivalent to a wedge sum of $k$ circles (a.k.a.\ a bouquet of circles). We will later show that $\rmH_1(X,A)\cong \wt{\rmH}_1(X/A)= \rmH_1(X/A)$, so we have $\rmH_1\left(\bigvee_{i=1}^{k}\bbS^1\right)=\wt{\rmH}_0(A)=\bbZ^{k}$. We also see that all higher homologies of the bouquet vanish. Another way to obtain this result will be from the Hurewicz theorem.
 \end{example}
 
 
@@ -2175,9 +2175,9 @@ Let us now study singular homology of $CW$-complexes.
     This follows from Lemma~\ref{lem 39.1 munkres}. By applying it to all $n$-cells at once (which is easy because open cells are disjoint), the ``total'' characteristic map $f:X^{(n-1)}\cup \bigsqcup_{\alpha\in A_n} \bbD^n\to X^{(n)}$ induces homology isomorphisms
     \[\rmH_k(X^{(n)},X^{(n-1)})\cong \rmH_n\left(\bigsqcup_\alpha \bbD^n,\bigsqcup_\alpha \partial \bbD^n\right).\]
     
-    Notice that if $k\neq n$, $\rmH_k(\bbD^n,\partial \bbD^n)=0$, so $\rmH_k(\bigsqcup_\alpha \bbD^n,\bigsqcup_\alpha \partial \bbD^n)=0$ for $k\neq n$ (the chain complex of a disjoint union is the direct sum of the respective chain complexes, and recall that the homology functors commute with directed colimits), thus $\rmH_k(X^{(n)},X^{(n-1)})=0$.
+    Notice that if $k\neq n$, $\rmH_k(\bbD^n,\partial \bbD^n)=0$, so $\rmH_k\left(\bigsqcup_\alpha \bbD^n,\bigsqcup_\alpha \partial \bbD^n\right)=0$ for $k\neq n$ (the chain complex of a disjoint union is the direct sum of the respective chain complexes, and recall that the homology functors commute with directed colimits), thus $\rmH_k(X^{(n)},X^{(n-1)})=0$.
 
-    For the case $k=n$, we know from singular homology that $\rmH_n(\bigsqcup_\alpha \bbD^n,\bigsqcup_\alpha \partial \bbD^n)$ is free abelian and is isomorphic to a subgroup of $\bbZ^{A_n}$ (where $A_n$ is the indexing set for $n$-cells), hence so is $\rmH_n(X^{(n)},X^{(n-1)})$, with exactly one basis element for each $n$-cell.
+    For the case $k=n$, we know from singular homology that $\rmH_n\left(\bigsqcup_\alpha \bbD^n,\bigsqcup_\alpha \partial \bbD^n\right)$ is free abelian and is isomorphic to a subgroup of $\bbZ^{A_n}$ (where $A_n$ is the indexing set for $n$-cells), hence so is $\rmH_n(X^{(n)},X^{(n-1)})$, with exactly one basis element for each $n$-cell.
 \end{proof}
 
 We thus have, for example, that if $X$ has $k<\infty$ $n$-cells, then $\rmH_n(X^{(n)},X^{(n-1)})\cong \bbZ^k$. More generally, if the indexing set of $n$-cells is $A_n$, then $\rmH_n(X^{(n)},X^{(n-1)})\cong\bbZ^{A_n}$.
@@ -3347,7 +3347,7 @@ Higher Tor functors don't have such a simple interpretation, but we can at least
 Obviously, $\Ext^1_\bbZ(\bbZ,\bbQ)=0$ (either because $\bbZ$ is projective or because $\bbQ$ is injective), but after reversing the arguments the result becomes highly nontrivial, and in fact has the cardinality of continuum.
 
 \begin{thm} Ext functors respect the following direct sums (coproducts) and direct products for finite \emph{and} infinite index sets:
-    \[\Ext_R^n(\oplus_i A_i,B)=\prod_i\Ext_R^n(A_i,B),\quad \Ext_R^n(A,\prod_i B_i)=\prod_i \Ext_R^n(A,B_i).\]
+    \[\Ext_R^n(\oplus_i A_i,B)=\prod_i\Ext_R^n(A_i,B),\quad \Ext_R^n\left(A,\prod_i B_i\right)=\prod_i \Ext_R^n(A,B_i).\]
 \end{thm}
 \begin{proof}
     Similar proof by dimension shifting, using the fact that direct sums of projectives are projective and products of injectives are injective.
@@ -3970,7 +3970,7 @@ the cohomology of an abstract group $G$ coincides with the cohomology of its fir
 
 
 
-\chapter{Lie Algebra (Co)Homology \texorpdfstring{\ucmark}{}}
+\chapter{Lie Algebra (Co)Homology \texorpdfstring{\ucmark}{}}\label{ch: Lie algebra cohomology}
 
 
 %  Use Wiebel

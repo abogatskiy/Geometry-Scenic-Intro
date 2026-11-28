@@ -94,7 +94,7 @@ For a Riemannian manifold $(M,g)$,  \gls{tfae}:
     For any (piecewise smooth) path $\gamma:[0,1]\to M$ define the length of $\gamma$ w.r.t.\ a metric $g$ as
     \[\rmL_g[\gamma]\coloneqq \int_0^1 \sqrt{g(\dot\gamma(t),\dot\gamma(t))}\dd t \equiv \int_0^1 \lVert\dot\gamma(t)\rVert \dd t.\]
     Moreover, we define the distance between two points $p,q\in M$ as 
-    \[d_g(p,q)\coloneqq \inf \{\rmL_g[\gamma]\mid \gamma:p\leadsto q\}.\]
+    \[\rho_g(p,q)\coloneqq \inf \{\rmL_g[\gamma]\mid \gamma:p\leadsto q\}.\]
 \end{defn}
 
 The length functional has an important property called \emph{reparametrization invariance}: if $\varkappa:[a,b]\to[0,1]$ is any diffeomorphism, then 
@@ -102,7 +102,7 @@ The length functional has an important property called \emph{reparametrization i
 
 
 \begin{thm}
-    The distance function $d_g$ on $M$ defined above turns $M$ into a metric space, and its metric topology coincides with the original one.
+    The distance function $\rho_g$ on $M$ defined above turns $M$ into a metric space, and its metric topology coincides with the original one.
 \end{thm}
 \begin{proof}
     See \cite[Thm. 13.29]{Lee}, \cite[Lem. 6.2]{LieRiem} or \cite[Lem. 1.4.1]{Jost}.
@@ -322,7 +322,7 @@ which means the parametrization of a geodesic is proportional to its length. In 
 \end{defn}
 
 \begin{cor}
-    For $p\in M$ there exists $r_0>0$ such that the Riemann normal coordinates exist on the open ball $B_{r_0}(p)$ (in the metric $d_g$). Moreover, for any $q\in \partial B_{r_0}(p)$ there exists a unique geodesic of shortest length (equal to $r_0$) from $p$ to $q$, and in the Riemann polar coordinates it is the straight line.
+    For $p\in M$ there exists $r_0>0$ such that the Riemann normal coordinates exist on the open ball $B_{r_0}(p)$ (in the metric $\rho_g$). Moreover, for any $q\in \partial B_{r_0}(p)$ there exists a unique geodesic of shortest length (equal to $r_0$) from $p$ to $q$, and in the Riemann polar coordinates it is the straight line.
 \end{cor}
 \begin{proof}
     The existence of the ball is clear. Now we need to choose $r_0$ sufficiently small to satisfy the remaining conditions.
@@ -335,11 +335,11 @@ which means the parametrization of a geodesic is proportional to its length. In 
 \end{proof}
 
 \begin{defn}[Geodesically convex sets]
-    An open subset of a Riemannian manifold is called geodesically convex if any two points $p,q$ in it can be connected by a geodesic of the minimum length $d_g(p,q)$ that is entirely contained in this set.
+    An open subset of a Riemannian manifold is called geodesically convex if any two points $p,q$ in it can be connected by a geodesic of the minimum length $\rho_g(p,q)$ that is entirely contained in this set.
 \end{defn}
 
 \begin{cor}
-    If $(M,g)$ is compact, there exists $r_0>0$ such that any two points $p,q\in M$ with $d_g(p,q)\leq r_0$ can be connected by exactly one geodesic of length $d_g(p,q)$. This geodesic depends smoothly on $p$ and $q$. In particular, $M$ can be covered by geodesically convex balls of radius $r_0$.
+    If $(M,g)$ is compact, there exists $r_0>0$ such that any two points $p,q\in M$ with $\rho_g(p,q)\leq r_0$ can be connected by exactly one geodesic of length $\rho_g(p,q)$. This geodesic depends smoothly on $p$ and $q$. In particular, $M$ can be covered by geodesically convex balls of radius $r_0$.
 \end{cor}
 
 \begin{thm}\label{geodesically convex nbhds thm}
@@ -363,15 +363,15 @@ which means the parametrization of a geodesic is proportional to its length. In 
     A Riemannian manifold $(M,g)$ is called geodesically complete if $\exp_p$ is defined on all of $\T_pM$ for every $p\in M$, i.e., if all geodesics extend to arbitrarily long times.
 \end{defn}
 
-\begin{thm}[Hopf-Rinow]\index{Theorem!Hopf-Rinow}
+\begin{thm}[Hopf-Rinow]\index{Theorem!Hopf-Rinow}\label{thm Hopf-Rinow}
     \gls{tfae}:
     \begin{enumerate}
         \item $(M,g)$ is geodesically complete;
-        \item $(M,d_g)$ is a complete metric space;
-        \item $d_g$-bounded closed sets in $M$ are compact;
+        \item $(M,\rho_g)$ is a complete metric space;
+        \item $\rho_g$-bounded closed sets in $M$ are compact;
         \item There exists at least one $p\in M$ such that $\exp_p$ is defined on all of $\T_p M$.
     \end{enumerate}
-    Moreover, if $(M,g)$ is geodesically complete, then any two points $p,q\in M$ are connected by at least one geodesic of length $d_g(p,q)$.
+    Moreover, if $(M,g)$ is geodesically complete, then any two points $p,q\in M$ are connected by at least one geodesic of length $\rho_g(p,q)$.
 \end{thm}
 \begin{proof}
     See \cite[Thm. 1.7.1]{Jost} or \cite[Thm. 10.9]{Milnor}.
@@ -379,17 +379,115 @@ which means the parametrization of a geodesic is proportional to its length. In 
 
 
 
-\section{Riemannian connections}
+\section{Riemannian connections}\label{sec: riemannian connections}
+
+Planned content:
+\begin{itemize}
+    \item The Levi-Civita connection as the unique torsion-free connection on the $\Or_n$-structure of $(M,g)$ (cf.\ \sect~\ref{sec: connections on G-structures}); the Koszul formula \cite{LieRiem}. Riemannian geometry as a Cartan geometry modeled on $(\bbR^n\rtimes\Or_n,\Or_n)$. % TODO verify: LieRiem: add a locator for the Koszul formula
+    \item The curvature tensor $\sfR$ and its symmetries (via the Bianchi identity of \Chap~\ref{ch: cartan geom}); sectional curvature $\sec(X,Y)$ and Ricci curvature $\Ric$.
+    \item Examples: $\bbS^n$, hyperbolic space, flat tori. Lie groups with bi-invariant metrics follow in \Chap~\ref{ch applications in Lie groups}.
+\end{itemize}
 
 
+\section{Jacobi fields and conjugate points}\label{sec: jacobi fields}
 
-\section{Geometry of submanifolds}
+Planned content:
+\begin{itemize}
+    \item Jacobi fields as variation fields of families of geodesics; the Jacobi equation $J''+\sfR(J,\dot\gamma)\dot\gamma=0$. Geodesics are developments of one-parameter subgroups (\sect~\ref{sec: distinguished curves}, \sect~\ref{sec: development of paths}), and Jacobi fields are linearized developments.
+    \item Define a conjugate point of $p$ along $\gamma$ (a point where a nonzero Jacobi field vanishing at $p$ vanishes again) and its multiplicity (the dimension of the space of such fields). The conjugate points of $p$ are the critical values of $\exp_p$ and form a null set by Sard's theorem (\sect~\ref{sec Sard}).
+    \item Spaces with $\nabla\sfR=0$: in a parallel frame along $\gamma$ the Jacobi operator $K_{\dot\gamma}=\sfR(\cdot,\dot\gamma)\dot\gamma$ is constant, and the conjugate points along $\gamma$ sit at $t=\pi k/\sqrt{\kappa}$ for the positive eigenvalues $\kappa$ of $K_{\dot\gamma}$, with multiplicity equal to that of $\kappa$ \cite[\S~20]{Milnor}. % TODO verify: Milnor \S 20 (Jacobi fields in symmetric spaces)
+\end{itemize}
 
 
+\section{Second variation and the index theorem}\label{sec: second variation}
 
-\section{Morse theory}
+Planned content:
+\begin{itemize}
+    \item First variation of the energy functional on piecewise smooth paths, including the corner terms: its critical points are the smooth geodesics.
+    \item Second variation formula. Define the index form, the index and the nullity of a geodesic, and nondegenerate geodesics (zero nullity); the null space of the index form consists of the Jacobi fields vanishing at the endpoints.
+    \item Morse index theorem: the index of a geodesic equals the sum of the multiplicities of its interior conjugate points \cite[Thm.~15.1]{Milnor}. % TODO verify: Milnor Thm 15.1 (index theorem)
+\end{itemize}
 
-Use RS1, Shen (review). 
+
+\section{Comparison theorems}\label{sec: comparison theorems}
+
+Planned content:
+\begin{itemize}
+    \item Bonnet-Myers \cite[Thm.~19.4]{Milnor}: if $M$ is complete and $\Ric\geq (n-1)c>0$, then $\operatorname{diam}M\leq \pi/\sqrt{c}$; applied to the universal cover, $M$ is compact with finite $\pi_1(M)$. % TODO verify: Milnor Thm 19.4 (Myers)
+    \item Cartan-Hadamard \cite[Thm.~19.2]{Milnor}: if $M$ is complete with $\sec\leq 0$, then $\lvert J\rvert$ is convex along geodesics for every Jacobi field $J$, so there are no conjugate points, $\exp_p$ is a covering map and $\dd\exp_p$ does not decrease lengths; if moreover $M$ is simply connected (a \emph{Hadamard manifold}), $\exp_p$ is a diffeomorphism. % TODO verify: Milnor Thm 19.2 (Cartan-Hadamard); does it include convexity of |J| / dexp length-nondecreasing?
+\end{itemize}
+
+
+\section{Geometry of submanifolds}\label{sec: geometry of submanifolds}
+
+Planned content:
+\begin{itemize}
+    \item Define the second fundamental form; the Gauss equation (compare \Chap~\ref{chap curves and surfaces}).
+    \item Define totally geodesic submanifolds. The fixed-point set of a group of isometries is a closed totally geodesic submanifold.
+\end{itemize}
+
+
+\section{Symmetric spaces}\label{sec: symmetric spaces}
+
+Planned content, following \cite[\S~2.5]{RS2} and the Cartan geometry of \Chap~\ref{ch: cartan geom}. Riemannian manifolds are Cartan geometries modeled on the Euclidean Klein geometry $(\Or_n\ltimes\bbR^n,\Or_n)$, the Sharpe space of every reductive model $(\frakg,\Or_n)$ with $\frakg\slash\frako_n\cong\bbR^n$ as $\Or_n$-modules (\sect~\ref{sec: mutations}). Complete locally symmetric spaces become Cartan space forms (\sect~\ref{sec: cartan space forms}) after a reduction of the structure group.
+\begin{itemize}
+    \item $\bbS^n$, $\bbE^n$ and hyperbolic space are the Riemannian Cartan space forms with $\Or_n$-invariant curvature $\pm x\wedge y$ or $0$, and they are mutants of each other (Example~\ref{ex mutation space forms}). With structure group $\Or_n$, constant curvature means constant sectional curvature. Symmetric spaces arise by reducing the structure group, so that more curvature tensors become invariant.
+    \item Locally symmetric Riemannian manifolds, $\nabla\sfR=0$, are the locally symmetric Cartan geometries of Definition~\ref{defn locally symmetric cartan} with Euclidean model. By Proposition~\ref{prop 5.7.2 Sharpe}, the geometry reduces to a bundle $P_1$ whose structure group is open in the stabilizer of the curvature, and there it has constant curvature. Reducing further to the holonomy bundle (Theorem~\ref{prop 1.7.12 RS2}), over the universal cover if necessary, the structure group becomes the holonomy group $H<\SO_n$ and the curvature function is a constant $F\in\Hom_{H}\left(\bigwedge\nolimits^2\frakm,\frakh\right)$, $\frakm=\bbR^n$, whose values span $\frakh$ by the Ambrose-Singer Theorem~\ref{thm 1.7.15 RS2 Ambrose-Singer}.
+    \item The canonical symmetric Lie algebra \cite[Lem.~2.5.1, Prop.~2.5.4]{RS2} is the curvature-deformed bracket of Proposition~\ref{prop 5.6.8 Sharpe}: $\frakg=\frakh\oplus\frakm$ with $[x,y]=-F(x,y)$ on $\frakm$. Then $[\frakh,\frakh]\subset\frakh$, $[\frakh,\frakm]\subset\frakm$, $[\frakm,\frakm]=\frakh$, and $\lambda=\id_\frakh\oplus(-\id_\frakm)$ is an involutive automorphism. Define \cite[Def.~2.5.3]{RS2}: a symmetric Lie algebra $(\frakg,\lambda)$; it is orthogonal if $\ad(\frakh)$ generates a relatively compact group, effective if $\frakh\cap\frakz(\frakg)=0$, and irreducible if moreover $\ad([\frakm,\frakm])$ acts irreducibly on $\frakm$. Here $(\frakg,\lambda)$ is orthogonal and effective, and irreducible if the holonomy acts irreducibly.
+    \item Define Riemannian symmetric pairs: a connected Lie group $G$ with an involutive automorphism $\sigma$ and a closed subgroup $H$ with $(G^\sigma)^0\subset H\subset G^\sigma$ and $\Ad(H)$ compact \cite[Rem.~2.5.23]{RS2}. The Maurer-Cartan form makes $G\to G\slash H$ a flat Cartan geometry of type $(G,H)$; a choice of $\Ad(H)$-invariant inner product on $\frakm$ and the mutation to the Euclidean Sharpe space $(H\ltimes\frakm,H)$ (Proposition~\ref{prop 5.6.3 Sharpe}; the identity map $\frakg\to\frakh\ltimes\frakm$ is a mutation because $[\frakm,\frakm]\subset\frakh$) give the Riemannian structure of $G\slash H$, with constant curvature $F(x,y)=-[x,y]$. Equivalently, via invariant connections (\sect~\ref{sec: invariant connections}, Example~\ref{ex 1.3.19 RS2}), the canonical connection is the Levi-Civita connection, $\sfR(x,y)z=-[[x,y],z]$ on $\frakm$, and $\nabla\sfR=0$; if $G\slash H$ is simply connected and $\frakh=[\frakm,\frakm]$, the holonomy is $H$ \cite[Prop.~2.5.10]{RS2}. Geodesics are the curves $t\mapsto g\exp(tx)H$, so $G\slash H$ is complete.
+    \item Global correspondence: by the uniformization of Cartan space forms (Theorem~\ref{thm uniformization of cartan space forms}), a complete simply connected locally symmetric manifold is the space $G\slash H$ of its canonical symmetric Lie algebra, and every locally symmetric manifold is locally isometric to such a space \cite[Cor.~2.5.17]{RS2}. Simply connected irreducible symmetric spaces correspond, up to homothety, to irreducible orthogonal symmetric Lie algebras \cite[Thm.~2.5.24]{RS2}.
+    \item Geodesic symmetries: $\sigma$ descends to an isometry $s$ of $G\slash H$ with isolated fixed point $o$ and $\dd s_o=-\id$, and its translates $s_m=g\circ s\circ g^{-1}$ reverse the geodesics through $m$ (globally symmetric spaces, \cite[Def.~2.5.15]{RS2}). Globally symmetric spaces are complete; the transvections $s_{\gamma(t/2)}\circ s_{\gamma(0)}$ translate along geodesics and induce parallel transport \cite[Prop.~2.5.19]{RS2}. The isometry group is a Lie group (Theorem~\ref{thm 12.13 McKay}) whose identity component acts transitively; in the effective irreducible case it is the group $G$ of the symmetric pair \cite[Prop.~2.5.21]{RS2}.
+    \item Types and duality: for semisimple $\frakg$, the space is of compact type if $\sfK|_\frakm$ is negative definite and of noncompact type if it is positive definite; the Euclidean type has $[\frakm,\frakm]=0$. An irreducible symmetric Lie algebra with semisimple $\frakg$ is of compact or noncompact type \cite[Rem.~2.5.8]{RS2}. Duality is mutation, generalizing Example~\ref{ex mutation space forms}: $\frakh\oplus\frakm$ and $\frakh\oplus\rmi\frakm$ (inside $\frakg_\bbC$) are mutants with the same $H$-module $\frakm$ and opposite curvature, and both are mutants of the Sharpe space $\frakh\ltimes\frakm$.
+    \item Curvature \cite[(2.5.19)-(2.5.21), Prop.~2.5.26]{RS2}: for an irreducible space with the metric $-c\,\sfK|_\frakm$, $c\neq 0$, and orthonormal $x,y\in\frakm$, the sectional curvature is $\sec(x,y)=-c\,\sfK([x,y],[x,y])$ with $\sfK|_\frakh$ negative definite, so $\sec\geq 0$ for compact type and $\sec\leq 0$ for noncompact type, and irreducible symmetric spaces are Einstein. Spaces of compact type are compact with positive Ricci curvature. For noncompact type, $\dd\exp$ on $\frakm$ is $\sinh(\ad_x)\slash\ad_x$ with $\ad_x$ symmetric (Theorem~\ref{thm differential of exp}), so $\exp:\frakm\to G\slash H$ is a distance-nondecreasing covering map, and a diffeomorphism if $G\slash H$ is simply connected (for the spaces $G\slash K$ of \Chap~\ref{ch applications in Lie groups}, see \sect~\ref{sec: maximal compact subgroups}).
+    \item Jacobi fields have constant coefficients: the Jacobi operator along $\exp(tx)o$ is $-\ad_x^2$ on $\frakm$.
+    \item Totally geodesic submanifolds through $o$ correspond to Lie triple systems $\fraka\subset\frakm$, $[\fraka,[\fraka,\fraka]]\subset\fraka$; they are again symmetric spaces.
+    \item Examples \cite[Ex.~2.5.27]{RS2}, each with its symmetric Lie algebra and involution: spheres $\SO_{n+1}\slash\SO_n$, with curvature $x\wedge y$ and hence constant sectional curvature $1$; hyperbolic space $\SO^0_{1,n}\slash\SO_n$ as a hyperboloid; Grassmannians $\U_\bbK(p+q)\slash(\U_\bbK(p)\times\U_\bbK(q))$ for $\bbK=\bbR,\bbC,\bbH$ (\sect~\ref{sec: flag manifolds}); $\SO_{2n}\slash\U_n$ (orthogonal complex structures compatible with the orientation); $\SU_n\slash\SO_n$ (special Lagrangian subspaces); $P_n=\GL_n(\bbR)\slash\Or_n$; the Siegel upper half-space (Example~\ref{ex siegel upper half-space}); compact Lie groups $(G\times G)\slash\Delta G$ with $\sigma(a,b)=(b,a)$ (type II).
+    \item Classification: types I-IV and the tables of classical irreducible symmetric spaces \cite[Tables~2.1, 2.2]{RS2}, stated without proof; it reduces to the classification of real simple Lie algebras (\Part~\ref{part Lie Theory}).
+\end{itemize}
+
+
+\section{Nonpositive curvature and fixed points}\label{sec: npc fixed points}
+
+Planned content:
+\begin{itemize}
+    \item In a Hadamard manifold, $t\mapsto\rho(\gamma(t),p)^2$ is convex along geodesics, and the semi-parallelogram law holds: if $m$ is the midpoint of $x$ and $y$, then $\rho(m,p)^2\leq \frac12\rho(x,p)^2+\frac12\rho(y,p)^2-\frac14\rho(x,y)^2$. Both follow from the parallelogram law in $\T_mM$, because $\exp_m$ is distance-nondecreasing (\sect~\ref{sec: comparison theorems}) \cite[Ch.~II]{BridsonHaefliger}. % TODO verify: Bridson-Haefliger Ch. II (CAT(0), semi-parallelogram law); consider Lang, Fundamentals of Diff. Geom., Ch. XI instead
+    \item Define the circumradius $r(B)=\inf_x\sup_{b\in B}\rho(x,b)$ of a bounded set $B$ and its circumcenters, the points where the infimum is attained: in a complete metric space satisfying the semi-parallelogram law, every nonempty bounded set has exactly one circumcenter (cf.\ \sect~\ref{sec: metric spaces}).
+    \item Theorem (\'E.~Cartan): a compact group of isometries of a Hadamard manifold has a fixed point, the circumcenter of any orbit. Simple connectivity is necessary: a translation of a flat torus has no fixed point.
+    \item The flat counterpart: a compact group acting by affine maps on $\bbR^n$ fixes the barycenter of any orbit (its average with respect to the Haar measure); this is the averaging argument of \sect~\ref{subsec: invariant diff forms}.
+    \item Example: the polar decomposition $A=k\rme^S$, $k\in\Or_n$, $S$ symmetric (and its complex analog), stated and proved here, identifies $P_n=\GL_n(\bbR)\slash\Or_n$ with the positive definite matrices. $P_n$ is a Hadamard manifold (a symmetric space of noncompact type, \sect~\ref{sec: symmetric spaces}), so every compact subgroup of $\GL_n(\bbR)$ is conjugate into $\Or_n$.
+\end{itemize}
+
+
+\section{Morse theory}\label{sec: morse theory}
+
+Use RS1, Shen (review).
+
+Planned content, following \cite[\S~8.9]{RS1}, \cite[Ch.~17]{Shen} and \cite[Parts~I, III]{Milnor}, in its homotopy-theoretic form:
+\begin{itemize}
+    \item Critical points, the Hessian at a critical point, nondegeneracy and the index; Morse functions. Their critical points are isolated, hence finite in number on compact manifolds.
+    \item Morse lemma \cite[Thm.~8.9.3, Cor.~8.9.4]{RS1}: near a nondegenerate critical point of index $i$, $f=f(m)-x_1^2-\cdots-x_i^2+x_{i+1}^2+\cdots+x_n^2$, proved by Moser's deformation method (Palais) as for the Darboux theorem.
+    \item Existence: on a compact manifold, Morse functions form an open dense set; for almost every $\bf{a}$ the height function $\langle\cdot,\bf{a}\rangle$ of an embedded $M\subset\bbR^N$ is Morse, by Sard's theorem (\sect~\ref{sec Sard}).
+    \item Isotopy lemma \cite[Prop.~8.9.6, Rem.~8.9.7]{RS1}: if $f^{-1}[a,b]$ is compact and contains no critical points, the flow of $\nabla f\slash\lVert\nabla f\rVert^2$ gives a diffeomorphism $M^a\cong M^b$ and a strong deformation retraction of $M^b$ onto $M^a$, where $M^a=f^{-1}(-\infty,a]$.
+    \item Crossing a critical value \cite[Prop.~8.9.8]{RS1}, \cite[Thm.~3.2]{Milnor}: if $f^{-1}[a,b]$ is compact and contains a single critical point, of index $i$, then $M^b$ is homotopy equivalent to $M^a$ with an $i$-cell attached. Hence a manifold with a proper Morse function bounded below has the homotopy type of a $CW$-complex with one $i$-cell for each critical point of index $i$ \cite[Prop.~17.1.1]{Shen}. % TODO verify: Milnor Thm 3.2 (attaching a cell)
+    \item Consequences via cellular approximation (Theorem~\ref{thm cell approx}): if all cells other than a single $0$-cell have dimension $\geq\lambda$, then $\pi_k(M)=0$ for $0<k<\lambda$; if $M$ is connected and has only even cells, it is simply connected and $\pi_2(M)$ is free abelian on the $2$-cells.
+    \item Degenerate critical points \cite[Props.~17.1.2, 17.1.3]{Shen}: a smooth function can be approximated by Morse functions without lowering indices, so a lower bound on all indices still yields a $CW$-complex with cells of dimension $\geq\lambda$.
+    \item Examples: height functions on $\bbS^n$ (two critical points), on $\CP^n$ (indices $0,2,\ldots,2n$) and on Grassmannians; the torus \cite[Ex.~8.9.9]{RS1}; the functions $a\mapsto\Re\tr(Aa)$ on classical groups, which are Morse for $A=\diag(a_1,\ldots,a_n)$ with $0<a_1<\cdots<a_n$ \cite[Rem.~8.9.10(4)]{RS1}. % Verified. NB: RS1 assumes only pairwise distinct entries, which is not enough (A=diag(1,-1) on SO_2 gives f=0); positivity is added deliberately
+    \item Remarks: Reeb's theorem (two critical points imply a homotopy sphere); Morse-Bott functions and the Morse-Bott lemma \cite[Def.~8.9.11, Thm.~8.9.12]{RS1}; Morse inequalities and Morse homology (\Part~\ref{Part Homology}).
+\end{itemize}
+
+
+\section{Morse theory on path spaces}\label{sec: morse path spaces}
+
+Planned content, following \cite[Ch.~17]{Shen} (specialized from Finsler to Riemannian metrics) and \cite[Part~III]{Milnor}:
+\begin{itemize}
+    \item For complete $M$, define the space $\Omega(M;p,q)$ of piecewise smooth paths from $p$ to $q$, with the energy functional $E$. Its inclusion into the space of all continuous paths from $p$ to $q$ is a homotopy equivalence \cite[Thm.~17.1]{Milnor}. The critical points of $E$ are the geodesics (\sect~\ref{sec: second variation}), and with the normalization $E=\frac12\int\lVert\dot c\rVert^2$ its Hessian at a geodesic $c$ is the index form, so $\operatorname{ind}_c E=\operatorname{ind}(c)$ \cite[Lem.~17.3.1, (17.6)]{Shen}. % TODO verify: Milnor Thm 17.1 (piecewise smooth vs continuous paths)
+    \item Index of a geodesic via broken Jacobi fields \cite[Lems.~17.2.1-17.2.3]{Shen}: for a partition with no conjugate points on the pieces, the index form splits orthogonally into a positive definite part (fields vanishing at the break points) and its restriction to the finite-dimensional space of broken Jacobi fields, which carries the index and the nullity.
+    \item Finite-dimensional approximation by broken geodesics \cite[\S~17.4]{Shen}: for an energy bound $\delta$ and a partition finer than the injectivity radius (define it) on the relevant ball (Theorem~\ref{geodesically convex nbhds thm}), the broken geodesics form a manifold $\Omega^\delta(t_0,\ldots,t_k)$, a strong deformation retract of $\{E<\delta\}$ \cite[Lem.~17.4.1]{Shen}, on which $E$ has the same critical points, indices and nullities.
+    \item If $p,q$ are not conjugate along any geodesic, $\Omega(M;p,q)$ has the homotopy type of a $CW$-complex with one $\lambda$-cell per geodesic of index $\lambda$ \cite[Thm.~17.3]{Milnor}, \cite[Thm.~17.4.2]{Shen}. If all geodesics have index $\geq\lambda$, possibly degenerate, the cells have dimension $\geq\lambda$ \cite[Thm.~17.4.3]{Shen}. % TODO verify: Milnor Thm 17.3 (CW structure on path space)
+    \item $\Omega(M;p,q)\simeq\Omega M$ for $q$ in the component of $p$, with $\Omega M$ the loop space of Definition~\ref{defn loop space}. The space $\rmP(M,p)$ of paths starting at $p$ (as in Definition~\ref{defn path space}, but without passing to homotopy classes) is contractible, and the path fibration $\Omega M\to\rmP(M,p)\to M$ gives $\pi_k(M)\cong\pi_{k-1}(\Omega M)$ (Theorem~\ref{thm long exact sequence of serre fibration}).
+    \item Bott's lemma: if the minimal geodesics from $p$ to $q$ form a manifold $\Omega^d$ and every other geodesic has index $\geq\lambda_0$, then $\pi_i(\Omega,\Omega^d)=0$ for $i<\lambda_0$ \cite[Thm.~22.1]{Milnor}. % TODO verify: Milnor Thm 22.1 (Bott's lemma); check it allows degenerate geodesics
+    \item Examples: on the round $\bbS^n$ all nonconstant geodesic loops have index $\geq n-1$, so Bott's lemma, with $\Omega^d$ the constant loop, gives $\pi_k(\bbS^n)=0$ for $k<n$ (cf.\ the vanishing theorems of \cite[Ch.~18]{Shen}); antipodal points recover part of Freudenthal's suspension theorem~\ref{thm 6.4.6 tomDieck freudenthal}.
+\end{itemize}
 
 
 
@@ -491,26 +589,73 @@ Let $(x^1,\ldots,x^n,y^1,\ldots,y^n)$ be the standard coordinates on $\mathbb{C}
 Specifying the subbundle $\T^{1,0}M<\T^\mathbb{C}M$ is equivalent to specifying an almost complex structure $\sfJ$.
 
 There is a natural isomorphism $\T^{1,0}M\cong \T M$ given by $v\in \T^{1,0}M\mapsto v^\bbR =v+\wb v\in \T M\subset \T^\mathbb{C} M$. Its inverse is $v\in \T M\mapsto v^\mathbb{C}=\frac12(v-\rmi\sfJ v)$. In particular,
-\[(\partial_{z^j})^\bbR =(\partial_{\wb z^j})^\bbR =\partial_{x^k},\quad (i\partial_{z^j})^\bbR =\partial_{y^k}.\]
+\[(\partial_{z^j})^\bbR =\left(\partial_{\wb z^j}\right)^\bbR =\partial_{x^k},\quad (i\partial_{z^j})^\bbR =\partial_{y^k}.\]
 
 If $M$ is a complex manifold, then $\T^{1,0}M$ has a naturally induced structure of a holomorphic bundle because its transition functions are $(\tau_{\alpha\beta})^j_k=\frac{\partial z_\beta^j}{\partial z_\alpha^k}$, which are holomorphic as complex derivatives of holomorphic maps (namely of the transition maps on $M$).
 
-But when is the converse true, i.e., what conditions on the almost complex structure $\sfJ$ are sufficient for it to come from a structure of a complex manifold (i.e., to be integrable)? The following famous theorem answers this question in a manner very similar to the Frobenius theorem.
+But when is the converse true, i.e., what conditions on the almost complex structure $\sfJ$ are sufficient for it to come from a structure of a complex manifold (i.e., to be integrable)? An almost complex structure is the same as a $\GL_n(\bbC)$-structure, and the obstruction is its first-order structure function (\sect~\ref{sec: torsion of G-structures}). We compute it in a local coframe, as in Remark~\ref{rem lifted coframe in coords}.
 
-\begin{thm}[Newlander-Nirenberg]\index{Theorem!Newlander-Nirenberg}
-    Let $M$ be a smooth real manifold and $\sfJ$ and almost complex structure on it. $\sfJ$ is integrable iff the corresponding complex bundle $\T^{0,1}M$ is integrable, i.e., $[\T^{0,1}M,\T^{0,1}M]\subset \T^{0,1}M$.
-    
-    This is also equivalent to $N_\sfJ=0$, where $N_\sfJ$ is the \emph{Nijenhuis tensor}, which is a tensor of type $(1,2)$ defined as a section of $\Hom(\T^2M,\T M)$ by the formula
-    \[N_\sfJ(X,Y)=\underbrace{-\sfJ^2}_{+1}[X,Y]+\sfJ([\sfJ X,Y]+[X,\sfJ Y])-[\sfJ X,\sfJ Y].\]
+Call a complex $1$-form $\alpha$ of type $(1,0)$ if $\alpha(\sfJ v)=\rmi\alpha(v)$ for all $v$, i.e., if $\alpha$ vanishes on $\T^{0,1}M$. Near every point there is a coframe $\vartheta^1,\ldots,\vartheta^n$ of $(1,0)$-forms: among the forms $\alpha-\rmi\,\alpha\circ\sfJ$ with $\alpha$ real, choose $n$ that are linearly independent over $\bbC$ at the point. Then $(\vartheta^1,\ldots,\vartheta^n,\wb\vartheta^1,\ldots,\wb\vartheta^n)$ is a coframe of $\T^\bbC M$, and $\T^{0,1}M$ is the common kernel of the $\vartheta^i$.
+
+\begin{lem}[Structure equations of an almost complex structure]\label{lem structure eqs almost complex}
+    Let $\vartheta^1,\ldots,\vartheta^n$ be a coframe of $(1,0)$-forms on an open subset $U$ of an almost complex manifold. Then there are complex $1$-forms $\omega^i_j$ and functions $T^i_{\wb j\wb k}=-T^i_{\wb k\wb j}$ on $U$ such that
+    \[\dd\vartheta^i=-\sum_j\omega^i_j\wedge\vartheta^j+\sum_{j<k}T^i_{\wb j\wb k}\,\wb\vartheta^j\wedge\wb\vartheta^k.\label{eq structure eqs almost complex}\]
+    The forms $\omega^i_j$ are not unique, but the torsion $T=\left(T^i_{\wb j\wb k}\right)$ is: the $\bbC^n$-valued form $\sum_{j<k}T^i_{\wb j\wb k}\,\wb\vartheta^j\wedge\wb\vartheta^k$ is the restriction of $\dd\vartheta$ to $\T^{0,1}M\times\T^{0,1}M$. Under a change of coframe $\vartheta\mapsto g\cdot\vartheta$, $g:U\to\GL_n(\bbC)$, this restriction is multiplied by $g$. In particular, the condition $T\equiv 0$ does not depend on the coframe.
+\end{lem}
+\begin{proof}
+    Expand $\dd\vartheta^i$ in the coframe $(\vartheta,\wb\vartheta)$. The terms containing $\vartheta^j\wedge\vartheta^k$ or $\vartheta^j\wedge\wb\vartheta^k$ can be written as $-\sum_j\omega^i_j\wedge\vartheta^j$, and the remaining terms contain only $\wb\vartheta^j\wedge\wb\vartheta^k$. Every form $\sum_j\beta_j\wedge\vartheta^j$ vanishes on pairs of vectors in $\T^{0,1}M$, which gives the description of the last term. Finally, $\dd(g\vartheta)=\dd g\wedge\vartheta+g\,\dd\vartheta$, and $\dd g\wedge\vartheta$ again vanishes on $\T^{0,1}M\times\T^{0,1}M$.
+\end{proof}
+
+Changing the $\omega^i_j$ is the change of pseudo-connection of \sect~\ref{sec: torsion of G-structures}, so $T$ is the intrinsic torsion of the $\GL_n(\bbC)$-structure: the image of the Spencer differential $\delta$ consists of the $(2,0)$- and $(1,1)$-parts, and its cokernel is identified with the $\bbC^n$-valued $2$-forms that are $\bbC$-antilinear in each argument. The following famous theorem shows that this obstruction is the only one, in a manner very similar to the Frobenius theorem.
+
+\begin{thm}[Newlander-Nirenberg {{\cite{McMillanNN}}}]\index{Theorem!Newlander-Nirenberg}\label{thm Newlander-Nirenberg}
+    Let $M$ be a smooth real manifold and $\sfJ$ an almost complex structure on it. The following are equivalent:
+    \begin{enumerate}[label=(\roman*)]
+        \item $\sfJ$ is integrable;
+        \item the torsion $T$ of Lemma~\ref{lem structure eqs almost complex} vanishes;
+        \item the complex distribution $\T^{0,1}M$ is involutive, i.e., $[\T^{0,1}M,\T^{0,1}M]\subset \T^{0,1}M$;
+        \item $N_\sfJ=0$, where $N_\sfJ$ is the \emph{Nijenhuis tensor}\index{Nijenhuis tensor}, the tensor of type $(1,2)$ (a section of $\Hom\left(\bigwedge\nolimits^2\T M,\T M\right)$) defined by
+        \[N_\sfJ(X,Y)=\underbrace{-\sfJ^2}_{+1}[X,Y]+\sfJ([\sfJ X,Y]+[X,\sfJ Y])-[\sfJ X,\sfJ Y].\]
+    \end{enumerate}
 \end{thm}
 \begin{proof}
-    See also proof via Cartan's first structure equation  in \url{https://math.berkeley.edu/~bmcmilla/Talks/Newlander-Nirenberg%20Theorem.pdf}.
-    
-    This is a difficult theorem in analysis. The integrability of $\T^{0,1}M$ implies the existence of a convergent Taylor series at every point for all charts of an atlas on $M$. The theorem is easy to prove if it is already known that $M$ is a real analytic manifold: by Frobenius theorem, $\T^{0,1}M$ integrates to local submanifolds of $M$ which by dimension counting are open subsets, therefore the vector fields $\partial_{\wb z^j}\coloneqq\frac12(\partial_{x^j}+\i\partial_{y^j})$ actually come from holomorphic local coordinates.
+    (i)$\Rightarrow$(ii): in a holomorphic chart, $\vartheta^i=\dd z^i$ is a coframe of $(1,0)$-forms with $\dd\vartheta^i=0$, so $T=0$. (This is Corollary~\ref{thm vii.2.2 Sternberg} for $\GL_n(\bbC)$-structures.)
+
+    (ii)$\Leftrightarrow$(iii): let $W_1,W_2$ be sections of $\T^{0,1}M$. Since the $\vartheta^i$ vanish on $\T^{0,1}M$, evaluating \eqref{eq structure eqs almost complex} on $W_1,W_2$ gives
+    \[-\vartheta^i([W_1,W_2])=\dd\vartheta^i(W_1,W_2)=\sum_{j<k}T^i_{\wb j\wb k}\left(\wb\vartheta^j\wedge\wb\vartheta^k\right)(W_1,W_2).\]
+    The $\wb\vartheta^j$ restrict to a basis of the dual of $\T^{0,1}M$, so $T=0$ iff $\vartheta^i([W_1,W_2])=0$ for all $i$ and all $W_1,W_2$, i.e., iff $[W_1,W_2]\in\T^{0,1}M$.
+
+    (iii)$\Leftrightarrow$(iv): the fields $X+\rmi\sfJ X$ with $X$ real span $\T^{0,1}M$ over $C^\infty(M,\bbC)$, and by \eqref{Lie derivative not covariant}, $[fZ,gW]\equiv fg[Z,W]$ modulo $\T^{0,1}M$ for sections $Z,W$ of $\T^{0,1}M$. So it suffices to check (iii) on these fields. A complex vector $V$ lies in $\T^{0,1}M$ iff $(\sfJ+\rmi)V=0$, and expanding
+    \[[X+\rmi\sfJ X,Y+\rmi\sfJ Y]=[X,Y]-[\sfJ X,\sfJ Y]+\rmi\left([\sfJ X,Y]+[X,\sfJ Y]\right)\]
+    gives $(\sfJ+\rmi)[X+\rmi\sfJ X,Y+\rmi\sfJ Y]=(\sfJ+\rmi)N_\sfJ(X,Y)$. Since $N_\sfJ(X,Y)$ is real, $(\sfJ+\rmi)N_\sfJ(X,Y)=0$ iff $N_\sfJ(X,Y)=0$. The same identity shows that $N_\sfJ$ is a tensor: replacing $X$ by $fX$ multiplies the left-hand side by $f$ modulo $(\sfJ+\rmi)\T^{0,1}M=0$, so $N_\sfJ(fX,Y)=fN_\sfJ(X,Y)$.
+
+    (ii)$\Rightarrow$(i): in general this is a difficult theorem in analysis. We prove it when $M$ and $\sfJ$ are real-analytic, i.e., when $M$ has an atlas with real-analytic transition maps in which the components of $\sfJ$ are real-analytic functions. This is the case needed in this book, e.g., for the flag manifolds of \Chap~\ref{ch applications in Lie groups}.
+
+    Fix $q\in M$. We look for complex functions $z$ near $q$ whose differential $\dd z$ is of type $(1,0)$. Then $\dd z(\sfJ v)=\rmi\,\dd z(v)$, so $n$ such functions with independent differentials at $q$ form a chart in which $\sfJ$ is multiplication by $\rmi$. Such functions are the integral manifolds of a linear Pfaffian system (\sect~\ref{sec: lin Pfaffian systems}). Choose a real-analytic coframe $\vartheta$ of $(1,0)$-forms near $q$ (the forms $\dd x^j-\rmi\,\dd x^j\circ\sfJ$ in an analytic chart are real-analytic), so that the forms $\omega^i_j$ of Lemma~\ref{lem structure eqs almost complex} can be chosen real-analytic. On $U\times\bbC\times\bbC^n$, with coordinates $(x,z,p_1,\ldots,p_n)$, let $I$ be generated by the real and imaginary parts of
+    \[\theta=\dd z-\sum_i p_i\vartheta^i,\]
+    with the independence condition given by the real and imaginary parts of the $\vartheta^i$. Its integral manifolds are the graphs of maps $x\mapsto(z(x),p(x))$ with $\dd z=\sum_ip_i\vartheta^i$, i.e., with $\dd z$ of type $(1,0)$. If $T=0$, then
+    \[\dd\theta=-\sum_i\dd p_i\wedge\vartheta^i-\sum_j p_j\,\dd\vartheta^j=-\sum_i\pi_i\wedge\vartheta^i,\qquad \pi_i\coloneqq\dd p_i-\sum_jp_j\,\omega^j_i.\]
+    So the system is a real-analytic linear Pfaffian system without torsion, and the $\pi_i$ are linearly independent of $\theta$, $\vartheta$ and $\wb\vartheta$. Its tableau at a point $x$ is
+    \[A=\left\{v\mapsto \sum_ic_i\vartheta^i(v)\mid c\in\bbC^n\right\},\]
+    the space of $\bbC$-linear functionals on $(\T_xM,\sfJ)$. This is the tableau of the Cauchy-Riemann equations of Example~\ref{example cauchy-riemann eds}, which is the case of the standard $\sfJ$ on $\bbC^n$, and we recompute its involutivity. For a real basis $v_1,\ldots,v_{2n}$ of $\T_xM$ whose first $n$ vectors form a complex basis, the values $a(v_1),\ldots,a(v_n)\in\bbC$ of $a\in A$ are free and the others are determined. So the characters are $s'_1=\cdots=s'_n=2$ and $s'_{n+1}=\cdots=s'_{2n}=0$; these are the reduced characters, since $s'_k\leq 2$ and $\sum_ks'_k=\dim A=2n$. The prolongation $A^{(1)}$ consists of the $\bbC$-valued symmetric bilinear forms on $\T_xM$ that are $\bbC$-linear in the second, hence in both arguments, so
+    \[\dim A^{(1)}=n(n+1)=\sum_kks'_k,\]
+    and $A$ is involutive (Definition~\ref{def involutive tableau}). By the Cartan-K\"ahler Theorem~\ref{thm 6.5.6 Ivey}, there is an integral manifold through $(q,0,\bf{e}_i)$ for each standard basis vector $\bf{e}_i$ of $\bbC^n$. By the independence condition it is the graph of a map $(z^i,p)$ over a neighborhood of $q$, with $p(q)=\bf{e}_i$, so that $\dd z^i$ is of type $(1,0)$ and $\dd z^i(q)=\vartheta^i(q)$.
+
+    The map $z=(z^1,\ldots,z^n)$ satisfies $\dd z\circ\sfJ=\rmi\,\dd z$, and $\dd z_q$ is invertible, so near $q$ it is a chart in which $\sfJ$ is multiplication by $\rmi$. Two such charts differ by a map with $\bbC$-linear differential, which is holomorphic by the Cauchy-Riemann equations \eqref{eq Cauchy-Riemann}. So these charts form a holomorphic atlas that induces $\sfJ$.
 \end{proof}
 
 \begin{rem}
-    In the case $n=1$ (one-dimensional complex manifolds, a.k.a.\ Riemann surfaces), one identically has $N_\sfJ=0$ because of extra symmetries, so all almost complex structures on surfaces are integrable.
+    The torsion is exactly the obstruction to this construction. If $T\neq 0$, the computation above gives
+    \[\dd\theta=-\sum_i\pi_i\wedge\vartheta^i-\sum_{j}\sum_{k<l}p_jT^j_{\wb k\wb l}\,\wb\vartheta^k\wedge\wb\vartheta^l.\]
+    The $\pi_i$ can be changed only by multiples of $\theta$, $\vartheta$ and $\wb\vartheta$, which alters $\sum_i\pi_i\wedge\vartheta^i$ only by terms containing $\theta$ or some $\vartheta^i$. So the last term cannot be absorbed, and integral elements exist only where $\sum_jp_jT^j_{\wb k\wb l}=0$.
+\end{rem}
+
+\begin{rem}
+    The Frobenius theorem cannot be applied to $\T^{0,1}M$ directly, because it is a complex distribution. For real-analytic $M$ and $\sfJ$, one can instead extend $\sfJ$ holomorphically to a neighborhood of $M$ in a complexification $M^\bbC$, where $\T^{0,1}M$ extends to an involutive holomorphic distribution. The holomorphic Frobenius theorem then gives $n$ holomorphic functions that are constant on its leaves, and their restrictions to $M$ are holomorphic coordinates. This gives a second proof of the real-analytic case.
+\end{rem}
+
+\begin{rem}
+    In the case $n=1$ (one-dimensional complex manifolds, a.k.a.\ Riemann surfaces), one identically has $N_\sfJ=0$ because of extra symmetries: $N_\sfJ$ is antisymmetric and $N_\sfJ(X,\sfJ X)=0$. So all almost complex structures on surfaces are integrable, by the proof above if $\sfJ$ is real-analytic and by the Newlander-Nirenberg Theorem in general.
 \end{rem}
 
 
@@ -523,7 +668,7 @@ Since $\T^\mathbb{C}M=\T^{1,0}\oplus \T^{0,1}M$, we have
 \begin{gather}
     (\T^\mathbb{C}M)^\ast=(\T^{1,0}M)^\ast \oplus (\T^{0,1}M)^\ast=\T^\ast_{0,1}M\oplus \T^\ast_{1,0}M,\\ \T^\ast_{0,1}M=\<\dd z^j\>_\bbC,\;\; \T^\ast_{1,0}M=\<\dd\wb z^j\>_\bbC.
 \end{gather}
-Indeed, $\dd z^j(\partial_{z^k})=\delta^j_k$ and $\dd \wb z^j (\partial_{\wb z^k})=\delta^j_k$.
+Indeed, $\dd z^j(\partial_{z^k})=\delta^j_k$ and $\dd \wb z^j \left(\partial_{\wb z^k}\right)=\delta^j_k$.
 Finally, 
 \begin{align}
     \T^\ast_{1,0}M=\{\alpha\in \T^{0,1}_{\mathbb{C}}M\mid \forall v\in \T^{0,1}M,\; \alpha(v)=0\}=\{\alpha-\rmi\sfJ^\ast\alpha\mid \alpha\in \T^\ast M\},\\
@@ -535,7 +680,7 @@ We define the corresponding exterior bundles.
 \begin{defn}
     The complex exterior bundles $\bigwedge\nolimits^{p,q}M$ are defined by the equalities \[\bigwedge\nolimits^k(\T^\ast_\mathbb{C}M)=\bigwedge\nolimits^k(\T^\ast_{1,0}M\oplus \T^\ast_{0,1}M)=\bigoplus_{p+q=k}\bigwedge\nolimits^p(\T^\ast_{1,0}M)\otimes \bigwedge\nolimits^q(\T^\ast_{0,1}M)\equiv \bigoplus_{p+q=k}\bigwedge\nolimits^{p,q}M.\]
     Furthermore, we define the spaces of complex differential forms of degree $(p,q)$, denoted by $\Omega^{p,q}(M)$, as the sections of these bundles:
-    \[\Omega^{p,q}(M)=\Gamma^\infty(\bigwedge\nolimits^{p,q}M).\]
+    \[\Omega^{p,q}(M)=\Gamma^\infty\left(\bigwedge\nolimits^{p,q}M\right).\]
     If $\omega\in\Omega^{p,q}(M)$, then in local coordinates it has the form
     \[\omega=\sum_{I,J}\underbrace{\omega_{i_1\cdots i_pj_1\cdots j_q}}_{\omega_{I,J}}\underbrace{\dd z^i\wedge\cdots\wedge \dd z^{i_p}\wedge\dd \wb z^{j_1}\wedge\cdots\wedge \dd\wb z^{j_q}}_{\dd z^I\wedge \dd\wb z^J},\]
     where the sum is over all multi-indices, e.g. $I=(i_1,\ldots,i_p)$, $1\leq i_1<i_2\cdots<i_p\leq n$. Here, the coefficients are $\omega_{I,J}\in C^\infty (U,\mathbb{C})$.
@@ -562,7 +707,7 @@ These derivatives have the following basic properties:
     \item $\widebar{\wb\partial\wb\alpha}=\partial\alpha$;
     \item $\partial^2=\wb\partial^2=\partial\wb\partial+\wb\partial\partial=0.$
 \end{enumerate}
-The last property follows from the decomposition \[0=\dd^2=(\partial+\wb\partial)^2=\underbrace{\partial^2}_{p\to p+2}+\underbrace{\wb\partial^2}_{q\to q+2}+\underbrace{\partial\wb\partial+\wb\partial\partial}_{(p,q)\to(p+1,q+1)}.\]
+The last property follows from the decomposition \[0=\dd^2=\left(\partial+\wb\partial\right)^2=\underbrace{\partial^2}_{p\to p+2}+\underbrace{\wb\partial^2}_{q\to q+2}+\underbrace{\partial\wb\partial+\wb\partial\partial}_{(p,q)\to(p+1,q+1)}.\]
 
 
 \begin{defn}[Holomorphic differential forms]\index{Holomorphic differential form}
@@ -582,7 +727,7 @@ Huybrechts 6.1 or Voisin. There's a factor of 1/2 in the MC equation missing in 
 
 
 
-\chapter{Symplectic geometry \texorpdfstring{\ucmark}{}}
+\chapter{Symplectic geometry \texorpdfstring{\ucmark}{}}\label{ch symplectic geom}
 
 Lagrangian submanifolds, Hamiltonian and Lagrangian systems, caustics, Maslov classes, symmetries and conservation laws, momentum maps.
 
@@ -599,25 +744,158 @@ Use Bryant's ``Exterior Differential Systems and Euler-Lagrange Partial Differen
 \chapter{Applications in Lie Groups \texorpdfstring{\ucmark}{}}\label{ch applications in Lie groups}
 
 
-\section{Geometry of Lie groups}
-Haar integral, geodesics, curvature, symmetric spaces, Morse theory, approximation of the loop space $\Omega G$ by broken geodesics, proof that $\pi_2(G)=0$. \url{https://mathoverflow.net/a/8961/22773}
+% Original notes (superseded by the plan below):
+% \section{Geometry of Lie groups}
+% Haar integral, geodesics, curvature, symmetric spaces, Morse theory, approximation of the loop space $\Omega G$ by broken geodesics, proof that $\pi_2(G)=0$. \url{https://mathoverflow.net/a/8961/22773}
+%
+% \section{Symmetric spaces}
+%
+% Theorem (Cartan). A compact group of isometries of a nonpositively curved complete simply-connected Riemannian manifold has a fixed point (Helgason p.~75).
+%
+% Theorem (Cartan-Hadamard). Criterion for being non-positively curved. The exponential map is then a diffeomorphism.
+%
+% \section{Maximal compact subgroups}
+%
+% Using the above theorem of Cartan, prove uniqueness of the maximal compact subgroup up to conjugation (this proof will apply only to semisimple $G$). See \url{https://mathoverflow.net/a/68184/22773}.
+%
+% Theorem (Cartan). A connected real Lie group $G$ is diffeomorphic (as a manifold) to $K\times\mathbb{R}^n$ where $K$ is a maximal compact subgroup of $G$.
+%
+% \section{Bott periodicity}
+
+This \chap\ applies the Riemannian geometry of \Chap~\ref{ch riemannian geom} and the Cartan geometry of \Chap~\ref{ch: cartan geom} to the structure and topology of Lie groups, using only the elementary Lie algebra theory of \sect\sect~\ref{sec: nilpotent groups}--\ref{sec: semisimple lie groups}. The central tool is $\pi_2(G)=0$, proved by Morse theory on $\Omega G$ and extended to all Lie groups through the radical. Semisimple Lie algebras (Definition~\ref{defn semisimple lie algebra}) are those with nondegenerate Killing form $\sfK$ (Theorem~\ref{thm cartan criteria}). Complete reducibility, the Levi decomposition, Ado's theorem, the classification of simple Lie algebras, highest weights, the Bruhat decomposition and the Borel-Weil theorem follow in \Part~\ref{part Lie Theory}, after \cite{Borcherds}.
 
 
-\section{Symmetric spaces}
+\section{Geometry of compact Lie groups}\label{sec: geometry of compact groups}
 
-Theorem (Cartan). A compact group of isometries of a nonpositively curved complete simply-connected Riemannian manifold has a fixed point (Helgason p.~75).
+Planned content:
+\begin{itemize}
+    \item Define bi-invariant metrics; they exist on compact $G$ by averaging an inner product $\langle\cdot,\cdot\rangle$ on $\frakg$ (\sect~\ref{subsec: invariant diff forms}).
+    \item The canonical connections $\nabla^\lambda$ of Examples~\ref{ex connections on G, part 1}--\ref{ex connections on G, part 6}: the flat $\nabla^\pm$, and the torsion-free $\nabla^0$, $\nabla_XY=\frac12[X,Y]$ on left-invariant fields, which is the Levi-Civita connection of every bi-invariant metric and has $\nabla\sfR=0$. Geodesics through $e$ are the one-parameter subgroups (Example~\ref{ex connections on G, part 5}), and $G=(G\times G)\slash\Delta G$ is a symmetric space.
+    \item The Cartan $3$-form $\omega(X,Y,Z)=\langle X,[Y,Z]\rangle$ is, up to sign, the torsion of either flat connection $\nabla^\pm=\nabla^0+\frac12\sfT^\pm$, $\sfT^\pm(X,Y)=\pm[X,Y]$, with an index lowered. It is bi-invariant, hence closed: inversion acts on bi-invariant $k$-forms by $(-1)^k$ and commutes with $\dd$.
+    \item $\sfR(X,Y)Z=-\frac14[[X,Y],Z]$; the sectional curvature is $\sec(X,Y)=\frac14\lVert[X,Y]\rVert^2\geq 0$ for orthonormal $X,Y$; and for an orthonormal basis $\bf{e}_i$ of $\frakg$, $\Ric(X,X)=\frac14\sum_i\lVert[X,\bf{e}_i]\rVert^2=-\frac14\sfK(X,X)$, positive iff $X\notin\frakz(\frakg)$: the Killing form is the Ricci curvature.
+    \item $\exp$ is surjective for compact connected $G$ (Theorem~\ref{thm Hopf-Rinow}).
+    \item Weyl's theorem via Bonnet-Myers: if $G$ is compact with finite center, its universal cover is compact and $\pi_1(G)$ is finite.
+    \item Structure: $\frakg=\frakz(\frakg)\oplus\frakz(\frakg)^\perp$ with $\frakz(\frakg)^\perp$ an ideal; $G\cong(\bbT^k\times\wt K)\slash F$ with $\wt K$ compact simply connected and $F$ finite central.
+\end{itemize}
 
-Theorem (Cartan-Hadamard). Criterion for being non-positively curved. The exponential map is then a diffeomorphism.
+
+\section{Loop spaces and \texorpdfstring{$\pi_2(G)=0$}{pi2(G)=0}}\label{sec: pi2 of lie groups}
+
+Planned content (Bott; \cite[Part~IV]{Milnor}; \url{https://mathoverflow.net/a/8961/22773}):
+\begin{itemize}
+    \item Along $\gamma(t)=\exp(tX)$ the Jacobi operator is $-\frac14\ad_X^2$. Since $\ad_X$ is skew-symmetric, $\frakg$ splits into $\ad_X$-invariant planes on which $\ad_X$ rotates with speed $\lambda$; the Jacobi fields there are $\sin(\lambda t\slash 2)$ times parallel fields, so conjugate points occur at $t\in 2\pi\bbZ\slash\lambda$ with \emph{even} multiplicity.
+    \item For $q$ not conjugate to $e$ along any geodesic (Sard), $\Omega(G;e,q)\simeq\Omega G$ is a $CW$-complex with only even cells (\sect~\ref{sec: morse path spaces}). In $\Omega G$ itself the closed geodesics are degenerate, as they come in conjugation orbits.
+    \item Theorem (Bott): $\pi_1(\Omega G)=0$, so $\pi_2(G)=0$ for every compact connected Lie group $G$; this extends to all Lie groups in \sect~\ref{sec: maximal compact subgroups}.
+    \item Each component of $\Omega G$ has one $0$-cell and no $1$- or $3$-cells, so $\pi_2(\Omega G)\cong\bbZ^t$ by cellular approximation (compare $\pi_2\left(\bigvee\bbS^2\right)$ with $\pi_2\left(\prod\bbS^2\right)$). Hence $\pi_3(G)\cong\bbZ^t$ is torsion-free.
+\end{itemize}
 
 
-\section{Maximal compact subgroups}
+\section{Maximal tori}\label{sec: maximal tori}
 
-Using the above theorem of Cartan, prove uniqueness of the maximal compact subgroup up to conjugation (this proof will apply only to semisimple $G$). See \url{https://mathoverflow.net/a/68184/22773}.
+Planned content \cite[Ch.~IV]{BrockerTomDieck}: % TODO verify: Broecker-tom Dieck Ch. IV (maximal tori)
+\begin{itemize}
+    \item To understand $G$ through its conjugacy classes, we use maximal tori. Define a torus in $G$ (a compact connected abelian subgroup, isomorphic to some $\bbT^k$) and a maximal torus. Define a topological generator of a topological group (an element generating a dense subgroup), and prove Kronecker's theorem: $\bbT^k$ has one, since a proper closed subgroup lies in the kernel of one of the countably many nontrivial characters; hence so does every compact abelian Lie group $A$ with $A\slash A^0$ cyclic. The closure of a one-parameter subgroup is a torus (Corollary~\ref{cor structure of abelian Lie groups}); a maximal torus $T$ contains $\exp(\bbR Y)$ densely for generic $Y\in\frakt$, and then $\mathfrak{c}_\frakg(Y)=\frakt$. Call $X\in\frakt$ regular if $\mathfrak{c}_\frakg(X)=\frakt$.
+    \item Hunt's argument \cite{Hunt}: maximizing $g\mapsto\langle\Ad(g)X,Y\rangle$ over compact $G$ gives $[\Ad(g)X,Y]=0$, so $\Ad(g)X\in\frakt$. Hence every element of $\frakg$ is conjugate into $\frakt$, every element of $G$ lies in a maximal torus, and all maximal tori are conjugate.
+    \item Centralizers of tori are connected: if $g$ centralizes a torus $S$, the closure of the group generated by $g$ and $S$ is a compact abelian group with topologically cyclic component group, hence has a topological generator; this lies in a maximal torus $T'$, which contains $g$ and $S$, so $g\in\rmC_G(S)^0$. Consequently $\rmC_G(T)=T$ for a maximal torus $T$. Central elements lie in every maximal torus.
+    \item Two elements of $\frakt$ (or of $T$) conjugate in $G$ are conjugate under $\rmN_G(T)$: if $\Ad(g)Z=Z'$ with $Z,Z'\in\frakt$, then $T$ and $gTg^{-1}$ are maximal tori of $\rmC_G(Z')$, so $hgTg^{-1}h^{-1}=T$ for some $h\in\rmC_G(Z')$. With Hunt's argument, this gives $G\slash\Ad\cong T\slash W$ and $\frakg\slash\Ad\cong\frakt\slash W$.
+    \item Define the rank of $G$ as $\dim T$. The Weyl group $W=\rmN_G(T)\slash T$ acts faithfully on $T$ and is finite, since $\rmN_G(T)^0$ acts on $T$ through the discrete group $\Aut(T)\cong\GL_r(\bbZ)$ and hence centralizes $T$.
+\end{itemize}
 
 
-Theorem (Cartan). A connected real Lie group $G$ is diffeomorphic (as a manifold) to $K\times\mathbb{R}^n$ where $K$ is a maximal compact subgroup of $G$.
+\section{Flag manifolds \texorpdfstring{$G\slash T$}{G/T}}\label{sec: G/T}
+
+Planned content (\url{https://mathoverflow.net/a/9008/22773}):
+\begin{itemize}
+    \item $G\slash T$ as the adjoint orbit of a regular $X\in\frakt$; more generally adjoint orbits $G\slash\rmC_G(X)$, including $\CP^n$, Grassmannians and $\Fl(\bbC^n)$ (\sect~\ref{sec: flag manifolds}).
+    \item Invariant almost complex structures via homogeneous bundles (\sect~\ref{sec: homogeneous bundles}): $\sfJ=\ad_X\slash\lvert\ad_X\rvert$ on $\frakg\slash\frakt$, the \emph{phase} of $\ad_X$.
+    \item Integrability: let $\frakn^+$ be the sum of the eigenspaces of $\ad_X$ on $\frakg_\bbC$ with eigenvalues $\rmi\lambda$, $\lambda>0$. Since $\ad_X$ is a derivation, $[\frakn^+,\frakn^+]\subset\frakn^+$, so $\frakt_\bbC\oplus\frakn^+$ is a subalgebra and the Nijenhuis tensor (the intrinsic torsion, \sect~\ref{sec: torsion of G-structures}) vanishes. $G\slash T$ is real-analytic (\Chap~\ref{sec: Lie theory iii}), so the real-analytic case of the Newlander-Nirenberg Theorem~\ref{thm Newlander-Nirenberg} applies. The algebraic description $G\slash T\cong G_\bbC\slash B$ and the Bruhat decomposition follow in \Part~\ref{part Lie Theory} \cite[\S~9.2]{Borcherds}. % TODO verify: Borcherds \S 9.2 (G/B, Bruhat)
+    \item Height function $f(\Ad(g)X)=\langle\Ad(g)X,Y\rangle$ with $X,Y\in\frakt$ regular (\sect~\ref{sec: maximal tori}; Bott-Frankel): its critical set $\Ad(G)X\cap\frakt=W\cdot X$ is finite, and at a critical point $Z$, on each common invariant plane of $\ad_Z$ and $\ad_Y$ (rotation speeds $\lambda,\mu\neq 0$) the Hessian in the direction $[V,Z]$ is $-\lambda\mu\lVert V\rVert^2$. So $f$ is a Morse function with only even indices, and $G\slash T$ is a $CW$-complex with only even cells. $f$ is a component of the moment map of the $T$-action (cf.\ \Chap~\ref{ch symplectic geom}).
+    \item Consequences: $G\slash T$ is simply connected; $\pi_1(T)\to\pi_1(G)$ is onto, so every loop deforms into $T$; and since $\pi_2(G)=0$, $\pi_2(G\slash T)\cong\ker\left(\pi_1(T)\to\pi_1(G)\right)$.
+\end{itemize}
 
 
-\section{Bott periodicity}
+\section{Roots and Weyl groups}\label{sec: roots}
+
+Planned content: a group-level theory of roots for all compact connected groups, tori included, ending with the classification of root systems \cite[Ch.~V]{BrockerTomDieck}. That the root system determines the group, and the existence of the exceptional groups, follow in \Part~\ref{part Lie Theory} \cite[\S~5.6, Ch.~8]{Borcherds}. % TODO verify: Broecker-tom Dieck Ch. V (root systems; pi_2(G)=0 via G/T); Borcherds \S 5.6, Ch. 8
+\begin{itemize}
+    \item Weights of torus representations: a real representation of a torus $T$ splits into a fixed part and $2$-planes on which $T$ acts by rotations through homomorphisms $\pm\alpha:T\to\U_1$; such homomorphisms are the characters of $T$. Define the character lattice $X^\ast(T)=\Hom(T,\U_1)$ and the cocharacter lattice $X_\ast(T)=\Hom(\U_1,T)$, with the pairing $\langle\chi,\lambda\rangle\in\bbZ$ given by $\chi\circ\lambda(z)=z^{\langle\chi,\lambda\rangle}$. Convention: define the integral lattice $\varLambda=\ker(\exp|_\frakt)$, identified with $X_\ast(T)$ by $X\mapsto(\rme^{2\pi\rmi s}\mapsto\exp(sX))$, and regard characters as linear forms $\alpha\in\frakt^\ast$ with $\alpha(\varLambda)\subset\bbZ$, so that $\chi(\exp X)=\rme^{2\pi\rmi\alpha(X)}$. Define weights (the characters occurring in a representation); the roots $\Phi(G,T)\subset X^\ast(T)$ are the nonzero weights of $\Ad|_T$ on $\frakg$, and the root space of $\pm\alpha$ is the sum of the corresponding $2$-planes. Examples: $\U_n$ and $\SU_n$ ($\pm(\varepsilon_i-\varepsilon_j)$, $W=S_n$), $\SO_{2n}$, $\SO_{2n+1}$, $\Sp_n$.
+    \item Walls and regular elements: for a codimension-one subtorus $U<T$, the centralizer $\rmC_G(U)$ is either $T$ or strictly larger, and the latter happens iff $U=(\ker\alpha)^0$ for a root $\alpha$. A group element is regular if the identity component of its centralizer is a maximal torus. Define the walls in $\frakt$ as the hyperplanes $\ker\alpha$, and the components of their complement are the Weyl chambers. In the orbit space $T\slash W$ of the conjugation action (\Chap~\ref{ch group actions}), the walls form the codimension-one boundary strata, although the singular set has codimension $3$ in $G$.
+    \item Groups of rank one: $G'=\rmC_G(U)^0\slash U$ is compact and nonabelian, with maximal torus a circle $T'$. Its center is a proper closed subgroup of $T'$, hence finite, so $\pi_1(G')$ is finite (Bonnet-Myers). The height function on $G'\slash T'$ has $\lvert W(G')\rvert\leq 2$ critical points, and one critical point would force $G'=T'$, so $G'\slash T'\simeq\bbS^{2k}$. The exact sequence $\pi_2(\bbS^{2k})\to\pi_1(T')\cong\bbZ\to\pi_1(G')\to 0$ forces $\pi_2(\bbS^{2k})\neq 0$, so $k=1$ and $\dim G'=3$. On a $3$-dimensional Lie algebra the Cartan $3$-form is a multiple of the determinant, so the bracket is a multiple of the cross product, i.e., $\frakg'\cong\mathfrak{su}_2$. In $\Lief(\rmC_G(U))$ the orthogonal complement of $\Lief(U)$ is an ideal isomorphic to $\frakg'$, so Lie II (Theorem~\ref{thm second principle}) gives a homomorphism $\SU_2\to\rmC_G(U)$ with finite kernel. Hence each root space is a single $2$-plane, the root plane, so $\dim G=\dim T+\lvert\Phi\rvert$; each wall carries exactly one pair $\pm\alpha$, and $2\alpha$ is never a root.
+    \item Coroots and reflections: write $\SU_2^\alpha$ for the image of this homomorphism for the wall of $\alpha$, and define the coroot $\alpha^\vee\in X_\ast(T)$ as the diagonal circle of $\SU_2$ mapped into $T$, oriented so that $\langle\alpha,\alpha^\vee\rangle>0$ (in the convention above, $\alpha^\vee\in\varLambda$). Write $\Phi^\vee$ for the set of coroots and $\bbZ\Phi^\vee\subset X_\ast(T)$ for the coroot lattice they generate. Integrality is automatic: $\beta\circ\alpha^\vee:\U_1\to\U_1$ is a power map, so $\langle\beta,\alpha^\vee\rangle\in\bbZ$, and $\langle\alpha,\alpha^\vee\rangle=2$. The nontrivial Weyl element of $\SU_2^\alpha$ gives the reflection $s_\alpha\in W$, and $s_\alpha(\Phi)=\Phi$. Now define abstract (reduced) root systems: a finite spanning set $\Phi$ of nonzero vectors in a Euclidean space, stable under the reflections $s_\alpha$, with $2(\beta,\alpha)\slash(\alpha,\alpha)\in\bbZ$ and $\bbR\alpha\cap\Phi=\{\pm\alpha\}$; and root data $(X^\ast,\Phi,X_\ast,\Phi^\vee)$, dual lattices with finite subsets in bijection satisfying $\langle\alpha,\alpha^\vee\rangle=2$ and stability under the reflections on both sides. So $\Phi$ is a reduced root system spanning $(\frakt\slash\frakz(\frakg))^\ast$, and $(X^\ast(T),\Phi,X_\ast(T),\Phi^\vee)$ is a root datum.
+    \item $W$ as a reflection group: $W$ is generated by the reflections $s_\alpha$ and acts simply transitively on the chambers (adjacent chambers are exchanged by the reflection in their common wall; if $w$ preserves a chamber, averaging a point of it over the powers of $w$ gives a fixed regular element, and an element of $\rmN_G(T)$ fixing a regular element $X$ lies in $\rmC_G(X)$, which is connected and hence equals $T$). The walls of a chamber $C$ meet at angles $\pi\slash m\leq\pi\slash 2$ (two reflections generate a finite dihedral group), so the simple roots (define them as the roots positive on $C$ whose kernels are walls of $C$; call roots positive on $C$ positive) have pairwise nonpositive inner products; vectors with pairwise nonpositive inner products in an open half-space are linearly independent, so the simple roots and the simple coroots form bases; every root is an integer combination of simple roots with coefficients of one sign. Define the length $\ell(w)$ as the minimal number of simple reflections whose product is $w$; it equals the number of walls separating $C$ from $wC$, and $\ell(w)=1$ exactly for the simple reflections.
+    \item Rank two: integrality and Cauchy-Schwarz give $4\cos^2\theta=\langle\alpha,\beta^\vee\rangle\langle\beta,\alpha^\vee\rangle\in\{0,1,2,3\}$ for the angle $\theta$ between two non-proportional roots, with prescribed length ratios. The rank-two root systems are $A_1\times A_1$, $A_2$, $B_2$, $G_2$, realized by $\SO_4$, $\SU_3$, $\Sp_2\cong\Spin_5$ and the group $G_2=\Aut(\bbO)$.
+    \item Irreducibility: a semisimple $G$ is simple iff $\Phi$ is irreducible. If $\Phi=\Phi_1\sqcup\Phi_2$ with $\Phi_1\perp\Phi_2$, then $\alpha\pm\beta$ is never a root for $\alpha\in\Phi_1$, $\beta\in\Phi_2$ (it would lie in one component while having a nonzero projection to the other), so the rank-one subgroups of the two components commute and generate normal subgroups; compare Corollary~\ref{cor structure semisimple groups}. (Orthogonality alone is not enough: in $B_2$ the orthogonal short roots $\varepsilon_1,\varepsilon_2$ add up to the root $\varepsilon_1+\varepsilon_2$.)
+    \item Classification of root systems (Coxeter): define the Dynkin diagram of the simple roots; positive definiteness of the Gram form excludes cycles, branch points of degree $\geq 4$, and so on, leaving exactly $A_n$, $B_n$, $C_n$, $D_n$, $E_6$, $E_7$, $E_8$, $F_4$, $G_2$ \cite[\S~5.4-5.5]{Borcherds}. The classical series are realized by $\SU_{n+1}$, $\SO_{2n+1}$, $\Sp_n$, $\SO_{2n}$. Every compact simple group has one of these root systems. % TODO verify: Borcherds \S 5.4-5.5 (classification of root systems)
+    \item Back to $G\slash T$: take $Y$ in the fundamental chamber $C$ and $X$ in $-C$. The critical points of the height function are the $wX$, $w\in W$, with index $2\ell(w)$, and the $2$-cells are the spheres $\SU_2^{\alpha}\cdot o$ for the simple roots: for the normal metric the gradient of $f$ at $Z$ is a double bracket of $Z$ and $Y$, which stays in the Lie algebra of $\rmC_G(U)^0$, $U=(\ker\alpha)^0$; so the gradient flow preserves the sphere $\rmC_G(U)^0\cdot X$, whose two critical points are $X$ and $s_\alpha X$, and its descending cell at $s_\alpha X$ is the sphere minus $X$. By cellular approximation, $\pi_2(G\slash T)$ is free on these spheres. Second proof of $\pi_2(G)=0$ \cite[Ch.~V]{BrockerTomDieck}: the connecting map $\pi_2(G\slash T)\to\pi_1(T)$ sends them to the simple coroots (Hopf fibration, Example~\ref{ex Hopf principal bundle}), which are linearly independent and generate $\bbZ\Phi^\vee$; this also gives $\pi_1(G)\cong X_\ast(T)\slash\bbZ\Phi^\vee$. Invariant complex structures on $G\slash T$ correspond to Weyl chambers, $\lvert W\rvert$ of them. % TODO verify: Broecker-tom Dieck Ch. V (root systems; pi_2(G)=0 via G/T)
+    \item Center and fundamental group: $\rmZ(G)=\bigcap_{\alpha\in\Phi}\ker\alpha\subset T$, since central elements lie in $T$ and act trivially on all root planes, and $\pi_1(G)\cong X_\ast(T)\slash\bbZ\Phi^\vee$ (above). Define the coweight lattice $P^\vee=\{X\in\frakt\mid\alpha(X)\in\bbZ\ \forall\alpha\in\Phi\}$. For semisimple $\frakg$, the simply connected group $\wt G$ has $X_\ast(\wt T)=\bbZ\Phi^\vee$ and center $\rmZ(\wt G)\cong P^\vee\slash\bbZ\Phi^\vee$. So the compact connected groups with Lie algebra $\frakg$ are the quotients $\wt G\slash\varGamma$, parametrized by the subgroups $\varGamma\subset\rmZ(\wt G)$, i.e., by the cocharacter lattices $L$ with $\bbZ\Phi^\vee\subset L\subset P^\vee$. Example: $\SU_2$ ($L=\bbZ\Phi^\vee$) versus $\SO_3$ ($L=P^\vee$).
+    \item Conjugacy classes and alcoves: the orbit space of the conjugation action is $G\slash\Ad\cong T\slash W$ (\sect~\ref{sec: maximal tori}). For simply connected $G$, $T=\frakt\slash\bbZ\Phi^\vee$, so $T\slash W=\frakt\slash W_{\mathrm{aff}}$. Define the affine Weyl group $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$, the affine walls $\{\alpha=n\}$, $n\in\bbZ$, and the alcoves, the components of their complement. The group $W_{\mathrm{aff}}$ is generated by the reflections in the affine walls (since $s_{\alpha,n}$ is $s_\alpha$ followed by translation by $n\alpha^\vee$), so the gallery argument shows that $W_{\mathrm{aff}}$ acts transitively on the alcoves. Freeness needs a new idea, since an element of $\rmN_G(T)$ fixing a regular element of $T$ need not lie in $T$ (in $\SO_3$, $W$ fixes $\diag(-1,-1,1)$). The map $G\slash T\times T^{\mathrm{reg}}\to G^{\mathrm{reg}}$, $(gT,t)\mapsto gtg^{-1}$, is a $\lvert W\rvert$-sheeted covering on which $W$ acts freely by deck transformations. The singular set has codimension $3$, so $\pi_1(G^{\mathrm{reg}})=\pi_1(G)=0$ by transversality (\sect~\ref{sec Sard}); hence the covering is trivial and $W$ permutes the components of $T^{\mathrm{reg}}$ simply transitively. So $W_{\mathrm{aff}}$ acts simply transitively on the alcoves, the closed fundamental alcove parametrizes conjugacy classes, and the centralizer of a regular element of a simply connected $G$ is a maximal torus. For irreducible $\Phi$, define the highest root $\wt\alpha$ (the positive root of maximal height); the fundamental alcove is $\{X\in C\mid\wt\alpha(X)<1\}$.
+    \item $\pi_3(G)\cong\bbZ$ for compact simple $G$ (Bott): we may assume $G$ simply connected. Take $q=\exp H$ with $H$ in the fundamental alcove (here $\varLambda=\bbZ\Phi^\vee$). Since $q$ is regular, the velocity of a geodesic from $e$ to $q$ commutes with $q$ and so lies in $\frakt$; the geodesics are $t\mapsto\exp(t(X+H))$, $X\in\bbZ\Phi^\vee$, with index $2\sum_{\alpha>0}\lfloor\lvert\alpha(X+H)\rvert\rfloor$ (\sect~\ref{sec: pi2 of lie groups}), twice the number of affine walls $\{\alpha=n\}$, $n\neq 0$, crossed by the segment from $0$ to $X+H$. Moving $X+H$ into $C$ by $W$ identifies these geodesics with the alcoves in $C$, and the index with twice the number of walls separating such an alcove from the fundamental one. For irreducible $\Phi$ only one alcove in $C$ has distance $1$, namely the reflection of the fundamental alcove in the wall of the highest root. So there is exactly one geodesic of index $2$, and $\pi_2(\Omega G)\cong\bbZ$. In general, this shows $t$ equals the number of simple factors.
+    \item Periods of the Cartan $3$-form: by Stokes (a homotopy is a map of $\bbS^3\times[0,1]$, smoothed by Whitney approximation), $[f]\mapsto\int_{\bbS^3}f^\ast\omega$ is a homomorphism $\pi_3(G)\to\bbR$. If $G$ is nonabelian, the rank-one subgroups give a homomorphism $\SU_2\to G$ with finite kernel (explicit for classical groups), and $\omega$ pulls back to a nonzero multiple of the volume form, so $\omega$ is not exact, and for simple $G$ the period homomorphism embeds $\pi_3(G)\cong\bbZ$ into $\bbR$ (cf.\ \sect~\ref{sec: cohomology of Lie groups}).
+    \item Figures (TikZ): (1) the rank-two root systems $A_2$, $B_2$, $G_2$ in three panels, roots as arrows, walls dashed, fundamental chamber shaded, simple roots bold; (2) rank one: $G'\slash T'=\bbS^2$ with the height function, its two critical points and the $T'$-orbits, next to the line $\frakt$ with $\pm\alpha$, the coroot and the reflection; (3) chambers of $A_2$ with a gallery from $C$ to $wC$ illustrating $\ell(w)$; (4) the six critical points of $\Fl(\bbC^3)=\SU_3\slash T$, arranged by index $0,2,2,4,4,6$, with edges for simple reflections; (5) alcoves for $\SU_3$: the triangular tiling of $\frakt$ by affine walls, the coroot lattice and the shaded fundamental alcove; (6) the Dynkin diagrams; (7) the lattices of $\SU_2$ and $\SO_3$ on two number lines.
+\end{itemize}
+
+
+\section{Optimal inner products and Cartan involutions}\label{sec: cartan involutions}
+
+Planned content: define a Cartan involution of a real semisimple $\frakg$ (an involutive automorphism $\theta$ with $-\sfK(X,\theta X)>0$ for $X\neq 0$) and a compact real form of a complex semisimple Lie algebra (a real form, Definition~\ref{defn real form}, with negative definite Killing form). A geometric construction of Cartan involutions, equivalently of compact real forms, in the spirit of Kempf-Ness and Richardson-Slodowy (for the classification route, see \cite[Thm.~7.2.1.8]{Borcherds}). For classical groups, $\theta(X)=-X^\top$ comes from the standard inner product, for which $\Ad(G)$ is closed under transposition; in general one looks for the best inner product on $\frakg$. % TODO verify: Borcherds Thm 7.2.1.8 (compact real forms)
+\begin{itemize}
+    \item Brackets $\mu\in\bigwedge\nolimits^2\frakg^\ast\otimes\frakg$ with the action $(g\cdot\mu)(X,Y)=g\mu(g^{-1}X,g^{-1}Y)$. An inner product $h$ is \emph{optimal} if it minimizes $h\mapsto\lVert\mu\rVert_h^2$ over the Hadamard manifold of inner products of fixed volume (\sect~\ref{sec: npc fixed points}); equivalently, one minimizes $g\mapsto\lVert g\cdot\mu\rVert^2$ over $\SL^\pm(\frakg)$.
+    \item Convexity: for $S$ symmetric with orthonormal eigenbasis $\bf{e}_i$, eigenvalues $s_i$, and structure constants $c^k_{ij}$ of $\mu$ in this basis, $\lVert\rme^{tS}\cdot\mu\rVert^2=\sum_{i,j,k}(c^k_{ij})^2\rme^{2t(s_k-s_i-s_j)}$ is a sum of exponentials, hence convex along geodesics.
+    \item The invariant $D(\mu)=\det\sfK_\mu$ satisfies $D(g\cdot\mu)=(\det g)^{-2}D(\mu)$. Hence the closure of $\SL^\pm(\frakg)\cdot\mu$ avoids $0$ and consists of semisimple brackets, and by compactness the norm attains its minimum on the closure, at some $\nu$. Since the closure is invariant, $\nu$ also minimizes the norm on its own orbit $\SL^\pm(\frakg)\cdot\nu$.
+    \item At a minimizer, $\Aut$ is closed under transposition: for $g=k\rme^S\in\Aut(\frakg,\nu)$ (polar decomposition), the convex function $t\mapsto\lVert\rme^{tS}\cdot\nu\rVert^2$ is minimal at $0$ and takes the same value at $1$, hence is constant, so $\rme^{tS}\in\Aut(\frakg,\nu)$ (note that $\det g=\pm 1$ since $g$ preserves $\sfK_\nu$, so $\tr S=0$).
+    \item $\Der(\frakg)=\ad(\frakg)$: for a derivation $D$, choose $Y$ with $\tr(D\ad_X)=\sfK(Y,X)$ for all $X$; then $D'=D-\ad_Y$ satisfies $\sfK(D'X,Z)=\tr([D',\ad_X]\ad_Z)=\tr(D'\ad_{[X,Z]})=0$, so $D'=0$. Equivalently, $\Aut(\frakg)^0=\Ad(G)$ for connected $G$.
+    \item The Cartan involution: $\ad(\frakg)$ is closed under transposition, and $\theta(X)=-\ad^{-1}(\ad_X^\top)$ is an involutive automorphism with $-\sfK(X,\theta X)=\tr(\ad_X\ad_X^\top)>0$. Two optimal inner products are joined by a geodesic along which the norm is constant, so they differ by an element of $\exp(\ad(\frakg)\cap\Sym)\subset\Ad(G)$. Conversely, for any Cartan involution $\theta$ the inner product $h=-\sfK(\cdot,\theta\cdot)$ is optimal after rescaling: by invariance of $\sfK$, the derivative of $t\mapsto\lVert\rme^{tS}\cdot\mu\rVert_h^2$ at $t=0$ equals $-2\tr S$, which vanishes for traceless $S$, and a critical point of a convex function is a minimum. So Cartan involutions are unique up to conjugacy, and the optimal inner products form a single $\Ad(G)$-orbit, a closed convex, hence Hadamard, submanifold.
+    \item Define the deformation complex: cochains $C^q=\bigwedge\nolimits^q\frakg^\ast\otimes\frakg$, $q\leq 3$, with the Chevalley-Eilenberg differential of the adjoint representation (formula given), the interior product $\iota_X$, and the action $\Lie_X$ of $\frakg$ on cochains; $Z^q$ and $B^q$ are the kernel and image. $Z^2$ is the kernel of the linearized Jacobi identity at $\nu$, and $B^2$ is the tangent space to the orbit $\GL(\frakg)\cdot\nu$.
+    \item Rigidity at the minimizer, by averaging (after \cite{ChevalleyEilenberg}, cf.\ \cite[Prop.~48.1]{Etingof}): $(\frakg,\nu)$ has the compact real form $\fraku=\frakk\oplus\rmi\frakp$ of $\frakg_\bbC$, with compact group $K=\Aut(\fraku)^0$, and $Z^2=B^2$ for $\fraku$ implies it for $\nu$ by complexification. For $\fraku$: (i) the algebraic Cartan formula $\Lie_X=d\iota_X+\iota_Xd$ on cochains shows that $K$ acts trivially on $Z^2\slash B^2$; (ii) averaging over $K$ (\sect~\ref{subsec: invariant diff forms}) gives every cocycle a $K$-invariant representative; (iii) on invariant cochains the differential is $-(d_0\otimes 1)$, with $d_0$ the trivial-coefficient differential (invariance turns the coefficient terms into $-2\,d_0$), and since $\fraku^\ast$ has no invariants while $K$ acts trivially on $Z^2_0\slash B^2_0$ by (i), an averaged lift shows that invariant $2$-cocycles are coboundaries. % TODO verify: Chevalley-Eilenberg: add a locator for the rigidity/averaging argument
+    \item Rigidity makes $\GL(\frakg)\cdot\nu$ a neighborhood of $\nu$ among Lie brackets (slice and inverse function theorem, Nijenhuis-Richardson). This neighborhood meets $\SL^\pm(\frakg)\cdot\mu$, so $\mu\cong\nu$ and $\mu$ inherits the Cartan involution and the optimal inner products of $\nu$.
+\end{itemize}
+
+
+\section{Maximal compact subgroups}\label{sec: maximal compact subgroups}
+
+Planned content (\url{https://mathoverflow.net/a/68184/22773}):
+\begin{itemize}
+    \item Semisimple $G$ with finite center: $\Ad(G)$ acts transitively on the Hadamard manifold of optimal inner products on $\frakg$ (\sect~\ref{sec: cartan involutions}), with stabilizer $K=\Ad(G)\cap\Or(h)$, compact because $\Ad(G)=\Aut(\frakg)^0$ is closed. This is the symmetric space $\Ad(G)\slash K$ of noncompact type (\sect~\ref{sec: symmetric spaces}), with $\frakg=\frakk\oplus\frakp$ (the $\frakh\oplus\frakm$ of \sect~\ref{sec: symmetric spaces}) the eigenspaces of $\theta$; lift to the finite cover $G\to\Ad(G)$. For classical groups everything is explicit via the transpose.
+    \item $G\slash K$ is a closed convex submanifold of a Hadamard manifold, hence itself Hadamard (in particular contractible). By Cartan-Hadamard (\sect~\ref{sec: comparison theorems}), $\exp:\frakp\to G\slash K$ is a diffeomorphism, and $G\cong K\times\frakp$. For linear groups, compare the polar decomposition of \sect~\ref{sec: npc fixed points}.
+    \item Cartan's fixed point theorem (\sect~\ref{sec: npc fixed points}): every compact subgroup lies in a conjugate of $K$, so maximal compact subgroups exist and are conjugate. For the classical groups (\sect~\ref{sec: classical groups}), this is the polar decomposition of \sect~\ref{sec: npc fixed points}.
+    \item General connected $G$: the radical $\rmR(\wt G)$ is closed (Proposition~\ref{prop radical group}), so $Q=\wt G\slash\rmR(\wt G)$ is a simply connected semisimple group, with nondegenerate Killing form by Cartan's criteria (Theorem~\ref{thm cartan criteria}). The exact homotopy sequence of $\rmR(\wt G)\to\wt G\to Q$, with $\pi_2(Q)=\pi_2(\Ad(Q))=0$ (the semisimple case above and \sect~\ref{sec: pi2 of lie groups}), shows that $\rmR(\wt G)$ is simply connected. So $\rmR(\wt G)\cong\bbR^n$ by Theorem~\ref{thm 11.2.14 HN}, $\wt G$ is homotopy equivalent to a compact group, and $\pi_2(G)=0$ for every Lie group.
+    \item Cartan-Iwasawa-Malcev \cite[Thm.~XV.3.1]{Hochschild}, stated without proof: every Lie group $G$ with finitely many components is diffeomorphic to $K\times\bbR^n$ with $K$ maximal compact, and maximal compact subgroups are conjugate (as announced in \sect~\ref{sec: dS and AdS}). Proved here: the full statement for semisimple groups with finite center and, directly via the polar decomposition, for the classical groups (including the retraction of $\Or_{p,q}$ onto $\Or_p\times\Or_q$ used in \sect~\ref{sec: dS and AdS}); and, by the previous item, that every connected Lie group is homotopy equivalent to a compact group. The general case reduces to the semisimple one along the radical, using Iwasawa's theorem on extensions of vector groups by compact groups; the fixed-point method does not extend, since solvable groups rarely admit invariant metrics of nonpositive curvature. % TODO verify: Hochschild Thm XV.3.1 (Cartan-Iwasawa-Malcev): number and exact hypotheses
+    \item Corollary: $\varGamma\bslash G\slash K$ is aspherical for torsion-free discrete $\varGamma<G$.
+    \item (*) Restricted roots (compare \sect~\ref{sec: roots}): for maximal abelian $\fraka\subset\frakp$, define the split torus $A=\exp\fraka$; the real characters by which it acts on $\frakg$ are the restricted roots. Define maximal flats of $G\slash K$ (maximal totally geodesic flat submanifolds) and its rank, their dimension. The walls of the restricted roots cut Weyl chambers in the maximal flats; rank-one subgroups correspond to rank-one symmetric spaces, with multiplicities and possibly non-reduced systems ($BC_n$). For general $G$, a maximal torus still decomposes $\frakg$, but the reflection structure lives on the reductive part.
+\end{itemize}
+
+
+\section{Lie's third theorem}\label{sec: global Lie III}
+
+Planned content: Cartan's geometric proof of global Lie III (Theorem~\ref{thm 1.14.3 DK global Lie's third}), after van Est and J.~Ebert's notes \url{https://ivv5hpp.uni-muenster.de/u/jeber_02/talks/lieIII.pdf} (cf.\ \cite[\S~1.14]{DK}); the proof via Levi's theorem \cite[Thm.~4.4.4.15]{Borcherds} follows in \Part~\ref{part Lie Theory}. % TODO verify: Borcherds Thm 4.4.4.15 (Lie III via Levi); Duistermaat-Kolk \S 1.14 (global Lie III)
+\begin{itemize}
+    \item Lemma: if $\pi_1(M)=\pi_2(M)=0$, every closed $2$-form $\alpha$ on $M$ is exact. Paths from a base point paired with $\bbR$, modulo adding $\int_\Sigma\alpha$ over homotopies rel endpoints (well defined by $\pi_2(M)=0$, Stokes and Whitney approximation), form a principal $\bbR$-bundle with a connection of curvature $\alpha$; a global section (affine combinations of local sections) yields a primitive. This is the universal covering construction one dimension up.
+    \item Define central extensions of Lie algebras and the $2$-cocycle $c$ of a splitting, $[(X,s),(Y,t)]=([X,Y],c(X,Y))$. Theorem: let $0\to\bbR\to\frakg\to\frakh\to 0$ be a central extension and $H$ a simply connected group integrating $\frakh$ with $\pi_2(H)=0$. Let $\alpha$ be the left-invariant closed $2$-form on $H$ with $\alpha_e=-c$, and choose $\tau^1$ with $\dd\tau^1=\alpha$. Let $\tau^i$, $i\geq 2$, be the components of the Maurer-Cartan form of $H$. Then $\theta^1=\pi^\ast\tau^1+\dd t$, $\theta^i=\pi^\ast\tau^i$ is a complete Maurer-Cartan form on $H\times\bbR$ (the $t$-component of each flow solves an ODE driven by the $H$-component), so Theorem~\ref{thm 8.7 Sharpe} makes $H\times\bbR$ a Lie group with Lie algebra $\frakg$.
+    \item Global Lie III by induction on $\dim\frakg$, with base case $\frakz(\frakg)=0$ given by the adjoint group (Example~\ref{ex adjoint group}) and $\pi_2(H)=0$ from \sect~\ref{sec: maximal compact subgroups}; in the induction step one divides by a one-dimensional central ideal.
+    \item Corollaries: for a simply connected $G$ and an ideal $\frakh\subset\frakg$, integrate $\frakg\slash\frakh$ to a simply connected $Q$ and apply Lie II to get $G\to Q$; its kernel is closed with identity component the analytic subgroup $H$. By the exact homotopy sequence it is connected (since $\pi_1(Q)=0$) and simply connected (since $\pi_2(Q)=0$). Hence (i) normal analytic subgroups of simply connected groups are closed and simply connected, with simply connected quotient (sharpening Proposition~\ref{prop closure normal analytic}); (ii) the Lie correspondence of Remark~\ref{rem Lie correspondence} is exact; (iii) Goto: the commutator subgroup $[G,G]$ of a simply connected group is closed (Proposition~\ref{prop 11.2.4 HN}); (iv) the Levi decomposition at the group level, $G\cong\rmR(G)\rtimes S$ with $S$ simply connected semisimple, given the algebraic Levi decomposition.
+    \item Historical note: \'E.~Cartan (1930s), W.~van Est (1987).
+    \item Serre's infinite-dimensional counterexample: $(\GL(V)\times\GL(V))\slash C$, for $V$ an infinite-dimensional complex Hilbert space and $C\cong\bbT^2$ central, with Kuiper's theorem (cf.\ \sect~\ref{sec: inf-dim groups}), where $\pi_1=0$ but $\pi_2\neq 0$ and a central extension fails to integrate.
+    \item (*) One degree up: on $\Omega G$, $\pi_1=0$ but $\pi_2(\Omega G)=\pi_3(G)\neq 0$, so the Lemma fails; integrating the Cartan $3$-form over the loops gives a closed $2$-form on $\Omega G$ that measures the failure, and the same path construction gives the central extension of the loop group exactly when its periods are integral.
+\end{itemize}
+
+
+\section{Bott periodicity}\label{sec: bott periodicity}
+
+Planned content \cite[Part~IV]{Milnor}:
+\begin{itemize}
+    \item The minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ in $\SU_{2m}$ form $\Gr_m(\bbC^{2m})$, a totally geodesic Lie triple system, and every other geodesic has index $\geq 2m+2$.
+    \item Bott's lemma (\sect~\ref{sec: morse path spaces}) and $\pi_q(\calO_k)\cong\pi_{q+1}(\Gr_k(\bbK^\infty))$, together with the stable range of Proposition~\ref{prop 10.9.6 Shastri} and $\pi_i(\SU_n)\cong\pi_i(\U_n)$ for $i\geq 2$, give $\pi_i(\U)\cong\pi_{i+2}(\U)$ for $i\geq 1$.
+    \item Real periodicity $\pi_i(\Or)\cong\pi_{i+8}(\Or)$ via the chain of spaces of anticommuting complex structures, using explicit matrices.
+    \item The table of stable homotopy groups of $\Or$, $\U$, $\Sp$, and the relation to \sect~\ref{sec: K-theory}: in the limit, the maps $\Gr_m(\bbC^{2m})\to\Omega\SU_{2m}$ give a weak equivalence from $\Gr_\infty(\bbC^\infty)\coloneqq\bigcup_m\Gr_m(\bbC^{2m})$ to $\Omega\SU$, which, given the classification of vector bundles by Grassmannians, proves the periodicity $\wt\rmK(\bbS^2\wedge M)\cong\wt\rmK(M)$ behind the Fundamental Product Theorem left unproved there (identifying the periodicity map with multiplication by $H-1$ takes an extra argument).
+\end{itemize}
+
+
+\section{(*) Further applications}\label{sec: further lie applications}
+
+Planned content:
+\begin{itemize}
+    \item Weyl integration formula by pulling back Maurer-Cartan forms along $G\slash T\times T\to G$.
+    \item In \Part~\ref{Part Homology} (\sect~\ref{sec: cohomology of Lie groups}): $H^\ast_{\mathrm{dR}}(G)\cong\left(\bigwedge\frakg^\ast\right)^G$; $H^1=H^2=0$ for compact semisimple $G$, and the Cartan $3$-form generates $H^3$ for compact simple $G$; Hopf's theorem; $\chi(G\slash T)=\lvert W\rvert$ and Weyl's Lefschetz proof of the conjugacy of maximal tori.
+\end{itemize}
 
 

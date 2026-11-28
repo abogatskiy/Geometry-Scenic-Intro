@@ -1605,7 +1605,7 @@ The most important source of metrics is linear algebra.
 \begin{example}[Norms on $\bbR^n$]\label{example lp norms}\index{Norm!$\ell^p$}
     On $\bbR^n$ (or $\bbC^n$) we have the three norms
     \[\lVert \bf{x}\rVert_1=\sum_{i=1}^n\lvert x^i\rvert,\qquad \lVert \bf{x}\rVert_2=\Big(\sum_{i=1}^n\lvert x^i\rvert^2\Big)^{1/2},\qquad \lVert \bf{x}\rVert_\infty=\max_{i}\lvert x^i\rvert.\]
-    The Euclidean norm $\lVert \cdot\rVert_2$ is the one we usually have in mind, and we will often denote it simply by $\lvert \bf{x}\rvert$. The triangle inequality for $\lVert \cdot\rVert_1$ and $\lVert \cdot\rVert_\infty$ follows immediately from that for absolute values, and for $\lVert \cdot\rVert_2$ it is the Cauchy-Schwarz inequality in disguise: $\lvert \bf{x}+\bf{y}\rvert^2=\lvert \bf{x}\rvert^2+2\langle \bf{x},\bf{y}\rangle+\lvert \bf{y}\rvert^2\leq(\lvert \bf{x}\rvert+\lvert \bf{y}\rvert)^2$. More generally, $\lVert \bf{x}\rVert_p=(\sum_i\lvert x^i\rvert^p)^{1/p}$ is a norm for every $1\leq p<\infty$ (this is Minkowski's inequality).
+    The Euclidean norm $\lVert \cdot\rVert_2$ is the one we usually have in mind, and we will often denote it simply by $\lvert \bf{x}\rvert$. The triangle inequality for $\lVert \cdot\rVert_1$ and $\lVert \cdot\rVert_\infty$ follows immediately from that for absolute values, and for $\lVert \cdot\rVert_2$ it is the Cauchy-Schwarz inequality in disguise: $\lvert \bf{x}+\bf{y}\rvert^2=\lvert \bf{x}\rvert^2+2\langle \bf{x},\bf{y}\rangle+\lvert \bf{y}\rvert^2\leq(\lvert \bf{x}\rvert+\lvert \bf{y}\rvert)^2$. More generally, $\lVert \bf{x}\rVert_p=\left(\sum_i\lvert x^i\rvert^p\right)^{1/p}$ is a norm for every $1\leq p<\infty$ (this is Minkowski's inequality).
 
     The unit balls of these norms are the square, the round disk and the diamond (Figure~\ref{fig lp balls}). So the three metrics are genuinely different, and yet they clearly describe the same notion of ``nearness'': each of the three balls contains a shrunk copy of each of the others. We will make this observation precise in Example~\ref{example equivalent norms}.
 \end{example}
@@ -2114,7 +2114,7 @@ Equivalently, $\sigma$ is finer than $\tau$ iff the identity map $(X,\sigma)\to(
     Show that $\wb{A\cup B}=\wb{A}\cup\wb{B}$ and $\Int(A\cap B)=\Int A\cap\Int B$, but that $\Int(A\cup B)$ can be strictly larger than $\Int A\cup\Int B$.
 \end{xca}
 \begin{xca}
-    Show that a map $f:X\to Y$ is continuous iff $f(\wb{A})\subset\wb{f(A)}$ for every $A\subset X$.
+    Show that a map $f:X\to Y$ is continuous iff $f\left(\wb{A}\right)\subset\wb{f(A)}$ for every $A\subset X$.
 \end{xca}
 \begin{xca}\label{xca dense in circle}
     \begin{enumerate}
@@ -2999,7 +2999,7 @@ For general spaces $X$ and $Y$ there is no sup norm, but there is still a natura
 \begin{proof}
     (1) Let $f\neq g$, so that $f(x)\neq g(x)$ for some $x\in X$, and choose disjoint open neighborhoods $U_1$ of $f(x)$ and $U_2$ of $g(x)$. The one-point set $K=\{x\}$ is compact, so $M(K,U_1)$ and $M(K,U_2)$ are disjoint open neighborhoods of $f$ and $g$.
 
-    (2) If $f\in M(K,U)$, then the compact set $f(K)$ has positive distance $\delta$ from $Y\setminus U$, so the sup-ball of radius $\delta$ around $f$ lies in $M(K,U)$. Conversely, given $f$ and $\epsilon>0$, cover the compact set $f(X)$ by finitely many balls $B_{\epsilon/3}(y_i)$ and let $K_i=f^{-1}(\wb{B}_{\epsilon/3}(y_i))$, $U_i=B_{\epsilon/2}(y_i)$. Then $f\in\bigcap_iM(K_i,U_i)$, and every $g$ in this intersection satisfies $\rho(f(x),g(x))<\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon$ for all $x$.
+    (2) If $f\in M(K,U)$, then the compact set $f(K)$ has positive distance $\delta$ from $Y\setminus U$, so the sup-ball of radius $\delta$ around $f$ lies in $M(K,U)$. Conversely, given $f$ and $\epsilon>0$, cover the compact set $f(X)$ by finitely many balls $B_{\epsilon/3}(y_i)$ and let $K_i=f^{-1}\left(\wb{B}_{\epsilon/3}(y_i)\right)$, $U_i=B_{\epsilon/2}(y_i)$. Then $f\in\bigcap_iM(K_i,U_i)$, and every $g$ in this intersection satisfies $\rho(f(x),g(x))<\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon$ for all $x$.
 \end{proof}
 
 Similarly, for a locally compact Hausdorff space $X$ and a metric space $Y$, the compact-open topology is the topology of uniform convergence on compact subsets, which for $X=\bbR^n$ can be described by the metric $\sum_m2^{-m}\min(1,\sup_{K_m}\lvert f-g\rvert)$ built from a compact exhaustion (Proposition~\ref{prop compact exhaustion}).
@@ -3403,7 +3403,7 @@ Show that contractible spaces are simply connected.
 \begin{enumerate}
     \item $\pi_1$ is a covariant functor $\pi_1:\mathsf{Top}_\bullet\to \mathsf{Gr}$.
     \item For a path-connected space, fundamental groups with different base points are isomorphic (this is why we often abuse the notation by writing $\pi_1(X)$).
-    \item For any number of path-connected spaces, $\pi_1(\prod_\alpha X_\alpha)\cong \prod_\alpha \pi_1(X_\alpha)$.
+    \item For any number of path-connected spaces, $\pi_1\left(\prod_\alpha X_\alpha\right)\cong \prod_\alpha \pi_1(X_\alpha)$.
 \end{enumerate}
 \end{prop}
 \begin{proof}
@@ -3503,7 +3503,7 @@ The circle is therefore not simply connected, and in particular not contractible
     There is no retraction of the closed disk $\wb{B^2}$ onto its boundary circle $\bbS^1$. Consequently, Brouwer's fixed point theorem (Theorem~\ref{thm Brouwer's fixed point}) holds for $n=2$.
 \end{cor}
 \begin{proof}
-    By Theorem~\ref{thm retraction pi1}, a retraction would make $i_\ast:\pi_1(\bbS^1)\cong\bbZ\to \pi_1(\wb{B^2})=0$ injective, which is absurd. The proof of Brouwer's theorem constructs exactly such a retraction $h$ from a map without fixed points.
+    By Theorem~\ref{thm retraction pi1}, a retraction would make $i_\ast:\pi_1(\bbS^1)\cong\bbZ\to \pi_1\left(\wb{B^2}\right)=0$ injective, which is absurd. The proof of Brouwer's theorem constructs exactly such a retraction $h$ from a map without fixed points.
 \end{proof}
 
 \begin{cor}[Fundamental theorem of algebra]\index{Theorem!Fundamental theorem of algebra}\label{cor FTA}
@@ -3699,7 +3699,7 @@ We close this \sect\ with a more conceptual look at the fundamental group, which
 
 To define loop spaces, we equip the set $Y^X=C(X,Y)$ with the compact-open topology (Definition~\ref{defn compact-open}).
 
-\begin{defn}[Loop space]\index{Loop space}
+\begin{defn}[Loop space]\index{Loop space}\label{defn loop space}
     The loop space of a pointed space $X$ is the subspace $\Omega X\subset X^{\bbS^1}$ consisting of loops based at $x_0$, with the compact-open topology. Its basepoint is the constant loop at $x_0$.
 \end{defn}
 
@@ -3805,7 +3805,7 @@ Being locally Euclidean is far from enough to make a space well-behaved. The lin
 \begin{defn}[Charts]\index{Chart}
     Let $M$ be an $n$-dimensional topological manifold. A \emph{chart} on $M$ is a pair $(U,\varphi)$, where $U\subset M$ is open and $\varphi:U\to\wh U=\varphi(U)$ is a homeomorphism onto an open subset $\wh U\subset\bbR^n$. The values $\bf{x}=\varphi(m)\in\bbR^n$ are the \emph{coordinates}\index{Coordinates} of the point $m\in U$, and the components $x^i=\varphi^i(m)$ of the chart map are the \emph{coordinate functions}. Hence, sometimes we write $(U,\bf{x})$ for the chart. The chart is a \emph{coordinate ball}\index{Coordinate ball} if $\wh U$ is a ball $B_r(\bf{x}_0)$, and a \emph{regular coordinate ball}\index{Coordinate ball!regular} if, in addition, $\varphi$ extends to a chart $\varphi':U'\to B_{r'}(\bf{x}_0)$ with $r'>r$.
 \end{defn}
-The closure of a regular coordinate ball $U$ is the compact set $\varphi'^{-1}(\wb B_r(\bf{x}_0))$: this set is compact, hence closed in the Hausdorff space $M$, and it is contained in the closure of $U$. Thus regular coordinate balls are \emph{precompact}\index{Precompact set}, i.e., have compact closures.
+The closure of a regular coordinate ball $U$ is the compact set $\varphi'^{-1}\left(\wb B_r(\bf{x}_0)\right)$: this set is compact, hence closed in the Hausdorff space $M$, and it is contained in the closure of $U$. Thus regular coordinate balls are \emph{precompact}\index{Precompact set}, i.e., have compact closures.
 
 \begin{example}\label{example topological manifolds}
     \begin{enumerate}
@@ -4362,7 +4362,7 @@ To construct partitions of unity, we need the following observation about locall
     If $\{A_\beta\}$ is a locally finite collection of subsets of a space $X$, then $\wb{\bigcup_\beta A_\beta}=\bigcup_\beta\wb{A_\beta}$. In particular, a locally finite union of closed sets is closed.
 \end{lem}
 \begin{proof}
-    The inclusion $\supset$ is clear. If $x\notin\bigcup_\beta\wb{A_\beta}$, then $x$ has a neighborhood $W$ that meets only finitely many sets $A_1,\ldots,A_k$, and $W\setminus(\wb{A_1}\cup\ldots\cup\wb{A_k})$ is a neighborhood of $x$ disjoint from all $A_\beta$.
+    The inclusion $\supset$ is clear. If $x\notin\bigcup_\beta\wb{A_\beta}$, then $x$ has a neighborhood $W$ that meets only finitely many sets $A_1,\ldots,A_k$, and $W\setminus\left(\wb{A_1}\cup\ldots\cup\wb{A_k}\right)$ is a neighborhood of $x$ disjoint from all $A_\beta$.
 \end{proof}
 
 \begin{thm}[Existence of partitions of unity {{\cite[Prop.~1.3.7]{RS1}}}]\label{prop 1.3.7 RS1}
@@ -4371,7 +4371,7 @@ To construct partitions of unity, we need the following observation about locall
 \begin{proof}
     \emph{Step 1: a good cover by balls.} Run the proof of Theorem~\ref{thm properties of manifolds}(c) with smooth charts, but cover each compact shell by the concentric balls of half the radius. We obtain a countable, locally finite collection of regular coordinate balls $\varphi_i:B_i\to B_{r_i}(\bf{q}_i)$, each contained in some $U_{a(i)}$, such that the smaller balls $B_i'=\varphi_i^{-1}(B_{r_i/2}(\bf{q}_i))$ still cover $M$.
 
-    \emph{Step 2: bumps.} Let $\eta_i$ be the bump function of Lemma~\ref{lem smooth bumps} that equals $1$ on $\wb B_{r_i/2}(\bf{q}_i)$ and is supported in $\wb B_{3r_i/4}(\bf{q}_i)$. The function $\psi_i=\eta_i\circ\varphi_i$, extended by zero outside $B_i$, is smooth: it is smooth on $B_i$ and vanishes on the complement of the compact set $\varphi_i^{-1}(\wb B_{3r_i/4}(\bf{q}_i))$, and these two open sets cover $M$. The supports of the $\psi_i$ are locally finite, so $\psi=\sum_i\psi_i$ is smooth, and $\psi\geq1$, because every point lies in some $B_i'$.
+    \emph{Step 2: bumps.} Let $\eta_i$ be the bump function of Lemma~\ref{lem smooth bumps} that equals $1$ on $\wb B_{r_i/2}(\bf{q}_i)$ and is supported in $\wb B_{3r_i/4}(\bf{q}_i)$. The function $\psi_i=\eta_i\circ\varphi_i$, extended by zero outside $B_i$, is smooth: it is smooth on $B_i$ and vanishes on the complement of the compact set $\varphi_i^{-1}\left(\wb B_{3r_i/4}(\bf{q}_i)\right)$, and these two open sets cover $M$. The supports of the $\psi_i$ are locally finite, so $\psi=\sum_i\psi_i$ is smooth, and $\psi\geq1$, because every point lies in some $B_i'$.
 
     \emph{Step 3: normalization and regrouping.} The functions $\psi_i/\psi$ have sum $1$. Finally, put $\chi_\alpha=\sum_{i:\,a(i)=\alpha}\psi_i/\psi$. These functions are smooth and have sum $1$, and by Lemma~\ref{lem locally finite closure}, $\supp\chi_\alpha=\bigcup_{a(i)=\alpha}\supp\psi_i\subset U_\alpha$. Their supports are locally finite, because those of the $\psi_i$ are.
 \end{proof}
@@ -4613,7 +4613,7 @@ We will use the last two examples in \S\ref{sec submanifolds} to show that the c
 \begin{proof}
     (1) If $r<\dim M$, then by the rank theorem, there are coordinates near any point in which $f$ does not depend on the last coordinate, so $f$ is not injective.
 
-    (2) Suppose $r<n=\dim N$. By the rank theorem, every point of $M$ has a precompact neighborhood $U$ such that $f(\wb U)$ is a compact subset of an $r$-dimensional coordinate slice $\{y^{r+1}=\ldots=y^n=0\}$ of a chart of $N$. Such a set is closed and has empty interior in $N$, since an open subset of $\bbR^n$ cannot lie in $\bbR^r\times\{0\}$. By second countability, countably many such sets $\wb{U_i}$ cover $M$, so $N=\bigcup_if(\wb{U_i})$ is a countable union of closed sets with empty interiors. Then a closed coordinate ball $\wb B\subset N$, which is a complete metric space, is a countable union of the closed sets $\wb B\cap f(\wb{U_i})$ with empty interiors, contradicting the Baire category theorem (Theorem~\ref{thm Baire}).
+    (2) Suppose $r<n=\dim N$. By the rank theorem, every point of $M$ has a precompact neighborhood $U$ such that $f\left(\wb U\right)$ is a compact subset of an $r$-dimensional coordinate slice $\{y^{r+1}=\ldots=y^n=0\}$ of a chart of $N$. Such a set is closed and has empty interior in $N$, since an open subset of $\bbR^n$ cannot lie in $\bbR^r\times\{0\}$. By second countability, countably many such sets $\wb{U_i}$ cover $M$, so $N=\bigcup_if\left(\wb{U_i}\right)$ is a countable union of closed sets with empty interiors. Then a closed coordinate ball $\wb B\subset N$, which is a complete metric space, is a countable union of the closed sets $\wb B\cap f\left(\wb{U_i}\right)$ with empty interiors, contradicting the Baire category theorem (Theorem~\ref{thm Baire}).
 
     (3) By (1) and (2), $f$ is a bijective local diffeomorphism, so its inverse is smooth.
 \end{proof}
@@ -4627,7 +4627,7 @@ Most values of a smooth map are regular. To make this precise, we need a notion 
     Let $U\subset\bbR^n$ be open and $F:U\to\bbR^n$ of class $C^1$. If $A\subset U$ has measure zero, then so does $F(A)$.
 \end{lem}
 \begin{proof}
-    Cover $U$ by countably many closed balls $\wb B_r$ such that the concentric balls $\wb B_{2r}$ also lie in $U$; it suffices to treat $A\cap\wb B_r$ for one such ball. On $\wb B_{2r}$, $\lVert DF\rVert\leq L$ for some $L$. Cover $A\cap\wb B_r$ by cubes of total volume $\epsilon$. For small $\epsilon$, these cubes are so small that those meeting $\wb B_r$ lie in $\wb B_{2r}$. So by the mean value inequality, $F$ maps such a cube of side $s$ into a ball of radius $L\sqrt n\,s$, i.e., into a cube of volume $(2L\sqrt n)^ns^n$. Thus $F(A\cap\wb B_r)$ is covered by cubes of total volume at most $(2L\sqrt n)^n\epsilon$.
+    Cover $U$ by countably many closed balls $\wb B_r$ such that the concentric balls $\wb B_{2r}$ also lie in $U$; it suffices to treat $A\cap\wb B_r$ for one such ball. On $\wb B_{2r}$, $\lVert DF\rVert\leq L$ for some $L$. Cover $A\cap\wb B_r$ by cubes of total volume $\epsilon$. For small $\epsilon$, these cubes are so small that those meeting $\wb B_r$ lie in $\wb B_{2r}$. So by the mean value inequality, $F$ maps such a cube of side $s$ into a ball of radius $L\sqrt n\,s$, i.e., into a cube of volume $(2L\sqrt n)^ns^n$. Thus $F\left(A\cap\wb B_r\right)$ is covered by cubes of total volume at most $(2L\sqrt n)^n\epsilon$.
 \end{proof}
 
 \begin{defn}[Measure zero in manifolds]
@@ -6409,7 +6409,7 @@ For homotopy theory of $CW$ complexes it turns out to be sufficient to work with
     \end{enumerate}
 \end{lem}
 \begin{proof}
-    Identifying $e^k$ with $\bbR^k$, let $B_1,b_2\subset e^k$ be the closed balls of radius $1$ and $2$ at the origin. Since $f^{-1}(B_2)$ is closed and therefore compact in $I^n$, it follows that $f$ is uniformly continuous on $f^{-1}(B_2)$. Thus there exists $\epsilon>0$ such that $|x-y|<\epsilon$ implies $|f(x)-f(y)|<\frac 12$ for all $x,y\in f^{-1}(B_2)$. Subdivide the interval $I$ so that the induced subdivision of $I^n$ into cubes has each cube lying in a ball of diameter less than $\epsilon$. Let $K_1$ be the union of all the cubes meeting $f^{-1}(B_1)$ and let $K_2$ be the union of all cubes meeting $K_1$. We may assume $\epsilon$ is chosen smaller than half the distance between the compact sets $f^{-1}(B_1)$ and $I^n\setminus f^{-1}(\int B_2)$, and then we will have $K_2\subset f^{-1}(B_2)$. See Figure~\ref{fig:cell_approx}.
+    Identifying $e^k$ with $\bbR^k$, let $B_1,B_2\subset e^k$ be the closed balls of radius $1$ and $2$ at the origin. Since $f^{-1}(B_2)$ is closed and therefore compact in $I^n$, it follows that $f$ is uniformly continuous on $f^{-1}(B_2)$. Thus there exists $\epsilon>0$ such that $|x-y|<\epsilon$ implies $|f(x)-f(y)|<\frac 12$ for all $x,y\in f^{-1}(B_2)$. Subdivide the interval $I$ so that the induced subdivision of $I^n$ into cubes has each cube lying in a ball of diameter less than $\epsilon$. Let $K_1$ be the union of all the cubes meeting $f^{-1}(B_1)$ and let $K_2$ be the union of all cubes meeting $K_1$. We may assume $\epsilon$ is chosen smaller than half the distance between the compact sets $f^{-1}(B_1)$ and $I^n\setminus f^{-1}(\Int B_2)$, and then we will have $K_2\subset f^{-1}(B_2)$. See Figure~\ref{fig:cell_approx}.
 
     Now we subdivide all the cubes of $K_2$ into simplices. This can be done inductively in the dimension by taking the center point of a cube as a new vertex and joining it by a cone to each simplex in boundary of the cube. 
 
@@ -7571,7 +7571,7 @@ We skip the proof of this theorem since later on we will derive a much stronger 
         In the case $m=0$ we write $\SU_n$.
         \item The symplectic group is the group of isometries of the antisymmetric bilinear form $\omega(x,y)=(x,\rmJ_n y)$ on $\bbK^{2n}$,
         \[\Sp_n(\bbK)=\{a\in\GL_{2n}(\bbK)\mid a^\top  \rmJ_n a=\rmJ_n\}.\]
-        \item The quaternionic symplectic group is the group of isometries of the Hermitian form $(\wb{x},\rmI_{n,m}y)$ on $\bbH^{n+m}$,
+        \item The quaternionic symplectic group is the group of isometries of the Hermitian form $\left(\wb{x},\rmI_{n,m}y\right)$ on $\bbH^{n+m}$,
         \[\Sp_{n,m}=\{a\in\GL_{n,m}(\bbH)\mid a^\dagger \rmI_{n,m}a=\rmI_{n,m}\}.\]
         In the case $m=0$ we write $\Sp_n$ for the group of linear isometries of the standard inner product on $\bbH^n$. Note that these groups are in fact different from their complex and real versions. The difference is explained in detail in \cite[pp.~5-6]{Sepanski}.
     \end{enumerate}
@@ -8305,7 +8305,7 @@ We are finally ready to show, once again, that $\ad_A B$ indeed satisfies the pr
     of anti-selfadjoint traceless complex $2\times 2$ matrices. We identify this space with $\bbR^3\cong \bbR\times \bbC$. Using the notation from above for an element $g(a,b)\in\SU_2$, we get
     \[\Ad_{g(a,b)}=
     \begin{pmatrix}
-        |a|^2-|b|^2&2\Im (a\wb{b}) & 2\Re(a\wb{b}) \\
+        |a|^2-|b|^2&2\Im \left(a\wb{b}\right) & 2\Re\left(a\wb{b}\right) \\
         2\Im(ab) & \Re(a^2+b^2) & -\Im(a^2-b^2)\\
         -2\Re(ab) & \Im(a^2+b^2) & \Re(a^2-b^2)
     \end{pmatrix}.\label{eq Ad: su2->so3}

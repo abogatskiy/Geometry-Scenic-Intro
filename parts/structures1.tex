@@ -1814,10 +1814,10 @@ The following important notion of symmetries of the Cartan distribution (or the 
         \item For a general point transformation 
         \[\wb{\bf{x}}= \bf{f}(\bf{x},\bf{u}),\quad \wb{\bf{u}}=\bf{g}(\bf{x},\bf{u}),\]
         its prolongation to the space of $1$-jets $p^i_j\mapsto \wb p^{i}_j$ is given by the system of $n k$ linear equations 
-        \[\sum_{l=1}^n D_i(\wb x^{ l})\wb p_l^{j}=D_i(\wb u^{j}),\quad i=1,\ldots,n,\; j=1,\ldots,k,\]
+        \[\sum_{l=1}^n D_i\left(\wb x^{ l}\right)\wb p_l^{j}=D_i\left(\wb u^{j}\right),\quad i=1,\ldots,n,\; j=1,\ldots,k,\]
         where $D_i$ is the \emph{total derivative operator} along $x^i$, defined by \index{Total derivative operator}
         \[(D_i f)(\bf{x},\bf{u},\bf{p})\coloneqq\frac{\partial f}{\partial x^i}+\sum_{j=1}^k p^j_i\frac{\partial f}{\partial u^j}.\label{def total deriv}\]
-        (Note that it produces a function of 1-jets; its extensions to higher-order jets will be defined below.) The determinant of the matrix $\{D_i(\wb x^{j})\}_{i,j}$ is unsurprisingly called the ``total Jacobian'' of the system of functions $\wb x^{j}$. Note that the vanishing of this Jacobian on some open set implies functional dependence of the functions $\wb x^{j}$. Since the point transformation is a local diffeomorphism, the Jacobian is almost never zero, so the above linear equations determine the $\wb p^{j}_i$ uniquely almost everywhere.
+        (Note that it produces a function of 1-jets; its extensions to higher-order jets will be defined below.) The determinant of the matrix $\{D_i\left(\wb x^{j}\right)\}_{i,j}$ is unsurprisingly called the ``total Jacobian'' of the system of functions $\wb x^{j}$. Note that the vanishing of this Jacobian on some open set implies functional dependence of the functions $\wb x^{j}$. Since the point transformation is a local diffeomorphism, the Jacobian is almost never zero, so the above linear equations determine the $\wb p^{j}_i$ uniquely almost everywhere.
     \end{enumerate}
 \end{example}
 
@@ -1832,7 +1832,7 @@ The following important notion of symmetries of the Cartan distribution (or the 
     Suppose $\varPsi:\rmJ^1E\to \rmJ^1E$ is a contact transformation with local coordinate expression $\wb x^i=\chi^i(\bf{x},\bf{u},\bf{p})$, $\wb u^a=\psi^a(\bf{x},\bf{u},\bf{p})$, $\wb p^a_i=\pi^a_i(\bf{x},\bf{u},\bf{p})$. First show that 
     \[\sum_{i=1}^n \pi^a_i D_j\chi^i=D_j\psi^a.\]
     Then prove that the associated action on the basic contact forms is 
-    \[\varPsi^\ast(\wb\theta^a)=\sum_{b=1}^k\left(\frac{\partial\psi^a}{\partial u^b}-\sum_{i=1}^n \pi^a_i\frac{\partial \chi^i}{\partial u^b}\right)\theta^b.\]
+    \[\varPsi^\ast\left(\wb\theta^a\right)=\sum_{b=1}^k\left(\frac{\partial\psi^a}{\partial u^b}-\sum_{i=1}^n \pi^a_i\frac{\partial \chi^i}{\partial u^b}\right)\theta^b.\]
     Can you extend this result to higher-order contact forms?
 \end{xca}
 
@@ -2075,13 +2075,13 @@ Only sections that depend on the $p^j_i$ affinely \emph{and} satisfy these relat
 
 \begin{example}\label{ex prolongation SO2}
     Consider the one-parameter group of rotations 
-    \[(\wb x,\wb u)=(x\cos \epsilon-u\sin\epsilon,x\sin\epsilon+u\cos\epsilon)\]
+    \[\left(\wb x,\wb u\right)=(x\cos \epsilon-u\sin\epsilon,x\sin\epsilon+u\cos\epsilon)\]
     acting on the $(x,u)$-plane. Such a rotation transforms the graph of a function $u=f(x)$ into the graph of a transformed function $\wb f$ given implicitly by 
     \[\wb x=x\cos \epsilon-f(x)\sin \epsilon,\quad \wb u=x\sin\epsilon+f(x)\cos\epsilon,\]
-    so that $\wb u=\wb f(\wb x)$ is satisfied by eliminating $x$. To get the first prolongation of this action, it suffices to consider affine functions $f(x)=u_0+p_0(x-x_0)$. The transformed function is then also affine:
-    \[\wb{f}(\wb x)=\frac{\sin \epsilon+p_0\cos\epsilon}{\cos\epsilon-p_0\sin\epsilon}\wb x+\frac{u_0-p_0 x_0}{\cos\epsilon-p_0\sin\epsilon}.\]
-    Then $\wb x_0=x_0\cos\epsilon-u_0\sin\epsilon$, so $\wb f(\wb x_0)=\wb u_0=x_0\sin\epsilon+u_0\cos\epsilon$, as we already knew, and $\wb p_0=\wb f_{\wb x}(\wb x_0)=(\sin \epsilon +p_0\cos\epsilon)/(\cos\epsilon-p_0\sin\epsilon)$, which is defined provided $p_0\neq \cot\epsilon$. Therefore, dropping the $0$ subscripts, the first prolongation of the $\SO_2$ action is given by 
-    \[(\wb x,\wb u,\wb p)=\left(x\cos\epsilon-u\sin\epsilon,x\sin\epsilon+u\cos\epsilon,\frac{\sin\epsilon+p\cos\epsilon}{\cos\epsilon-p\sin\epsilon}\right),\]
+    so that $\wb u=\wb f\left(\wb x\right)$ is satisfied by eliminating $x$. To get the first prolongation of this action, it suffices to consider affine functions $f(x)=u_0+p_0(x-x_0)$. The transformed function is then also affine:
+    \[\wb{f}\left(\wb x\right)=\frac{\sin \epsilon+p_0\cos\epsilon}{\cos\epsilon-p_0\sin\epsilon}\wb x+\frac{u_0-p_0 x_0}{\cos\epsilon-p_0\sin\epsilon}.\]
+    Then $\wb x_0=x_0\cos\epsilon-u_0\sin\epsilon$, so $\wb f\left(\wb x_0\right)=\wb u_0=x_0\sin\epsilon+u_0\cos\epsilon$, as we already knew, and $\wb p_0=\wb f_{\wb x}\left(\wb x_0\right)=(\sin \epsilon +p_0\cos\epsilon)/(\cos\epsilon-p_0\sin\epsilon)$, which is defined provided $p_0\neq \cot\epsilon$. Therefore, dropping the $0$ subscripts, the first prolongation of the $\SO_2$ action is given by 
+    \[\left(\wb x,\wb u,\wb p\right)=\left(x\cos\epsilon-u\sin\epsilon,x\sin\epsilon+u\cos\epsilon,\frac{\sin\epsilon+p\cos\epsilon}{\cos\epsilon-p\sin\epsilon}\right),\]
     defined for $p\neq \cot\epsilon$. Note, in particular, that even though the original group action is globally defined, its first prolongation is only a pseudogroup.
 
     More generally, for a point transformation $\wb x=\chi(x,u)$, $\wb u=\psi(x,u)$, we have 
@@ -2259,10 +2259,10 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     Clearly, solving the determining equation is a much more difficult problem than solving the first-order ODE. However, inspired guesswork or geometric intuition can allow one to find particular symmetries that suffice to integrate the original equation. This is where the art of Lie's method comes in.
 
     Note that if $a$, $b$ are any functions such that $b/a=\omega$, then the determining equation is automatically satisfied. In other words, $\partial_x+\omega\partial_u$ and its multiples are always symmetries of the ODE. Let us show that they correspond to infinitesimal reparametrizations of the form
-    \[F_\epsilon:\quad (x,u)\mapsto (\wb x,\wb u)\coloneqq \left(x+\epsilon(x),u+\epsilon(x)\omega(x,u)\right),\]
+    \[F_\epsilon:\quad (x,u)\mapsto \left(\wb x,\wb u\right)\coloneqq \left(x+\epsilon(x),u+\epsilon(x)\omega(x,u)\right),\]
     where $\epsilon(x)$ is an arbitrary infinitesimal shift. To first order in $\epsilon$, this mapping takes the graph of a solution $u(x)$ to itself since $u(x+\epsilon)\approx u+u_x\epsilon=u+\epsilon\omega$. We can show that this is a symmetry more explicitly. The prolongation of this map is computed by considering a solution $u(x)$ such that $u_x(x)=p=\omega(x,u(x))$ at a fixed point $x$, and computing the jet at $x$ of the transformed graph:
     \[\wb{p}=(u(x-\epsilon)+\epsilon\omega)_x=u_x-u_x\epsilon_x+u_x\epsilon_x+\epsilon\omega_x+\epsilon\omega_u\omega\approx p+\epsilon\cdot (\omega_x+\omega\omega_u).\]
-    To see that this is a symmetry of the equation, we only need to observe that $\omega+\epsilon\cdot (\omega_x+\omega\omega_u)$, to first order, is exactly $\omega(F_\epsilon(x,u(x)))$. Thus, after the application of $F_\epsilon$, the equation $\wb p=\omega(\wb x,\wb u)$ is satisfied by the image of the original solution. Since this symmetry takes each solution to itself, it is trivial. Trivial infinitesimal symmetries are not helpful because finding their integral curves is exactly the same problem as the original equation.
+    To see that this is a symmetry of the equation, we only need to observe that $\omega+\epsilon\cdot (\omega_x+\omega\omega_u)$, to first order, is exactly $\omega(F_\epsilon(x,u(x)))$. Thus, after the application of $F_\epsilon$, the equation $\wb p=\omega\left(\wb x,\wb u\right)$ is satisfied by the image of the original solution. Since this symmetry takes each solution to itself, it is trivial. Trivial infinitesimal symmetries are not helpful because finding their integral curves is exactly the same problem as the original equation.
 
     However, once a \emph{nontrivial} symmetry is found (and there is no general formula, but one always exists), it only remains to rectify $X$ (which is done by computing its integral curves by separation of variables or the method of characteristics), and then in the resulting coordinates $(y,v)$, in which $X=X^{(1)}=\partial_v$, the original ODE takes the form $v_y=H(y)$, which is integrated by quadrature. Note that for this method to be feasible the symmetry needs to have a simpler form than the original problem.
 \end{example}
@@ -2348,7 +2348,7 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     \[X_\alpha=\alpha(t,x)\partial_u.\]
     Since all of these vector fields must form a Lie algebra, the commutation relations between them imply, in particular, that $\alpha_x,\alpha_t,$ as well as $\alpha'\coloneqq x\alpha_x+2t\alpha_t$, $\alpha''\coloneqq 2t\alpha_x+x\alpha$, and $\alpha'''\coloneqq 4tx\alpha_x+4t^2\alpha_t+(x^2+2t)\alpha$, are also solutions of the heat equation as long as $\alpha$ is.
     
-    The \glspl{ops} $G_i$ generated by the $X_i$ are described below by the transformed values $\exp(\epsilon X_i)(t,x,u)=(\wb t,\wb x,\wb u)$:
+    The \glspl{ops} $G_i$ generated by the $X_i$ are described below by the transformed values $\exp(\epsilon X_i)(t,x,u)=\left(\wb t,\wb x,\wb u\right)$:
     \[\begin{split}
         G_1&:\quad (t,x+\epsilon,u),\\
         G_2&:\quad (t+\epsilon,x,u),\\
@@ -2385,26 +2385,26 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     (The remaining equations $\Delta a=\Delta b=0$ are then satisfied automatically.) Thus, any harmonic vector field $X=2\Re(\xi(z)\partial_z)$, where $z=x+\i y$, $\partial_z=\frac12(\partial_x-\i \partial_y)$, and $\xi(z)$ is a complex analytic function, is an infinitesimal symmetry. This demonstrates the conformal invariance of the Laplace equation. The linearity of the equation implies that it also admits the additional trivial symmetries $u\partial_u$ and $c(x,y)\partial_u$ with $\Delta c=0$.
 
     In particular, the vector field $\bf{c}_x\coloneqq (x^2-y^2)\partial_x+2xy\partial_y$ corresponding to the flow $\dot z=z^2$ generates the ``special conformal transformation'':
-    \[\wb z=\frac{z}{1-\epsilon z}=\frac{z-\epsilon |z|^2}{(1-\epsilon z)(1-\epsilon \wb{z})}.\]
+    \[\wb z=\frac{z}{1-\epsilon z}=\frac{z-\epsilon |z|^2}{(1-\epsilon z)\left(1-\epsilon \wb{z}\right)}.\]
     In real coordinates, this reads 
     \[\wb{x}=\frac{x-\epsilon(x^2+y^2)}{1-2\epsilon x+\epsilon^2(x^2+y^2)},\quad \wb y=\frac{y}{1-2\epsilon x+\epsilon^2(x^2+y^2)}.\label{eq 2.27 Gungor}\]
-    This transformation admits the invariant function $\zeta(x,y)=\frac{y}{x^2+y^2}$, satisfying the relation $\zeta(\wb x,\wb y)=\zeta(x,y)$ on $\bbR^2\setminus\{0\}$. It is readily obtained by eliminating the group parameter $\epsilon$ in \eqref{eq 2.27 Gungor}.
+    This transformation admits the invariant function $\zeta(x,y)=\frac{y}{x^2+y^2}$, satisfying the relation $\zeta\left(\wb x,\wb y\right)=\zeta(x,y)$ on $\bbR^2\setminus\{0\}$. It is readily obtained by eliminating the group parameter $\epsilon$ in \eqref{eq 2.27 Gungor}.
 
     One may notice that $\bf{c}_x$ is related to $\partial_x$ via the complex inversion map $I(x,y)\coloneqq \frac{(x,y)}{x^2+y^2}$. It is well known that, away from the origin, $I$ is a discrete (not path-connected to the identity) symmetry of the Laplace equation. It is easy to see that $I$ also provides the coordinates rectifying $\bf{c}_x$ to $-\partial_x$.
 
-    Conjugating any symmetry by $I$ will produce another symmetry. For example, as we already saw, $I_\ast(-\partial_x)=\wb{\bf{c}}_{\wb x}$, where the bar means that the vector field is written in the new coordinates $(\wb x,\wb y)=I(x,y)$. Thus, $\rme^{\epsilon \bf{c}_x}(x,y)$ can be recovered by conjugating the translational group along the $x$-axis by $I$:
+    Conjugating any symmetry by $I$ will produce another symmetry. For example, as we already saw, $I_\ast(-\partial_x)=\wb{\bf{c}}_{\wb x}$, where the bar means that the vector field is written in the new coordinates $\left(\wb x,\wb y\right)=I(x,y)$. Thus, $\rme^{\epsilon \bf{c}_x}(x,y)$ can be recovered by conjugating the translational group along the $x$-axis by $I$:
     \[\rme^{\epsilon\bf{c}_x}(x,y)=I\circ\rme^{-\epsilon\partial_x}\circ I(x,y).\]
-    Similarly, since $I_\ast(-\partial_y)=\wb{\bf{c}}_{\wb y}=2\wb x\wb y\partial_{\wb x}+(\wb y^2-\wb x^2)\partial_{\wb y}$, conjugating $-\partial_y$ by $I$,
+    Similarly, since $I_\ast(-\partial_y)=\wb{\bf{c}}_{\wb y}=2\wb x\wb y\partial_{\wb x}+\left(\wb y^2-\wb x^2\right)\partial_{\wb y}$, conjugating $-\partial_y$ by $I$,
     \[\rme^{\epsilon\bf{c}_y}(x,y)=I\circ\rme^{-\epsilon\partial_y}\circ I(x,y),\]
     generates another special conformal transformation 
     \[\wb x=\frac{x}{1-2\epsilon y+\epsilon^2(x^2+y^2)},\quad \wb y=\frac{y-\epsilon(x^2+y^2)}{1-2\epsilon y+\epsilon^2(x^2+y^2)}.\]
     The transformations generated by elements of the abelian subalgebra $\<\bf{c}_x,\bf{c}_y\>$ are conformal because they leave invariant the planar metric:
     \[\dd \wb{x}^{\otimes 2}+\dd\wb y^{\otimes 2}=\lambda(x,y;\epsilon)(\dd x^{\otimes 2}+\dd y^{\otimes 2})\]
     for some function $\lambda$ (conformal factor). For $\bf{c}_x$, $\lambda=(1-2\epsilon x+\epsilon^2(x^2+y^2))^{-2}$. Note that the inversion itself is also a conformal map with $\lambda=(x^2+y^2)^{-2}$. The full group of special conformal transformations is given by the translation group conjugated with $I$, $I\circ\rme^{\epsilon_1\partial_x+\epsilon_2\partial_y}\circ I$:
-    \[\bar{\bf x}=(\wb x,\wb y)=\frac{\bf{x}-\bf{\epsilon}(x^2+y^2)}{1-2\bf{\epsilon}\cdot\bf{x}+\epsilon^2(x^2+y^2)},\quad \bf{\epsilon}=(\epsilon_1,\epsilon_2),\quad \bf{x}=(x,y).\]
+    \[\bar{\bf x}=\left(\wb x,\wb y\right)=\frac{\bf{x}-\bf{\epsilon}(x^2+y^2)}{1-2\bf{\epsilon}\cdot\bf{x}+\epsilon^2(x^2+y^2)},\quad \bf{\epsilon}=(\epsilon_1,\epsilon_2),\quad \bf{x}=(x,y).\]
     Note that this transformation is not globally defined because the denominator $1-2\bf{\epsilon}\cdot\bf{x}+\epsilon^2(x^2+y^2)$ vanishes at $\bf{x}=\bm{\epsilon}/\epsilon^2$.
 
-    We conclude that for any transformation from this conformal group $u(x,y)=f(\wb x,\wb y)$ is a solution whenever $f$ is. For example, with the help of the invariant $\zeta$, the radial solution $f=\ln(x^2+y^2)$ or the angular solution $f=\arctan(y/x)$, among many others (homogeneous harmonics) can be mapped to produce the new solutions 
+    We conclude that for any transformation from this conformal group $u(x,y)=f\left(\wb x,\wb y\right)$ is a solution whenever $f$ is. For example, with the help of the invariant $\zeta$, the radial solution $f=\ln(x^2+y^2)$ or the angular solution $f=\arctan(y/x)$, among many others (homogeneous harmonics) can be mapped to produce the new solutions 
     \[u=\ln\frac{x^2+y^2}{1-2\epsilon x+\epsilon^2(x^2+y^2)},\quad u=\arctan\frac{y}{x-\epsilon(x^2+y^2)}.\]
 
     Adding to $\bf{c}_x$ and $\bf{c}_y$ the subalgebras obtained by other choices of $(a,b)$ equal to $(1,0)$, $(0,1)$ (translations), $(-y,x)$ (rotation), and $(x,y)$ (scaling), we obtain the $6$-dimensional Lie algebra of the group of M\"obius transformations of the plane, isomorphic to the Lie algebra of the Lorentz group $\SO_{3,1}$. Obviously, the subalgebra spanned by $\partial_x,x\partial_x+y\partial_y,\bf{c}_x$ is $\fraksl_2(\bbR)$. This symmetry group is the two-dimensional analog of the full conformal group in $\geq 3$ dimensions. Note that the full conformal group of the plane is infinite-dimensional, with $\SO_{3,1}$ as its maximal finite-dimensional Lie subgroup, because any analytic function $f:\bbC\to\bbC$ leads to a conformal transformation (in our case $f=z,\i z,z^2$). We have excluded the trivial symmetry algebra stemming from the linearity of the PDE.
@@ -2417,9 +2417,9 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     where $a,b$ satisfy the Cauchy-Riemann equations. For $(a,b)=(x^2-y^2,2xy)$, we solve the initial value problem $\dd \wb u/\dd\epsilon=-4\wb x$, $\wb{u}(x,y;0)=u(x,y)$ and find the flow 
     \[\wb{u}(x,y;\epsilon)=2\ln \sigma(x,y;\epsilon)+u(x,y),\quad \sigma(x,y;\epsilon)=1-2\epsilon x+\epsilon^2(x^2+y^2).\label{eq 2.31 Gungor}\]
     We note that 
-    \[\sigma(x,y;\epsilon)=\sigma(\wb x,\wb y;-\epsilon)^{-1}=1+2\epsilon \wb{x}+\epsilon^2(\wb x^2+\wb y^2).\]
-    Application of the one-parameter group defined by \eqref{eq 2.27 Gungor} and \eqref{eq 2.31 Gungor} to a solution $f(x,y)$, where $(x,y)$ are written in terms of $(\wb x,\wb y)$, leads to the transformed new solution $u_\epsilon(x,y)$ (after the tildes are removed)
-    \[u_\epsilon(x,y)=-2\ln\sigma(x,y;-\epsilon)+f(\wb x,\wb y),\]
+    \[\sigma(x,y;\epsilon)=\sigma\left(\wb x,\wb y;-\epsilon\right)^{-1}=1+2\epsilon \wb{x}+\epsilon^2\left(\wb x^2+\wb y^2\right).\]
+    Application of the one-parameter group defined by \eqref{eq 2.27 Gungor} and \eqref{eq 2.31 Gungor} to a solution $f(x,y)$, where $(x,y)$ are written in terms of $\left(\wb x,\wb y\right)$, leads to the transformed new solution $u_\epsilon(x,y)$ (after the tildes are removed)
+    \[u_\epsilon(x,y)=-2\ln\sigma(x,y;-\epsilon)+f\left(\wb x,\wb y\right),\]
     where 
     \[\wb x=\frac{x+\epsilon(x^2+y^2)}{1+2\epsilon x+\epsilon^2(x^2+y^2)},\quad \wb{y}=\frac{y}{1+2\epsilon x+\epsilon^2(x^2+y^2)}.\]
 
@@ -2448,10 +2448,10 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     \[X^{(2)}(u_{rs}-K\rme^u)=-(u_{rs}-K\rme^u)(a_r+b_s).\]
     (Here by $u_{rs}$ we mean the jet coordinate corresponding to this derivative.) $X$ generates the infinite-dimensional symmetry group depending on two arbitrary functions 
     \[\wb r=f(r),\quad \wb s=g(s),\quad \wb u=u-\ln(f_r(r)g_s(s)),\quad f_rg_s\neq 0.\]
-    The group action implies that if $F(r,s)$ is a solution, so is the function $u=F(\wb r,\wb s)+\ln(f_rg_s)$. The general solution for $K\neq 0$ can be found by acting on a particular solution of the form 
+    The group action implies that if $F(r,s)$ is a solution, so is the function $u=F\left(\wb r,\wb s\right)+\ln(f_rg_s)$. The general solution for $K\neq 0$ can be found by acting on a particular solution of the form 
     \[u=F(r+s)=\ln\frac{2}{K(r+s)^2}\]
     as 
-    \[u=F(\wb r+\wb s)+\ln (f_rg_s)=\ln\frac{2f_rg_s}{K(f(r)+g(s))^2}.\]
+    \[u=F\left(\wb r+\wb s\right)+\ln (f_rg_s)=\ln\frac{2f_rg_s}{K(f(r)+g(s))^2}.\]
     So the general solution is expressed in terms of two arbitrary functions as
     \[u=\ln\frac{2 f'(t+x)g'(t-x)}{K(f(t+x)+g(t-x))^2}.\]
     This solution was obtained by Liouville in 1853. The linear case $F''=0$ is quite different, the symmetry group is the infinite-dimensional conformal group (much like for the 2D Laplace equation above.)
@@ -2630,9 +2630,9 @@ In practice, it is often convenient to use the method of Cartan's moving frames 
     generating the one-parameter local projective group 
     \[\varPhi_\epsilon(x,u):\quad \wb x=\frac{x}{1-\epsilon x},\quad \wb u=\frac{u}{1-\epsilon x},\]
     whenever $1-\epsilon x\neq 0$. The first and second prolonged transformations are derived by the usual chain rule for derivatives:
-    \[\varPhi^{(1)}(x,u,p)=(\wb x,\wb u,\wb p),\quad \wb p=p+\epsilon(u-xp),\]
+    \[\varPhi^{(1)}(x,u,p)=\left(\wb x,\wb u,\wb p\right),\quad \wb p=p+\epsilon(u-xp),\]
     and 
-    \[\varPhi^{(2)}(x,u,p,q)=(\wb x,\wb u,\wb p,\wb q),\quad \wb q=(1-\epsilon x)^3 q.\]
+    \[\varPhi^{(2)}(x,u,p,q)=\left(\wb x,\wb u,\wb p,\wb q\right),\quad \wb q=(1-\epsilon x)^3 q.\]
     The corresponding vector fields are 
     \[X^{(1)}=X+(u-xp)\partial_p,\quad X^{(2)}=X^{(1)}-3xq\partial_q.\]
     We already know that $I=u/x$ is a projective invariant, and by rectifying $X^{(1)}$ it is easy to see that $J=xp-u$ is a first-order differential invariant. Then $DJ/DI=J^{-1}(x^3q)$ is a second-order invariant. We can take it as $J_2=J\cdot DJ/DI=x^3 q$. Iterating the Tresse derivatives and multiplying by $J$ we get the sequence of all other differential invariants $J_r=x^2 D_x J_{r-1}$, $r=3,4,\ldots$.
@@ -3126,16 +3126,16 @@ Consider a fiber-preserving transformation $g$, whose first prolongation is give
    \wb{x} = \chi(x), \quad \wb{u} = \psi(x,u), \quad \wb{p} = \frac{\alpha p + \beta}{\delta}, \quad \begin{matrix}\alpha = \psi_u, \; \beta = \psi_x, \\ \delta = \chi_x.\end{matrix} \label{eq:7.11:OlverEquiv}
 \end{equation}
 
-A function $u = f(x)$ defined on a domain $\varOmega \subset M$ will be mapped under \eqref{eq:7.11:OlverEquiv} to the function $\wb{u} = \wb{f}(\wb{x})$ defined on the transformed domain $\wb{\varOmega} = g\cdot\varOmega$. We require that the two functionals have the same values, $\calS_\varOmega[f] = \wb{\calS}_{\wb{\varOmega}}[\wb{f}]$, or, more explicitly,
+A function $u = f(x)$ defined on a domain $\varOmega \subset M$ will be mapped under \eqref{eq:7.11:OlverEquiv} to the function $\wb{u} = \wb{f}\left(\wb{x}\right)$ defined on the transformed domain $\wb{\varOmega} = g\cdot\varOmega$. We require that the two functionals have the same values, $\calS_\varOmega[f] = \wb{\calS}_{\wb{\varOmega}}[\wb{f}]$, or, more explicitly,
 \begin{equation}
-   \int_\varOmega L\left(x,f(x),f'(x)\right)\dd x = \int_{\wb{\varOmega}} \wb{L}\left(\wb{x},\wb{f}(\wb{x}),\wb{f}'(\wb{x})\right)\dd\wb{x}. \label{eq:7.12:OlverEquiv}
+   \int_\varOmega L\left(x,f(x),f'(x)\right)\dd x = \int_{\wb{\varOmega}} \wb{L}\left(\wb{x},\wb{f}\left(\wb{x}\right),\wb{f}'\left(\wb{x}\right)\right)\dd\wb{x}. \label{eq:7.12:OlverEquiv}
 \end{equation}
 
 Since \eqref{eq:7.12:OlverEquiv} is required to hold for all functions $f$ and subdomains $\varOmega$ where $f$ is defined, the usual change of variables formula for integrals implies that the associated integrands must satisfy
 \begin{equation}
    L(x,u,p) = \wb{L}\left(\wb{x},\wb{u},\wb{p}\right)\chi_x. \label{eq:7.13:OlverEquiv}
 \end{equation}
-Thus, two functionals are equivalent under a fiber-preserving transformation iff their Lagrangian forms are equivalent under the prolonged transformation: $(g^{(1)})^\ast(\wb{L}\dd\wb{x}) = L\dd x$.
+Thus, two functionals are equivalent under a fiber-preserving transformation iff their Lagrangian forms are equivalent under the prolonged transformation: $(g^{(1)})^\ast\left(\wb{L}\dd\wb{x}\right) = L\dd x$.
 
 Extending this notion of equivalence to point or contact transformations is slightly trickier. Consider a prolonged point transformation
 \begin{equation}
@@ -3146,7 +3146,7 @@ Extending this notion of equivalence to point or contact transformations is slig
 \end{equation}
 The basic equivalence condition \eqref{eq:7.12:OlverEquiv} holds as stated above, although one should note that the transformed domain $\wb{\varOmega}$ now depends on both the original domain $\varOmega$ and the function $f$ itself. Thus, given $f$, the new independent variables are given by $\wb{x} = \chi(x,f(x))$, and so the factor $\chi_x$ in the fiber-preserving transformation rule \eqref{eq:7.13:OlverEquiv} should be replaced by the total derivative $D_x\chi = \chi_x + p\chi_u = \gamma p + \delta$, leading to the basic equivalence condition
 \begin{equation}
-   L(x,u,p) = (\gamma p + \delta)\wb{L}(\wb{x},\wb{u},\wb{p}) = (\gamma p + \delta)\wb{L}\left(\chi(x,u),\psi(x,u),\frac{\alpha p + \beta}{\gamma p + \delta}\right), \label{eq:7.15:OlverEquiv}
+   L(x,u,p) = (\gamma p + \delta)\wb{L}\left(\wb{x},\wb{u},\wb{p}\right) = (\gamma p + \delta)\wb{L}\left(\chi(x,u),\psi(x,u),\frac{\alpha p + \beta}{\gamma p + \delta}\right), \label{eq:7.15:OlverEquiv}
 \end{equation}
 for Lagrangians under point transformations \eqref{eq:7.14:OlverEquiv}. Unlike the fiber-preserving case, this does not imply that the associated Lagrangian forms are equivalent, since now $\wb{L}\dd\wb{x}$ will be changed into a linear combination of $\dd x$ and $\dd u$, which cannot directly match up with the Lagrangian form $L\dd x$. However, recall the formula
 \[
@@ -3191,8 +3191,8 @@ Our definition of the Euler operator relies on a choice of coordinates. Since th
 \begin{thm}[{{\cite[Thm.~7.11]{OlverEquiv}}}, {{\cite[Thm.~4.8]{Olver}}}]\label{thm 7.11 OlverEquiv}
     Let $L\left(\bf{x},\bf{u}^{(r)}\right)$ be an $r$-th order Lagrangian with Euler-Lagrange expression $\sfE(L)=(\sfE_1(L),\ldots,\sfE_k(L))$. Consider a contact transformation $\bar{\bf{x}}=\chi\left(\bf{x},\bf{u}^{(1)}\right)$, $\bar{\bf u}=\psi\left(\bf{x},\bf{u}^{(1)}\right)$, and let $\wb L\left(\bar{\bf x},\bar{\bf u}^{(r)}\right)$ be the transformed Lagrangian defined by 
     \[L\left(\bf{x},\bf{u}^{(r)}\right)=\wb L\left(\bar{\bf x},\bar{\bf u}^{(r)}\right) \det J,\label{eq:7.20:OlverEquiv}\]
-    where $J=J\left(\bf{x},\bf{u}^{(2)}\right)=(D_j\chi^i)$ is the total Jacobian matrix of the base transformation $\chi$. Then the Euler-Lagrange expression $\wb\sfE(\wb L)$ for $\wb L$ is related to that of $L$ via the formula 
-    \[\sfE(L)=F\cdot \wb\sfE(\wb L),\label{eq:7.21:OlverEquiv}\]
+    where $J=J\left(\bf{x},\bf{u}^{(2)}\right)=(D_j\chi^i)$ is the total Jacobian matrix of the base transformation $\chi$. Then the Euler-Lagrange expression $\wb\sfE\left(\wb L\right)$ for $\wb L$ is related to that of $L$ via the formula 
+    \[\sfE(L)=F\cdot \wb\sfE\left(\wb L\right),\label{eq:7.21:OlverEquiv}\]
     where $F=(F_{\alpha\beta})$ is the $k\times k$ matrix of differential functions 
     \[F_{\alpha\beta}=\det\begin{pmatrix}
         D_1\chi^1 & \cdots & D_n\chi^1 & \partial_{u^\alpha}\chi^1\\
@@ -3248,12 +3248,12 @@ Our definition of the Euler operator relies on a choice of coordinates. Since th
     \end{proof}
     Let $g^{(r)}$ denote the $r$-th prolongation of a contact transformation to $\rmJ^r$. Then, according to \eqref{eq:7.19:OlverEquiv},
     \begin{multline}
-        \left(g^{(2r)}\right)^\ast\left[(\wb{\sfE}(\wb{L})\cdot\wb{\theta}) \wedge \sfv_{\bf{x}} + \rmD\wb{\varOmega}\right] = \left(g^{(r)}\right)^\ast\dd(\wb{L}\sfv_{\bar{\bf x}}) = \dd\left\{\left(g^{(r)}\right)^\ast\left[\wb{L}\sfv_{\bar{\bf x}}\right]\right\}\\
+        \left(g^{(2r)}\right)^\ast\left[\left(\wb{\sfE}\left(\wb{L}\right)\cdot\wb{\theta}\right) \wedge \sfv_{\bf{x}} + \rmD\wb{\varOmega}\right] = \left(g^{(r)}\right)^\ast\dd\left(\wb{L}\sfv_{\bar{\bf x}}\right) = \dd\left\{\left(g^{(r)}\right)^\ast\left[\wb{L}\sfv_{\bar{\bf x}}\right]\right\}\\
         = \dd[L\sfv_{\bf{x}} + \varTheta] = (\sfE(L)\cdot\theta) \wedge \sfv_{\bf{x}} + \rmD\varOmega + \dd\varTheta,
     \end{multline}
     where $\wb{\varOmega}$ and $\varOmega$ are $n$-forms, and $\varTheta$ is a contact form. Lemma~\ref{lem 7.15 OlverEquiv} and the invariance of the total differential imply that
     \[
-    \left(g^{(2r)}\right)^\ast\left[(\wb{\sfE}(\bar{L})\cdot\wb{\theta}) \wedge \sfv_{\bf{x}}\right] = (\sfE(L)\cdot\theta) \wedge \sfv_{\bf{x}} + \rmD\wh{\varOmega} + \varUpsilon,
+    \left(g^{(2r)}\right)^\ast\left[\left(\wb{\sfE}(\bar{L})\cdot\wb{\theta}\right) \wedge \sfv_{\bf{x}}\right] = (\sfE(L)\cdot\theta) \wedge \sfv_{\bf{x}} + \rmD\wh{\varOmega} + \varUpsilon,
     \]
     where $\varUpsilon$ is a quadratic contact form. The local coordinate formula for the behavior of the Euler-Lagrange expressions under the change of variables follows immediately from the formulas in Exercise~\ref{xca 4.31 OlverEquiv}, showing how the contact forms behave under a contact transformation. The remaining details are left to the reader.
 \end{proof}
@@ -3268,7 +3268,7 @@ Our definition of the Euler operator relies on a choice of coordinates. Since th
         D_x\chi & \chi_u\\D_x\psi & \psi_u
     \end{pmatrix}
     =\chi_x\psi_u-\chi_u\psi_x.\]
-    Thus, if $L\left(x,u^{(r)}\right)$ is transformed into $\wb L\left(\wb x,\wb u^{(r)}\right)$, the Euler-Lagrange expressions are related by $\sfE(\wb L)=(\chi_x\psi_u-\psi_x\chi_u)^{-1}\sfE(L)$. For example, under the holograph transformation $\wb x=u$, $\wb u=x$, we have $F=-1$. If $L=p^2$, then $\wb L=1/\wb p$. The Euler-Lagrange expressions are $\sfE(L)=-2u_{xx}=2\wb u_{\wb x\wb x}/\wb u_{\wb x}^3=-\sfE(\wb L)$, as expected.
+    Thus, if $L\left(x,u^{(r)}\right)$ is transformed into $\wb L\left(\wb x,\wb u^{(r)}\right)$, the Euler-Lagrange expressions are related by $\sfE\left(\wb L\right)=(\chi_x\psi_u-\psi_x\chi_u)^{-1}\sfE(L)$. For example, under the holograph transformation $\wb x=u$, $\wb u=x$, we have $F=-1$. If $L=p^2$, then $\wb L=1/\wb p$. The Euler-Lagrange expressions are $\sfE(L)=-2u_{xx}=2\wb u_{\wb x\wb x}/\wb u_{\wb x}^3=-\sfE\left(\wb L\right)$, as expected.
 \end{example}
 
 \begin{cor}[{{\cite[Cor~7.17]{OlverEquiv}}}]
@@ -3286,8 +3286,8 @@ The converse to this is not necessarily true: for example, one can always add a 
 \end{defn}
 
 \begin{example}
-    Let $\wb L(\wb x,\wb u,\wb p)$ and $L(x,u,p)$ be two first-order scalar Lagrangians. Under a point transformation $\wb x=\chi(x,u)$, $\wb u=\psi(x,u)$, the divergence-equivalence condition \eqref{eq:7.27:OlverEquiv} takes the explicit form 
-    \[\wb L(\wb x,\wb u,\wb p)D_x\chi=L(x,u,p)+D_x A,\]
+    Let $\wb L\left(\wb x,\wb u,\wb p\right)$ and $L(x,u,p)$ be two first-order scalar Lagrangians. Under a point transformation $\wb x=\chi(x,u)$, $\wb u=\psi(x,u)$, the divergence-equivalence condition \eqref{eq:7.27:OlverEquiv} takes the explicit form 
+    \[\wb L\left(\wb x,\wb u,\wb p\right)D_x\chi=L(x,u,p)+D_x A,\]
     where $D_xA=A_x+pA_u$ is the total derivative (divergence) of $A$. Note that, in the case of point transformations, the function $A$ cannot depend on the derivative coordinate $p$ since otherwise the transformed Lagrangian would be of second order. However, if we are considering contact transformations, so $\wb x=\chi(x,u,p)$ depends on $p$ also, we can choose an $A(x,u,p)$ that depends on $p$ in such a way as to eliminate the second-order term $q\chi_p\wb L$, and thus to map the first-order Lagrangian $\wb L$ to a divergence-equivalent first-order Lagrangian $L$. In fact, we will later prove that any two nondegenerate first-order Lagrangians are locally divergence-equivalent under a contact transformation.
 \end{example}
 
@@ -3312,7 +3312,7 @@ for some contact form $\varTheta=\varTheta_g$, possibly depending on $g$. In par
 \[L\left(\bf{x},\bf{u}^{(r)}\right)=L\left(\bar{\bf x},\bar{\bf u}^{(r)}\right)\det J,\quad \text{when}\quad \left(\bar{\bf x},\bar{\bf u}^{(r)}\right)=g^{(r)}\cdot \left(\bf{x},\bf{u}^{(r)}\right),\]
 where $J=(D_i\chi^j)$ is the total Jacobian matrix, cf.\ \eqref{eq:7.20:OlverEquiv}. 
 
-Recall that a multiplier representation of a group $G$ is a linear representation on the space of functions $f$ on some manifold $M$ which simultaneously transforms the arguments and multiplies the value by a weight function: $\wb f(\wb m)=\mu(g,m)f(m)$, where $\wb m=g\cdot m$ and $\wb f=g\cdot f$ (the latter being the multiplier representation's action).\footnote{Such representations can be seen as a generalization of projective representations.} The multiplier is a function on $G\times M$ that satisfies $\mu(e,m)\equiv 1$ and $\mu(gh,m)\equiv\mu(g,h\cdot m)\mu(h,m)$. Since differential invariants are defined as functions on a jet space, the following concept of \emph{relative invariants} is a natural generalization that allows the invariants to belong to a multiplier representation.
+Recall that a multiplier representation of a group $G$ is a linear representation on the space of functions $f$ on some manifold $M$ which simultaneously transforms the arguments and multiplies the value by a weight function: $\wb f\left(\wb m\right)=\mu(g,m)f(m)$, where $\wb m=g\cdot m$ and $\wb f=g\cdot f$ (the latter being the multiplier representation's action).\footnote{Such representations can be seen as a generalization of projective representations.} The multiplier is a function on $G\times M$ that satisfies $\mu(e,m)\equiv 1$ and $\mu(gh,m)\equiv\mu(g,h\cdot m)\mu(h,m)$. Since differential invariants are defined as functions on a jet space, the following concept of \emph{relative invariants} is a natural generalization that allows the invariants to belong to a multiplier representation.
 
 \begin{defn}[Relative invariant]
     Let $\mu:G\times M\to \bbR$ be a multiplier for a group action. A relative invariant of weight $\mu$ is a function $R(m)$ which satisfies $R(g\cdot m)=\mu(g,m)R(m)$.
@@ -3776,11 +3776,11 @@ The last two equations are equivalent owing to formula \eqref{eq prop 4.1.6} rel
 
 Any equivalent coframe $\bar{\bm\theta}$ will have its own structure equations 
 \[\dd\wb\theta^i=\sum_{j<k}\wb T^i_{jk}\wb\theta^j\wedge\wb\theta^k,\quad i=1,\ldots,n,\]
-on $\wb M$, and so has its own set of structure functions $\wb T^i_{jk}(\wb m)$. Substituting the two structure equations into the invariance condition $F^\ast \dd \bar{\bm\theta}=\dd \bm\theta$ and recalling the invariance of the coframe elements themselves, $F^\ast \bar{\bm\theta}=\bm\theta$, we find 
+on $\wb M$, and so has its own set of structure functions $\wb T^i_{jk}\left(\wb m\right)$. Substituting the two structure equations into the invariance condition $F^\ast \dd \bar{\bm\theta}=\dd \bm\theta$ and recalling the invariance of the coframe elements themselves, $F^\ast \bar{\bm\theta}=\bm\theta$, we find 
 \[\sum_{j<k}T^i_{jk}(m)\theta^j\wedge\theta^k=\dd\theta^i=F^\ast\dd \wb\theta^i=\sum_{j<k}\wb T^i_{jk}(F(m))\theta^j\wedge\theta^k.\]
 Since the $\theta^i$ are linear independent, the coefficients of each $\theta^j\wedge\theta^k$ must agree. This implies the invariance of the structure functions:
-\[\wb T^i_{jk}(\wb m)=T^i_{jk}(m) \quad \text{when}\quad \wb{m}=F(m),\quad i,j,k=1,\ldots,n,\quad j<k.\label{eq 8.12 OlverEquiv}\]
-Therefore, given a coframe, we deduce the existence of intrinsically associated \emph{scalar} invariants provided by the structure functions $T^i_{jk}$. Moreover, the invariance conditions provide an important set of necessary conditions for equivalence. For instance, if a structure equation $T^i_{jk}$ of a coframe $\bm\theta$ is constant, the corresponding structure function $\wb T^i_{jk}$ for any equivalent coframe $\bar{\bm\theta}$ must assume the same constant value. On the other hand, if a structure function is not constant, then it is of less direct use, since its local coordinate formula is \emph{not} invariant. Just because an invariant $I=T^i_{jk}$ has the formula $I=x^2+y^2$ in one coordinate system, and $\wb I=\tan(\wb x-\wb y)$ in another, this says nothing one way or the other as to whether the two coframes are equivalent. As we discuss in detail below, the key is not the invariants themselves, but rather their functional interrelationships.
+\[\wb T^i_{jk}\left(\wb m\right)=T^i_{jk}(m) \quad \text{when}\quad \wb{m}=F(m),\quad i,j,k=1,\ldots,n,\quad j<k.\label{eq 8.12 OlverEquiv}\]
+Therefore, given a coframe, we deduce the existence of intrinsically associated \emph{scalar} invariants provided by the structure functions $T^i_{jk}$. Moreover, the invariance conditions provide an important set of necessary conditions for equivalence. For instance, if a structure equation $T^i_{jk}$ of a coframe $\bm\theta$ is constant, the corresponding structure function $\wb T^i_{jk}$ for any equivalent coframe $\bar{\bm\theta}$ must assume the same constant value. On the other hand, if a structure function is not constant, then it is of less direct use, since its local coordinate formula is \emph{not} invariant. Just because an invariant $I=T^i_{jk}$ has the formula $I=x^2+y^2$ in one coordinate system, and $\wb I=\tan\left(\wb x-\wb y\right)$ in another, this says nothing one way or the other as to whether the two coframes are equivalent. As we discuss in detail below, the key is not the invariants themselves, but rather their functional interrelationships.
 
 \begin{example}[{{\cite[Example~8.5]{OlverEquiv}}}]
     It is instructive to look at the simplest nontrivial case in some detail. A coframe on $M \subset \bbR^2$ consists of a pair of one-forms
@@ -3795,15 +3795,15 @@ Therefore, given a coframe, we deduce the existence of intrinsically associated 
     \begin{align}
     T_{12}^1 = J = \frac{B_x - A_y}{AD-BC}, \qquad T_{12}^2 = K = \frac{D_x - C_y}{AD-BC}.
     \end{align}
-    Any change of variables $\wb{x} = \xi(x,y)$, $\wb{y} = \eta(x,y)$ must preserve both invariants, meaning that $\wb{J}(\wb{x},\wb{y}) = J(x,y)$, $\wb{K}(\wb{x},\wb{y}) = K(x,y)$, a fact that can be verified by a tedious direct chain rule computation. In particular, the two invariants vanish, $J = K = 0$, if and only if both coframe forms are (locally) exact: $\theta^1 = \dd f$, $\theta^2 = \dd g$ for functions $f,g$. Clearly, any equivalent coframe must also consist of a pair of locally exact forms, and hence have vanishing invariants $\wb{J} = \wb{K} = 0$. More generally, if $J$ and $K$ are constant, then so must be $\wb{J}$ and $\wb{K}$; later we will see that this necessary condition is also sufficient to conclude that the two coframes are equivalent.
+    Any change of variables $\wb{x} = \xi(x,y)$, $\wb{y} = \eta(x,y)$ must preserve both invariants, meaning that $\wb{J}\left(\wb{x},\wb{y}\right) = J(x,y)$, $\wb{K}\left(\wb{x},\wb{y}\right) = K(x,y)$, a fact that can be verified by a tedious direct chain rule computation. In particular, the two invariants vanish, $J = K = 0$, if and only if both coframe forms are (locally) exact: $\theta^1 = \dd f$, $\theta^2 = \dd g$ for functions $f,g$. Clearly, any equivalent coframe must also consist of a pair of locally exact forms, and hence have vanishing invariants $\wb{J} = \wb{K} = 0$. More generally, if $J$ and $K$ are constant, then so must be $\wb{J}$ and $\wb{K}$; later we will see that this necessary condition is also sufficient to conclude that the two coframes are equivalent.
 \end{example}
 
 \PRLsep
 
-The structure functions associated with a coframe thus provide us with quite a few invariant functions -- $n^2(n-1)/2$ to be precise -- but that's not all! Suppose $I(m)$ is any scalar invariant, which is mapped to a corresponding invariant $\wb I(\wb m)$ under the given change of variables: $\wb{I}(\wb m)=\wb I(F(m))=I(m)$. Then the differentials $\dd I$ and $\dd \wb{I}$ must also agree: $F^\ast\dd \wb I=\dd I$. On the other hand, we can re-express $\dd I$ and $\dd\wb I$ in terms of the respective coframes; using the definition of the coframe derivatives and the equivalence conditions $F^\ast\bar{\bm\theta}=\bm\theta$, we find 
-\[\sum_j \frac{\partial I}{\partial\theta^j}(m)\theta^j=\dd I(m)=F^\ast\dd\wb{I}(\wb m)=\sum_j \frac{\partial \wb{I}}{\partial \wb\theta^j}(F(m))\theta^j.\] 
+The structure functions associated with a coframe thus provide us with quite a few invariant functions -- $n^2(n-1)/2$ to be precise -- but that's not all! Suppose $I(m)$ is any scalar invariant, which is mapped to a corresponding invariant $\wb I\left(\wb m\right)$ under the given change of variables: $\wb{I}\left(\wb m\right)=\wb I(F(m))=I(m)$. Then the differentials $\dd I$ and $\dd \wb{I}$ must also agree: $F^\ast\dd \wb I=\dd I$. On the other hand, we can re-express $\dd I$ and $\dd\wb I$ in terms of the respective coframes; using the definition of the coframe derivatives and the equivalence conditions $F^\ast\bar{\bm\theta}=\bm\theta$, we find 
+\[\sum_j \frac{\partial I}{\partial\theta^j}(m)\theta^j=\dd I(m)=F^\ast\dd\wb{I}\left(\wb m\right)=\sum_j \frac{\partial \wb{I}}{\partial \wb\theta^j}(F(m))\theta^j.\] 
 Again, since the $1$-forms $\theta^j$ are pointwise linearly independent, we can conclude that the coframe derivatives of any invariant function are themselves invariant functions:
-\[\frac{\partial \wb{I}}{\partial\wb\theta^j}(\wb m)=\frac{\partial I}{\partial \theta^j}(m)\quad\text{when}\quad \wb m=F(m),\quad j=1,\ldots,n.\]
+\[\frac{\partial \wb{I}}{\partial\wb\theta^j}\left(\wb m\right)=\frac{\partial I}{\partial \theta^j}(m)\quad\text{when}\quad \wb m=F(m),\quad j=1,\ldots,n.\]
 Clearly, we can keep taking higher and higher coframe derivatives to obtain invariants of arbitrarily high order: $\partial^2 I/\partial\theta^j\partial\theta^k$, etc., known as the \emph{derived invariants}. Note that, since the coframe derivatives do not, in general, commute, we need to fix out notational convention for the higher-order derived invariants, which will be 
 \[\frac{\partial^2 I}{\partial\theta^j\partial\theta^k}=\frac{\partial}{\partial\theta^j}\left(\frac{\partial I}{\partial \theta^k}\right).\]
 
@@ -3815,14 +3815,14 @@ Here, $T^i_{kj}=-T^i_{jk}$ and $T^i_{jj}=0$ by convention. For example, in the c
 
 \PRLsep
 
-How do we make effective use of the plethora of invariants that we have found? As remarked above, the invariants themselves, unless constant, are of very little direct use in solving the equivalence problem. Suppose that $I_1,I_2,I_3$ are three invariants in the plain coordinates $\bf{x}$, and $\wb I_1,\wb I_2,\wb I_3$ are the corresponding invariants in the barred coordinates $\wb{\bf x}$. If the original invariants are functionally dependent, say $I_3=H(I_1,I_2)$ for some function $H(z_1,z_2)$ of two abstract arguments, then, by invariance, the barred invariants satisfy the same functional relationship, $\wb I_3=H(\wb I_1,\wb I_2)$ for the \emph{same} function $H$; thus, the function $H$ is an invariant of the problem, which is \emph{completely independent of the coordinates}! We will call the collection of such functional relationships (including the constant ones) the \emph{classifying functions} associated with the coframe. \index{Classifying functions} Clearly, if two coframes are to be equivalent, their classifying functions must all be identical. These conditions amount to a system of PDEs on the structure functions.
+How do we make effective use of the plethora of invariants that we have found? As remarked above, the invariants themselves, unless constant, are of very little direct use in solving the equivalence problem. Suppose that $I_1,I_2,I_3$ are three invariants in the plain coordinates $\bf{x}$, and $\wb I_1,\wb I_2,\wb I_3$ are the corresponding invariants in the barred coordinates $\wb{\bf x}$. If the original invariants are functionally dependent, say $I_3=H(I_1,I_2)$ for some function $H(z_1,z_2)$ of two abstract arguments, then, by invariance, the barred invariants satisfy the same functional relationship, $\wb I_3=H\left(\wb I_1,\wb I_2\right)$ for the \emph{same} function $H$; thus, the function $H$ is an invariant of the problem, which is \emph{completely independent of the coordinates}! We will call the collection of such functional relationships (including the constant ones) the \emph{classifying functions} associated with the coframe. \index{Classifying functions} Clearly, if two coframes are to be equivalent, their classifying functions must all be identical. These conditions amount to a system of PDEs on the structure functions.
 
 The crucial question now is whether these necessary conditions are also sufficient, and, on a more practical level, how many of these conditions must we in fact verify in order to be assured of the equivalence of the two coframes. The complete answer is based on Cartan's theory of \emph{exterior differential systems}. Before stating the general problem, though, we need to be more precise on the nature of classifying functions. In fact, in themselves, they do not provide the complete story, since they ignore common complications such as domains of definition and multi-valuedness, both of which are important. We now describe a more formal approach.
 
 Let us continue by introducing the notation 
 \[T_\sigma\coloneqq \frac{\partial^r T^i_{jk}}{\partial\theta^{l_r}\partial\theta^{l_{r-1}}\cdots\partial\theta^{l_1}},\quad\text{where}\quad \sigma=(i,j,k,l_1,\ldots,l_r),\]
 for the most general \emph{structure invariant} associated with the coframe. The indices $i,j,k,l_\kappa$ run from $1$ to $n$, with $j<k$. The integer $\ord(\sigma)\coloneqq r$ is called the \emph{order} of the derived invariant $T_\sigma$. If two coframes are equivalent via a diffeomorphism $\wb{m}=F(m)$, then the following \emph{invariance equations} are satisfied:
-\[\wb{T}_\sigma(\wb m)=T_\sigma (m),\quad \text{when}\quad \wb{m}=F(m),\label{eq 8.23 OlverEquiv}\]
+\[\wb{T}_\sigma\left(\wb m\right)=T_\sigma (m),\quad \text{when}\quad \wb{m}=F(m),\label{eq 8.23 OlverEquiv}\]
 for all $\sigma$. As we shall see, the algebraic solvability of the system of invariance equations is, in the ``regular'' case, both necessary and sufficient for the equivalence of the two coframes.
 
 \begin{defn}[Classifying space]
@@ -3832,7 +3832,7 @@ for all $\sigma$. As we shall see, the algebraic solvability of the system of in
 This concept takes care of the fact that not all of the equations in \eqref{eq 8.23 OlverEquiv} are independent. In particular, the commutation identities \eqref{eq 8.10 OlverEquiv} allow us to permute the coframe derivatives, so we need only consider the $q_r(n)$ derived invariants corresponding to non-decreasing multi-indices. The Jacobi identities, which must also automatically hold, could be used to further reduce the collection of ``basic'' structure invariants, but we shall ignore them for now.
 
 If $\bm\theta$ and $\bar{\bm\theta}$ are equivalent coframes, the invariance equations must be satisfied, so for each order $r$, the structure maps must have the same image:
-\[\wb{\bf{T}}^{(r)}(\wb{m})=\bf{T}^{(r)}(m),\quad\text{where}\quad \wb{m}=F(m).\]
+\[\wb{\bf{T}}^{(r)}\left(\wb{m}\right)=\bf{T}^{(r)}(m),\quad\text{where}\quad \wb{m}=F(m).\]
 
 \begin{defn}
     The $r$-th order \emph{classifying set} $\scrC^{(r)}=\scrC^{(r)}(\bm\theta,U)$ associated with a coframe $\bm\theta$ an an open subset $U\subset M$ is defined as the image of the structure map $\bf{T}^{(r)}$:
@@ -3842,7 +3842,7 @@ If $\bm\theta$ and $\bar{\bm\theta}$ are equivalent coframes, the invariance equ
 We now have the following obvious coordinate-independent necessary condition for equivalence.
 
 \begin{prop}[{{\cite[Prop.~8.11]{OlverEquiv}}}]\label{prop 8.11 OlverEquiv}
-    Suppose $\bm\theta$ and $\bar{\bm\theta}$ are equivalent coframes under $F:M\to \wb M$. Then, for each $r\geq 0$, the $r$-th order classifying sets are the same. Thus, $\scrC^{(r)}(\bm\theta,U)=\scrC^{(r)}(\bar{\bm\theta},\wb U)$, where $U\subset M$ is the domain of $\bm\theta$ and $\wb U=F(U)\subset\wb M$.
+    Suppose $\bm\theta$ and $\bar{\bm\theta}$ are equivalent coframes under $F:M\to \wb M$. Then, for each $r\geq 0$, the $r$-th order classifying sets are the same. Thus, $\scrC^{(r)}(\bm\theta,U)=\scrC^{(r)}\left(\bar{\bm\theta},\wb U\right)$, where $U\subset M$ is the domain of $\bm\theta$ and $\wb U=F(U)\subset\wb M$.
 \end{prop}
 
 We now impose an additional condition that ensures that the classifying sets are smooth, which is needed for our basic geometric methods to work.
@@ -3909,19 +3909,19 @@ The following main theorem is a direct consequence of the Frobenius Theorem and 
         \item their $(r+1)$-st order classifying manifolds $\scrC^{(r+1)}(\bm\theta)$ and $\scrC^{(r+1)}(\bar{\bm\theta})$ overlap.
     \end{enumerate}
     Moreover, if $m_0\in M$ and $\wb m_0\in \wb M$ are two points with the same value of the respective structure maps, 
-    \[z_0=\bf{T}^{(r+1)}(m_0)=\wb{\bf{T}}^{(r+1)}(\wb m_0)\in\scrC^{(r+1)}(\bm\theta)\cap\scrC^{(r+1)}(\bar{\bm\theta})\]
+    \[z_0=\bf{T}^{(r+1)}(m_0)=\wb{\bf{T}}^{(r+1)}\left(\wb m_0\right)\in\scrC^{(r+1)}(\bm\theta)\cap\scrC^{(r+1)}(\bar{\bm\theta})\]
     lying in the overlap of the two classifying manifolds, then there is a unique local equivalence map $F$ such that $\wb m_0=F(m_0)$.
 \end{thm}
 \begin{proof}
     The proof relies on the method of the graph, much like the proof of Cartan's Fundamental Theorem. In other words, the graph of $F$ will be an integral manifold of a certain distribution on $M\times \wb M$. Thus, we begin by introducing a Pfaffian system $\calI$ on $M\times \wb M$ generated by the $1$-forms $\vartheta^i\coloneqq \wb\theta^i-\theta^i$, $i=1,\ldots,n$. As it stands, $\calI$ is not, in general, involutive, since we have not yet take the structure invariants into account. However, any equivalence map $F$ must necessarily satisfy the system of invariance equations 
-    \[F_\sigma(m,\wb m)=\wb T_\sigma(\wb m)-T_\sigma(m)=0,\quad \ord(\sigma)\leq r+1,\label{eq 14.24 OlverEquiv}\]
+    \[F_\sigma\left(m,\wb m\right)=\wb T_\sigma\left(\wb m\right)-T_\sigma(m)=0,\quad \ord(\sigma)\leq r+1,\label{eq 14.24 OlverEquiv}\]
     which is the same as requiring that $m$ and $\wb m$ map to the same point of the $(r+1)$-st order classifying manifold. Therefore, the graph of $F$ will be the subset of the variety\footnote{Here we use the term ``variety'' as a synonym for the common zero locus of a collection of functions.}
-    \[\calS=\left\{(m,\wb m)\mid \wb{\bf T}^{(r+1)}(\wb m)=\bf{T}^{(r+1)}(m)\right\}\subset M\times\wb M,\]
-    defined by the vanishing of the functions $F_\sigma(m,\wb m)$ for $\ord(\sigma)\leq r+1$. Thus, we should first restrict the Pfaffian system $\calI$ to $\calS$, and \emph{then} prove involutivity.
+    \[\calS=\left\{\left(m,\wb m\right)\mid \wb{\bf T}^{(r+1)}\left(\wb m\right)=\bf{T}^{(r+1)}(m)\right\}\subset M\times\wb M,\]
+    defined by the vanishing of the functions $F_\sigma\left(m,\wb m\right)$ for $\ord(\sigma)\leq r+1$. Thus, we should first restrict the Pfaffian system $\calI$ to $\calS$, and \emph{then} prove involutivity.
 
     First we need to prove that $\calS$ is locally a smooth submanifold of $M\times \wb M$. This is tricky since the functions $F_\sigma$ almost never form a regular family and so the \gls{immt} is not immediately applicable.\footnote{A regular family is a collection of functions whose differentials form a map of constant rank, so that the \gls{immt} can be used. For a full discussion of regular families see Definition~\ref{def ordinary zero}.}\index{Regular family} To see why, suppose $\wb x$ and $x$ are scalar variables. Then the two functions $\wb x-x$ and $\wb x^2-x^2$ arising from the functionally independent functions $x$, $x^2$ and $\wb x$, $\wb x^2$, do \emph{not} form a regular family since their Jacobian matrix has rank $1$ on the associated variety $\calS=\{\wb x=x\}$, but has rank $2$ elsewhere. However, the first function $\wb x-x$ by itself is regular, and hence its variety, which is also $\calS$, is indeed a submanifold. In general, we proceed in a similar cautious fashion.
 
-    Let $m_0\in M$, $\wb m_0\in \wb M$, and $z_0$ be as in the assumption. Since $\scrC^{(r)}$ is a $\rho$-dimensional submanifold of the Euclidean space $K^{(r)}$, we can choose $\rho$ of the local coordinate functions $z_{\sigma_1},\ldots,z_{\sigma_\rho}$, $\ord(\sigma_\nu)\leq r$, such that $\restr{\dd z_{\sigma_1}\wedge\cdots\wedge\dd z_{\sigma_\rho}}{\scrC^{(r)}}\neq 0$ in some neighborhood of $z_0$. This implies that the $z_{\sigma_\nu}$ provide local coordinates on $\scrC^{(r)}$, which is equivalent to the statement that the invariants $T_{\sigma_1},\ldots,T_{\sigma_\rho}$ are functionally independent in a neighborhood of $m_0\in M$. Moreover, since $\scrC^{(r+1)}$ is also $\rho$-dimensional, and projects to $\scrC^{(r)}$, the \emph{same} coordinate functions remain independent when restricted to $\scrC^{(r+1)}$. Furthermore, the corresponding barred invariants $\wb T_{\sigma_\nu}$ must also be functionally independent in a neighborhood of $\wb m_0\in \wb M$ since they locally parametrize the same classifying manifold inside $K^{(r)}$.  This clearly implies that the differences $F_{\sigma_\nu}$, $\nu=1,\ldots,\rho$, are functionally independent in a neighborhood of $(m_0,\wb m_0)$, and hence form a regular family there. Therefore, we can now use the \gls{immt} to conclude that the variety $\wt\calS=\{(m,\wb m)\mid F_{\sigma_\nu}(m,\wb m)=0,\; \nu=1,\ldots,\rho\}$ forms a $(2n-\rho)$-dimensional submanifold of $M\times \wb M$.
+    Let $m_0\in M$, $\wb m_0\in \wb M$, and $z_0$ be as in the assumption. Since $\scrC^{(r)}$ is a $\rho$-dimensional submanifold of the Euclidean space $K^{(r)}$, we can choose $\rho$ of the local coordinate functions $z_{\sigma_1},\ldots,z_{\sigma_\rho}$, $\ord(\sigma_\nu)\leq r$, such that $\restr{\dd z_{\sigma_1}\wedge\cdots\wedge\dd z_{\sigma_\rho}}{\scrC^{(r)}}\neq 0$ in some neighborhood of $z_0$. This implies that the $z_{\sigma_\nu}$ provide local coordinates on $\scrC^{(r)}$, which is equivalent to the statement that the invariants $T_{\sigma_1},\ldots,T_{\sigma_\rho}$ are functionally independent in a neighborhood of $m_0\in M$. Moreover, since $\scrC^{(r+1)}$ is also $\rho$-dimensional, and projects to $\scrC^{(r)}$, the \emph{same} coordinate functions remain independent when restricted to $\scrC^{(r+1)}$. Furthermore, the corresponding barred invariants $\wb T_{\sigma_\nu}$ must also be functionally independent in a neighborhood of $\wb m_0\in \wb M$ since they locally parametrize the same classifying manifold inside $K^{(r)}$.  This clearly implies that the differences $F_{\sigma_\nu}$, $\nu=1,\ldots,\rho$, are functionally independent in a neighborhood of $\left(m_0,\wb m_0\right)$, and hence form a regular family there. Therefore, we can now use the \gls{immt} to conclude that the variety $\wt\calS=\{\left(m,\wb m\right)\mid F_{\sigma_\nu}\left(m,\wb m\right)=0,\; \nu=1,\ldots,\rho\}$ forms a $(2n-\rho)$-dimensional submanifold of $M\times \wb M$.
 
     It only remains to check the restriction $\restr{\calI}{\calS}$ of our Pfaffian system satisfies the hypotheses of the Frobenius Theorem~\ref{prop 4.7.10 RS1}. First we compute the rank of the restricted system and verify that it is constant. On $\calS$, the differentials $\dd F_{\sigma_\nu}$ of the local coordinate functions will vanish, as above, which must be taken into account when computing the rank. For any $\sigma=\sigma_\nu$, we find 
     \begin{align}
@@ -3935,7 +3935,7 @@ The following main theorem is a direct consequence of the Frobenius Theorem and 
         \dd\vartheta^i=\dd \wb\theta^i-\dd \theta^i&=\sum_{j<k}\left(\wb T^i_{jk}\wb\theta^j\wedge\wb\theta^k-T^i_{jk}\theta^j\wedge\theta^k\right)\notag\\
         & = \sum_{j<k}\left[\left(\wb T^i_{jk}-T^i_{jk}\right)\wb\theta^j\wedge\wb\theta^k+T^i_{jk}\left(\vartheta^j\wedge\wb\theta^k+\theta^j\wedge\vartheta^k\right)\right].
     \end{align}
-    On the submanifold $\calS$, the first set of summands vanishes since the $T^i_{jk}$ appear among our complete collection of structure invariants $T_\sigma$. Therefore, $\restr{\dd\vartheta^i}{\calS}\in \restr{\calI}{\calS}$, which proves involutivity. The Frobenius Theorem~\ref{prop 4.7.10 RS1} guarantees the existence of a unique $n$-dimensional integral manifold $N\subset\calS\subset M\times\wb M$ passing through each point $(m,\wb m)\in \calS$. The fact that $N$ projects non-degenerately onto both $M$ and $\wb M$ follows easily in the same manner as in the proof of Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}. Hence, $N$ is locally a graph of a local diffeomorphism $F:U\supset M\to \wb M$.
+    On the submanifold $\calS$, the first set of summands vanishes since the $T^i_{jk}$ appear among our complete collection of structure invariants $T_\sigma$. Therefore, $\restr{\dd\vartheta^i}{\calS}\in \restr{\calI}{\calS}$, which proves involutivity. The Frobenius Theorem~\ref{prop 4.7.10 RS1} guarantees the existence of a unique $n$-dimensional integral manifold $N\subset\calS\subset M\times\wb M$ passing through each point $\left(m,\wb m\right)\in \calS$. The fact that $N$ projects non-degenerately onto both $M$ and $\wb M$ follows easily in the same manner as in the proof of Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}. Hence, $N$ is locally a graph of a local diffeomorphism $F:U\supset M\to \wb M$.
 \end{proof}
 
 \begin{rem}
@@ -4014,7 +4014,7 @@ In the intermediate cases, when the rank satisfies $0\leq \rho<n$, we can introd
     The (local) symmetry group $G$ of a regular coframe $\bm\theta$ of constant rank $\rho$ on an $n$-dimensional manifold $M$ is a local Lie group of dimension $n-\rho$.
 \end{thm}
 \begin{proof}
-    A symmetry is just a self-equivalence, so we set $\wb M=M$, $\bar{\bm\theta}=\bm\theta$. Clearly, symmetries form a local transformation group, since the composition of two symmetries is, where defined, again a symmetry. According to Theorem~\ref{thm 8.15 OlverEquiv}, through each point $(m,\wb m)\in M\times\wb M$ which satisfies the invariance equations \eqref{eq 14.24 OlverEquiv}, there passes a \emph{unique} $n$-dimensional integral submanifold $N$ of the Pfaffian system $\calI$ determining the graph of a symmetry. Using the \gls{immt}, for each fixed $m$, there is an $(n-\rho)$-dimensional submanifold of $\wb m$'s which satisfy the restrictions $\{\wb m\mid \wb T_\sigma(\wb m)=T_\sigma(m)\}$, so that the collection of such symmetries forms an $(n-\rho)$-parameter group. (In particular, the only symmetry of a regular coframe which has a fixed point is the identity map!) Smoothness of the group action follows from the smoothness of the foliation provided by the Frobenius Theorem.
+    A symmetry is just a self-equivalence, so we set $\wb M=M$, $\bar{\bm\theta}=\bm\theta$. Clearly, symmetries form a local transformation group, since the composition of two symmetries is, where defined, again a symmetry. According to Theorem~\ref{thm 8.15 OlverEquiv}, through each point $\left(m,\wb m\right)\in M\times\wb M$ which satisfies the invariance equations \eqref{eq 14.24 OlverEquiv}, there passes a \emph{unique} $n$-dimensional integral submanifold $N$ of the Pfaffian system $\calI$ determining the graph of a symmetry. Using the \gls{immt}, for each fixed $m$, there is an $(n-\rho)$-dimensional submanifold of $\wb m$'s which satisfy the restrictions $\{\wb m\mid \wb T_\sigma\left(\wb m\right)=T_\sigma(m)\}$, so that the collection of such symmetries forms an $(n-\rho)$-parameter group. (In particular, the only symmetry of a regular coframe which has a fixed point is the identity map!) Smoothness of the group action follows from the smoothness of the foliation provided by the Frobenius Theorem.
 \end{proof}
 
 
@@ -4039,7 +4039,7 @@ for some smooth local functions $J^k_i$. Clearly, an equivalence problem for $\w
 
 In the rest of this \sect, we provide the solution to the equivalence problem for extended coframes, which is a very minor modification of our above results. The proofs of all statements below are essentially identical to the originals.
 
-Two equivalent extended coframes \emph{must} have the same number $l$ of invariants. Moreover, if there is a functional dependency between the invariants of $\varTheta$, say, $I_l=H_l(I_1,\ldots,I_{l-1})$, then the corresponding invariants of any equivalent coframe must satisfy \emph{the same} functional relation, $\wb I_l=H_l(\wb I_1,\ldots,\wb I_l)$. Such a function $H_l$ is a \emph{classifying function} for the extended coframe. 
+Two equivalent extended coframes \emph{must} have the same number $l$ of invariants. Moreover, if there is a functional dependency between the invariants of $\varTheta$, say, $I_l=H_l(I_1,\ldots,I_{l-1})$, then the corresponding invariants of any equivalent coframe must satisfy \emph{the same} functional relation, $\wb I_l=H_l\left(\wb I_1,\ldots,\wb I_l\right)$. Such a function $H_l$ is a \emph{classifying function} for the extended coframe. 
 
 \begin{defn}[Classifying set]
     The classifying set $\scrC(\varTheta)$ of an extended coframe $\varTheta=\{\bm\theta,\bm I\}$ is the subset $\bm I(U)\subset K=K(n)$ of the \emph{classifying space} $K(n)\cong \bbR^l$ that is parametrized by the values of the functions $I_1,\ldots,I_l$.
@@ -4071,7 +4071,7 @@ Note that the first condition boils down to the statement that the two classifyi
 \[\theta^i=\sum_{j=1}^n (a^i_j\circ \bm I)\omega^j,\quad i=1,\ldots,n.\label{eq 5.3 OlverCo2}\]
 
 \begin{prop}[{\cite[Prop.~5.7]{OlverCo2}}]\label{prop 5.7 OlverCo2}
-    If $F^\ast\wb\varTheta=\varTheta$ is an equivalence of extended coframes, and $\varOmega=\varPhi(\varTheta)$ and $\wb\varOmega=\varPhi(\wb \varTheta)$ are invariantly related coframes with the same functions $\varPhi=(\varphi,a)$, then the equivalence $F^\ast \wb\varOmega=\varOmega$ also holds.
+    If $F^\ast\wb\varTheta=\varTheta$ is an equivalence of extended coframes, and $\varOmega=\varPhi(\varTheta)$ and $\wb\varOmega=\varPhi\left(\wb \varTheta\right)$ are invariantly related coframes with the same functions $\varPhi=(\varphi,a)$, then the equivalence $F^\ast \wb\varOmega=\varOmega$ also holds.
 \end{prop}
 
 The proof is immediate. The usefulness of invariantly related coframes is utterly practical: since we have some freedom in picking the matrix-valued function $a$, in any given equivalence problem we may be able to choose it in a way that simplifies the problem (e.g.\ so that the coframe takes values only in some subspace of $\bbR^n$), hopefully bringing it to some ``canonical'' form. The art of picking a convenient $a$ is called \emph{normalization} and we will encounter it in several forms in this text. As a most trivial example, it allows us to always assume (at least locally) that the functions occurring in our extended coframe are functionally independent, and in particular, $l\leq n$. For example, we can use those corresponding to a consistent choice of local coordinates on the classifying manifold.
@@ -4121,7 +4121,7 @@ Let us call an extended coframe $\varTheta$ \emph{fully regular} if it and all i
 The fundamental equivalence and symmetry theorems for coframes can now be adapted to extended coframes. The proof is identical.
 
 \begin{thm}[Equivalence of extended coframes {\cite[Thm.~5.16]{OlverCo2}}]\label{thm 5.16 OlverCo2}
-    Two finite order extended coframes $\varTheta$ on $U\subset M$ and $\wb\varTheta$ on $\wb U\subset \wb M$ are locally equivalent iff they have the same order $s$ and their $(s+1)$-st order classifying manifolds $\scrC^{(s+1)}=\scrC(\varTheta^{(s+1)})$, $\wb\scrC^{(s+1)}=\scrC(\wb\varTheta^{(s+1)})$, overlap. In this case, if $m_0\in U$ and $\wb m_0\in \wb U$ map to the same point $\bar{\bm I}^{(s+1)}(\wb m_0)=\bm I^{(s+1)}(m_0)$ in the common classifying manifold, then there is a unique local diffeomorphism $F:U\to \wb U$ with $F(m_0)=\wb m_0$ and $F^\ast \wb\varTheta=\varTheta$.
+    Two finite order extended coframes $\varTheta$ on $U\subset M$ and $\wb\varTheta$ on $\wb U\subset \wb M$ are locally equivalent iff they have the same order $s$ and their $(s+1)$-st order classifying manifolds $\scrC^{(s+1)}=\scrC(\varTheta^{(s+1)})$, $\wb\scrC^{(s+1)}=\scrC\left(\wb\varTheta^{(s+1)}\right)$, overlap. In this case, if $m_0\in U$ and $\wb m_0\in \wb U$ map to the same point $\bar{\bm I}^{(s+1)}\left(\wb m_0\right)=\bm I^{(s+1)}(m_0)$ in the common classifying manifold, then there is a unique local diffeomorphism $F:U\to \wb U$ with $F(m_0)=\wb m_0$ and $F^\ast \wb\varTheta=\varTheta$.
 \end{thm}
 
 \begin{thm}[{\cite[Thm.~5.17]{OlverCo2}}]\label{thm 5.17 OlverCo2}
@@ -4179,9 +4179,9 @@ then each coefficient $\theta_I$ also forms a left-invariant form on $G$. In par
 
 \begin{example}
     Consider the action of $\GL_2(\bbR)$ on $E=\bbR^2$ with coordinates $(x,u)$ by 
-    \[(\wb x,\wb u)=\left(\frac{\alpha x+\beta}{\gamma x+\delta},\frac{u}{\gamma x+\delta}\right).\label{eq 3.10 OlverCo}\]
+    \[\left(\wb x,\wb u\right)=\left(\frac{\alpha x+\beta}{\gamma x+\delta},\frac{u}{\gamma x+\delta}\right).\label{eq 3.10 OlverCo}\]
     This forms a multiplier representation of $\GL_2(\bbR)$ which lies at the heart of classical invariant theory. We can consider the equivalence problem for graphs of functions $u=f(x)$, thereby avoiding issues of parametrization. Two such curves are equivalent iff their defining functions $f$ and $\wb f$ are related by 
-    \[f(x)=(\gamma x+\delta)\wb f\left(\frac{\alpha x+\beta}{\gamma x+\delta}\right)=(\gamma x+\delta)\wb f(\wb x),\label{eq 2.4 OlverCo}\]
+    \[f(x)=(\gamma x+\delta)\wb f\left(\frac{\alpha x+\beta}{\gamma x+\delta}\right)=(\gamma x+\delta)\wb f\left(\wb x\right),\label{eq 2.4 OlverCo}\]
     for some nonsingular matrix $g$. Equation \eqref{eq 2.4 OlverCo} is the fundamental equivalence condition for first-order Lagrangians that depend only on the derivative coordinate. Differentiating \eqref{eq 3.10 OlverCo} we find 
     \begin{align}
         \dd \wb x&=\frac{\det g\dd x+(\gamma x+\delta)(x\dd\alpha+\dd\beta)-(\alpha x+\beta)(x\dd\gamma+\dd\delta)}{(\gamma x+\delta)^2},\\
@@ -4304,7 +4304,7 @@ Even in the above example, it is clear that the order zero frame bundle will not
         \eta^3&=\frac{u(\alpha\dd\gamma-\gamma\dd\alpha)}{\alpha-\gamma x},& \eta^4&=\frac{\gamma(xu_x-u)-\alpha u_x}{u(\alpha-\gamma x)}\dd x,
     \end{aligned} \label{eq 4.9 OlverCo}\]
     which now depend on first-order derivatives. The next step is to look for invariant combinations of coordinates and group parameters. Each such invariant combination will either provide us with a basic differential invariant for the problem, or, in the case that it explicitly depends on the remaining group parameters, a `lifted invariant' which can be normalized and thereby eliminate one of the remaining group parameters, as discussed below. Specifically, in the present example, a function $J(\alpha,\gamma,x,u,u_x)$ will be a \emph{lifted invariant} provided it is unaffected by the group action:
-    \[J(\wb\alpha,\wb\gamma,\wb x,\wb u,\wb u_{\wb x})=J(\alpha,\gamma,x,u,u_x),\label{eq 4.10 OlverCo}\]
+    \[J\left(\wb\alpha,\wb\gamma,\wb x,\wb u,\wb u_{\wb x}\right)=J(\alpha,\gamma,x,u,u_x),\label{eq 4.10 OlverCo}\]
     wherever $\tuple{\wb\alpha,\wb\gamma,\wb x,\wb u}$ are related to $\tuple{\alpha,\gamma,x,u}$ according to the induced action \eqref{eq 4.7 OlverCo}, and $\wb u_{\wb x}$ is related to $u_x$ according to the standard prolongation of the action of $G$ to the first jet bundle. In the present case, if $\wb x,\wb u$ are given by \eqref{eq 4.7 OlverCo}, then a straightforward chain rule computation provides the prolonged action of $\GL_2(\bbR)$ on the derivative coordinate:
     \[\wb{u}_{\wb x}=\frac{(cx+d)u_x-cu}{\det g},\quad g=\begin{pmatrix}
         a & b\\c& d
@@ -5186,7 +5186,7 @@ There are two types of syzygies, the first arising from the commutation rules fo
 We now apply our general results to the equivalence problem for submanifolds under a \emph{freely} acting transformation group. (Non-free actions require prolongation, which we will address separately below.) Given submanifolds $S,\wb S\subset M$, we want to know whether or not they are \emph{congruent} under a group of transformations, meaning that $g\cdot S=\wb S$ for some $g\in G$. In this section, we shall only consider the local problem, so that the congruence is only required to hold in a neighborhood of a point. Global questions can be handled by continuation processes (e.g., analytic continuation).
 
 \begin{defn}[Congruence of submanifolds]
-    Let $S=i(X)$ and $\wb S=\wb i(\wb X)$ be two embedded $p$-dimensional submanifolds of an $n$-dimensional manifold $M$ parametrized by maps $i:X\to M$ and $\wb i:\wb X\to M$. Let there be a smooth Lie group action $G\acts M$. The two submanifolds are called \emph{(locally) congruent} under $G$ if there exists a group element $g\in G$ and a (local) diffeomorphism $\psi:X\supset U\to \wb U\subset\wb X$ such that 
+    Let $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ be two embedded $p$-dimensional submanifolds of an $n$-dimensional manifold $M$ parametrized by maps $i:X\to M$ and $\wb i:\wb X\to M$. Let there be a smooth Lie group action $G\acts M$. The two submanifolds are called \emph{(locally) congruent} under $G$ if there exists a group element $g\in G$ and a (local) diffeomorphism $\psi:X\supset U\to \wb U\subset\wb X$ such that 
     \[\wb i(\psi(x))=g\cdot i(x)\label{eq 7.1 OlverCo2}\]
     for all $x$ in the domain of $\psi$.
 \end{defn}
@@ -5194,14 +5194,14 @@ We now apply our general results to the equivalence problem for submanifolds und
 In the case when $G$ acts freely, the solution to the congruence problem follows directly from the theorem for submanifolds embedded in Lie groups, which is merely a special case of Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}.
 
 \begin{thm}\label{thm 7.2 OlverCo2}
-    Let $G\acts M$ be a free, regular Lie group action. Let $\varTheta=(\bm\theta,\bm I)$ be a $G$-coframe on $M$. Then two embedded $p$-dimensional submanifolds $S=i(X)$ and $\wb S=\wb i(\wb X)$ are locally congruent under $G$ iff the pulled back extended coframes $\varOmega=(\bm\omega,\bm J)=i^\ast\varTheta$ on $X$ and $\wb\varOmega=(\bar{\bm\omega},\bar{\bm J})=\wb i^\ast\wb \varTheta$ on $\wb X$ are locally equivalent. 
+    Let $G\acts M$ be a free, regular Lie group action. Let $\varTheta=(\bm\theta,\bm I)$ be a $G$-coframe on $M$. Then two embedded $p$-dimensional submanifolds $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ are locally congruent under $G$ iff the pulled back extended coframes $\varOmega=(\bm\omega,\bm J)=i^\ast\varTheta$ on $X$ and $\wb\varOmega=(\bar{\bm\omega},\bar{\bm J})=\wb i^\ast\wb \varTheta$ on $\wb X$ are locally equivalent. 
 \end{thm}
 \begin{proof}
-    The moving coframe $\varTheta$ is determined by the pullback of the Maurer-Cartan coframe on $G$ along the corresponding moving frame $\rho$. By Theorem~\ref{thm 6.1 Sharpe fundamental local}, the $G$-valued maps $\rho\circ i$ and $\rho\circ\wb i$ are completely characterized, up to congruence in $G$, by their logarithmic derivatives $\bm\theta=(\rho\circ i)^\ast\bm\theta_G$, resp.\ $\bar{\bm\theta}=(\rho\circ \wb i)^\ast\bm\theta_G$, which are equivalent to the $G$-coframes $\varOmega$, resp.\ $\wb\varOmega$, described in the statement. Congruence of $\rho\circ i$ and $\rho\circ\wb i$ in $G$ is equivalent to congruence of $i$ and $\wb i$ in $M$, so the congruence problem is reduced to the equivalence problem for extended coframes.
+    The moving coframe $\varTheta$ is determined by the pullback of the Maurer-Cartan coframe on $G$ along the corresponding moving frame $\rho$. By Theorem~\ref{thm 6.1 Sharpe fundamental local}, the $G$-valued maps $\rho\circ i$ and $\rho\circ\wb i$ are completely characterized, up to congruence in $G$, by their logarithmic derivatives $\bm\theta=(\rho\circ i)^\ast\bm\theta_G$, resp.\ $\bar{\bm\theta}=\left(\rho\circ \wb i\right)^\ast\bm\theta_G$, which are equivalent to the $G$-coframes $\varOmega$, resp.\ $\wb\varOmega$, described in the statement. Congruence of $\rho\circ i$ and $\rho\circ\wb i$ in $G$ is equivalent to congruence of $i$ and $\wb i$ in $M$, so the congruence problem is reduced to the equivalence problem for extended coframes.
 \end{proof}
 
 The diffeomorphism $\psi:X\to \wb X$ determining the reparametrization part in the correspondence must satisfy $\psi^\ast\wb{\varOmega}=\varOmega$. In other words, in terms of the defining coframe and invariants, 
-\[(\wb i\circ\psi)^\ast\bm\theta=i^\ast\bm\theta,\quad (\wb i\circ\psi)^\ast\bm I=i^\ast\bm I.\label{eq 7.2 OlverCo2}\]
+\[\left(\wb i\circ\psi\right)^\ast\bm\theta=i^\ast\bm\theta,\quad \left(\wb i\circ\psi\right)^\ast\bm I=i^\ast\bm I.\label{eq 7.2 OlverCo2}\]
 
 \begin{rem}
     For the fixed parameter equivalence problem, we do not allow the reparametrization map $\psi$ in the equivalence condition \eqref{eq 7.1 OlverCo2}, which thus reduces to $\wb i(x)=g\cdot i(x)$, $x\in X$. The solution to this problem again follows from Theorem~\ref{thm 7.2 OlverCo2}: the pulled back $G$-coframes must now be identical: $\wb \varOmega=\varOmega$.
@@ -5227,7 +5227,7 @@ The coefficients $K=(K^k_j)$ provide additional invariants for the overdetermine
 
 
 \begin{lem}\label{lem 7.5 OlverCo2}
-    Let $\varTheta$ be a $G$-coframe on $M$. Two transverse submanifolds $S=i(X)$ and $\wb S=\wb i(\wb X)$ are locally $G$-congruent iff the corresponding restricted $G$-coframes $\varUpsilon$ on $X$ and $\wb\varUpsilon$ on $\wb X$ are equivalent.
+    Let $\varTheta$ be a $G$-coframe on $M$. Two transverse submanifolds $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ are locally $G$-congruent iff the corresponding restricted $G$-coframes $\varUpsilon$ on $X$ and $\wb\varUpsilon$ on $\wb X$ are equivalent.
 \end{lem}
 
 Now, even though the original $G$-coframe $\varTheta$ is involutive, the restricted $G$-coframe $\varUpsilon$ is almost never involutive. Thus, one will typically need to replace $\varUpsilon$ by its involutive counterpart $\varUpsilon^{(s)}$, where $s$ is the order of $\varUpsilon$.
@@ -5239,7 +5239,7 @@ Now, even though the original $G$-coframe $\varTheta$ is involutive, the restric
 Using this construction, Theorem~\ref{thm 5.16 OlverCo2} then gives a complete solution to the congruence problem for submanifolds under free group actions.
 
 \begin{thm}[Congruence of submanifolds {\cite[Thm.~7.7]{OlverCo2}}]\label{thm 7.7 OlverCo2}
-    Let $G\acts M$ be a free, regular Lie group action, and let $\varTheta$ be a $G$-coframe on $M$. Let $S=i(X)$  and $\wb S=\wb i(\wb X)$ be regular $p$-dimensional submanifolds. Then $S$ and $\wb S$ are locally $G$-equivalent iff they have the same order, $s$, and their classifying manifolds $\scrC(S)$, $\scrC(\wb S)$ overlap.
+    Let $G\acts M$ be a free, regular Lie group action, and let $\varTheta$ be a $G$-coframe on $M$. Let $S=i(X)$  and $\wb S=\wb i\left(\wb X\right)$ be regular $p$-dimensional submanifolds. Then $S$ and $\wb S$ are locally $G$-equivalent iff they have the same order, $s$, and their classifying manifolds $\scrC(S)$, $\scrC\left(\wb S\right)$ overlap.
 \end{thm}
 
 The symmetry group of $S$ is, by definition, its isotropy subgroup $G_S<G$, i.e., the set of elements of $G$ that take $S$ to itself as a set. Theorem~\ref{thm 7.7 OlverCo2} demonstrates that the action of $G_S$ on $S$ can be identified with the symmetry group of the restricted $G$-coframe $\varUpsilon$ on the parameter space $X$. We also immediately have the following.
@@ -5290,7 +5290,7 @@ Suppose that $S=i(X)$ satisfies the transversality condition specified by $\tild
     First suppose $S$ and $\wb S$ are congruent. Thus, $\wb i=g\cdot (i\circ \psi^{-1})$, where $g\in G$ and $\psi:X\to \wb X$. Define the diffeomorphism $\varPsi:G\times X\to G\times\wb X$ by 
     \[\varPsi(h,x)\coloneqq (hg^{-1},\psi(x)),\quad h\in G,\;x\in X.\label{eq 7.4 OlverCo2}\]
     Clearly, $\wb i_G\circ \varPsi=\wt \rmR_g\circ i_G$, where $\wt\rmR_g$ is the right regularized action \eqref{eq 3.2 OlverCo2} of $G$. Then 
-    \[(\wb i_G\circ\varPsi)^\ast\bm\theta_G=(\wt\rmR_g\circ i_G)^\ast\bm\theta_G=i_G^\ast\bm\theta_G,\quad (\wb i_G\circ\varPsi)^\ast\mu=(\wt\rmR_g\circ i_G)^\ast\mu=i_G^\ast\mu.\]
+    \[\left(\wb i_G\circ\varPsi\right)^\ast\bm\theta_G=(\wt\rmR_g\circ i_G)^\ast\bm\theta_G=i_G^\ast\bm\theta_G,\quad \left(\wb i_G\circ\varPsi\right)^\ast\mu=(\wt\rmR_g\circ i_G)^\ast\mu=i_G^\ast\mu.\]
     Conversely, if there exists such a $\varPsi$, then Proposition~\ref{prop 7.10 OlverCo2} implies that $\wb i_G\circ\varPsi=\wt\rmR_g\circ i_G$ for some $g\in G$. In order to finish the proof, we need to check that $\varPsi$ splits as in \eqref{eq 7.4 OlverCo2}. The conditions on $\varPsi$ in the theorem then imply $\varPsi^\ast\bar{\bm\theta}_G=\bm\theta_G$ and $\varPsi^\ast \bar{\bm\omega}=\bm\omega$, and hence $\varPsi$ has the form in \eqref{eq 7.4 OlverCo2}.
 \end{proof}
 
@@ -5716,7 +5716,7 @@ If $S$ is fully regular, then its differential invariant order is always bounded
 The fundamental equivalence theorem for submanifolds under general transformation group actions is a direct consequence of the corresponding Equivalence Theorem~\ref{thm 7.2 OlverCo2} for submanifolds under free actions.
 
 \begin{thm}[Equivalence of submanifolds {\cite[Thm.~14.9]{OlverCo2}}]\label{thm 14.9 OlverCo2}
-    Let $S,\wb S\subset M$ be regular $p$-submanifolds whose $r$-jets lie in the domain of a moving frame $\rho^{(r)}$. Then $S$ and $\wb S$ are (locally) congruent, $\wb S=g\cdot S$, iff they have the same differential invariant order $s$ and their classifying manifolds of order $s+1$ overlap: $\scrC^{(s+1)}(\wb S)=\scrC^{(s+1)}(S)$.
+    Let $S,\wb S\subset M$ be regular $p$-submanifolds whose $r$-jets lie in the domain of a moving frame $\rho^{(r)}$. Then $S$ and $\wb S$ are (locally) congruent, $\wb S=g\cdot S$, iff they have the same differential invariant order $s$ and their classifying manifolds of order $s+1$ overlap: $\scrC^{(s+1)}\left(\wb S\right)=\scrC^{(s+1)}(S)$.
 \end{thm}
 
 Finally, we discuss rigidity theorems for submanifolds under transformation groups. These come in two varieties. Roughly speaking, a rigidity result says that, under certain conditions, a submanifold is uniquely determined by its $r$-jet for some finite order $r$.
@@ -5740,7 +5740,7 @@ If $G^{(r)}$ acts freely on $\rmJ^r$, then the group transformation $g(z)$ deter
     Let $S<M$ be a regular $p$-submanifold which has differential invariant order $s$ w.r.t.\ a given moving frame. Then $S$ has rigidity order at most $s+1$. In other words, a submanifold $\wb S$ is order $s+1$ congruent to $S$ at every point $z\in S$ iff $S=g\cdot \wb S$ for a fixed $g\in G$.
 \end{thm}
 \begin{proof}
-    Note first that $\wb S$ and $\wb S_g=g\cdot \wb S$ have identical classifying manifolds. Moreover, if $S$ and $\wb S_g$ have order $s+1$ contact at a common point $z$, then their $(s+1)$-jets coincide, and hence their order $s+1$ differential invariant classifying manifolds agree at the point $z$. Therefore, the two submanifolds are order $s+1$ congruent at every point iff their order $s+1$ differential invariant classifying manifolds overlap, $\scrC^{(s+1)}(\wb S)=\scrC^{(s+1)}(S)$. The result follows by Theorem~\ref{thm 14.9 OlverCo2}.
+    Note first that $\wb S$ and $\wb S_g=g\cdot \wb S$ have identical classifying manifolds. Moreover, if $S$ and $\wb S_g$ have order $s+1$ contact at a common point $z$, then their $(s+1)$-jets coincide, and hence their order $s+1$ differential invariant classifying manifolds agree at the point $z$. Therefore, the two submanifolds are order $s+1$ congruent at every point iff their order $s+1$ differential invariant classifying manifolds overlap, $\scrC^{(s+1)}\left(\wb S\right)=\scrC^{(s+1)}(S)$. The result follows by Theorem~\ref{thm 14.9 OlverCo2}.
 \end{proof}
 
 The simplest case is when the order of the moving frame equals the stabilization order of the group $G$. Generically, the rigidity order of a regular submanifold will be either $r+1$ or $r+2$ depending on whether \eqref{eq 14.4 OlverCo2} holds. Barring higher-order singularities, the maximal rigidity order will be $r+p+1$. 
@@ -5757,7 +5757,7 @@ In other words, if $\wb S=g\cdot S$, then the condition $\rmj^k_{z_0} \wb S=\rmj
     Let $G$ act freely on $\calV^r\subset \rmJ^r$. Let $S$ be an order $r$ regular $p$-submanifold of differential invariant order $s\geq r$. Then $S$ is rigid of order $s+1$.
 \end{thm}
 \begin{proof}
-    We let $\rho^{(r)}$ be a moving frame defined in a neighborhood of $S$. Let $\wb S=g\cdot S$ have a contact of order $s+1$ at $z_0\in S\cap \wb S$. Let $z_0^{(s+1)}=\rmj^{s+1}_{z_0}\wb S=\rmj^{s+1}_{z_0}S\in\calV^{s+1}$. Congruence implies that $S$ and $\wb S$ have identical invariant classifying manifolds, $\scrC^{(s+1)}(\wb S)=\scrC^{(s+1)}(S)$, which are parametrized by their $(s+1)$-jets. Theorem~\ref{thm 5.16 OlverCo2} implies uniqueness of the group transformation $g$ defining the congruence map once we specify that it fix a common point $z_0^{(s+1)}$. Finally, freeness of the action $G\acts\calV^{s+1}$ implies that $g=e$, proving rigidity.
+    We let $\rho^{(r)}$ be a moving frame defined in a neighborhood of $S$. Let $\wb S=g\cdot S$ have a contact of order $s+1$ at $z_0\in S\cap \wb S$. Let $z_0^{(s+1)}=\rmj^{s+1}_{z_0}\wb S=\rmj^{s+1}_{z_0}S\in\calV^{s+1}$. Congruence implies that $S$ and $\wb S$ have identical invariant classifying manifolds, $\scrC^{(s+1)}\left(\wb S\right)=\scrC^{(s+1)}(S)$, which are parametrized by their $(s+1)$-jets. Theorem~\ref{thm 5.16 OlverCo2} implies uniqueness of the group transformation $g$ defining the congruence map once we specify that it fix a common point $z_0^{(s+1)}$. Finally, freeness of the action $G\acts\calV^{s+1}$ implies that $g=e$, proving rigidity.
 \end{proof}
 
 
@@ -5867,16 +5867,16 @@ If we think of geometric structures as equivariant functions $\varphi:P\to F$ on
 However, true equivalence problems are \emph{not} referring to mere isomorphisms of principal bundles. Cartan's equivalence problem refers specifically to geometric structures on the base $M$, i.e., on its \emph{natural bundles}. In this case, according to Theorem~\ref{thm 1.2.8 Cap}, we are working with the principal bundles of $r$-th order frames (or coframes) on $M$, and $F$ carries an action of the $r$-th order jet group $\GL^r_n(\bbR)$. Equivalences between structures on such bundles require solving an additional \emph{integrability problem}, in the sense that the bundle isomorphism must naturally arise from a diffeomorphism of the bases as follows.
 
 \begin{defn}[Holonomic isomorphism]\index{Holonomic isomorphism}
-    Let $P<\Fr^r(M)$ and $\wb P<\Fr^r(\wb M)$ be $G$-structures on manifolds $M$ and $\wb M$. An \gls{pfb} isomorphism $h:P\to \wb P$ is called holonomic if it is the lifting (prolongation) of a diffeomorphism $F:M\to \wb M$, so $h=F^{(r)}$.
+    Let $P<\Fr^r(M)$ and $\wb P<\Fr^r\left(\wb M\right)$ be $G$-structures on manifolds $M$ and $\wb M$. An \gls{pfb} isomorphism $h:P\to \wb P$ is called holonomic if it is the lifting (prolongation) of a diffeomorphism $F:M\to \wb M$, so $h=F^{(r)}$.
 \end{defn}
 
 \begin{defn}[Equivalence]\index{Equivalence!of structures}
     For natural bundles over two manifolds $M$ and $\wb M$, an equivalence of geometric or $G$-structures on them is a holonomic isomorphism of the corresponding principal bundles that takes one structure to the other. An \emph{equivalence problem} is the problem of finding such a map, or deciding it doesn't exist.    
 \end{defn}
 
-In more detail, an equivalence mapping is a diffeomorphism $F:M\to \wb M$ such that its lifting (prolongation) $F^{(r)}:\Fr^r(M)\to \Fr^r(\wb M)$ to the appropriate frame bundle is an equivalence in the above sense:
+In more detail, an equivalence mapping is a diffeomorphism $F:M\to \wb M$ such that its lifting (prolongation) $F^{(r)}:\Fr^r(M)\to \Fr^r\left(\wb M\right)$ to the appropriate frame bundle is an equivalence in the above sense:
 \[\left(F^{(r)}\right)^\ast \wb\varphi=\varphi.\]
-For $G$-structures $P<\Fr^r(M)$, $\wb P<\Fr^r(\wb M)$, this translates to 
+For $G$-structures $P<\Fr^r(M)$, $\wb P<\Fr^r\left(\wb M\right)$, this translates to 
 \[F^{(r)}(P)=\wb P.\]
 Note that these equations can be seen as a system of $r$-th order PDEs on $F$.
 
@@ -6106,15 +6106,15 @@ Now let $\pi:P\to M$ be a first-order $G$-structure, so $G$ is a subgroup of $\G
     where $X^\ast\in \T_p P$ is an arbitrary lift of $X$ to $p$ (i.e., $\pi_\ast(X^\ast)=X$). This map is well-defined since vertical vectors annihilate $\theta$. Moreover, it is an isomorphism, and hence can be identified with a unique frame $u\in \Fr(\T M)$ such that $\iota_u=\chi_p^{-1}$. Therefore, we can recover the reduction morphism $i:p\mapsto u$ from the soldering form on $P$. It is also easy to check that the pullback of the canonical soldering form on $\Fr(\T M)$ by this $i$ will reproduce $\theta$. Therefore, any first-order $G$-structure on $M$ can be identified with the tuple $(P\to M,\lambda,\theta)$, where $P$ is an abstract principal $G$-bundle, $\lambda:G\to \GL(V)$ is an injective homomorphism, and $\theta\in \Omega^1(P;V)$ is a soldering form, defined as a $\sigma^0\circ\lambda$-equivariant $V$-valued $1$-form that vanishes on vertical directions and reduces to an isomorphism on any complement.
 \end{rem}
 
-The most important property of the soldering form, however, is that it plays much the same role in the theory of $G$-structures as the contact system does in the theory of differential equations: it detects the prolongations of diffeomorphisms of the base manifold. Recall that every diffeomorphism $F:M\to \wb M$ of manifolds can be prolonged to create an isomorphism $F^{(1)}:\Fr(\T M)\to \Fr(\T \wb M)$ of the frame bundles. If $u\in \Fr(\T M)$, then the linear isomorphism describing the resulting frame $F^{(1)}(u)$ is given by 
+The most important property of the soldering form, however, is that it plays much the same role in the theory of $G$-structures as the contact system does in the theory of differential equations: it detects the prolongations of diffeomorphisms of the base manifold. Recall that every diffeomorphism $F:M\to \wb M$ of manifolds can be prolonged to create an isomorphism $F^{(1)}:\Fr(\T M)\to \Fr\left(\T \wb M\right)$ of the frame bundles. If $u\in \Fr(\T M)$, then the linear isomorphism describing the resulting frame $F^{(1)}(u)$ is given by 
 \[\iota_{F^{(1)}(u)}=F_{\ast\pi(u)}\circ \iota_u:\quad V\to \T_{F(m)}\wb M,\label{eq 1246915}\]
 where $\pi$ is the natural projection on the frame bundle and $m=\pi(u)$. To solve the equivalence problem for two first-order $G$-structures $P$ and $\wb P$ on these two manifolds, we need to find such an $F$ that $F^{(1)}(P)=\wb P$. We have just seen that $G$-structures are completely described by their soldering forms. It is natural to wonder, then, whether it suffices to find a smooth map $h:P\to \wb P$ that preserves the soldering forms. Incredibly, the following proposition answers in the affirmative (at least locally).
 
 \begin{prop}[{{\cite[Prop.~1.1.2.2]{BryantEquiv}}}]\label{prop 1.1.2.2 BryantEquiv}
-    Let $(P\overset{\pi}{\to} M,\theta)$ and $(\wb P\overset{\wb\pi}{\to} \wb M,\wb\theta)$ be $G$-structures over manifolds $M$ and $\wb M$ with the same model tangent space $V$ and (restricted) soldering forms $\theta\in \Omega^1(P;V)$ and $\wb\theta\in\Omega^1(\wb P;V)$, respectively. 
+    Let $(P\overset{\pi}{\to} M,\theta)$ and $\left(\wb P\overset{\wb\pi}{\to} \wb M,\wb\theta\right)$ be $G$-structures over manifolds $M$ and $\wb M$ with the same model tangent space $V$ and (restricted) soldering forms $\theta\in \Omega^1(P;V)$ and $\wb\theta\in\Omega^1\left(\wb P;V\right)$, respectively. 
     \begin{enumerate}
         \item If $F:M\to \wb M$ is a diffeomorphism satisfying $F^{(1)}(P)=\wb P$, then $\left(F^{(1)}\right)^\ast \wb\theta=\theta$. 
-        \item Conversely, if $U\subset P$ is an open subset with the property that its $\pi$-fibers are connected and $h:U\to \Fr(\T \wb M)$ is any smooth map satisfying $h^\ast\wb\theta=\theta$, then there exists a smooth map $F:\pi(U)\to \wb M$ such that $F\circ\pi=\wb\pi\circ h$. Moreover, $F$ is a local diffeomorphism and $h=i^\ast F^{(1)}$, where $i:P\to \Fr(\T M)$ is the reduction morphism. If the image of $h$ is in $\wb i(\wb P)$, then $F$ is a local equivalence of $G$-structures.
+        \item Conversely, if $U\subset P$ is an open subset with the property that its $\pi$-fibers are connected and $h:U\to \Fr\left(\T \wb M\right)$ is any smooth map satisfying $h^\ast\wb\theta=\theta$, then there exists a smooth map $F:\pi(U)\to \wb M$ such that $F\circ\pi=\wb\pi\circ h$. Moreover, $F$ is a local diffeomorphism and $h=i^\ast F^{(1)}$, where $i:P\to \Fr(\T M)$ is the reduction morphism. If the image of $h$ is in $\wb i\left(\wb P\right)$, then $F$ is a local equivalence of $G$-structures.
     \end{enumerate}
 \end{prop}
 \begin{proof}
@@ -6125,7 +6125,7 @@ where $\pi$ is the natural projection on the frame bundle and $m=\pi(u)$. To sol
         &=\iota_u^{-1}\circ\pi_\ast(X)=\theta(X).
     \end{align}
 
-    The more interesting result is the converse. Since, in each case, the kernel of the soldering form is the vertical subspace, it follows from the hypothesis that the $\pi$-fibers $U_m$ of $U$ are connected for all $m\in \pi(U)$ that $h$ must map each $U_m$ to some $\wb\pi$-fiber of $\Fr_{F(m)}(\T \wb M)$, which defines the base map $F$. This map $F:\pi(U)\to \wb M$ must be smooth since it can be written locally as a composition of the form $\wb\pi\circ h\circ s$, where $s$ is a local smooth section of $\pi:U\to \pi(U)$. Moreover, by construction, $F\circ\pi=\wb\pi\circ h$. Since soldering forms are surjective on every tangent space, the equation $h^\ast\wb\theta=\theta$ implies, in particular, that $\wb\pi\circ h$ is a submersion, so $F$ must also be a submersion, and since $\dim M=\dim \wb M$, a local diffeomorphism. Thus, the prolongation $F^{(1)}:U\to \Fr(\T \wb M)$ is well-defined on $U$ and, by the first part of the proof, must satisfy $\left(F^{(1)}\right)^\ast\wb\theta=\theta$. Now, since $\wb\pi\circ h=F\circ\pi=\wb\pi\circ F^{(1)}$, it follows that there is a function $g:U\to \GL(V)$ such that $h(u)=\Phi_{g(u)}^{-1}(F^{(1)}(u))$. However, using this formula for $h$ and unwinding the definitions as before for $X\in\T_u P$, one finds 
+    The more interesting result is the converse. Since, in each case, the kernel of the soldering form is the vertical subspace, it follows from the hypothesis that the $\pi$-fibers $U_m$ of $U$ are connected for all $m\in \pi(U)$ that $h$ must map each $U_m$ to some $\wb\pi$-fiber of $\Fr_{F(m)}\left(\T \wb M\right)$, which defines the base map $F$. This map $F:\pi(U)\to \wb M$ must be smooth since it can be written locally as a composition of the form $\wb\pi\circ h\circ s$, where $s$ is a local smooth section of $\pi:U\to \pi(U)$. Moreover, by construction, $F\circ\pi=\wb\pi\circ h$. Since soldering forms are surjective on every tangent space, the equation $h^\ast\wb\theta=\theta$ implies, in particular, that $\wb\pi\circ h$ is a submersion, so $F$ must also be a submersion, and since $\dim M=\dim \wb M$, a local diffeomorphism. Thus, the prolongation $F^{(1)}:U\to \Fr\left(\T \wb M\right)$ is well-defined on $U$ and, by the first part of the proof, must satisfy $\left(F^{(1)}\right)^\ast\wb\theta=\theta$. Now, since $\wb\pi\circ h=F\circ\pi=\wb\pi\circ F^{(1)}$, it follows that there is a function $g:U\to \GL(V)$ such that $h(u)=\Phi_{g(u)}^{-1}(F^{(1)}(u))$. However, using this formula for $h$ and unwinding the definitions as before for $X\in\T_u P$, one finds 
     \begin{align}
         \theta(X)&=h^\ast\wb\theta(X)=\wb\theta\left(\Phi_{g(u)\ast}^{-1}\circ F^{(1)}_\ast(X)\right)\\&=\sigma^0_{g(u)} \wb\theta\left(F^{(1)}_{\ast}(X)\right)=\sigma^0_{g(u)}\theta(X).
     \end{align}
@@ -6154,7 +6154,7 @@ Thus, in terms of the above coframes (and after replacing $g$ by $g^{-1}$), this
 where we think of $g(m)$ as an $n\times n$ matrix-valued function acting on the values of $\bm{\theta}$ via the standard action $\sigma^0$ of $G$ on $V$. The $G$-equivalence problem is thus a simple generalization of the original equivalence problem for coframes, where now there is an additional possibility of the appearance of an arbitrary $G$-valued function $g$.
 
 \begin{cor}
-    Two first-order $G$-structures $(P\to M,\theta)$, $(\wb P\to \wb M,\wb\theta)$ are locally equivalent iff some local coframes $\bm\theta$, $\bar{\bm\theta}$ on $U\subset M$ and $\wb U\subset \wb M$, respectively, defined as the local representatives \eqref{eq 1780135} of their soldering forms, are $G$-equivalent, i.e., there exists a diffeomorphism $F:U\to \wb U$ and a smooth function $g:U\to G$ such that $(F^\ast \bar{\bm\theta})_m=\sigma^0_{g(m)}\circ \bm\theta_m$ for all $m\in U$.
+    Two first-order $G$-structures $(P\to M,\theta)$, $\left(\wb P\to \wb M,\wb\theta\right)$ are locally equivalent iff some local coframes $\bm\theta$, $\bar{\bm\theta}$ on $U\subset M$ and $\wb U\subset \wb M$, respectively, defined as the local representatives \eqref{eq 1780135} of their soldering forms, are $G$-equivalent, i.e., there exists a diffeomorphism $F:U\to \wb U$ and a smooth function $g:U\to G$ such that $(F^\ast \bar{\bm\theta})_m=\sigma^0_{g(m)}\circ \bm\theta_m$ for all $m\in U$.
 \end{cor}
 
 \begin{rem}\label{rem soldering on UxG}
@@ -6183,7 +6183,7 @@ The following several examples display the surprisingly wide range of equivalenc
 
 
 \begin{example}[Equivalence of Riemannian metrics {{\cite[Example~9.2]{OlverEquiv}}}]\index{Isometry}
-    The basic equivalence problem in Riemannian geometry asks when there is a local, metric-preserving diffeomorphism (\emph{isometry}) mapping a given Riemannian manifold $(M, \sfg)$ to a second Riemannian manifold $(\wb M,\wb\sfg)$ of the same dimension. In other words, the equivalence map $F$ must satisfy $F^\ast\wb\sfg=\sfg$. In order to recast this problem in terms of $1$-forms, we recall the algebraic canonical form for symmetric positive-definite matrices $A$, namely that they can be turned into the identity matrix by a general linear transformation $A\mapsto gAg^\top =\rmI_n$, $g\in \GL_n(\bbR)$. This allows us to introduce local coframes $\bm\theta$ on $M$ and $\wb\theta$ on $\wb M$ which diagonalize the metrics at each point:
+    The basic equivalence problem in Riemannian geometry asks when there is a local, metric-preserving diffeomorphism (\emph{isometry}) mapping a given Riemannian manifold $(M, \sfg)$ to a second Riemannian manifold $\left(\wb M,\wb\sfg\right)$ of the same dimension. In other words, the equivalence map $F$ must satisfy $F^\ast\wb\sfg=\sfg$. In order to recast this problem in terms of $1$-forms, we recall the algebraic canonical form for symmetric positive-definite matrices $A$, namely that they can be turned into the identity matrix by a general linear transformation $A\mapsto gAg^\top =\rmI_n$, $g\in \GL_n(\bbR)$. This allows us to introduce local coframes $\bm\theta$ on $M$ and $\wb\theta$ on $\wb M$ which diagonalize the metrics at each point:
     \[\sfg=\sum_{i=1}^n \theta^i\otimes\theta^i,\quad \wb\sfg=\sum_{i=1}^n\wb\theta^i\otimes\wb\theta^i.\]
     The two metrics are equivalent iff their diagonalizing coframes satisfy 
     \[F^\ast\wb\theta^i=\sum_j g^i_j(m)\theta^j,\quad i=1,\ldots,n,\]
@@ -6200,8 +6200,8 @@ The following several examples display the surprisingly wide range of equivalenc
     where $\lambda$ is a function of $x,u,p$. (For simplicity, we will omit the explicit mention of pullbacks in our formulas, treating the barred coordinates as unknown functions of the unbarred ones.) Similarly, the second-order contact forms match up modulo first-order ones:
     \[\dd \wb p-\wb q\dd \wb x=\mu(\dd u-p\dd x)+\nu(\dd p-q\dd x).\label{eq 9.7 OlverEquiv}\]
     On the solutions of the ODE \eqref{eq 9.5 OlverEquiv}, we can replace the derivative coordinate $q=u_{xx}$ by the right hand side $Q(x,u,p)$, and so \eqref{eq 9.7 OlverEquiv} implies the additional $1$-form condition 
-    \[\dd\wb p-\wb Q(\wb x,\wb u,\wb p)\dd \wb x=\mu(\dd u-p\dd x)+\nu(\dd p-Q(x,u,p)\dd x).\label{eq 9.8 OlverEquiv}\]
-    Conditions \eqref{eq 9.6 OlverEquiv}, \eqref{eq 9.8 OlverEquiv}, which are imposed on $\rmJ^1(\bbR,\bbR)\cong\bbR^3$, constitute the required formulation of the equivalence problem for second-order ODEs under contact transformations. It is a useful exercise for readers to convince themselves that any smooth transformation $(\wb x,\wb u,\wb p)=\varPsi(x,u,p)$ which satisfies these two conditions for some functions $\lambda,\mu,\nu$ is necessarily a contact transformation that maps the ODE $q=Q(x,u,p)$ to $\wb q=\wb Q(\wb x,\wb u,\wb p)$. Therefore, these two conditions are a faithful reformulation of the original contact equivalence problem. 
+    \[\dd\wb p-\wb Q\left(\wb x,\wb u,\wb p\right)\dd \wb x=\mu(\dd u-p\dd x)+\nu(\dd p-Q(x,u,p)\dd x).\label{eq 9.8 OlverEquiv}\]
+    Conditions \eqref{eq 9.6 OlverEquiv}, \eqref{eq 9.8 OlverEquiv}, which are imposed on $\rmJ^1(\bbR,\bbR)\cong\bbR^3$, constitute the required formulation of the equivalence problem for second-order ODEs under contact transformations. It is a useful exercise for readers to convince themselves that any smooth transformation $\left(\wb x,\wb u,\wb p\right)=\varPsi(x,u,p)$ which satisfies these two conditions for some functions $\lambda,\mu,\nu$ is necessarily a contact transformation that maps the ODE $q=Q(x,u,p)$ to $\wb q=\wb Q\left(\wb x,\wb u,\wb p\right)$. Therefore, these two conditions are a faithful reformulation of the original contact equivalence problem. 
 
     In the case of either point transformations or fiber-preserving transformations, we must impose additional restrictions, again prescribed by suitable $1$-form conditions.  A fiber-preserving transformation requires that we not mix up independent and dependent variables, so $\wb x=\varphi(x)$, so 
     \[\dd\wb x=\alpha\dd x.\label{eq 9.9 OlverEquiv}\]
@@ -6262,15 +6262,15 @@ In the overdetermined case, there exist different approaches. One simply reduces
 \[F^\ast\bar{\bm\theta}=g\cdot \bm\theta,\quad F^\ast\bar{\bm\vartheta}=g'\cdot \bm\vartheta,\]
 for some $F:M\to\wb M$ and $G$ and $G'$-valued functions $g,g'$ on $M$. Moreover, since both $\bm\theta$ and $\bm\vartheta$ are coframes, they are linearly related:
 \[\bar{\bm\theta}=\wb a\cdot \bar{\bm\vartheta},\quad \bm\theta=a\cdot \bm\vartheta,\]
-where $a=(a^i_j(m))$ defined on $M$ and $\wb a=(\wb a^i_j(\wb m))$ defined on $\wb M$ take values in invertible $n\times n$ matrices. Combining these two conditions, we have 
-\[(\wb a\circ F) F^\ast\bar{\bm\vartheta}=ga\bm\vartheta,\quad \text{hence}\quad (\wb a\circ F)g'\bm\vartheta=ga\bm\vartheta.\]
+where $a=(a^i_j(m))$ defined on $M$ and $\wb a=\left(\wb a^i_j\left(\wb m\right)\right)$ defined on $\wb M$ take values in invertible $n\times n$ matrices. Combining these two conditions, we have 
+\[\left(\wb a\circ F\right) F^\ast\bar{\bm\vartheta}=ga\bm\vartheta,\quad \text{hence}\quad \left(\wb a\circ F\right)g'\bm\vartheta=ga\bm\vartheta.\]
 Using the fact that $\bm\vartheta$ is a coframe, we deduce that 
-\[\wb a(\wb m)=ga(m)g^{\prime-1}\quad \text{whenever}\quad \wb m=F(m).\]
+\[\wb a\left(\wb m\right)=ga(m)g^{\prime-1}\quad \text{whenever}\quad \wb m=F(m).\]
 In other words, the matrix function $g\cdot a(m)g^{\prime-1}$ defined on $G\times G'\times M$, where $a$ expresses the linear relationship between two coframes, is invariant under equivalences of (pairs of) coframes. Thus, the entries of this matrix can be normalized as in the coframe method. Non-constant entries that do not depend on any group parameters $g,g'$ provide invariant functions for the equivalence problem and must be incorporated into the solution. Under the requisite normalizations, the two equivalence conditions will become consistent, and the overdetermined problem will reduce to an ordinary $G$-equivalence problem involving a single structure group.
 
 \begin{example}[Web geometry in the plane {{\cite[p.~2]{Gardner}}}]
-    Sometimes equivalence problems allow one to establish relationships between seemingly completely unrelated kinds of geometric structures. Consider the equivalence problem for first-order ODEs $u_x=f(x,u)$ and $\wb u_{\wb x}=\wb f(\wb x,\wb u)$ under transformations of the form $F(x,u)=(\varphi(x),\psi(u))$. We will assume $f\neq 0$ and $\wb f\neq 0$. There is only one contact form, so the main equivalence condition is that integral curves be mapped into integral curves:
-    \[F^\ast(\dd \wb u-\wb f\dd\wb x)=\gamma(\dd u-f\dd x).\]
+    Sometimes equivalence problems allow one to establish relationships between seemingly completely unrelated kinds of geometric structures. Consider the equivalence problem for first-order ODEs $u_x=f(x,u)$ and $\wb u_{\wb x}=\wb f\left(\wb x,\wb u\right)$ under transformations of the form $F(x,u)=(\varphi(x),\psi(u))$. We will assume $f\neq 0$ and $\wb f\neq 0$. There is only one contact form, so the main equivalence condition is that integral curves be mapped into integral curves:
+    \[F^\ast\left(\dd \wb u-\wb f\dd\wb x\right)=\gamma(\dd u-f\dd x).\]
     In the given problem we also have the condition on the Jacobian of the diffeomorphism that 
     \[F^\ast\begin{pmatrix}
         \dd \wb x\\ \dd \wb u
@@ -6284,7 +6284,7 @@ In other words, the matrix function $g\cdot a(m)g^{\prime-1}$ defined on $G\time
     \end{pmatrix}.
     \]
     This is an overdetermined problem in that the conditions on the Jacobian of $F$ are specified on $\dd \wb x$, $\dd\wb u$, and $\dd \wb u-\wb f\dd\wb x$, which form a linearly dependent set of $1$-forms. If we note the relation 
-    \[(\dd \wb u-\wb f\dd \wb x)-\dd \wb u+\wb f\dd \wb x=0,\]
+    \[\left(\dd \wb u-\wb f\dd \wb x\right)-\dd \wb u+\wb f\dd \wb x=0,\]
     and if we change the forms by defining 
     \[\wb\theta^1=\wb{f}\dd\wb x,\quad \wb\theta^2=\dd \wb u,\quad \wb\theta^3=\dd\wb u-\wb f\dd\wb x,\]
     then we have a constant coefficient relation 
@@ -6303,7 +6303,7 @@ In other words, the matrix function $g\cdot a(m)g^{\prime-1}$ defined on $G\time
     \end{pmatrix},
     \]
     and hence will satisfy 
-    \[0=F^\ast(\wb\theta^1-\wb\theta^2+\wb\theta^3)=\alpha\theta^1-\beta\theta^2+\gamma\theta^3\]
+    \[0=F^\ast\left(\wb\theta^1-\wb\theta^2+\wb\theta^3\right)=\alpha\theta^1-\beta\theta^2+\gamma\theta^3\]
     and 
     \[\theta^1-\theta^2+\theta^3=0.\]
     As a result, 
@@ -6322,7 +6322,7 @@ In other words, the matrix function $g\cdot a(m)g^{\prime-1}$ defined on $G\time
     \end{pmatrix}.
     \]
     The structure group here is the group of scalar matrices. Conversely, given a diffeomorphism satisfying the last condition, we have
-    \[F^\ast\wb \theta^3=F^\ast(\wb\theta^2-\wb\theta^1)=\alpha(\theta^2-\theta^1)=\alpha\theta^3,\]
+    \[F^\ast\wb \theta^3=F^\ast\left(\wb\theta^2-\wb\theta^1\right)=\alpha(\theta^2-\theta^1)=\alpha\theta^3,\]
     which recovers the full set of conditions on the Jacobian.
 \end{example}
 
@@ -6331,7 +6331,7 @@ In other words, the matrix function $g\cdot a(m)g^{\prime-1}$ defined on $G\time
 
 
 
-\section{Torsion of \texorpdfstring{$G$}{G}-structures}
+\section{Torsion of \texorpdfstring{$G$}{G}-structures}\label{sec: torsion of G-structures}
 
 As shown in the preceding \sect, many general equivalence problems can be restated as $G$-equivalence problems for appropriate groups $G$. We have also seen that $G$-equivalence problems are essentially regular equivalence problems for $G$-structures under the action of holonomic isomorphisms. This turns out to be computationally convenient. In other words, even when a $G$-equivalence problem is stated in the form \eqref{eq G-equivalence problem}, we will \emph{lift} it (at least locally) to the $G$-bundle $P=M\times G$ (since we will not address global equivalence problems, we use the fact that every principal bundle is locally isomorphic to the trivial one). If $\dim M=n$, then the soldering form is seen as an $n$-tuple of $1$-forms on this bundle.
 
@@ -6520,7 +6520,7 @@ The reader can also easily check that the space $\im\delta$ is a $G$-invariant s
 Finally, since the structure function is clearly a natural (intrinsic) quantity of the $G$-structure, equivalent $G$-structures have equivalent structure functions.
 
 \begin{prop}[{\cite[Thm.~VII.2.1]{Sternberg}}]\label{thm vii.2.1 Sternberg}
-    If $F:M\to \wb M$ is a local diffeomorphism establishing an equivalence of two $G$-structures $P\to M$ and $\wb P\to \wb M$, then the structure functions are also $F$-related: $[c]=[\wb c]\circ F_\ast$.
+    If $F:M\to \wb M$ is a local diffeomorphism establishing an equivalence of two $G$-structures $P\to M$ and $\wb P\to \wb M$, then the structure functions are also $F$-related: $[c]=\left[\wb c\right]\circ F_\ast$.
 \end{prop}
 
 In particular, we immediately get
@@ -6590,7 +6590,7 @@ The converse of Corollary~\ref{thm vii.2.2 Sternberg} is true for \emph{some} gr
 Indeed, in the context of equivalence problems, affine connections, despite not being intrinsic to the problems themselves, turn out to be an essential tool that allows one to reduce complex questions like that in the above example to straightforward and universal algebraic algorithms. Hence, the reader should not feel discouraged by the complexity of the above arguments. The following \chap\ will be devoted to Cartan's systematic algebraic approach for finding the differential invariants intrinsic to \emph{any} system of differential equations, including ones describing equivalences of $G$-structures.
 
 \begin{example}[Complex structures]
-    A final classical example where the converse to Corollary~\ref{thm vii.2.2 Sternberg} holds is the case of almost complex ($\GL_n(\bbC)$-) structures. The first-order structure function of such a structure is called the \emph{Nijenhuis tensor}, and the Newlander-Nirenberg Theorem \index{Theorem!Newlander-Nirenberg} shows that its vanishing is equivalent to the integrability of the structure, i.e., to the existence of a corresponding complex-analytic atlas on $M$. The proof relies heavily on functional analysis, but if one assumes that the structure is real-analytic, there is a relatively simple geometric proof which we will provide later.
+    A final classical example where the converse to Corollary~\ref{thm vii.2.2 Sternberg} holds is the case of almost complex ($\GL_n(\bbC)$-) structures. The first-order structure function of such a structure is called the \emph{Nijenhuis tensor}, and the Newlander-Nirenberg Theorem \index{Theorem!Newlander-Nirenberg} shows that its vanishing is equivalent to the integrability of the structure, i.e., to the existence of a corresponding complex-analytic atlas on $M$. The proof relies heavily on functional analysis, but if one assumes that the structure is real-analytic, there is a relatively simple geometric proof via the Cartan-K\"ahler theorem, given in Theorem~\ref{thm Newlander-Nirenberg}.
 \end{example}
 
 \begin{rem}
@@ -6605,7 +6605,7 @@ Indeed, in the context of equivalence problems, affine connections, despite not 
 \section{Cartan's equivalence method}\label{sec: cartan equiv method}
 
 
-Let us return to the general equivalence problem for $G$-structures. Proposition~\ref{thm vii.2.1 Sternberg} asserts that if we want to find an isomorphism between two $G$-structures $P$ and $\wb P$, then we must \emph{at least} be able to find a map $F_\ast:P\to \wb P$ such that $F^\ast [\wb c]=[c]$. In general, this kind of problem is very difficult. The one easy case is where one of the functions is constant. Then the other structure function must also be equal to the same constant. 
+Let us return to the general equivalence problem for $G$-structures. Proposition~\ref{thm vii.2.1 Sternberg} asserts that if we want to find an isomorphism between two $G$-structures $P$ and $\wb P$, then we must \emph{at least} be able to find a map $F_\ast:P\to \wb P$ such that $F^\ast \left[\wb c\right]=[c]$. In general, this kind of problem is very difficult. The one easy case is where one of the functions is constant. Then the other structure function must also be equal to the same constant. 
 
 \begin{cor}[{\cite[Cor.~VII.2.1]{Sternberg}}]\label{cor vii.2.1 Sternberg}
     Let $P$ be a $G$-structure with a constant structure function. Any $G$-structure locally equivalent to $P$ must have the same constant as its structure function.
@@ -7784,7 +7784,7 @@ To obtain a more explicit description of $\sigma(D)$, we need the following clas
 \begin{defn}[Symbol]\index{Symbol of a differential operator}
     Let $D\in\PDO^k(E,E')$. By Hadamard's Lemma, the map $\sigma(D)$ from \eqref{eq 104} can be identified with a bundle morphism
     \[(\sigma_D)_m:\bigodot\nolimits^k \T^\ast_mM\to \Hom(E_m,E_m'),\quad \xi^{\otimes k}\mapsto \frac{(-1)^k}{k!}(\ad_f^k D)_m, \]
-    where $f\in C^\infty(M)$ is such that $(\dd f)=\xi$, called the (principal) symbol of $D$. That is, $\sigma_D\in \Gamma^\infty(\bigodot\nolimits^k(\T^\ast M)\otimes \Hom_M(E,E'))$.
+    where $f\in C^\infty(M)$ is such that $(\dd f)=\xi$, called the (principal) symbol of $D$. That is, $\sigma_D\in \Gamma^\infty\left(\bigodot\nolimits^k(\T^\ast M)\otimes \Hom_M(E,E')\right)$.
 \end{defn}
 
 We can finally connect this definition of the symbol to our original observation that a $k$-th order differential operator, modulo $(k-1)$-st order operators, is identified with a tensorial object.
@@ -10733,7 +10733,7 @@ The main theorem about Spencer cohomology and prolongation, whose proof we omit,
 From here, it is easy to see that the prolongations of an involutive tableau are involutive. Let $\wt W=A\oplus W$. Then $A^{(1)}$ can be considered as a tableau in $\wt W\otimes V^\ast$ with the $W\otimes V^\ast$ block zero. Consider:
 \begin{align}
     \rmH^{0,2}\left(A^{(1)}\right)&= \frac{\wt W\otimes \bigwedge\nolimits^2 V^\ast}{\delta\left(A^{(1)}\otimes V^\ast\right)}\\
-    &= \frac{W\otimes V^\ast\otimes \bigwedge\nolimits^2 V^\ast}{\delta\left(\left((A\otimes V^\ast)\cap (W\otimes \bigodot\nolimits^2 V^\ast)\right)\otimes V^\ast\right)}\\
+    &= \frac{W\otimes V^\ast\otimes \bigwedge\nolimits^2 V^\ast}{\delta\left(\left((A\otimes V^\ast)\cap \left(W\otimes \bigodot\nolimits^2 V^\ast\right)\right)\otimes V^\ast\right)}\\
     &=\rmH^{1,2}(A).
 \end{align}
 Since prolongations can be defined iteratively, this easily implies that 
@@ -12882,9 +12882,9 @@ The next two examples are adapted from Cartan's 1945 treatise \cite{cartan45}.
 \end{example} 
 
 \begin{example}[Conformally equivalent surfaces]
-    Let $(\varSigma,\sfg)$ and $(\wb\varSigma,\wb \sfg)$ be analytic Riemannian surfaces. We set up and solve the \gls{eds} for maps $\phi:\varSigma\to \wb \varSigma$ that preserve the metric up to (point-dependent) scale, i.e., for \emph{conformal} maps.
+    Let $(\varSigma,\sfg)$ and $\left(\wb\varSigma,\wb \sfg\right)$ be analytic Riemannian surfaces. We set up and solve the \gls{eds} for maps $\phi:\varSigma\to \wb \varSigma$ that preserve the metric up to (point-dependent) scale, i.e., for \emph{conformal} maps.
 
-    Let $P=\Fr_{\SO_2}(\T^\ast \varSigma)$ denote the orthonormal coframe bundle of $\varSigma$, with coframe $\{\theta^1,\theta^2,\omega^2_1=-\omega^1_2\}$ satisfying $\dd\theta^i=-\omega^i_j\wedge \theta^j$ as usual. Similarly, let $\wb P$ denote the orthonormal coframe bundle of $\wb\varSigma$ with coframe $\{\wb\theta^1,\wb\theta^2,\wb\omega^2_1\}$. The metric on $\varSigma$ is given by the pullback of $(\theta^1)^2+(\theta^2)^2$ (tensor squares) along any section $s:\varSigma\to P$, and that on $\wb P$ by the pullback of $(\wb\theta^1)^2+(\wb\theta^2)^2$. Thus, a conformal map $\phi:\varSigma\to \wb\varSigma$ induces  a map $\varPhi:P\to \wb P$ such that $\varPhi^\ast \left((\wb\theta^1)^2+(\wb\theta^2)^2\right)=\lambda^2 \left((\theta^1)^2+(\theta^2)^2\right)$ for some positive function $\lambda>0$.
+    Let $P=\Fr_{\SO_2}(\T^\ast \varSigma)$ denote the orthonormal coframe bundle of $\varSigma$, with coframe $\{\theta^1,\theta^2,\omega^2_1=-\omega^1_2\}$ satisfying $\dd\theta^i=-\omega^i_j\wedge \theta^j$ as usual. Similarly, let $\wb P$ denote the orthonormal coframe bundle of $\wb\varSigma$ with coframe $\{\wb\theta^1,\wb\theta^2,\wb\omega^2_1\}$. The metric on $\varSigma$ is given by the pullback of $(\theta^1)^2+(\theta^2)^2$ (tensor squares) along any section $s:\varSigma\to P$, and that on $\wb P$ by the pullback of $\left(\wb\theta^1\right)^2+\left(\wb\theta^2\right)^2$. Thus, a conformal map $\phi:\varSigma\to \wb\varSigma$ induces  a map $\varPhi:P\to \wb P$ such that $\varPhi^\ast \left(\left(\wb\theta^1\right)^2+\left(\wb\theta^2\right)^2\right)=\lambda^2 \left((\theta^1)^2+(\theta^2)^2\right)$ for some positive function $\lambda>0$.
 
     \gls{wlog}, we may require that $\varPhi^\ast\theta^j=\lambda\omega^j$ because we have freedom to rotate in the tangent spaces at each point. So on $M\coloneqq P\times \wb P\times \bbR_\lambda$, $\lambda>0$, let 
     \begin{align}
@@ -12903,7 +12903,7 @@ The next two examples are adapted from Cartan's 1945 treatise \cite{cartan45}.
     \end{pmatrix}
     \equiv 
     \begin{pmatrix}
-        \boxed{-\lambda^{-1}\dd\lambda} & -(\wb\omega^2-\omega^2_1) & 0\\
+        \boxed{-\lambda^{-1}\dd\lambda} & -\left(\wb\omega^2-\omega^2_1\right) & 0\\
         \boxed{\wb\omega^2_1 -\omega^2_1} & -\lambda^{-1}\dd\lambda & 0
     \end{pmatrix}
     \wedge 
@@ -13515,7 +13515,7 @@ We can immediately observe that multiplying $f$ (or $\theta$) by a unit complex 
 Now let us expand the scope to include \gls{cmc} surfaces. Setting $A=0$, $B=1$, and $C=-2H$, with $H$ a given constant, we get a Weingarten \gls{eds} with $2$-forms 
 \[\varTheta=-\dd\theta^3,\quad \varPsi=\omega^3_1\wedge\theta^2+\theta^1\wedge\omega^3_2-2H\theta^1\wedge\theta^2.\]
 As with the minimal surface system, the characteristics are complex. The decomposable $2$-forms are 
-\[\varTheta+ \i \varPsi=(\omega-H\wb\theta)\wedge\theta\]
+\[\varTheta+ \i \varPsi=\left(\omega-H\wb\theta\right)\wedge\theta\]
 and its complex conjugate. This complex coframe, adapted as it is to the characteristics, leads to a simple basis for the \gls{eds} and a simple description of its prolongation. Namely, we adjoin a complex variable $q$ and define the $1$-form 
 \[\tau\coloneqq \omega-H\wb\theta-q\theta.\]
 The prolongation is the Pfaffian system $\<\theta^3,\tau,\wb\tau\>$ on $\SE_3\times\bbC$. The system $2$-forms are 
@@ -13675,8 +13675,8 @@ B\"acklund transformations are a particular form of integrable extension which a
 \begin{example}\label{ex 7.5.9 Ivey}
     Consider the system
     \begin{align}
-        u_x-\wb{u}_x=\lambda&\sin(u+\wb{u}),\\
-        u_y+\wb{u}_y=\frac{1}{\lambda}&\sin(u-\wb{u}).
+        u_x-\wb{u}_x=\lambda&\sin\left(u+\wb{u}\right),\\
+        u_y+\wb{u}_y=\frac{1}{\lambda}&\sin\left(u-\wb{u}\right).
     \end{align}
     If $u(x,y),\wb{u}(x,y)$ are smooth functions that satisfy this system for some $\lambda\neq 0$, the differentiating and equating mixed partials implies that $u$ and $\wb{u}$ must be solutions of sine-Gordon $u_{xy}=\sin u\cos u$. Conversely, given a solution $u(x,y)$ of sine-Gordon, we can determine $\wb{u}_x$ and $\wb{u}_y$ from the above, and integrate to get the new solution $\wb{u}(x,y)$ (since we are guaranteed that mixed partials commute). Since this can be done for any $\lambda$, and there will be a constant of integration of the first-order ODE, we get a $2$-parameter family of solutions. For example, the kink solution \eqref{eq SGE 1-soliton} can be produced in this way by starting with $u\equiv 0$. However, the constants of integration amount to translating the solution in the plane, so we can omit them, keeping the translational invariance in mind. Thus, the kink has one parameter $\lambda$. By iterating this procedure, we get a $2$-parameter family of $2$-soliton solutions, a $3$-parameter family of $3$-soliton solutions, and so on. All of them can be obtained by solving simple ODEs and are expressed in terms of trigonometric and exponential functions. For example, the $2$-soliton solution (Figure~\ref{fig:2-soliton}) is 
     \[u=2\arctan \frac{\lambda_1+\lambda_2}{\lambda_1-\lambda_2}\frac{\rme^{\lambda_1x+\lambda_1^{-1}y}-\rme^{\lambda_2 x+\lambda_2^{-1}y}}{1+\rme^{(\lambda_1+\lambda_2)x+(\lambda_1^{-1}+\lambda_2^{-1})y}}.\label{eq sge 2-soliton}\]
@@ -13705,8 +13705,8 @@ Note that $J$ need not be transverse to the fibers of $\pr_1$ or $\pr_2$.
 \begin{example}[\ref{ex 7.5.9 Ivey} continued]
     Let $M_1$ and $M_2$ be two copies of $\rmJ^1(\bbR^2,\bbR)$ where we denote the forms and coordinates on $M_2$ with bars. For $i=1,2$ let the \gls{eds} $\calI_i$ on $M_i$ be a copy of the \gls{ma} system for \gls{sge} from Example~\ref{ex 7.4.6 Ivey}. For any $\lambda\neq 0$, let $B_\lambda<M_1\times M_2$ be defined by $\wb{x}=x$, $\wb{y}=y$ and 
     \begin{align}
-        p-\wb{p}&=\lambda\sin(u+\wb{u}),\\
-        q+\wb{q}&=\frac{1}{\lambda}\sin(u-\wb{u}).
+        p-\wb{p}&=\lambda\sin\left(u+\wb{u}\right),\\
+        q+\wb{q}&=\frac{1}{\lambda}\sin\left(u-\wb{u}\right).
     \end{align}
     Let $\theta$ be the standard cotact form on $\rmJ^1(\bbR^2,\bbR)$. On $B_\lambda$, let $J=\<\pr_1^\ast\theta,\pr_2^\ast\wb\theta\>$. Then it is easy to check that (\ref{eq 7.37a Ivey}-\ref{eq 7.37b Ivey}) are satisfied.
 \end{example}
@@ -13746,7 +13746,7 @@ In many important cases B\"acklund transformations relate two \emph{different} P
     \[\eta\coloneqq \dd v-(r-\frac12 p^2)\dd x-(t-\frac12 q^2)\dd y.\]
     Because $\dd\eta\equiv 0\pmod{\calI_1}$, $\calE=\<J\cup\calI_1\>_{\mathrm{alg}}$ is an integrable extension of $\calI_1$.
 
-    Furthermore, let $M_2=\rmJ^2(\bbR^2,\bbR)$ with coordinates $(\wb{x},\wb{y},\wb u,\wb p,\wb q)$ and let $\calI_2$ be the standard \gls{ma} system for the wave equation $\wb{u}_{\wb x\wb y}=0$. Define a submersion $\pr_2:B\to M_2$ by 
+    Furthermore, let $M_2=\rmJ^2(\bbR^2,\bbR)$ with coordinates $\left(\wb{x},\wb{y},\wb u,\wb p,\wb q\right)$ and let $\calI_2$ be the standard \gls{ma} system for the wave equation $\wb{u}_{\wb x\wb y}=0$. Define a submersion $\pr_2:B\to M_2$ by 
     \[\wb{x}=x,\quad\wb{y}=y,\quad \wb{u}=v,\quad \wb{p}=r-\frac12 p^2,\quad \wb{q}=t-\frac12 q^2.\]
     Then $\calE$ is an integrable extension of $\calI_2$ (with the role of the transverse Pfaffian system played by $\<\theta_0,\theta_1,\theta_2\>$). Thus, $(B,\calE)$ defines a B\"acklund transformation between Liouville and wave equations.
 
@@ -13788,7 +13788,7 @@ The B\"acklund transformation for pseudospherical surfaces arises naturally in a
     Conversely, given a surface $\varSigma$ with $K=-\frac{\sin^2\alpha}{r^2}$, a point $\bf{x}_0\in\varSigma$ and a unit non-principal tangent vector $e_0\in \T_{\bf{x}_0}\varSigma$, there exists a unique surface $\wb\varSigma$ such that if $\bar{\bf x}_0$ is the point corresponding to $\bf{x}_0$, then $\bar{\bf{x}}-\bf{x}_0=r e_0$ and the angle between the surface normals of $\varSigma$, $\wb\varSigma$ at $\bf{x}_0$, $\bar{\bf x}_0$, respectively, is $\alpha$.
 \end{thm}
 \begin{proof}
-    \gls{wlog}, we can assume $\lambda=\sin \alpha$, so that $K\equiv -1$. The starting point  of the proof is adapting frames $(\bf{x},\frake)$ and $(\bar{\bf{x}},\wb{\frake})$ along the two surfaces so that $e_1=\wb{e}_1$ is tangent to the line connecting corresponding points $\bf{x}$ and $\bar{\bf x}$. For any fixed $\lambda$, the graph of the B\"acklund transformation is a $6$-dimensional submanifold of $\SE_3\times\SE_3$ defined by 
+    \gls{wlog}, we can assume $\lambda=\sin \alpha$, so that $K\equiv -1$. The starting point  of the proof is adapting frames $(\bf{x},\frake)$ and $\left(\bar{\bf{x}},\wb{\frake}\right)$ along the two surfaces so that $e_1=\wb{e}_1$ is tangent to the line connecting corresponding points $\bf{x}$ and $\bar{\bf x}$. For any fixed $\lambda$, the graph of the B\"acklund transformation is a $6$-dimensional submanifold of $\SE_3\times\SE_3$ defined by 
     \begin{align}
         \bar{\bf x}&= \bf{x}+\lambda e_1,\\
         \bar{e}_1 &= e_1,\\

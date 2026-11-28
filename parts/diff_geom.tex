@@ -82,7 +82,7 @@ The following fundamental theorem gives us a useful sufficient condition for a m
 
 \begin{example}[Qubit/Bloch sphere/Hopf fibration]\index{Qubit}\index{Bloch sphere}\index{Hopf fibration}\label{Hopf bundle}
     In quantum mechanics, a qubit is a two-level system described by a pair of complex numbers $(z_1,z_2)\in\mathbb{C}^2$ such that $|z_1|^2+|z_2|^2=1$. The set of such points is the unit sphere $\bbS^3$ in $\mathbb{C}^2\cong\bbR^4$. However, points differing only by a phase correspond to the same physical state: $(\rme^{\rmi\theta}z_1,\rme^{\rmi\theta}z_2)\sim(z_1,z_2)$. It turns out that these equivalence classes are in one-to-one correspondence with points of a two-sphere $\bbS^2$, because the quotient map can be given by
-    \[\pi(z_1,z_2)=(\underbrace{2z_1\wb{z}_2}_{\in \mathbb{D}\subset\mathbb{C}},\underbrace{|z_1|^2-|z_2|^2}_{\in [-1,1]})\in \bbS^2\subset\bbR^3\cong \mathbb{C}\times\bbR.\]
+    \[\pi(z_1,z_2)=\left(\underbrace{2z_1\wb{z}_2}_{\in \mathbb{D}\subset\mathbb{C}},\underbrace{|z_1|^2-|z_2|^2}_{\in [-1,1]}\right)\in \bbS^2\subset\bbR^3\cong \mathbb{C}\times\bbR.\]
     This is obviously a smooth and surjective map, and since the sphere $\bbS^3$ is compact, it is proper. It is also easy to check that its differential is everywhere surjective, therefore, by Ehresmann's theorem $\pi$ is a \gls{fb} with typical fiber $\bbS^1$ (space of phases). This fibration, often written as $\bbS^3\overset{\bbS^1}{\to}\bbS^2$, is called the Hopf fibration, or the Hopf bundle. Since $\bbS^3$ with one point excluded is homeomorphic to $\bbR^3$, the Hopf fibration is often visualized as a fibration of the 3D space by circles plus one straight line (circle of infinite radius). Any two circles in this fibration happen to be linked with each other, see Fig. \ref{Fig.Hopf}.
     
     $\bbS^2$, which represents the set of physical states of a qubit, is the Bloch sphere. One can show that this fibration is not trivial (the easiest way, perhaps, is to compare the fundamental groups $\pi_1(\bbS^2\times \bbS^1)=\pi_1(\bbS^2)\times\pi_1(\bbS^1)=\bbZ$ and $\pi_1(\bbS^3)=\{e\}$).
@@ -366,7 +366,7 @@ There are a number of other subcategories one may define by additionally either 
 
 
 \begin{defn}[Bundle construction]\label{def bundle construction}
-    \Glspl{fb} can be alternatively defined by specifying the base manifold $M$, the typical fiber $F$, the structure group $G$ acting on the fiber via a \emph{faithful}\footnote{The importance of faithfulness will be explained in Remark~\ref{rem: faithfulness of action on F}.} smooth left action which can be viewed as an injective homomorphism of Lie groups $\varPhi:G\to \Diff(F)$ (i.e., we will write $g\cdot f=\varPhi(g)(f)=\varPhi_g(f)$ for $g\in G, f\in F$), a countable open covering $\{U_\alpha\}$ of $M$, and a cocycle  $t_{\beta\alpha}\in C^\infty (U_{\alpha\beta}, G)$. Namely, we can define $E$ as a topological space as the quotient $E\coloneqq \bigslant{(\bigsqcup_\alpha U_\alpha \times F)}{\sim}$, where $(m_1,f_1)\in U_\beta\times F$ and $(m_2,f_2)\in U_\alpha\times F$ are equivalent iff $m_1=m_2=m$ and $f_1=t_{\beta\alpha}(m)\cdot f_2$, and the projection $\pi$ is induced by the projections onto the first component in each summand.\footnote{In categorical terms, this is literally the cofibered product (pushout) of the sets $U_\alpha \times F$ with pairs of maps $\restr{\chi_\alpha^{-1}}{U_{\alpha\beta}\times F}$ and $\restr{\chi_\beta^{-1}}{U_{\alpha\beta}\times F}$. For instance, if there were only two sets $U_1,U_2$, we would have $E=(U_1\times F)\sqcup_Z (U_2\times F)$, where $Z=U_{12}\times F$ and we have two morphisms $\restr{\chi_i^{-1}}{U_{12}\times F}:Z\to U_i\times F$ that are used in the definition of the pushout.}
+    \Glspl{fb} can be alternatively defined by specifying the base manifold $M$, the typical fiber $F$, the structure group $G$ acting on the fiber via a \emph{faithful}\footnote{The importance of faithfulness will be explained in Remark~\ref{rem: faithfulness of action on F}.} smooth left action which can be viewed as an injective homomorphism of Lie groups $\varPhi:G\to \Diff(F)$ (i.e., we will write $g\cdot f=\varPhi(g)(f)=\varPhi_g(f)$ for $g\in G, f\in F$), a countable open covering $\{U_\alpha\}$ of $M$, and a cocycle  $t_{\beta\alpha}\in C^\infty (U_{\alpha\beta}, G)$. Namely, we can define $E$ as a topological space as the quotient $E\coloneqq \bigslant{\left(\bigsqcup_\alpha U_\alpha \times F\right)}{\sim}$, where $(m_1,f_1)\in U_\beta\times F$ and $(m_2,f_2)\in U_\alpha\times F$ are equivalent iff $m_1=m_2=m$ and $f_1=t_{\beta\alpha}(m)\cdot f_2$, and the projection $\pi$ is induced by the projections onto the first component in each summand.\footnote{In categorical terms, this is literally the cofibered product (pushout) of the sets $U_\alpha \times F$ with pairs of maps $\restr{\chi_\alpha^{-1}}{U_{\alpha\beta}\times F}$ and $\restr{\chi_\beta^{-1}}{U_{\alpha\beta}\times F}$. For instance, if there were only two sets $U_1,U_2$, we would have $E=(U_1\times F)\sqcup_Z (U_2\times F)$, where $Z=U_{12}\times F$ and we have two morphisms $\restr{\chi_i^{-1}}{U_{12}\times F}:Z\to U_i\times F$ that are used in the definition of the pushout.}
     Then $E$ has a unique smooth structure for which the inclusions $U_\alpha\times F\to E$ are diffeomorphisms onto open subsets, and in this structure $\pi$ is a smooth submersion (see \cite[Lem.~10.6]{Lee} for the case of vector bundles, which is easily generalized to all \glspl{fb}).\footnote{Essentially we can take an atlas $\{F_\alpha,\psi_\alpha\}$ of $F$ and an atlas $\varphi_\alpha$ of $M$ (\gls{wlog} subordinate to the covering $\{U_\alpha\}$) to construct a smooth atlas $\{(U_\alpha\times F_\beta,\varphi_\alpha\times\psi_\beta)\}$ of $E$.} This construction is called the \emph{clutching construction} of a \gls{fb}.
 \end{defn}
 
@@ -1045,7 +1045,7 @@ The following is an exercise.
 
 The following is an exercise.
 \begin{prop}
-    An open covering $\{U_\alpha\}$ of $M$ and a cocycle $\tau_{\alpha\beta}:U_{\alpha\beta}\to\GL_k (\bbR )$ define a unique \gls{vb} up to isomorphism, which can be constructed as the quotient $E\coloneqq \bigslant{(\bigsqcup_\alpha U_\alpha \times \bbR^k)}{\sim}$, where $(m_1,v_1)\sim(m_2,v_2)$ iff $m_1=m_2=m$ and $v_1=\tau_{\beta\alpha}(m)\cdot v_2$ for the corresponding $\alpha,\beta$.
+    An open covering $\{U_\alpha\}$ of $M$ and a cocycle $\tau_{\alpha\beta}:U_{\alpha\beta}\to\GL_k (\bbR )$ define a unique \gls{vb} up to isomorphism, which can be constructed as the quotient $E\coloneqq \bigslant{\left(\bigsqcup_\alpha U_\alpha \times \bbR^k\right)}{\sim}$, where $(m_1,v_1)\sim(m_2,v_2)$ iff $m_1=m_2=m$ and $v_1=\tau_{\beta\alpha}(m)\cdot v_2$ for the corresponding $\alpha,\beta$.
 \end{prop}
 
 
@@ -1168,15 +1168,15 @@ The following follows straightforwardly from the properties of push-forwards fro
 \end{rem}
 
 
-\begin{prop}[{{\cite[Prop.~2.3.17]{RS1}}}]
+\begin{prop}[{{\cite[Prop.~2.3.17]{RS1}}}]\label{prop parallelizable spheres}
     The spheres $\bbS^1,\bbS^3$, and $\bbS^7$ are parallelizable.
 \end{prop}
 \begin{proof}
-    In the case of $\bbS^1$ we identify $\bbR^2$ with $\bbC$, so the Euclidean dot product can be written as $x\cdot y=\Re(\wb{x}y)$ and vector fields on $\bbS^1$ are represented by maps $X:\bbS^1\to \bbC$ satisfying $\Re(\wb{z}X(z))=0$. This condition holds for example for $X(z)=\rmi z$. Since this function is nowhere vanishing, the corresponding vector field forms a global frame for $\T\bbS^1$.
+    In the case of $\bbS^1$ we identify $\bbR^2$ with $\bbC$, so the Euclidean dot product can be written as $x\cdot y=\Re\left(\wb{x}y\right)$ and vector fields on $\bbS^1$ are represented by maps $X:\bbS^1\to \bbC$ satisfying $\Re\left(\wb{z}X(z)\right)=0$. This condition holds for example for $X(z)=\rmi z$. Since this function is nowhere vanishing, the corresponding vector field forms a global frame for $\T\bbS^1$.
 
-    In the case of $\bbS^3$ we identify $\bbR^4$ with $\bbH$ and the Euclidean norm is again $x\cdot y=\Re(\wb{x}y)$, where $\wb{x}$ now represents quaternionic conjugation. Vector fields on $\bbS^3$ are represented by maps $X:\bbS^3\to\bbH$ such that $\Re(\wb{\bf{q}}X(\bf{q}))=0$. For $l=1,2,3$, define vector fields $X_l:\bbH\to \bbH$ by
+    In the case of $\bbS^3$ we identify $\bbR^4$ with $\bbH$ and the Euclidean norm is again $x\cdot y=\Re\left(\wb{x}y\right)$, where $\wb{x}$ now represents quaternionic conjugation. Vector fields on $\bbS^3$ are represented by maps $X:\bbS^3\to\bbH$ such that $\Re\left(\wb{\bf{q}}X(\bf{q})\right)=0$. For $l=1,2,3$, define vector fields $X_l:\bbH\to \bbH$ by
     \[X_1(\bf{q})=\bf{q}\bf{i},\quad X_2(\bf{q})=\bf{q}\bf{j},\quad X_3(\bf{q})=\bf{q}\bf{k}.\]
-    Then $\Re(\wb{\bf{q}}X_l(\bf{q}))=0$ and $\Re(\widebar[0.8]{X_l(\bf{q})}X_j(\bf{q}))=\delta_{lj}$. Hence the $X_l$ restrict to vector fields on $\bbS^3$ and they are pointwise linearly independent. In the case of $\bbS^7$, the proof is analogous, with quaternions replaced by octonions.
+    Then $\Re\left(\wb{\bf{q}}X_l(\bf{q})\right)=0$ and $\Re\left(\widebar[0.8]{X_l(\bf{q})}X_j(\bf{q})\right)=\delta_{lj}$. Hence the $X_l$ restrict to vector fields on $\bbS^3$ and they are pointwise linearly independent. In the case of $\bbS^7$, the proof is analogous, with quaternions replaced by octonions.
 \end{proof}
 
 \begin{rem}
@@ -1771,7 +1771,7 @@ Let $E\overset{\pi}{\to} M$ be a \gls{vb} of rank $k$, and $\dim M=m$. Then:
 
 
 
-\section{K-theory}
+\section{K-theory}\label{sec: K-theory}
 
 The theorems of the last \sect\ imply the existence of an intuitive sort of equivalence relation on \glspl{vb}, whereby two bundles are equivalent if they differ only by an addition of a trivial bundle to one of them. This observation is the basis of K-theory, which is a large topic of its own and is mostly beyond our scope. Thus, we only briefly introduce it here.
 
@@ -2904,7 +2904,7 @@ Together with the wedge product, the direct sum of all exterior powers of $V$ ma
 \begin{defn}[Determinant of a linear map]\index{Determinant of a linear map}
 Let $V$ be a vector space over a field $\bbK$ with $\dim V=n$ and let $f\in\End(V)$. The determinant of $f$ is defined as 
 \[\det f\coloneqq \bigwedge\nolimits^n f\quad \in\bbK.\] 
-Being an element of $\Hom(\bigwedge\nolimits^n V,\bigwedge\nolimits^n V)$, which is naturally isomorphic to the field $\bbK$, it is a well-defined scalar. 
+Being an element of $\Hom\left(\bigwedge\nolimits^n V,\bigwedge\nolimits^n V\right)$, which is naturally isomorphic to the field $\bbK$, it is a well-defined scalar. 
 \end{defn}
 \begin{prop}
 \begin{enumerate}
@@ -2990,7 +2990,7 @@ If $E\overset\pi\to M$ is a \gls{vb} of rank $k$ and $f:E\to E$ is a bundle map,
 \end{defn}
 
 \begin{defn}[Exterior/Grassmann algebra]\index{Exterior algebra}\index{Grassmann algebra|see {Exterior algebra}}
-For a \gls{vb} $E$, the space $\bigoplus_{p\geq 0}\Gamma^\infty(\bigwedge\nolimits^p E)=\Gamma^\infty\left(\bigoplus_{p\geq 0}\bigwedge\nolimits^p E\right)$ with the product $\wedge$ is called the exterior, or Grassmann, algebra of $E$.
+For a \gls{vb} $E$, the space $\bigoplus_{p\geq 0}\Gamma^\infty\left(\bigwedge\nolimits^p E\right)=\Gamma^\infty\left(\bigoplus_{p\geq 0}\bigwedge\nolimits^p E\right)$ with the product $\wedge$ is called the exterior, or Grassmann, algebra of $E$.
 \end{defn}
 
 % \begin{xca}
@@ -3439,13 +3439,13 @@ The final application requires some familiarity with complex analysis. Some basi
     \[\dd z=\dd x+\i \dd y,\quad \dd \wb{z}=\dd x-\i \dd y,\]
     and its dual frame for complex vector fields,
     \[\partial= \partial_z\coloneqq\frac{1}{2}(\partial_x-\i \partial_y),\quad \wb\partial= \partial_{\wb{z}}\coloneqq\frac{1}{2}(\partial_x+\i \partial_y)\]
-    (it is easy to check that, indeed, $\dd z(\partial)=1$ and $\dd z(\wb\partial)=0$). Then the Cauchy-Riemann equations \eqref{eq Cauchy-Riemann} can be equivalently written as a single complex equation
+    (it is easy to check that, indeed, $\dd z(\partial)=1$ and $\dd z\left(\wb\partial\right)=0$). Then the Cauchy-Riemann equations \eqref{eq Cauchy-Riemann} can be equivalently written as a single complex equation
     \[\wb\partial f=0,\]
     which is why holomorphic functions are often described as ``functions of only $z$ and not $\wb{z}$''.
 
     Here we will focus only on $1$-dimensional complex manifolds $\varSigma$ (Riemann surfaces),\index{Riemann surface} which means that around every point there is a local complex coordinate $z\in \bbC$ with holomorphic transition maps, and so every complex-valued $1$-form $\omega\in\Omega^1(\varSigma;\bbC)$ can be locally uniquely written as $\omega=\omega_z \dd z+\omega_{\wb{z}} \dd \wb{z}$, where $\omega_z,\omega_{\wb{z}}$ are local smooth complex-valued functions.
     The local formula \eqref{eq local formula for d} for $\dd$ can be rewritten in complex coordinates and ends up working the same way as it would in real coordinates:
-    \[\dd\omega=(\partial_{z} \omega_{\wb z}-\partial_{\wb z} \omega_{z})\dd z\wedge \dd \wb{z}.\label{eq d of complex form}\]
+    \[\dd\omega=\left(\partial_{z} \omega_{\wb z}-\partial_{\wb z} \omega_{z}\right)\dd z\wedge \dd \wb{z}.\label{eq d of complex form}\]
     The space of complex $1$-forms that contain only a $\dd z$ term (this property is independent of the choice of the complex chart) is denoted $\Omega^{1,0}(\varSigma)$, and similarly $\Omega^{0,1}(\varSigma)$ is spanned by $\dd \wb{z}$ (over $C^\infty(\varSigma,\bbC)$). A $(1,0)$-form $\omega\in\Omega^{1,0}(\varSigma)$ is called \emph{holomorphic}\index{Holomorphic!$(1,0)$-form} if it is locally of the form $\omega=f\dd z$, where $f$ is a holomorphic function, so $\wb\partial f=0$ (again, this property is independent of the chart).
 \end{rem}
 \begin{cor}[Cauchy-Goursat Theorem]\index{Theorem!Cauchy-Goursat}
@@ -3472,7 +3472,7 @@ The final application requires some familiarity with complex analysis. Some basi
 \begin{rem}[$\wb\partial$-problem]
     Similarly, one can derive the Cauchy residue theorem by using the \emph{Sokhotski-Plemelj formula}\index{Equation!Sokhotski-Plemelj} 
     \[\wb\partial \frac{1}{z}=\pi \delta(z),\label{eq Sokhotski-Plemelj}\] where $\delta(z)=\delta(x)\delta(y)$ is the regular Dirac delta-function in the plane. Its more general form, which follows directly from \eqref{eq Sokhotski-Plemelj} and the Stokes-Cartan Theorem, is the so called $\wb\partial$-formula:\index{Equation!$\wb\partial$-formula}
-    \[f(z_0,\wb{z}_0)=\frac{1}{2\pi \i}\oint_{\partial D}\frac{f(z,\wb{z})\dd z}{z-z_0}+\frac{1}{2\pi\i}\iint_D \frac{\wb\partial f}{z-z_0}\dd z\wedge\dd\wb{z},\label{eq dbar formula}\]
+    \[f\left(z_0,\wb{z}_0\right)=\frac{1}{2\pi \i}\oint_{\partial D}\frac{f\left(z,\wb{z}\right)\dd z}{z-z_0}+\frac{1}{2\pi\i}\iint_D \frac{\wb\partial f}{z-z_0}\dd z\wedge\dd\wb{z},\label{eq dbar formula}\]
     which holds as long as $f$ is smooth (in fact it only needs to be differentiable) up to the boundary of the domain $D\subset\bbC$, and $z_0\in D$.
     This formula provides the solution to the classical \emph{$\wb\partial$-problem}, which is a boundary value problem for PDEs of the form $\wb\partial f=g$, where $g$ is given and $f$ is unknown.
 \end{rem}
@@ -3978,7 +3978,7 @@ The most important for us special case applies to the bracket of bundle endomorp
         \item $P\in\Omega^1(M;\T M)$ such that $P\circ P=P$. Then $[P,P]=2R+2\wb{R}$, where $R,\wb{R}\in\Omega^2(M;\T M)$ are given by 
         \[R(X,Y)=P[(I-P)X,(I-P)Y],\quad \wb{R}(X,Y)=(I-P)[PX,PY],\]
         with $I=\id_{\T M}$. In this case it is easy to show the so called \emph{Bianchi identities}:\index{Equation!Bianchi identity} 
-        \[[P,R+\wb{R}]=0,\quad [R,P]=\frac14i_{[P,P]}[P,P]=i_R \wb{R}+i_{\wb{R}}R.\]
+        \[\left[P,R+\wb{R}\right]=0,\quad [R,P]=\frac14i_{[P,P]}[P,P]=i_R \wb{R}+i_{\wb{R}}R.\]
         \item $J\in\Omega^1(M;\T M)$ such that $J\circ J=-\id_{\T M}$ (i.e., an almost complex structure). Then 
         \[[J,J](X,Y)=2([JX,JY]-[X,Y]-J[X,JY]-J[JX,Y]).\]
         The vector-valued $2$-form $\frac{1}{2}[J,J]$ is called the \emph{Nijenhuis tensor} of $J$. More generally for any $L\in \Omega^1(M;\T M)$, the $2$-form $\mathcal{N}_L\coloneqq \frac12[L,L]$ is called the \emph{Nijenhuis torsion} of $L$.\index{Nijenhuis tensor}\index{Torsion!Nijenhuis}
