@@ -180,11 +180,11 @@ The most common examples of infinite limits and colimits are ones where $\calJ $
     \[\cdots \to K[t]/t^3\to K[t]/t^2\to K,\]
     and the codirected limit is $\limit(K[t]/t^n)=K[[t]]$, which is the ring of \emph{all} formal power series $\sum_{i\geq 0}a_i t^i$. This illustrates the more general fact that projective limits are generally enormous, so much so that the cardinality of the limit is often higher than of any object in the sequence.
     \item Let $p$ be a prime integer and consider the sequence of groups
-    \[\cdots\to \bbZ/p^3 \bbZ\overset{\mod p^2}\to \bbZ/p^2\bbZ\overset{\mod p}\to \bbZ/p\bbZ.\]
-    Then $\limit(\bbZ/p^n\bbZ)=\bbZ_p$ is the group of $p$-adic integers (it has the cardinality of continuum!).
-    \item Consider the poset diagram directed to the left consisting of group epimorphisms $\bbZ/m\bbZ\overset{\mod n}\to \bbZ/n\bbZ$ for $n\mid m$. Then 
-    $\limit (\bbZ/n\bbZ)=\hat{\bbZ}$ is the \emph{profinite completion of $\bbZ$}.
-    \item The monomorphism sequence $\bbZ/p^n\bbZ\overset{\cdot p}\to \bbZ/p^{n+1}\bbZ$ gives the directed colimit $\colimit(\mathbb{Z}/p^n\bbZ)\allowbreak=\bbZ(p^\infty)$, which is called a Pr\"ufer group (it can be realized as the group of all roots of unity of the form $\exp(2\pi\rmi \cdot m/p^n)$).
+    \[\cdots\to \bbZ_{p^3}\overset{\mod p^2}\to \bbZ_{p^2}\overset{\mod p}\to \bbZ_p.\]
+    Then $\limit(\bbZ_{p^n})=\wh{\bbZ}_p$ is the group of $p$-adic integers (it has the cardinality of continuum!).
+    \item Consider the poset diagram directed to the left consisting of group epimorphisms $\bbZ_m\overset{\mod n}\to \bbZ_n$ for $n\mid m$. Then 
+    $\limit (\bbZ_n)=\hat{\bbZ}$ is the \emph{profinite completion of $\bbZ$}.
+    \item The monomorphism sequence $\bbZ_{p^n}\overset{\cdot p}\to \bbZ_{p^{n+1}}$ gives the directed colimit $\colimit(\bbZ_{p^n})\allowbreak=\bbZ(p^\infty)$, which is called a Pr\"ufer group (it can be realized as the group of all roots of unity of the form $\exp(2\pi\rmi \cdot m/p^n)$).
     \item In topological and geometric categories, directed colimits are similar to unions (when they exist). For instance, the $n$-sphere can be embedded $\bbS^n\hookrightarrow \bbS^{n+1}$ as the equator, and the directed colimit gives $\bbS^\infty=\colimit \bbS^n$.
 \end{enumerate}
 \end{example}
@@ -448,8 +448,8 @@ There are in fact very few exact functors. Here are a few relevant examples.
         
         An analogous example for the first line is
         \[\begin{tikzcd}
-        B=\bbZ\arrow[r,"\mod n"] & C=\bbZ/n\bbZ\arrow[r] & 0 \\
-         &X=\bbZ/n\bbZ\arrow[ul,dashed,"?"]\arrow[u,
+        B=\bbZ\arrow[r,"\mod n"] & C=\bbZ_n\arrow[r] & 0 \\
+         &X=\bbZ_n\arrow[ul,dashed,"?"]\arrow[u,
         "\id"] &
         \end{tikzcd}\]
         If this functor were to be surjective on Hom-sets, every map $X\to C$ would have to come from a map $X\to B$, which is clearly false in this case.
@@ -474,9 +474,9 @@ There are in fact very few exact functors. Here are a few relevant examples.
 \end{defn}
 
 \begin{example}\label{non-flat module example}
-    Consider in the category of $\bbZ$-modules the sequence on the left and its image under a tensor product with $\bbZ/n\bbZ$
-    \[0\to \bbZ\overset{\cdot n}\to \bbZ \quad \overset{\otimes\bbZ/n\bbZ}\rightsquigarrow \quad \bbZ\otimes \bbZ/n\bbZ\overset{\cdot n}\to\bbZ\otimes \bbZ/n\bbZ.\]
-    The arrow on the right is obviously not mono (it is the zero morphism), therefore $\bbZ/n\bbZ$ is not a flat $\bbZ$-module.
+    Consider in the category of $\bbZ$-modules the sequence on the left and its image under a tensor product with $\bbZ_n$
+    \[0\to \bbZ\overset{\cdot n}\to \bbZ \quad \overset{\otimes\bbZ_n}\rightsquigarrow \quad \bbZ\otimes \bbZ_n\overset{\cdot n}\to\bbZ\otimes \bbZ_n.\]
+    The arrow on the right is obviously not mono (it is the zero morphism), therefore $\bbZ_n$ is not a flat $\bbZ$-module.
 \end{example}
 
 The moral of these examples is that whereas in categories of vector spaces $\mathsf{Vect}_K$ everything would be exact, exactness is generically broken as soon as we pass to structures over rings. The study of ring modules is a natural extension of linear (matrix) algebra over fields, and largely reduces to homological algebra.
@@ -1284,7 +1284,7 @@ Intuitively, $H^\Delta_p$ detects the ``$p$-dimensional holes'' in the complex, 
     \begin{center}
         \includegraphics[scale=0.2]{figures/projectiveplane.png}
     \end{center}
-    Show that $H^\Delta_2(K)=0$ and $H^\Delta_1(K)=\bbZ_2=\bbZ/2\bbZ$.
+    Show that $H^\Delta_2(K)=0$ and $H^\Delta_1(K)=\bbZ_2$.
 \end{xca}
 \begin{xca}
     Triangulate the Klein bottle and show that $H^\Delta_1(K)=\bbZ\oplus\bbZ_2$.
@@ -2358,7 +2358,7 @@ From now on we will drop the superscript in the name of the cellular boundary op
 In this section we will study $CW$-complexes of \emph{finite type}, i.e., those which contain only a finite number of cells in each dimension (but they can still be infinite-dimensional). In this case each homology group is finitely generated, and from Theorem~\ref{thm classification of finitely generated abelian gr} we know that each finitely generated abelian group $A$ has the form
 \[A\cong \bbZ^r\oplus T(A),\quad r=\rank(A),\]
 where $T(A)$ is the torsion subgroup that can be brought to the form
-\[T(A)\cong \bbZ/n_1\oplus \bbZ/n_2\oplus \cdots \oplus \bbZ/n_t,\quad n_1|n_2|\cdots |n_t,\]
+\[T(A)\cong \bbZ_{n_1}\oplus \bbZ_{n_2}\oplus \cdots \oplus \bbZ_{n_t},\quad n_1|n_2|\cdots |n_t,\]
 so that the invariant factors $n_1,n_2,\ldots,n_t$ are determined uniquely. We also call them \emph{torsion coefficients}.\index{Torsion coefficients} The following lemma follows immediately from the First Isomorphism Theorem.
 
 \begin{lem}
@@ -2411,12 +2411,12 @@ The following simple theorem shows that in finitely generated cases the Euler ch
 
 
 Let us finish by briefly revisiting the Cellular Approximation Theorem~\ref{thm cell approx}. Given a $CW$-complex $X$ of finite type, can we give a lower bound on the number of $k$-cells in terms of the homology of $X$? As discussed above, every homology group of $X$ can be written in the form
-\[\rmH_k(X)=\bbZ^{\beta_k}\oplus \bigoplus_{i=1}^{\tau_k}\bbZ\slash n_{i,k},\quad n_{1,k}|n_{2,k}|\cdots |n_{\tau_k,k}.\]
-Here $\beta_i$ are the Betti number of $X$ and $\tau_k$ are called the torsion numbers (counting the number of generators of the torsion subgroup). The minimal chain complex with homology of rank $\beta_k$ in dimension $k$ and zero elsewhere is just the complex that has $\bbZ^{\beta_k}$ in degree $k$ and zero everywhere else. The minimal chain complex \emph{of free abelian groups} with homology $\bbZ\slash n$ in degree $k$ and zero elsewhere is the chain complex that vanishes outside of degrees $k$ and $k+1$ with $\bbZ\overset{\cdot n}{\to}\bbZ$ in those degrees. Such complexes are called \emph{elementary chain complexes}. This implies that a lower bound on the number of $k$-cells is
+\[\rmH_k(X)=\bbZ^{\beta_k}\oplus \bigoplus_{i=1}^{\tau_k}\bbZ_{n_{i,k}},\quad n_{1,k}|n_{2,k}|\cdots |n_{\tau_k,k}.\]
+Here $\beta_i$ are the Betti number of $X$ and $\tau_k$ are called the torsion numbers (counting the number of generators of the torsion subgroup). The minimal chain complex with homology of rank $\beta_k$ in dimension $k$ and zero elsewhere is just the complex that has $\bbZ^{\beta_k}$ in degree $k$ and zero everywhere else. The minimal chain complex \emph{of free abelian groups} with homology $\bbZ_n$ in degree $k$ and zero elsewhere is the chain complex that vanishes outside of degrees $k$ and $k+1$ with $\bbZ\overset{\cdot n}{\to}\bbZ$ in those degrees. Such complexes are called \emph{elementary chain complexes}. This implies that a lower bound on the number of $k$-cells is
 \[\beta_k+\tau_k+\tau_{k-1},\]
 where the first two terms comprise the generators of $\rmH_k$ and the last sets the relations for $\rmH_{k-1}$.
 
-These elementary complexes can be realized as the reduced cellular chains of $CW$-complexes (at least if $k>0$). A bouquet of $\beta_k$ copies of $\bbS^k$ has a $CW$ structure with one $0$-cell and $r$ $k$-cells, so it has homology $\bbZ^{\beta_k}$ in exactly one degree. To construct a complex with cellular chain complex given by $\bbZ\overset{\cdot n}{\to}\bbZ$, start with $\bbS^k$ as the $k$-skeleton and attach a $(k+1)$-cell by a map of degree $n$. For example, when $k=1$ and $n=2$, we get $\RP^2$. These $CW$-complexes are called ``Moore spaces''\index{Moore space} $M(G,k)$, where in our case $G=\bbZ$ or $\bbZ\slash n$.
+These elementary complexes can be realized as the reduced cellular chains of $CW$-complexes (at least if $k>0$). A bouquet of $\beta_k$ copies of $\bbS^k$ has a $CW$ structure with one $0$-cell and $r$ $k$-cells, so it has homology $\bbZ^{\beta_k}$ in exactly one degree. To construct a complex with cellular chain complex given by $\bbZ\overset{\cdot n}{\to}\bbZ$, start with $\bbS^k$ as the $k$-skeleton and attach a $(k+1)$-cell by a map of degree $n$. For example, when $k=1$ and $n=2$, we get $\RP^2$. These $CW$-complexes are called ``Moore spaces''\index{Moore space} $M(G,k)$, where in our case $G=\bbZ$ or $\bbZ_n$.
 
 The maximally efficient construction of a $CW$-complex for a space that is homotopy equivalent to a $CW$-complex of finite type can in fact be achieved, at least in the simply-connected case:
 
@@ -2922,7 +2922,7 @@ Recall that a module is called flat if the functor of the tensor product with it
     Let $R=\bbZ[t]\slash(t^n-1)$ and view $\bbZ$ as an $\bbR$-module where $t$ acts as multiplication on $\bbZ$ by $1$. We will show that
         \[\Tor_k^R(\bbZ,\bbZ)=\begin{cases}
             \bbZ,&k=0,\\
-            \bbZ\slash n\bbZ,&k\text{ odd},\\
+            \bbZ_n,&k\text{ odd},\\
             0,& k\text{ even}.
         \end{cases}\]
 
@@ -2934,7 +2934,7 @@ Recall that a module is called flat if the functor of the tensor product with it
     \[\cdots\to \bbZ \overset{\delta_n}{\to}\cdots \to \bbZ\overset{\delta_0}{\to}\bbZ,\]
     where $\delta_k=d_k\otimes 1_\bbZ: R\otimes_R\bbZ\to R\otimes_R\bbZ$. Under the isomorphism $\bbZ\to R\otimes_R\bbZ$ which is given by $k\mapsto 1\otimes k$, $\delta_k:\bbZ\to \bbZ$  becomes the map $k\mapsto (t-1)\cdot k=k-k=0$ for even $k>0$ and $k\mapsto (t^n-1)/(t-1)\cdot k=(t^{n-1}+t^{n-2}+\cdots +1)\cdot k=nk$ for odd $k$. So we can rewrite the complex as
     \[\cdots\to \bbZ\overset{0}{\to}\bbZ\overset{\cdot n}{\to}\bbZ\overset{0}{\to}\bbZ.\]
-    So for even $k>0$ we have $\Tor_k^R(\bbZ,\bbZ)=\ker\delta_k\slash\im\delta_{k+1}=\ker\delta_k=0$ since multiplication by $n$ is injective. Meanwhile for odd $k$, we have $\ker\delta_{k+1}=n\bbZ$ and $\ker \delta_k=\bbZ$, so $\Tor^R_k(\bbZ,\bbZ)=\bbZ\slash n\bbZ$. For $k=0$, we have as expected $\Tor_0^R(\bbZ,\bbZ)=\bbZ\slash \im\delta_1=\bbZ$.
+    So for even $k>0$ we have $\Tor_k^R(\bbZ,\bbZ)=\ker\delta_k\slash\im\delta_{k+1}=\ker\delta_k=0$ since multiplication by $n$ is injective. Meanwhile for odd $k$, we have $\ker\delta_{k+1}=n\bbZ$ and $\ker \delta_k=\bbZ$, so $\Tor^R_k(\bbZ,\bbZ)=\bbZ_n$. For $k=0$, we have as expected $\Tor_0^R(\bbZ,\bbZ)=\bbZ\slash \im\delta_1=\bbZ$.
 \end{example}
 
 
@@ -2992,7 +2992,7 @@ which means that from now on we can simplify the notation by always writing $\Ex
     Let $R=\bbZ[t]\slash(t^n-1)$ and view $\bbZ$ as an $\bbR$-module where $t$ acts as multiplication on $\bbZ$ by $1$. We will now show that
         \[\Ext_k^R(\bbZ,\bbZ)=\begin{cases}
             \bbZ,&k=0,\\
-            \bbZ\slash n\bbZ,&k>0\text{ even},\\
+            \bbZ_n,&k>0\text{ even},\\
             0,& k\text{ odd}.
         \end{cases}\]
 
@@ -3002,7 +3002,7 @@ which means that from now on we can simplify the notation by always writing $\Ex
     \[\bbZ\overset{\delta^1}{\to}\bbZ \overset{\delta^2}{\to}\bbZ\to\cdots .\]
     Via the natural isomorphism $\Hom_R(R,M)\to M$ sending $f$ to $f(1)$, the maps $\delta^k:\bbZ\mapsto f\circ d_n$ once again become $\delta^k=0$ for odd $k$ and $\delta^k=n\cdot$ for even $n$. So the complex becomes
     \[\bbZ\overset{0}{\to}\bbZ\overset{\cdot n}{\to}\bbZ\overset{0}{\to}\cdots.\]
-    When $k>0$ is even, we have $\Ext_k^R(\bbZ,\bbZ)=\ker \delta^{k+1}\slash \im\delta^k=\bbZ\slash n\bbZ$. When $k$ is odd, we get zero, and when $k=0$, we have $\Ext^R_k(\bbZ,\bbZ)=\ker \delta^1=\bbZ$. 
+    When $k>0$ is even, we have $\Ext_k^R(\bbZ,\bbZ)=\ker \delta^{k+1}\slash \im\delta^k=\bbZ_n$. When $k$ is odd, we get zero, and when $k=0$, we have $\Ext^R_k(\bbZ,\bbZ)=\ker \delta^1=\bbZ$. 
 \end{example}
 
 
@@ -3190,7 +3190,7 @@ One can check that this product is in fact well defined on equivalence classes o
 \section{Elementary examples}
 
 Let $R=\bbZ$, i.e., we are working with abelian groups. We will thus omit $\bbZ$ in the notation for the functors. Let $A$ be an abelian group. We can simultaneously compute $\Tor_1(\bbZ_n,A)$ and $\Hom(\bbZ_n,A)$. First we note that in the exact sequence
-\[0\to \bbZ\overset{\cdot n}{\to}\bbZ\to \bbZ\slash n\bbZ \to 0,\]
+\[0\to \bbZ\overset{\cdot n}{\to}\bbZ\to \bbZ_n \to 0,\]
 the first $\bbZ$ is free, and hence projective and flat, which makes this a projective resolution. We can thus write the ``long'' exact sequence in homology:
 \[\Tor_1(\bbZ,A)=0\to \Tor_1(\bbZ_n,A)\to \bbZ\otimes A\overset{\cdot n}{\to} \bbZ\otimes A\to \bbZ_n\otimes A\to 0.\]
 We have canonically $\bbZ\otimes A=A$. The kernel of the multiplication by $n$ is the $n$-torsion subgroup $A[n]=\{x\in A\mid nx=0\}$. We have thus computed
@@ -3234,7 +3234,7 @@ This allows us to compute Tor functors for all finitely generated groups.
     and hence for any finitely generated abelian group $A$ we can apply the above theorem to find $\Tor_n(A,B)$ (vanishing for $n\geq 2$).
 \end{cor}
 \begin{proof}
-    $0\to \bbZ\to \bbZ\to \bbZ\slash n\bbZ \to 0$ is a projective resolution concentrated in degrees $0$ and $1$ and hence the homologies will be concentrated in those degrees as well. $\Tor_1$ is already computed.
+    $0\to \bbZ\to \bbZ\to \bbZ_n \to 0$ is a projective resolution concentrated in degrees $0$ and $1$ and hence the homologies will be concentrated in those degrees as well. $\Tor_1$ is already computed.
 \end{proof}
 
 The only extra fact we used in proving that $\Tor_n(A,B)=0$ for $A$ finitely generated and $n\geq 2$ was that $\oplus_i P_i$ is projective and hence $\Tor_n(\oplus_i P_i,B)=0$. However for this to hold it is sufficient for $\oplus_i P_i$ to be flat. Since directed colimits of flat modules are flat, we can replace direct sums with arbitrary directed colimits.
@@ -3356,8 +3356,8 @@ Obviously, $\Ext^1_\bbZ(\bbZ,\bbQ)=0$ (either because $\bbZ$ is projective or be
 However we quickly start to run into issues because, unlike direct sums (which are an example of a directed colimit), other directed colimits of injective modules are not always injective. Generally, limits of injectives/projectives are not injective/projective, so $\Tor$ and $\Ext$ functors commute only with finite  limits. If they did commute with infinite limits, since $\bbQ=\colimit \frac{1}{n}\bbZ$, we would get a trivial $\Ext^1(\bbQ,\bbZ)$ since $\Ext^1(\bbZ,\bbZ)=0$. However, as we show in this \sect, $\Ext^1(\bbQ,\bbZ)$ is not trivial. We present this computation purely ``for fun'', but it is actually foundational in several areas of modern mathematics, such as the Langlands program and the theory of algebraic groups.
 
 \begin{defn}[Group of adeles]
-    Recall that the $p$-adic integers can be defined as $\bbZ_p=\limit \bbZ\slash p^n\bbZ$. Denote their field of fractions by $\bbQ_p=\rmQ(\bbZ_p)$. The additive group of finite ad\`eles of $\bbQ$ is defined as the \emph{restricted} product of $\bbQ_p$ over all prime numbers $p$, i.e., almost all components must land in $\bbZ_p$:
-    \[\bbA_f(\bbQ)={\prod_{p}}^\prime_{\bbZ_p}\bbQ_p=\{(x_2,x_3,x_5,\ldots)\mid x_p\in\bbQ_p \text{ and almost all }x_p\in\bbZ_p \}.\]
+    Recall that the $p$-adic integers can be defined as $\wh{\bbZ}_p=\limit \bbZ_{p^n}$. Denote their field of fractions by $\bbQ_p=\rmQ(\wh{\bbZ}_p)$. The additive group of finite ad\`eles of $\bbQ$ is defined as the \emph{restricted} product of $\bbQ_p$ over all prime numbers $p$, i.e., almost all components must land in $\wh{\bbZ}_p$:
+    \[\bbA_f(\bbQ)={\prod_{p}}^\prime_{\wh{\bbZ}_p}\bbQ_p=\{(x_2,x_3,x_5,\ldots)\mid x_p\in\bbQ_p \text{ and almost all }x_p\in\wh{\bbZ}_p \}.\]
 \end{defn}
 
 \begin{thm}
@@ -3372,7 +3372,7 @@ However we quickly start to run into issues because, unlike direct sums (which a
     \[\Ext^1(\bbQ,\bbZ)\cong \Hom(\bbQ,\bbQ\slash \bbZ)\slash \bbQ.\]
     Thus it suffices to describe the group $\Hom(\bbQ,\bbQ\slash \bbZ)$.
 
-    Let's start by describing the structure of $\bbQ\slash\bbZ$. For any prime $p$, there is the subgroup $\bbZ\slash p^\infty\bbZ=\bbZ[p^{-1}]\slash\bbZ$, called the (additive) Pr\"ufer group\footnote{It is isomorphic to (multiplicative) cyclic group of roots of unity $C_{p^\infty}=\bigcup_{n\geq 0}C_{p^n}\cong\{\epsilon\in\bbC^k\mid \exists n\in\bbN: \epsilon^{p^n}=1\}$. Here, $\bbZ[p^{-1}]$ is the additive group of all rational numbers whose denominators are powers of $p$.}\index{Pr\"ufer group}, consisting of elements of the form $a/p^k$ with $p\nmid a$ and $0\leq a\leq p^k$. Putting all these subgroups together, we get a map from $\bigoplus_p\bbZ[p^{-1}]\slash\bbZ=\bigoplus_p\left(\bbZ[p^{-1}]\slash\bbZ\right)$ into $\bbQ\slash\bbZ$. This map is injective: if $\frac am+\frac bn=\frac{an+bm}{nm}=0$ in $\bbQ\slash\bbZ$ with $n,m$ coprime, then $\frac{an+bm}{nm}\in\bbZ$, i.e., $nm\mid an+bm$, so $n\mid bm$ and $m\mid an$. But since $n,m$ are coprime, this means $m\mid a$ and $n\mid b$. Thus $\frac am$ and $\frac bn$ are in $\bbZ$, so they are $0$ in $\bbQ\slash\bbZ$. Now, we can write an element of $\bigoplus_p\bbZ[p^{-1}]\slash\bbZ$ as:
+    Let's start by describing the structure of $\bbQ\slash\bbZ$. For any prime $p$, there is the subgroup $\bbZ(p^\infty)=\bbZ[p^{-1}]\slash\bbZ$, called the (additive) Pr\"ufer group\footnote{It is isomorphic to the (multiplicative) group of roots of unity $\{\epsilon\in\bbC^\times\mid \exists n\in\bbN: \epsilon^{p^n}=1\}$ of $p$-power order. Here, $\bbZ[p^{-1}]$ is the additive group of all rational numbers whose denominators are powers of $p$.}\index{Pr\"ufer group}, consisting of elements of the form $a/p^k$ with $p\nmid a$ and $0\leq a< p^k$. Putting all these subgroups together, we get a map from $\bigoplus_p\bbZ[p^{-1}]\slash\bbZ=\bigoplus_p\left(\bbZ[p^{-1}]\slash\bbZ\right)$ into $\bbQ\slash\bbZ$. This map is injective: if $\frac am+\frac bn=\frac{an+bm}{nm}=0$ in $\bbQ\slash\bbZ$ with $n,m$ coprime, then $\frac{an+bm}{nm}\in\bbZ$, i.e., $nm\mid an+bm$, so $n\mid bm$ and $m\mid an$. But since $n,m$ are coprime, this means $m\mid a$ and $n\mid b$. Thus $\frac am$ and $\frac bn$ are in $\bbZ$, so they are $0$ in $\bbQ\slash\bbZ$. Now, we can write an element of $\bigoplus_p\bbZ[p^{-1}]\slash\bbZ$ as:
     \[\frac{a_1}{p_1^{k_1}}+\cdots +\frac{a_n}{p_n^{k_n}}=\frac{N}{p_1^{k_1}\cdots p_{n-1}^{k_{n-1}}}+\frac{a_n}{p_n^{k_n}}.\]
     Thus, the above argument shows that $\frac{a_n}{p_n^{k_n}}\in\bbZ$, so we may perform induction on $n$ to show that the whole sum is in $\bbZ$ and therefore vanishes in the quotient $\bigoplus_p\bbZ[p^{-1}]\slash\bbZ$.
 
@@ -3381,14 +3381,14 @@ However we quickly start to run into issues because, unlike direct sums (which a
     By breaking $q$ into its prime factorization and repeatedly using this identity, we may write $q$ as an element of the image of $\bigoplus_p \bbZ[p^{-1}]\slash\bbZ$. This proves the isomorphism 
     \[\bbQ\slash \bbZ\cong \bigoplus_{p\in\bbP}\bbZ[p^{-1}]\slash\bbZ.\]
     As an aside, we can notice that 
-    \[\bbZ[p^{-1}]\slash\bbZ\cong \bbZ\slash p^\infty\bbZ=\colimit \bbZ\slash p^n\bbZ,\]
-    where the directed colimit is w.r.t.\ the embeddings $\bbZ\slash p^n\bbZ\overset{\cdot n}{\to} \bbZ\slash p^{n+1}\bbZ$. This is contrasted with the $p$-adic integers $\bbZ_p=\limit \bbZ\slash p^n\bbZ$, which is a projective limit taken w.r.t.\ the epimorphisms given by $\bbZ\slash p^n\bbZ\overset{\mod p^{n-1}}{\to} \bbZ\slash p^{n-1}\bbZ$. The fundamental difference between these two limits is that $\mod n$ is a homomorphism of rings with unity, whereas $\cdot n$ is not. This means that the projective limit defining $\bbZ_p$ will preserve the multiplicative structure of a ring, whereas $\bbZ\slash p^\infty\bbZ$ supports only an additive structure.
+    \[\bbZ[p^{-1}]\slash\bbZ\cong \bbZ(p^\infty)=\colimit \bbZ_{p^n},\]
+    where the directed colimit is w.r.t.\ the embeddings $\bbZ_{p^n}\overset{\cdot p}{\to} \bbZ_{p^{n+1}}$. This is contrasted with the $p$-adic integers $\wh{\bbZ}_p=\limit \bbZ_{p^n}$, which is a projective limit taken w.r.t.\ the epimorphisms given by $\bbZ_{p^n}\overset{\mod p^{n-1}}{\to} \bbZ_{p^{n-1}}$. The fundamental difference between these two limits is that $\mod n$ is a homomorphism of rings with unity, whereas $\cdot n$ is not. This means that the projective limit defining $\wh{\bbZ}_p$ will preserve the multiplicative structure of a ring, whereas $\bbZ(p^\infty)$ supports only an additive structure.
 
     A direct sum $\bigoplus_i G_i$ of an infinite sequence of groups $G_i$ consists of sequences $(g_i)$ which are almost everywhere identity. This is strictly a subset of the direct product $\prod_i G_i$, which consists of all possible sequences $(g_i)$. By the universal property of products, a map to the product is the same as a tuple of maps to each factor, i.e., 
-    \[\Hom\left(\bbQ,\prod_p \bbZ\slash p^\infty\bbZ\right)=\prod_p \Hom\left(\bbQ,\bbZ\slash p^\infty\bbZ\right).\]
-    We will deal with the difference between products and sums later. For now the next step is to compute $\Hom(\bbQ,\bbZ\slash p^{\infty}\bbZ)$.  Such homomorphisms of course restrict to homomorphisms from $\bbZ[p^{-1}]$ to $\bbZ[p^{-1}]\slash \bbZ$, and in fact any such homomorphism extends \emph{uniquely} to $\bbQ$. To see this, we will use the following claims.
+    \[\Hom\left(\bbQ,\prod_p \bbZ(p^\infty)\right)=\prod_p \Hom\left(\bbQ,\bbZ(p^\infty)\right).\]
+    We will deal with the difference between products and sums later. For now the next step is to compute $\Hom(\bbQ,\bbZ(p^\infty))$.  Such homomorphisms of course restrict to homomorphisms from $\bbZ[p^{-1}]$ to $\bbZ[p^{-1}]\slash \bbZ$, and in fact any such homomorphism extends \emph{uniquely} to $\bbQ$. To see this, we will use the following claims.
 
-    \textbf{Claim 1.} The group $G=\bbZ\slash p^\infty \bbZ$ is \emph{uniquely divisible} by numbers coprime to $p$: for any $\alpha\in G$ and $n\in\bbN$ with $p\nmid n$, there is a unique $\alpha'\in G$ such that $n\cdot \alpha'=0$.
+    \textbf{Claim 1.} The group $G=\bbZ(p^\infty)$ is \emph{uniquely divisible} by numbers coprime to $p$: for any $\alpha\in G$ and $n\in\bbN$ with $p\nmid n$, there is a unique $\alpha'\in G$ such that $n\cdot \alpha'=\alpha$.
     \begin{proof}[Proof of Claim 1]
         We can write $\alpha=\frac{a}{p^k}+\bbZ$ with $p\nmid a$, $0\leq a<p^k$. Since $p\nmid n$, $n$ and $p^k$ are coprime, so there are $b,c\in\bbZ$ with $bp^k+cn=1$, so $abp^k+acn=a$. Thus we can write $\alpha$ as
         \[\alpha=\frac{a}{p^k}+\bbZ=\frac{abp^k}{p^k}+\frac{acn}{p^k}+\bbZ=n\cdot\frac{ac}{p^k}+\bbZ.\]
@@ -3398,22 +3398,22 @@ However we quickly start to run into issues because, unlike direct sums (which a
 
     Thus we need to determine $\Hom(\bbZ[p^{-1}],\bbZ[p^{-1}]/\slash \bbZ)$. Keeping the notation $G=\bbZ[p^{-1}]/\slash \bbZ$, let $f_0$ be such a homomorphism and consider $\alpha=f_0(1)\in G$. We have $\alpha=\frac{a}{p^n}$ for some $n\geq 0$ with $p\nmid a$, so $p^n\cdot \alpha=a=0$ and $p^ma\neq 0$ for $m<n$. Define $f=p^nf_0$, so $f(1)=0$. Then define a sequence $m_n=f\left(\frac{1}{p^n}\right)$ for $n\geq 1$. We have $p\cdot m_n=m_{n-1}$, and $p^n m_n=f(1)=0$ for all $n$. On the other hand, given any sequence $(m_n)$ with $m_n\in G$ with these two properties, we can define a homomorphism $f:\bbZ[p^{-1}]\to G$ such that $m_n=f\left(\frac{1}{p^n}\right)$  and $f(1)=0$. To do this, define $f\left(\frac{a}{p^n}\right)=am_n$ with $a\in\bbZ$. If we rewrite $\frac{a}{p^n}$ as $\frac{ap}{p^{n+1}}$, then since $apm_{n+1}=am_n$, these definitions agree. This allows us to check that $f$ is additive:
     \[f\left(\frac{a}{p^n}+\frac{b}{p^k}\right)=f\left(\frac{ap^k+bp^n}{p^{n+k}}\right)=ap^km_{k+n}+bp^nm_{k+n}=am_n+bm_k=f\left(\frac{a}{p^n}\right)+f\left(\frac{b}{p^k}\right).\]
-    Therefore, to describe the set $\Hom(\bbZ[p^{-1}],G)$, it suffices describe the set of sequences $(m_n)\in G$ with the two properties $p\cdot m_n=m_{n-1}$ and $p^nm_n=0$. The second property says that $m_n=\frac{a}{p^n}$ for some $a$ (perhaps not coprime with $p$). Since $a$ is only defined $\mod p^n$, we can think of $m_n$ as an element of $\bbZ\slash p^n\bbZ$ instead. Then $pm_n=\frac{pa}{p^{n+1}}=\frac{a}{p^{n-1}}$, so the first property can be rephrased as saying that $m_n=m_{n-1}\mod p^{n-1}$ in $\bbZ\slash p^n\bbZ$. Thus the subgroup of $\Hom(\bbZ[p^{-1}],G)$ consisting of maps $f$ with $f(1)=0$ is isomorphic to the group of sequences $(m_n)$ with $m_n\in\bbZ\slash p^n\bbZ$ such that $\pi_{n,n-1}(m_n)=m_{n-1}$, where $\pi_{n,n-1}(x)=x\mod p^{n-1}$. This group is exactly the group of $p$-adic integers $\bbZ_p$.\footnote{For an abelian group $M$, note that $d\mid n$ implies $nM<dM$, so there is a quotient map $\pi_n^d:M\slash mM\to M\slash dM$ (it descends to identity on $M$, so in symbols it's just $\wb{m}\mapsto \wb{m}$). Now define the submodule $\mathrm{consist}(M)$ of $\prod_{n\in\bbN}M\slash nM$ by $\mathrm{consist}(M)=\{(m_n\in M\slash nM)_{n\in\bbN}\mid d|n\implies \pi_n^d(m_n)=m_d\}$. Then $\bbZ_p=\mathrm{consist}\left(\bbZ[p^{-1}]\right)$, where  since $p^km\cdot\bbZ[p^{-1}]=p^k\bbZ[p^{-1}]$ for $p\nmid m$.}
+    Therefore, to describe the set $\Hom(\bbZ[p^{-1}],G)$, it suffices describe the set of sequences $(m_n)\in G$ with the two properties $p\cdot m_n=m_{n-1}$ and $p^nm_n=0$. The second property says that $m_n=\frac{a}{p^n}$ for some $a$ (perhaps not coprime with $p$). Since $a$ is only defined $\mod p^n$, we can think of $m_n$ as an element of $\bbZ_{p^n}$ instead. Then $pm_n=\frac{pa}{p^{n+1}}=\frac{a}{p^{n-1}}$, so the first property can be rephrased as saying that $m_n=m_{n-1}\mod p^{n-1}$ in $\bbZ_{p^n}$. Thus the subgroup of $\Hom(\bbZ[p^{-1}],G)$ consisting of maps $f$ with $f(1)=0$ is isomorphic to the group of sequences $(m_n)$ with $m_n\in\bbZ_{p^n}$ such that $\pi_{n,n-1}(m_n)=m_{n-1}$, where $\pi_{n,n-1}(x)=x\mod p^{n-1}$. This group is exactly the group of $p$-adic integers $\wh{\bbZ}_p$.\footnote{For an abelian group $M$, note that $d\mid n$ implies $nM<dM$, so there is a quotient map $\pi_n^d:M\slash mM\to M\slash dM$ (it descends to identity on $M$, so in symbols it's just $\wb{m}\mapsto \wb{m}$). Now define the submodule $\mathrm{consist}(M)$ of $\prod_{n\in\bbN}M\slash nM$ by $\mathrm{consist}(M)=\{(m_n\in M\slash nM)_{n\in\bbN}\mid d|n\implies \pi_n^d(m_n)=m_d\}$. Then $\wh{\bbZ}_p=\mathrm{consist}\left(\bbZ[p^{-1}]\right)$, where  since $p^km\cdot\bbZ[p^{-1}]=p^k\bbZ[p^{-1}]$ for $p\nmid m$.}
 
-    Now, for any $f\in\Hom(\bbZ[p^{-1}],G)$ an any $n$, there is a unique $f_0\in\Hom(\bbZ[p^{-1}],G)$ with $p^nf_0=f$: we can take $f_0(x)=f\left(\frac{x}{p^n}\right)$, and this is unique since multiplication by $p^n$ is injective on $\bbZ[p^{-1}]$. Thus, $\Hom(\bbZ[p^{-1}],G)$ has a unique structure of a $\bbZ[p^{-1}]$-module. Since for any $f\in \Hom(\bbZ[p^{-1}],G)$, there is some $n$ such that $p^nf(1)=0$, we can write $f$ as $f1/p^n$  with $f_1(1)=0$. This shows that $\Hom(\bbZ[p^{-1}],G)\cong \bbZ_p[p^{-1}]=\bbQ_p$, the \emph{$p$-adic numbers} as an abelian group.
+    Now, for any $f\in\Hom(\bbZ[p^{-1}],G)$ an any $n$, there is a unique $f_0\in\Hom(\bbZ[p^{-1}],G)$ with $p^nf_0=f$: we can take $f_0(x)=f\left(\frac{x}{p^n}\right)$, and this is unique since multiplication by $p^n$ is injective on $\bbZ[p^{-1}]$. Thus, $\Hom(\bbZ[p^{-1}],G)$ has a unique structure of a $\bbZ[p^{-1}]$-module. Since for any $f\in \Hom(\bbZ[p^{-1}],G)$, there is some $n$ such that $p^nf(1)=0$, we can write $f$ as $f1/p^n$  with $f_1(1)=0$. This shows that $\Hom(\bbZ[p^{-1}],G)\cong \wh{\bbZ}_p[p^{-1}]=\bbQ_p$, the \emph{$p$-adic numbers} as an abelian group.
     
     Another way of seeing this is to notice
-    \[\Hom(G,G)=\End\left(G\right)=\End\left(\limit \bbZ\slash p^n\bbZ \right)=\limit \End\left(\bbZ\slash p^n\bbZ \right)=\limit \bbZ\slash p^n\bbZ=\bbZ_p,\]
-    where we used the fact that $\End(C_k)=C_k$ for any cyclic group $C_k$. Next, any $f\in \Hom(\bbZ[p^{-1}],G)$ must satisfy $p^nf(1)=0$ \emph{for some $n$}, so $f$ becomes an element of $\Hom(G,G)$ after being multiplied by some power of $p$, and is thus identified with an element of $\bbZ_p$. Therefore
-    \[\Hom(\bbZ[p^{-1}],G)=\colimit p^{-n}\bbZ_p=\bbZ_p[p^{-1}]=\bbQ_p.\]
+    \[\Hom(G,G)=\End\left(G\right)=\End\left(\limit \bbZ_{p^n} \right)=\limit \End\left(\bbZ_{p^n} \right)=\limit \bbZ_{p^n}=\wh{\bbZ}_p,\]
+    where we used the fact that $\End(\bbZ_k)\cong\bbZ_k$ as rings. Next, any $f\in \Hom(\bbZ[p^{-1}],G)$ must satisfy $p^nf(1)=0$ \emph{for some $n$}, so $f$ becomes an element of $\Hom(G,G)$ after being multiplied by some power of $p$, and is thus identified with an element of $\wh{\bbZ}_p$. Therefore
+    \[\Hom(\bbZ[p^{-1}],G)=\colimit p^{-n}\wh{\bbZ}_p=\wh{\bbZ}_p[p^{-1}]=\bbQ_p.\]
 
     In summary, we have
     \[\Hom(\bbQ,\bbQ\slash\bbZ)\cong \Hom\left(\bbQ,\bigoplus_p \bbZ[p^{-1}]\slash \bbZ\right)< \Hom\left(\bbQ,\prod_p \bbZ[p^{-1}]\slash \bbZ\right)\cong \prod_p \bbQ_p.\]
-    The difference between the direct sum and the direct product is that in the direct sum, almost all components must be identity, so in the $\Hom$-sets this turns into the condition that the homomorphism is represented by a sequence of maps $(f_p)$ such that $f_p(x)=0$ for almost all prime $p$. We claim that this is exactly the subgroup of $\prod_p\bbQ_p$ consisting of sequences $(a_p)$ such that $a_p\in\bbZ_p$ for almost all $p$. To see this, let $x=\frac mn$. For all $p\nmid nm$, $f_p(x)=a\cdot f_p(1)$ for some $a\in\bbZ$ with $\gcd(a,p)=1$, by definition of the isomorphism $\Hom(\bbZ[p^{-1}],\bbZ[p^{-1}]\slash \bbZ)\cong \Hom(\bbQ,\bbZ[p^{-1}]\slash\bbZ)$ and the proof of Claim 1. Thus $f_p(x)=0$ iff $f_p(1)=0$. Therefore a sequence $(f_p)$ satisfies the condition that for all $x$, $f_p(x)=0$ for almost all $p$ if and only if $f_p(1)=0$ for almost all $p$, which is equivalent to requiring that the corresponding elements $a_p\in \bbQ_p$ belong to $\bbZ_p\subset \bbQ_p$ for almost all $p$. We obtain the group
-    \[\bbA_f(\bbQ)=\prod_{\bbZ_p}^\prime \bbQ_p,\]
-    where $\prod^\prime_{\bbZ_p}$ stands for ``restricted product'' and indicates the subset of the direct product where almost all entries are in $\bbZ_p$. This group has a natural ring structure by component-wise multiplication and is called the \emph{finite ad\`ele ring of $\bbQ$}.\footnote{The full ad\`ele ring $\bbA(\bbQ)$ is $\bbA_f(\bbQ)\times \bbR$: sometimes it is useful to think of $\bbR$ as ``the prime at infinity''. This ring has a locally compact topology coming from the locally compact topologies on $\bbR$ and $\bbQ_p$, and many important results in number theory can be reformulated in terms of this topological ring.}
+    The difference between the direct sum and the direct product is that in the direct sum, almost all components must be identity, so in the $\Hom$-sets this turns into the condition that the homomorphism is represented by a sequence of maps $(f_p)$ such that $f_p(x)=0$ for almost all prime $p$. We claim that this is exactly the subgroup of $\prod_p\bbQ_p$ consisting of sequences $(a_p)$ such that $a_p\in\wh{\bbZ}_p$ for almost all $p$. To see this, let $x=\frac mn$. For all $p\nmid nm$, $f_p(x)=a\cdot f_p(1)$ for some $a\in\bbZ$ with $\gcd(a,p)=1$, by definition of the isomorphism $\Hom(\bbZ[p^{-1}],\bbZ[p^{-1}]\slash \bbZ)\cong \Hom(\bbQ,\bbZ[p^{-1}]\slash\bbZ)$ and the proof of Claim 1. Thus $f_p(x)=0$ iff $f_p(1)=0$. Therefore a sequence $(f_p)$ satisfies the condition that for all $x$, $f_p(x)=0$ for almost all $p$ if and only if $f_p(1)=0$ for almost all $p$, which is equivalent to requiring that the corresponding elements $a_p\in \bbQ_p$ belong to $\wh{\bbZ}_p\subset \bbQ_p$ for almost all $p$. We obtain the group
+    \[\bbA_f(\bbQ)=\prod_{\wh{\bbZ}_p}^\prime \bbQ_p,\]
+    where $\prod^\prime_{\wh{\bbZ}_p}$ stands for ``restricted product'' and indicates the subset of the direct product where almost all entries are in $\wh{\bbZ}_p$. This group has a natural ring structure by component-wise multiplication and is called the \emph{finite ad\`ele ring of $\bbQ$}.\footnote{The full ad\`ele ring $\bbA(\bbQ)$ is $\bbA_f(\bbQ)\times \bbR$: sometimes it is useful to think of $\bbR$ as ``the prime at infinity''. This ring has a locally compact topology coming from the locally compact topologies on $\bbR$ and $\bbQ_p$, and many important results in number theory can be reformulated in terms of this topological ring.}
     
-    Finally, we see that $\Ext^1(\bbQ,\bbZ)\cong \bbA_f(\bbQ)\slash \bbQ$, where the map $\bbQ\to \bbF$ is given by sending $q\in\bbQ$ to the maps $(f_p):\bbQ\to \bbZ[p^{-1}]\slash\bbZ$ defined as multiplication by $q$ for each $p$. This corresponds to an element $(\iota_p(q)) \in \bbA_f(\bbQ)$ with $\iota_p:\bbQ\to \bbQ_p$ defined by sending $\frac{a}{p^k m}$ with $p\nmid a,m$ to $\frac{1}{p^k}\left(m^{-1}\cdot a(\mod p)^n\right)_n$ (where $m^{-1}$ is an inverse to $a \mod p^n$, which exists for each $n$ but depends on $n$). Since the denominator of $q$ is only divisible by finitely many primes, we see that $\iota_p(q)\in\bbZ_p$ for almost all $p$, so this in fact lands in $\bbA_f(\bbQ)$. 
+    Finally, we see that $\Ext^1(\bbQ,\bbZ)\cong \bbA_f(\bbQ)\slash \bbQ$, where the map $\bbQ\to \bbF$ is given by sending $q\in\bbQ$ to the maps $(f_p):\bbQ\to \bbZ[p^{-1}]\slash\bbZ$ defined as multiplication by $q$ for each $p$. This corresponds to an element $(\iota_p(q)) \in \bbA_f(\bbQ)$ with $\iota_p:\bbQ\to \bbQ_p$ defined by sending $\frac{a}{p^k m}$ with $p\nmid a,m$ to $\frac{1}{p^k}\left(m^{-1}\cdot a(\mod p)^n\right)_n$ (where $m^{-1}$ is an inverse to $a \mod p^n$, which exists for each $n$ but depends on $n$). Since the denominator of $q$ is only divisible by finitely many primes, we see that $\iota_p(q)\in\wh{\bbZ}_p$ for almost all $p$, so this in fact lands in $\bbA_f(\bbQ)$. 
 \end{proof}
 
 
