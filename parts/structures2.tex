@@ -1286,7 +1286,17 @@ The following lemma shows that a principal connection that is flat around some p
 
     We claim that $\Hol_{p_0}(\omega)\subset \Hol_{p_0}(\omega')$. Picture a lasso leaving $m_1$, heading back along $m(t)$, away from the open set $U$ to pick up some holonomy, and then going back to $m_1$ along the same path by which it came. 
     \begin{center}
-        \includegraphics[scale=0.8]{figures/holonomy.pdf}
+        \begin{tikzpicture}[>=stealth]
+            \coordinate (m0) at (0,0);
+            \coordinate (m1) at (3.6,-1.65);
+            \draw (m0) arc[start angle=-10,end angle=350,radius=1.1];
+            \draw[->] (-1.083,.191) ++(175:1.1) arc[start angle=175,end angle=190,radius=1.1];
+            \draw (m0) .. controls (1.2,-.3) and (.7,-2) .. (1.7,-1.95) .. controls (2.5,-1.9) and (2.7,-1.1) .. (m1);
+            \draw[->] (1.8,-1.947) -- (1.6,-1.95);
+            \fill (m0) circle (1.5pt) (m1) circle (1.5pt);
+            \node[left] at (m0) {$m_0$};
+            \node[below right] at (m1) {$m_1$};
+        \end{tikzpicture}
     \end{center}
     All restricted $\omega$-holonomy at $p_1$ arises in this way. Since $p(t)$ is $\omega$- and $\omega'$-horizontal, the holonomy along the lasso agrees between the two connections.  The new holonomy algebra contains the contributions of these lassos, which are of the same dimension for both connections, so it contains the restricted holonomy of $\omega$.
 \end{proof}
@@ -1509,7 +1519,7 @@ Thus, an infinitesimal gauge transformation $\zeta\in\Omega^0_{\hor}(P;\frakg)^\
     where $\wt{\zeta}\in \Omega^0_{\hor}(P;\frakg)^\Ad$ is the corresponding equivariant function.
 \end{prop}
 \begin{proof}
-    Let $\gamma:(-\epsilon,\epsilon)\to \Gau(P)$ be a path in $\Gau(P)$ such that $\dot\gamma(0)=\zeta$ (where we think of $\zeta$ as an element of $\gau(P)$ directly). Let $\wt\gamma$ be the corresponding path in $\Omega^0_{\hor}(P;\frakg)^\Ad$. We have $\dot{\tilde{\gamma}}(0)=\wt{\zeta}$. Then, by Proposition~\ref{prop action of Gau(P) on calA(P)},
+    Let $\gamma:(-\epsilon,\epsilon)\to \Gau(P)$ be a path in $\Gau(P)$ such that $\dot\gamma(0)=\zeta$ (where we think of $\zeta$ as an element of $\gau(P)$ directly). Let $\wt\gamma$ be the corresponding path in $\Omega^0_{\hor}(P;\frakg)^\Ad$. We have $\dot{\wt\gamma}(0)=\wt{\zeta}$. Then, by Proposition~\ref{prop action of Gau(P) on calA(P)},
     \[-\zeta_\ast(\omega)=\restr{\frac{\dd}{\dd t}}{0}(\gamma(-t)\cdot \omega)=\restr{\frac{\dd}{\dd t}}{0}\left(\Ad_{\wt{\gamma}(-t)}(\omega-(\wt{\gamma}(-t))^\ast\theta_G)\right)=[\omega,\wt{\zeta}]+\dd\wt{\zeta},\]
     where the last equality follows from the definition of the Lie bracket on a Lie group and the definition of the Maurer-Cartan form.
 \end{proof}
@@ -2289,7 +2299,7 @@ Applying the notions developed in the previous section, a vector field $X\in \fX
 where $\nabla^\gamma$ is the covariant derivative along the map $\gamma$ and $X$ must be viewed as a section of $\T M$ along $\gamma$ (that is, we should really write $X\circ\gamma$ instead of $X$). In particular, since $\dot\gamma$ is a section of $\T M$ along $\gamma$, we may consider the equation 
 \[\nabla_{\dot\gamma}\dot\gamma(t)=\nabla^\gamma_{\partial_t}\dot\gamma=0.\label{eq 2.1.35 RS2}\] 
 
-\begin{defn}[Geodesic]\index{Geodesic}
+\begin{defn}[Geodesic]\label{def affine geodesic}\index{Geodesic}
     Let $\calH M$ be an affine connection. A path $\gamma:I_\epsilon\to M$, $t\mapsto \gamma(t)$ is called a geodesic w.r.t.\ $\calH M$ if it fulfills the \emph{geodesic equation} $\nabla_{\dot\gamma}\dot\gamma(t)=0$.
 \end{defn}
 
@@ -2377,13 +2387,13 @@ The following vector fields on the frame bundle will turn out to be closely conn
 \end{prop}
 \begin{proof}
     Let $\bf{x}\in\bbR^n$. By definition, $B(\bf{x})_u$ is the unique $\calH M$-horizontal lift of $\iota_u^\vartheta(\bf{x})\in \T_{\pi(u)}M$ to $u\in\Fr(\T M)$. Let $t\mapsto \wt\gamma(t)$ be an integral curve of $B(\bf{x})$. Define $\gamma\coloneqq \pi\circ\wt\gamma$. Then, using the natural isomorphism $\vartheta:\T M\to \Fr(\T M)\times^{\GL_n(\bbR)}\bbR^n$, and defining $\iota_{\bf{x}}^\vartheta\coloneqq \vartheta^{-1}\circ\iota_{\bf{x}}:\Fr(\T M)\to \T M$,
-    \[\dot\gamma(t)=\pi_\ast\circ \dot{\tilde\gamma}(t)=\pi_\ast(B(\bf{x})_{\wt\gamma(t)})=\iota_{\wt\gamma(t)}^\vartheta(\bf{x})=\iota_{\bf{x}}^\vartheta(\wt\gamma(t)).\]
+    \[\dot\gamma(t)=\pi_\ast\circ \dot{\wt\gamma}(t)=\pi_\ast(B(\bf{x})_{\wt\gamma(t)})=\iota_{\wt\gamma(t)}^\vartheta(\bf{x})=\iota_{\bf{x}}^\vartheta(\wt\gamma(t)).\]
     Thus, by \eqref{eq 1.7.13 RS2} and \eqref{eq 1.3.4 RS2}, we have 
-    \[\nabla_{\dot\gamma}\dot\gamma(t)=\omega^E\left((\iota_{\bf{x}}^\vartheta)_\ast \left(\dot{\tilde\gamma}(t)\right)\right)=0.\]
+    \[\nabla_{\dot\gamma}\dot\gamma(t)=\omega^E\left((\iota_{\bf{x}}^\vartheta)_\ast \left(\dot{\wt\gamma}(t)\right)\right)=0.\]
     Conversely, let $\gamma$ be a geodesic and let $u_0\in\Fr(\T M)$ be such that $\pi(u_0)=\gamma(0)$ and let $\bf{x}\coloneqq (\iota_{u_0}^\vartheta)^{-1}(\dot\gamma(0))\in\bbR^n$. Let $t\mapsto \wt\gamma(t)$ be the horizontal lift of $\gamma$ through $u_0$. If $\bf{x}=0$, we are done. Thus, let $\bf{x}\neq 0$. Then there exists a curve $t\mapsto \sigma(t)$ in $\Fr(\T M)$ such that $\dot\gamma(t)=\iota_{\sigma(t)}^\vartheta(\bf{x})$. Hence 
     \[\frac{\dd}{\dd t}\dot\gamma(t)=(\iota^\vartheta_{\bf{x}})_\ast\dot\sigma(t).\] 
     Since $\gamma$ is a geodesic, that is, $\frac{\dd}{\dd t}\dot\gamma(t)\in \T(\T M)$, this formula implies that $t\mapsto \sigma(t)$ is horizontal in $\Fr(\T M)$. Since $\sigma(0)=u_0$ and $\pi\circ \sigma=\gamma$, uniqueness of the horizontal lift implies $\sigma=\wt\gamma$. Thus, $\dot\gamma(t)=\iota_{\wt\gamma(t)}^\vartheta(\bf{x})$ and, since $\wt\gamma$ is horizontal,
-    \[\theta(\dot{\tilde\gamma}(t))=(\iota_{\wt\gamma(t)}^\vartheta)^{-1}\circ\pi_\ast\circ\dot{\tilde\gamma}(t)=
+    \[\theta(\dot{\wt\gamma}(t))=(\iota_{\wt\gamma(t)}^\vartheta)^{-1}\circ\pi_\ast\circ\dot{\wt\gamma}(t)=
     (\iota_{\wt\gamma(t)}^\vartheta)^{-1}(\dot\gamma(t))=\bf{x}.\]
     Thus $t\mapsto \wt\gamma(t)$ is an integral curve of $B(\bf{x})$.
 \end{proof}
@@ -2399,12 +2409,12 @@ We say that an affine connection $\calH M$ on $M$ is complete if every geodesic 
 \end{cor}
 
 
-\begin{defn}[Exponential map]\index{Exponential map!of an affine connection}
+\begin{defn}[Exponential map]\label{def exp affine connection}\index{Exponential map!of an affine connection}
     Let $\calH M$ be a complete linear connection on a manifold $M$. The exponential map $\exp: \T M\to M$ is defined for every $m\in M, X\in \T_mM$ by taking the unique geodesic $\gamma_X$ with initial conditions $\gamma(0)=m$, $\dot\gamma(0)=X$ and putting 
     \[\exp(X)\coloneqq \gamma_X(1).\]
 \end{defn}
 
-\begin{rem}
+\begin{rem}\label{rem exp affine local diffeo}
     The exponential map may be well-defined even if the connection is not complete. In this case, $\exp$ is defined on a neighborhood of the zero section in $\T M$. For every $m\in M$, it yields a local diffeomorphism from a $0$-neighborhood in $\T_m M$ onto a neighborhood $U_m$ of $m$ in $M$.
 \end{rem}
 
@@ -2503,7 +2513,7 @@ To finish off this \sect, we consider sets of connections that have the same geo
     \end{enumerate}    
 \end{prop}
 \begin{proof}
-    $(a)\implies(b)$: Given $X_m\in \T M$, let $\gamma$  be the geodesic for $\nabla$ with $\dot\gamma(0)=X_m$, and let $\wt\gamma$ be the reparametrized version of $\gamma$ which makes it a geodesic of $\wt\nabla$. Let $X$ be a vector field that matches $\dot\gamma$ along $\gamma$ and $\wt X$ one that matches $\dot{\tilde\gamma}$. Then along $\gamma$ we have $X=f\wt{X}$ for some $f\in C^\infty(M)$. Thus, along $\gamma$,
+    $(a)\implies(b)$: Given $X_m\in \T M$, let $\gamma$  be the geodesic for $\nabla$ with $\dot\gamma(0)=X_m$, and let $\wt\gamma$ be the reparametrized version of $\gamma$ which makes it a geodesic of $\wt\nabla$. Let $X$ be a vector field that matches $\dot\gamma$ along $\gamma$ and $\wt X$ one that matches $\dot{\wt\gamma}$. Then along $\gamma$ we have $X=f\wt{X}$ for some $f\in C^\infty(M)$. Thus, along $\gamma$,
     \begin{align}
         \wt\nabla_X X-\nabla_X X&= \wt\nabla_{f\wt{X}}f\wt{X}-0=\notag\\
         &= f\left(\wt{X}(f)\cdot \wt{X}+f\wt{\nabla}_{\wt{X}}\wt{X}\right)=\notag\\
@@ -2692,7 +2702,7 @@ This is a system of second order ODE's, which admits unique local solutions depe
 
 This \sect\ is an extension of \S\ref{sec: bundle reduction} and \S\ref{sec: cartan equiv method} in light of our general theory of connections, but can be read independently (hence the repetition of some of the material). We begin by recalling the definition of a first-order $G$-structure on a manifold from \S\ref{sec: bundle reduction}. A natural $r$-th order generalization of this concept involves reductions of the $r$-th frame bundle, but we will only touch on that case in passing here.
 
-\begin{defn}[$G$-structure on a manifold]
+\begin{defn}[$G$-structure on a manifold]\label{def G-structure}
     Let $M$ be a smooth manifold of dimension $n$.
     \begin{enumerate}
         \item A (first-order) $G$-structure on $M$ is a bundle reduction $P\subset \Fr(\T M)$ of the frame bundle to a Lie subgroup $G< \GL_n(\bbR)$. Similarly, an $G$-structure of order $r$ is a reduction of the $r$-th order frame bundle $\Fr^r(M)$ to $G<\GL_n^r(\bbR)$.
@@ -2837,7 +2847,7 @@ This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: sp
     Take $G=\GL_n^+(\bbR)$. Then $\GL_n(\bbR)\slash G\cong \bbZ_2$. As we saw in Proposition~\ref{prop orientation}, a section of the associated bundle $\Fr(\T M)\times^{\GL_n(\bbR)}\bbZ^2$ exists iff $M$ is orientable. In this case, the $G$-structure consists of those frames which are compatible with a chosen orientation. Note that this $G$-structure is integrable. Also note that automorphisms of this $G$-structure are exactly the orientation-preserving diffeomorphisms of $M$.
 \end{example}
 
-\begin{example}[Volume form]\index{Volume form}
+\begin{example}[Volume form]\label{ex volume form structure}\index{Volume form}
     Now consider $G=\SL_n(\bbR)$. The defining representation of $\GL_n(\bbR)$ on $\bbR^n$ induces the following $\GL_n(\bbR)$-action on $\bigwedge\nolimits^n(\bbR^n)^\ast$: 
     \[\GL_n(\bbR)\times \bigwedge\nolimits^n(\bbR^n)^\ast\to  \bigwedge\nolimits^n(\bbR^n)^\ast,\quad (g,\sfv)\mapsto \det(g)\cdot\sfv.\]
     Restricted to $\bigwedge\nolimits^n(\bbR^n)^\ast\setminus\{0\}$, this action is transitive and has the common stabilizer $\SL_n(\bbR)$. Thus, 
@@ -2896,7 +2906,7 @@ This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: sp
 \end{example}
 
 
-\begin{example}[Metric connection {{\cite[Example~2.2.22]{RS2}}}]\index{Metric connection}
+\begin{example}[Metric connection {{\cite[Example~2.2.22]{RS2}}}]\label{ex metric connection}\index{Metric connection}
     By Example~\ref{ex pseudo-riemannian structure}, pseudo-Riemannian manifolds are in one-to-one correspondence with $\Or_{k,l}$-structures. Thus, let $(M,\sfg)$ be a pseudo-Riemannian manifold and let $\Fr_{\Or_{k,l}} M$ be its $\Or_{k,l}$-structure. In terms of the corresponding equivariant map $\wt\sfg$, 
     \[\Fr_{\Or_{k,l}}M=\{u \in\Fr(\T M):\wt\sfg(u)=\eta\},\]
     where $\eta$ is the standard inner product on $\bbR^n$ with signature $(k,l)$. By Proposition~\ref{prop 2.2.3 RS2}, a linear principal connection $\omega$ on $M$ is compatible with the $\Or_{k,l}$-structure iff $\sfg$ is parallel w.r.t.\ $\omega$. An affine connection fulfilling this condition is called metric. By \eqref{eq 2.2.21 RS2}, the metricity condition $D\wt\sfg=\dd\wt\sfg+\sigma_\ast(\omega)\wt\sfg=0$ reads 
@@ -3377,7 +3387,7 @@ The final notion that we want to discuss in relation to invariant connections ar
 
 The above remark suggests a generalization. Assume that we have fixed a complement $\frakm$ of $\frakh$ in $\frakg$. For any $g\in G$ we then have the notion of horizontal tangent vectors at $g$, namely $X\in \T_g G$ is horizontal iff $\theta_G(X)=\rmL_{g\ast}^{-1}X\in\frakm$. In particular, for $A\in\frakm$ we have the left-invariant vector field $A_\rmL\in\fX(G)$ which is horizontal, and such fields span the horizontal distribution $\calH G$. The projections of the flow lines of these fields are then the basic distinguished curves.
 
-\begin{defn}[Distinguished curve]
+\begin{defn}[Distinguished curve]\label{def distinguished curve}
     Let $\pi:G\to G\slash H$ be a homogeneous principal $H$-bundle with a chosen complement $\frakm$ of $\frakh$ in $\frakg$. A smooth path $\gamma:I_\epsilon\to G\slash H$ defined on an open interval $I_\epsilon=(-\epsilon,\epsilon)\subset \bbR$ is called a distinguished curve if there are $g\in G$ and $A\in\frakm$ such that $\gamma(0)=\pi(g)=gH$ and 
     \[\gamma(t)=\pi\circ \Fl^{A_\rmL}_t(g)=\pi(g\rme^{tA}),\quad t\in I_\epsilon.\]
     Note that since left-invariant vector fields are complete, any distinguished curve can be canonically extended to all $t\in \bbR$. Then, by the flow property, all reparametrized curves $t\mapsto \gamma(t-t_0)$, $t_0\in\bbR$, are also distinguished.
@@ -3455,7 +3465,23 @@ Clearly, $X_+,X_-\subset \bbP V$ are open sets. Being an orbit of a Lie group ac
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.8]{figures/null cone.pdf}
+    \begin{tikzpicture}[x=1.15cm,y=1.15cm]
+        % the hyperboloid of spacelike unit vectors, the light cone, the hyperboloid of timelike unit vectors, and the unit null vectors (thick)
+        \filldraw[fill=gray!10,line width=.4pt] plot coordinates {(1.803,-1.5) (1.739,-1.423) (1.677,-1.346) (1.616,-1.269) (1.556,-1.192) (1.498,-1.115) (1.442,-1.038) (1.387,-0.962) (1.335,-0.885) (1.285,-0.808) (1.239,-0.731) (1.195,-0.654) (1.154,-0.577) (1.118,-0.5) (1.086,-0.423) (1.058,-0.346) (1.036,-0.269) (1.018,-0.192) (1.007,-0.115) (1.001,-0.038) (1.001,0.038) (1.007,0.115) (1.018,0.192) (1.036,0.269) (1.058,0.346) (1.086,0.423) (1.118,0.5) (1.154,0.577) (1.195,0.654) (1.239,0.731) (1.285,0.808) (1.335,0.885) (1.387,0.962) (1.442,1.038) (1.498,1.115) (1.556,1.192) (1.616,1.269) (1.677,1.346) (1.739,1.423) (1.803,1.5)} arc[start angle=0,end angle=180,x radius=1.803,y radius=0.469] -- plot coordinates {(-1.803,1.5) (-1.739,1.423) (-1.677,1.346) (-1.616,1.269) (-1.556,1.192) (-1.498,1.115) (-1.442,1.038) (-1.387,0.962) (-1.335,0.885) (-1.285,0.808) (-1.239,0.731) (-1.195,0.654) (-1.154,0.577) (-1.118,0.5) (-1.086,0.423) (-1.058,0.346) (-1.036,0.269) (-1.018,0.192) (-1.007,0.115) (-1.001,0.038) (-1.001,-0.038) (-1.007,-0.115) (-1.018,-0.192) (-1.036,-0.269) (-1.058,-0.346) (-1.086,-0.423) (-1.118,-0.5) (-1.154,-0.577) (-1.195,-0.654) (-1.239,-0.731) (-1.285,-0.808) (-1.335,-0.885) (-1.387,-0.962) (-1.442,-1.038) (-1.498,-1.115) (-1.556,-1.192) (-1.616,-1.269) (-1.677,-1.346) (-1.739,-1.423) (-1.803,-1.5)} arc[start angle=180,end angle=360,x radius=1.803,y radius=0.469];
+        \draw[line width=.4pt] (1.803,1.5) arc[start angle=0,end angle=-180,x radius=1.803,y radius=0.469];
+        \draw[line width=.4pt,densely dashed] (1.803,-1.5) arc[start angle=0,end angle=180,x radius=1.803,y radius=0.469];
+        \filldraw[fill=gray!22,line width=.4pt] (0,0) -- (1.5,1.5) arc[start angle=0,end angle=-180,x radius=1.5,y radius=0.39] -- cycle;
+        \filldraw[fill=gray!22,line width=.4pt] (0,0) -- (1.5,-1.5) arc[start angle=0,end angle=-180,x radius=1.5,y radius=0.39] -- cycle;
+        \draw[line width=.4pt] (1.5,1.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.39];
+        \draw[line width=.4pt,densely dashed] (1.5,-1.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.39];
+        \filldraw[fill=gray!35,line width=.4pt] plot coordinates {(-1.118,1.5) (-1.101,1.487) (-1.083,1.474) (-1.066,1.462) (-1.048,1.449) (-1.03,1.436) (-1.012,1.423) (-0.994,1.41) (-0.976,1.397) (-0.958,1.385) (-0.939,1.372) (-0.92,1.359) (-0.901,1.346) (-0.882,1.333) (-0.862,1.321) (-0.843,1.308) (-0.823,1.295) (-0.802,1.282) (-0.782,1.269) (-0.761,1.256) (-0.739,1.244) (-0.717,1.231) (-0.695,1.218) (-0.673,1.205) (-0.649,1.192) (-0.625,1.179) (-0.601,1.167) (-0.576,1.154) (-0.549,1.141) (-0.522,1.128) (-0.494,1.115) (-0.464,1.103) (-0.433,1.09) (-0.4,1.077) (-0.364,1.064) (-0.324,1.051) (-0.28,1.038) (-0.228,1.026) (-0.161,1.013) (0,1) (0,1) (0.161,1.013) (0.228,1.026) (0.28,1.038) (0.324,1.051) (0.364,1.064) (0.4,1.077) (0.433,1.09) (0.464,1.103) (0.494,1.115) (0.522,1.128) (0.549,1.141) (0.576,1.154) (0.601,1.167) (0.625,1.179) (0.649,1.192) (0.673,1.205) (0.695,1.218) (0.717,1.231) (0.739,1.244) (0.761,1.256) (0.782,1.269) (0.802,1.282) (0.823,1.295) (0.843,1.308) (0.862,1.321) (0.882,1.333) (0.901,1.346) (0.92,1.359) (0.939,1.372) (0.958,1.385) (0.976,1.397) (0.994,1.41) (1.012,1.423) (1.03,1.436) (1.048,1.449) (1.066,1.462) (1.083,1.474) (1.101,1.487) (1.118,1.5)} arc[start angle=0,end angle=-180,x radius=1.118,y radius=0.291] -- cycle;
+        \draw[line width=.4pt] (1.118,1.5) arc[start angle=0,end angle=180,x radius=1.118,y radius=0.291];
+        \filldraw[fill=gray!35,line width=.4pt] plot coordinates {(-1.118,-1.5) (-1.101,-1.487) (-1.083,-1.474) (-1.066,-1.462) (-1.048,-1.449) (-1.03,-1.436) (-1.012,-1.423) (-0.994,-1.41) (-0.976,-1.397) (-0.958,-1.385) (-0.939,-1.372) (-0.92,-1.359) (-0.901,-1.346) (-0.882,-1.333) (-0.862,-1.321) (-0.843,-1.308) (-0.823,-1.295) (-0.802,-1.282) (-0.782,-1.269) (-0.761,-1.256) (-0.739,-1.244) (-0.717,-1.231) (-0.695,-1.218) (-0.673,-1.205) (-0.649,-1.192) (-0.625,-1.179) (-0.601,-1.167) (-0.576,-1.154) (-0.549,-1.141) (-0.522,-1.128) (-0.494,-1.115) (-0.464,-1.103) (-0.433,-1.09) (-0.4,-1.077) (-0.364,-1.064) (-0.324,-1.051) (-0.28,-1.038) (-0.228,-1.026) (-0.161,-1.013) (0,-1) (0,-1) (0.161,-1.013) (0.228,-1.026) (0.28,-1.038) (0.324,-1.051) (0.364,-1.064) (0.4,-1.077) (0.433,-1.09) (0.464,-1.103) (0.494,-1.115) (0.522,-1.128) (0.549,-1.141) (0.576,-1.154) (0.601,-1.167) (0.625,-1.179) (0.649,-1.192) (0.673,-1.205) (0.695,-1.218) (0.717,-1.231) (0.739,-1.244) (0.761,-1.256) (0.782,-1.269) (0.802,-1.282) (0.823,-1.295) (0.843,-1.308) (0.862,-1.321) (0.882,-1.333) (0.901,-1.346) (0.92,-1.359) (0.939,-1.372) (0.958,-1.385) (0.976,-1.397) (0.994,-1.41) (1.012,-1.423) (1.03,-1.436) (1.048,-1.449) (1.066,-1.462) (1.083,-1.474) (1.101,-1.487) (1.118,-1.5)} arc[start angle=0,end angle=-180,x radius=1.118,y radius=0.291] -- cycle;
+        \draw[line width=.4pt,densely dashed] (1.118,-1.5) arc[start angle=0,end angle=180,x radius=1.118,y radius=0.291];
+        \draw[line width=1.2pt] (0,0.707) ellipse[x radius=0.707,y radius=0.184];
+        \draw[line width=1.2pt] (0,-0.707) ellipse[x radius=0.707,y radius=0.184];
+        \draw[gray,->] (0,-1.9) -- (0,2.05);
+    \end{tikzpicture}
     \caption{The set of unit null vectors within the null cone in signature $(1,2)$ (the $1$ corresponding to the vertical axis). \label{fig null cone}}
 \end{figure}
 
@@ -3479,7 +3505,7 @@ Similarly,
 \[U_+\to \bbR_+\times S_+\times V^-,\quad x+y\mapsto (|x|,x/|x|,y)\]
 is a diffeomorphism. 
 
-As we will see in \sect~\ref{sec: maximal compact subgroups}, every connected Lie group deformation retracts onto a maximal compact subgroup. For $\Or_{p,q}$ this is the polar decomposition (\sect~\ref{sec: npc fixed points}), which retracts $\Or_{p,q}$ onto $\Or_p\times\Or_q$. A homogeneous space $G\slash H$ need not retract onto an orbit of a maximal compact subgroup (the circle $\bbR\slash\bbZ$ does not retract onto a point), but for the spaces at hand the retractions are explicit, as computed above. In particular, $\Or_{p,q}$ has one component if $p=q=0$, two components if one of $p,q$ is zero, and four components otherwise.  As above, each of $Y_+,Y_-,Y_0$ retracts  $\Or_p\times\ \Or_q$-equivariantly to the orbits of $e_1^+,e_1^-,e_1^++e_1^-$, respectively, i.e., to $\bbS^{p-1}$, $\bbS^{q-1}$, $\bbS^{p-1}\times\bbS^{q-1}$. Here we note that $\bbS^{0}=\{\pm 1\}$ and $\bbS^{-1}=\varnothing$.
+As we will see in \S\ref{sec: maximal compact subgroups}, every connected Lie group deformation retracts onto a maximal compact subgroup. For $\Or_{p,q}$ this is the polar decomposition (\S\ref{sec: npc fixed points}), which retracts $\Or_{p,q}$ onto $\Or_p\times\Or_q$. A homogeneous space $G\slash H$ need not retract onto an orbit of a maximal compact subgroup (the circle $\bbR\slash\bbZ$ does not retract onto a point), but for the spaces at hand the retractions are explicit, as computed above. In particular, $\Or_{p,q}$ has one component if $p=q=0$, two components if one of $p,q$ is zero, and four components otherwise.  As above, each of $Y_+,Y_-,Y_0$ retracts  $\Or_p\times\ \Or_q$-equivariantly to the orbits of $e_1^+,e_1^-,e_1^++e_1^-$, respectively, i.e., to $\bbS^{p-1}$, $\bbS^{q-1}$, $\bbS^{p-1}\times\bbS^{q-1}$. Here we note that $\bbS^{0}=\{\pm 1\}$ and $\bbS^{-1}=\varnothing$.
 
 \textbf{Tangent spaces.} We can finally move on to describing the actual geometry. By differentiating the constant inner product we find that the tangent spaces of $Y_+,Y_-,Y_0$ at a point $x$ are identified with the hyperplane $x^\perp$ orthogonal to $x$:
 \[\T_x Y=x^\perp\quad \text{for }x\in Y,\; Y=Y_+,Y_-,Y_0\]
@@ -4295,7 +4321,7 @@ The first remarkable fact about $\calS$ is that $m\mapsto o(m)\coloneqq [p,[e]]\
 The parallelism on this space provides a powerful way of describing the development of paths. Fix $m\in M$ and consider a smooth curve $\gamma:I\to M$ defined on some open interval $I\subset\bbR$ such that $0\in I$ and $\gamma(0)=m$. The development $\dev_\gamma$ of $\gamma$ around $m=\gamma(0)$ is then a smooth curve in the fiber $\calS(P)_m$, which is defined locally around zero and maps $0$ to $o(m)$. To obtain $\dev_\gamma(t)$, follow the curve $\gamma$ up to time $t$. Then consider the unique horizontal (parallel) path in $\calS(P)$ which lies over $\gamma$ and goes through the point $o(\gamma(t))$. Follow this curve back to $t=0$, to obtain a unique point $\dev_\gamma(t)\in\calS(P)_{\gamma(0)}=\calS(P)_m$. More formally:
 
 
-\begin{defn}[Development of paths in $M$]
+\begin{defn}[Development of paths in $M$]\label{def development of paths}
     Given $\gamma:I\to M$, define smooth paths $\gamma_t(s)\coloneqq \gamma(t+s)$. Denote by $s\mapsto \tra_{\gamma}(p,s)$ the horizontal curve in $\calS(P)$ lying over $s\mapsto \gamma(s)$ starting at point $p\in \calS(P)_{\gamma(0)}$. Then \[\dev_\gamma(t)\coloneqq\tra_{\gamma_t}(o(\gamma(t)),-t).\]
     For small enough $|t|$ this produces a smooth curve in $\calS(P)_{\gamma(0)}$.
 \end{defn}
@@ -4318,8 +4344,8 @@ Now take our curve $\gamma$ in $M$ and choose a point $p\in P_m$ and consider th
     \[\alpha(t_0)=\wt{\iota}(\iota_e(\wt{\gamma}(t_0))\cdot g(t_0),g(t_0)^{-1}\cdot [e])=\wt{\iota}(\iota_e(\wt{\gamma}(t_0)),[e])=o(\gamma(t_0)).\]
     Reading this backwards in time, we see that $\tra_{\gamma_{t_0}}(o(\gamma(t)),s)=\alpha(t_0-s)$ for all $s$ such that $t_0-s\in J$. In particular, $\dev_\gamma(t_0)=\alpha(0)=\wt{\iota}(\iota_e(\wt{\gamma}(0)),g(t_0)^{-1}\cdot [e])$. Putting $p=\wt{\gamma}(0)$, we get $\dev_\gamma(t)=\iota(p,g(t)^{-1}\cdot [e])$ as required.
 
-    Conversely, assume that $\dev_\gamma(t)=\iota(p,g(t)^{-1}\cdot [e])$ holds near $t=0$. Define the smooth $\frakg$-valued function $\phi(t)\coloneqq -\Ad_{g(t)}\delta g(t)$, where $\delta$ is the left logarithmic derivative. Now $\eta(\dot{\tilde{\gamma}})=\phi(t)$ is a time-dependent first-order ODE on $P$, so locally around $t=0$ we find a unique solution $\wt{\gamma}$ such that $\wt{\gamma}(0)=p$. Now consider $\wt{\eta}(\partial_t(\iota_e(\wt{\gamma}(t))\cdot g(t)))$. As in the proof of Proposition~\ref{prop 1.5.3 RS2} we see that this is given by 
-    \[\wt{\eta}\left(\Phi_{g(t)\ast }(\iota_e)_\ast \dot{\tilde{\gamma}}(t)+(\delta g(t))_\ast\right)=\Ad_{g(t)}^{-1}(\eta(\dot{\tilde{\gamma}}(t)))+\delta g(t),\]
+    Conversely, assume that $\dev_\gamma(t)=\iota(p,g(t)^{-1}\cdot [e])$ holds near $t=0$. Define the smooth $\frakg$-valued function $\phi(t)\coloneqq -\Ad_{g(t)}\delta g(t)$, where $\delta$ is the left logarithmic derivative. Now $\eta(\dot{\wt\gamma})=\phi(t)$ is a time-dependent first-order ODE on $P$, so locally around $t=0$ we find a unique solution $\wt{\gamma}$ such that $\wt{\gamma}(0)=p$. Now consider $\wt{\eta}(\partial_t(\iota_e(\wt{\gamma}(t))\cdot g(t)))$. As in the proof of Proposition~\ref{prop 1.5.3 RS2} we see that this is given by 
+    \[\wt{\eta}\left(\Phi_{g(t)\ast }(\iota_e)_\ast \dot{\wt\gamma}(t)+(\delta g(t))_\ast\right)=\Ad_{g(t)}^{-1}(\eta(\dot{\wt\gamma}(t)))+\delta g(t),\]
     which vanishes by construction. Hence, locally around $t=0$, we have constructed a horizontal lift of $\gamma$ as required.
 
     (2) The second part of the proof of (1) actually gives a construction of a curve with given development, at least on the level of germs. Suppose we have given a curve $\tau$ through $o(m)$ in $\calS(P)_m$. Fixing $p\in P$, we can find a smooth $G$-valued function $g$ such that $\tau(t)=\iota(p,g(t)^{-1}\cdot [e])$. As in the proof of (1), we construct a local curve $\wt{\gamma}$ on $P$, and then we can project it down to a curve $\gamma$ through $m\in M$. By construction, $\iota_e(\wt{\gamma}(t))\cdot g(t)$ is the horizontal lift of $\gamma$ starting at $p$, so $\tau=\dev_\gamma$ locally around zero.
@@ -4328,11 +4354,11 @@ Now take our curve $\gamma$ in $M$ and choose a point $p\in P_m$ and consider th
     \[\delta(h(t)g(t))=\Ad_{g(t)}^{-1}(\delta h(t))+\delta g(t).\]
     Consequently, upon replacing $g(t)$ by $h(t)g(t)$, the function $\phi(t)=-\Ad_{g(t)}(\delta g(t))$ gets replaced by 
     \[-\Ad_{h(t)}^{-1}(\delta h(t)-\phi(t))=\Ad_{i\circ h(t)}(\phi(t))+\delta(i\circ h)(t),\]
-    where $i:H\to H$ denotes the inversion map and we have used $\delta(i\circ h)(t)=\Ad_{h(t)}(\delta h(t))$. But now suppose that $\wt\gamma$ is a local solution of the ODE $\eta(\dot{\tilde{\gamma}}(t))=\phi(t)$. Then as above, we find that 
+    where $i:H\to H$ denotes the inversion map and we have used $\delta(i\circ h)(t)=\Ad_{h(t)}(\delta h(t))$. But now suppose that $\wt\gamma$ is a local solution of the ODE $\eta(\dot{\wt\gamma}(t))=\phi(t)$. Then as above, we find that 
     \[\eta\left(\partial_t(\wt{\gamma}(t)\cdot h(t)^{-1})\right)=\Ad_{h(t)}^{-1}(\phi(t))+\delta(i\circ h)(t),\]
     so we have found the solution for the modified function. But this clearly projects onto the same curve $\gamma$.
 
-    Now, replacing $p$ by $p\cdot h$ for some fixed $h\in H$, we can replace $g(t)$ by $h^{-1}g(t)h$. Then the logarithmic derivative is given by $\delta(h^{-1}g(t)h)=\Ad_{h}^{-1}(\delta g(t))$, so our function $\phi(t)$ gets replaced by $\Ad_h^{-1}\phi(t)$. But if $\wt\gamma$ is the solution of $\eta(\dot{\tilde{\gamma}}(t))=\phi(t)$ with initial value $p$, then evidently $\wt\gamma(t)\cdot h$ is the solition for $\Ad_h^{-1}\phi(t)$ with initial value $p\cdot h$. Again, this projects to the same curve as $\wt\gamma$, so we have established bijectivity of the development.
+    Now, replacing $p$ by $p\cdot h$ for some fixed $h\in H$, we can replace $g(t)$ by $h^{-1}g(t)h$. Then the logarithmic derivative is given by $\delta(h^{-1}g(t)h)=\Ad_{h}^{-1}(\delta g(t))$, so our function $\phi(t)$ gets replaced by $\Ad_h^{-1}\phi(t)$. But if $\wt\gamma$ is the solution of $\eta(\dot{\wt\gamma}(t))=\phi(t)$ with initial value $p$, then evidently $\wt\gamma(t)\cdot h$ is the solition for $\Ad_h^{-1}\phi(t)$ with initial value $p\cdot h$. Again, this projects to the same curve as $\wt\gamma$, so we have established bijectivity of the development.
 
     Finally, suppose that $\gamma_1,\gamma_2$ are smooth local curves that have order $k$ contact at $\iota_e(p)$. Further, we can choose lifts $\wt\gamma_i$ of the curves through $p\in P$, which have order $k$ contact at $p$. But then writing horizontal lifts as $\iota_e(\wt\gamma_i(t))\cdot g_i(t)$, we see that the resulting functions $g_i,i=1,2$, have order $k$ contact at $e$. Hence, also the developments $\iota(p,g_i(t)^{-1}\cdot [e]),i=1,2$, have order $k$ contact at $[e]$.
     
@@ -4436,7 +4462,7 @@ We give another proof of the Development Theorem similar to the second proof of 
 
 The fact that $\widetilde{\dev}$ is a local diffeomorphism relating the Cartan connections implies the following simple corollary that can be viewed as an alternative definition of flat Cartan geometries.
 
-\begin{cor}
+\begin{cor}\label{cor flat cartan locally model}
     A Cartan geometry is flat iff it is locally isomorphic to its model Klein geometry.
 \end{cor}
 
@@ -5474,7 +5500,7 @@ In Proposition~\ref{prop 1.5.2 Cap} we saw that the automorphisms of the model K
 \end{defn}
 
 
-\begin{thm}[Cartan (1910, 1937) {{\cite[Thm.~21.16]{McKayCartan}}}]
+\begin{thm}[Cartan (1910, 1937) {{\cite[Thm.~21.16]{McKayCartan}}}]\label{thm cartan automorphism one point}
     Any local isomorphism of Cartan geometries $(P\to M,\eta)\to (P'\to M',\eta')$ over a connected manifold $M$ is determined by its value at any one point of $P$.
 \end{thm}
 \begin{proof}
@@ -5531,7 +5557,7 @@ If the geometry is not effective, then it is natural to ask how many derivatives
 
 Clearly, every infinitesimal automorphism $X\in\aut(P,\eta)$ commutes with every constant vector field. But then $X$ is invariant under the flow of every constant vector field. Since the constant vector fields point in all directions, $X$ is carried by them through an open set of $P$.
 
-\begin{prop}[Kobayashi (1957)]
+\begin{prop}[Kobayashi (1957)]\label{prop kobayashi complete}
     Every infinitesimal automorphism of a complete Cartan geometry is a complete vector field.
 \end{prop}
 \begin{proof}
@@ -5609,7 +5635,21 @@ The infinitesimal automorphisms of any Klein geometry, or even locally Klein geo
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.4]{figures/fundamental-domain.png}
+    \begin{tikzpicture}[x=1.85cm,y=1.85cm]
+        % edges of the tiling: the PSL_2(Z)-orbits of the geodesics Re z=1/2 and |z|=1 (semicircles listed as center/radius)
+        \fill[gray!25] (-.5,2) -- (-.5,.866) arc[start angle=120,end angle=60,radius=1] -- (.5,2) -- cycle;
+        \begin{scope}
+            \clip (-2,0) rectangle (2,2);
+            \foreach \c/\r [evaluate=\r as \lw using {min(.4,.1+\r)}] in {2/1,-2/1,0/1,1/1,-1/1,3/1,-3/1,2.3333/0.3333,-2.3333/0.3333,-1.3333/0.3333,0.3333/0.3333,-0.3333/0.3333,1.3333/0.3333,-0.6667/0.3333,0.6667/0.3333,-1.6667/0.3333,1.6667/0.3333,-1.2/0.2,0.8/0.2,2.2/0.2,1.8/0.2,0.2/0.2,1.2/0.2,-0.8/0.2,-2.2/0.2,-1.8/0.2,-0.2/0.2,-1.8571/0.1429,-0.1429/0.1429,0.8571/0.1429,2.1429/0.1429,1.8571/0.1429,-2.1429/0.1429,0.1429/0.1429,1.1429/0.1429,-0.8571/0.1429,-1.1429/0.1429,-1.625/0.125,0.625/0.125,-0.375/0.125,1.625/0.125,0.375/0.125,-0.625/0.125,1.375/0.125,-1.375/0.125,1.8889/0.1111,-1.1111/0.1111,2.1111/0.1111,1.1111/0.1111,-0.1111/0.1111,-1.8889/0.1111,0.8889/0.1111,0.1111/0.1111,-0.8889/0.1111,-2.1111/0.1111,2.0909/0.0909,1.9091/0.0909,-0.0909/0.0909,0.0909/0.0909,-2.0909/0.0909,1.0909/0.0909,-0.9091/0.0909,0.9091/0.0909,-1.9091/0.0909,-1.0909/0.0909,0.9231/0.0769,-2.0769/0.0769,1.0769/0.0769,1.9231/0.0769,-1.9231/0.0769,0.0769/0.0769,-0.9231/0.0769,2.0769/0.0769,-0.0769/0.0769,-1.0769/0.0769,1.2667/0.0667,1.7333/0.0667,1.9333/0.0667,-1.7333/0.0667,-1.2667/0.0667,0.7333/0.0667,-0.2667/0.0667,-2.0667/0.0667,2.0667/0.0667,1.0667/0.0667,-1.0667/0.0667,-0.7333/0.0667,0.9333/0.0667,-1.9333/0.0667,-0.0667/0.0667,0.0667/0.0667,0.2667/0.0667,-0.9333/0.0667,-1.5625/0.0625,0.4375/0.0625,-0.5625/0.0625,0.5625/0.0625,-0.4375/0.0625,1.5625/0.0625,1.4375/0.0625,-1.4375/0.0625,1.9412/0.0588,2.0588/0.0588,1.0588/0.0588,-2.0588/0.0588,-0.0588/0.0588,-1.0588/0.0588,-1.9412/0.0588,0.9412/0.0588,0.0588/0.0588,-0.9412/0.0588,0.9474/0.0526,2.0526/0.0526,1.0526/0.0526,-1.9474/0.0526,-1.0526/0.0526,0.0526/0.0526,1.9474/0.0526,-0.9474/0.0526,-0.0526/0.0526,-2.0526/0.0526,1.619/0.0476,-1.0476/0.0476,-1.381/0.0476,-1.619/0.0476,-0.0476/0.0476,0.0476/0.0476,1.0476/0.0476,-0.9524/0.0476,1.9524/0.0476,0.619/0.0476,0.381/0.0476,-0.381/0.0476,-0.619/0.0476,-1.9524/0.0476,1.381/0.0476,0.9524/0.0476,-2.0476/0.0476,2.0476/0.0476,-1.9565/0.0435,-0.0435/0.0435,2.0435/0.0435,0.9565/0.0435,1.9565/0.0435,-1.0435/0.0435,-2.0435/0.0435,0.0435/0.0435,1.0435/0.0435,-0.9565/0.0435,0.5417/0.0417,-1.2083/0.0417,-0.4583/0.0417,0.7917/0.0417,-0.2083/0.0417,0.2083/0.0417,1.4583/0.0417,-0.7917/0.0417,-0.5417/0.0417,-1.4583/0.0417,1.7917/0.0417,1.5417/0.0417,1.2083/0.0417,-1.5417/0.0417,0.4583/0.0417,-1.7917/0.0417,2.04/0.04,-2.04/0.04,-1.04/0.04,0.04/0.04,1.04/0.04,-0.96/0.04,-0.04/0.04,-1.96/0.04,0.96/0.04,1.96/0.04,0.963/0.037,1.963/0.037,2.037/0.037,-2.037/0.037,-1.037/0.037,0.037/0.037,1.037/0.037,-0.963/0.037,-0.037/0.037,-1.963/0.037,0.9655/0.0345,1.9655/0.0345,2.0345/0.0345,-2.0345/0.0345,1.0345/0.0345,-1.0345/0.0345,-1.9655/0.0345,0.0345/0.0345,-0.9655/0.0345,-0.0345/0.0345,0.9677/0.0323,0.0323/0.0323,1.0323/0.0323,1.9677/0.0323,-1.9677/0.0323,-1.0323/0.0323,-0.9677/0.0323,-2.0323/0.0323,2.0323/0.0323,-0.0323/0.0323,0.5312/0.0312,-1.5312/0.0312,-0.4688/0.0312,1.5312/0.0312,0.4688/0.0312,-0.5312/0.0312,1.4688/0.0312,-1.4688/0.0312,-2.0303/0.0303,2.0303/0.0303,1.303/0.0303,1.9697/0.0303,1.0303/0.0303,-1.697/0.0303,-1.0303/0.0303,-1.9697/0.0303,-0.0303/0.0303,0.0303/0.0303,0.303/0.0303,-0.9697/0.0303,-0.697/0.0303,0.9697/0.0303,1.697/0.0303,-1.303/0.0303,0.697/0.0303,-0.303/0.0303,-1.0286/0.0286,0.0286/0.0286,1.0286/0.0286,-0.9714/0.0286,1.1714/0.0286,0.9714/0.0286,-1.9714/0.0286,1.8286/0.0286,-1.1714/0.0286,0.8286/0.0286,-0.0286/0.0286,2.0286/0.0286,-0.1714/0.0286,-2.0286/0.0286,-1.8286/0.0286,0.1714/0.0286,-0.8286/0.0286,1.9714/0.0286,-1.973/0.027,-0.027/0.027,-1.027/0.027,0.973/0.027,-0.973/0.027,2.027/0.027,-2.027/0.027,1.973/0.027,0.027/0.027,1.027/0.027,0.9744/0.0256,-0.9744/0.0256,2.0256/0.0256,-0.0256/0.0256,-1.641/0.0256,-1.0256/0.0256,-1.359/0.0256,0.0256/0.0256,1.0256/0.0256,0.359/0.0256,-2.0256/0.0256,-0.641/0.0256,-1.9744/0.0256,1.359/0.0256,1.9744/0.0256,0.641/0.0256,-0.359/0.0256,1.641/0.0256,-1.275/0.025,0.525/0.025,-0.275/0.025,1.725/0.025,-0.475/0.025,1.525/0.025,0.275/0.025,-0.725/0.025,1.275/0.025,0.725/0.025,-1.475/0.025,-1.525/0.025,0.475/0.025,-0.525/0.025,1.475/0.025,-1.725/0.025,1.9756/0.0244,-1.0244/0.0244,2.0244/0.0244,-0.0244/0.0244,0.9756/0.0244,0.0244/0.0244,1.0244/0.0244,-0.9756/0.0244,-2.0244/0.0244,-1.9756/0.0244,-1.0233/0.0233,0.0233/0.0233,1.0233/0.0233,-0.0233/0.0233,-1.9767/0.0233,0.9767/0.0233,-0.9767/0.0233,2.0233/0.0233,-2.0233/0.0233,1.9767/0.0233,0.9778/0.0222,1.9778/0.0222,0.0222/0.0222,1.0222/0.0222,-0.9778/0.0222,0.4222/0.0222,0.5778/0.0222,-0.5778/0.0222,-0.4222/0.0222,1.5778/0.0222,-2.0222/0.0222,-1.9778/0.0222,-1.0222/0.0222,2.0222/0.0222,1.4222/0.0222,-1.5778/0.0222,-1.4222/0.0222,-0.0222/0.0222,2.0213/0.0213,0.9787/0.0213,1.0213/0.0213,-1.9787/0.0213,-1.0213/0.0213,0.0213/0.0213,-0.9787/0.0213,-0.0213/0.0213,-2.0213/0.0213,1.9787/0.0213,-1.8542/0.0208,-0.8542/0.0208,-1.4792/0.0208,1.8542/0.0208,0.1458/0.0208,1.1458/0.0208,0.5208/0.0208,-0.4792/0.0208,1.5208/0.0208,0.4792/0.0208,-0.5208/0.0208,1.4792/0.0208,-1.5208/0.0208,-1.1458/0.0208,0.8542/0.0208,-0.1458/0.0208,2.0204/0.0204,1.0204/0.0204,0.9796/0.0204,-1.9796/0.0204,-0.0204/0.0204,0.0204/0.0204,-0.9796/0.0204,-1.0204/0.0204,1.9796/0.0204,-2.0204/0.0204} \draw[line width=\lw pt] (\c+\r,0) arc[start angle=0,end angle=180,radius=\r];
+            \foreach \x in {-1.5,-.5,.5,1.5} \draw[line width=.4pt] (\x,0) -- (\x,2);
+        \end{scope}
+        \draw[gray] (-2.05,0) -- (2.05,0);
+        \draw[gray] (0,0) -- (0,2);
+        \foreach \x/\l in {-2/-2,-1/-1,-.5/-\frac12,.5/\frac12,1/1,2/2} \node[below,font=\footnotesize] at (\x,0) {$\l$};
+        \node[below left,font=\footnotesize] at (0,0) {$0$};
+        \foreach \y in {.5,1,1.5,2} \draw[gray] (-.03,\y) -- (0,\y);
+        \node[below left=-1pt,font=\footnotesize] at (0,1) {$\rmi$};
+    \end{tikzpicture}
     \caption{A fundamental domain (shaded) of the $\PSL_2(\bbZ)$-action on the upper half-plane $\bbC^+$ by \glspl{flt}, and the tiling formed by its orbit.\label{fig fund domain}}
 \end{figure}
 

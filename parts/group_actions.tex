@@ -395,7 +395,7 @@ The following remark summarizes the basic properties of the Maurer-Cartan form.
 
 \begin{rem}\label{rem killing form}
     Mathematicians often speak of ``the volume of $G$'', which is of course not a well-defined notion until one fixes a volume form. On compact Lie groups whose Lie algebra is \emph{semisimple} one can choose a canonical volume form by taking the natural volume form associated with the invariant Riemannian metric induced by the invariant inner product given by the \emph{Cartan-Killing form}\index{Cartan-Killing form}\index{Killing form|see {Cartan-Killing form}} on $\frakg$: \[\sfK(A,B)\coloneqq \tr(\ad_A\circ \ad_B).\]
-    Indeed, for compact $G$ the adjoint representation is orthogonal w.r.t.\ some inner product (Proposition~\ref{prop 5.5.6 RS1}), so each $\ad_A$ is skew-symmetric and $\sfK(A,A)=\tr(\ad_A^2)=-\lVert\ad_A\rVert^2\leq 0$, with equality iff $A$ is central. Hence $-\sfK$ is an inner product iff $\frakz(\frakg)=0$. We will see in \sect~\ref{sec: semisimple lie groups} that $\frakg$ is semisimple (has no nonzero solvable ideals) iff $\sfK$ is nondegenerate, iff $\frakg$ is a direct sum of \emph{simple} ideals, i.e., of nonabelian ideals without nontrivial ideals of their own (Theorems~\ref{thm cartan criteria} and~\ref{thm structure semisimple}). For compact $G$, this happens exactly when $\frakz(\frakg)=0$. Thus, by translating $-\sfK$ to all points of a compact semisimple Lie group, we get an invariant Riemannian metric $\sfg_G$, and hence a natural invariant volume form.
+    Indeed, for compact $G$ the adjoint representation is orthogonal w.r.t.\ some inner product (Proposition~\ref{prop 5.5.6 RS1}), so each $\ad_A$ is skew-symmetric and $\sfK(A,A)=\tr(\ad_A^2)=-\lVert\ad_A\rVert^2\leq 0$, with equality iff $A$ is central. Hence $-\sfK$ is an inner product iff $\frakz(\frakg)=0$. We will see in \S\ref{sec: semisimple lie groups} that $\frakg$ is semisimple (has no nonzero solvable ideals) iff $\sfK$ is nondegenerate, iff $\frakg$ is a direct sum of \emph{simple} ideals, i.e., of nonabelian ideals without nontrivial ideals of their own (Theorems~\ref{thm cartan criteria} and~\ref{thm structure semisimple}). For compact $G$, this happens exactly when $\frakz(\frakg)=0$. Thus, by translating $-\sfK$ to all points of a compact semisimple Lie group, we get an invariant Riemannian metric $\sfg_G$, and hence a natural invariant volume form.
 \end{rem}
 
 \begin{example}[Haar measure on $\Aff_1$]
@@ -553,9 +553,9 @@ In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic
 
 \begin{rem}
     The Maurer-Cartan form can be thought of as a global way of measuring the velocity of a path in $G$: for a path $\gamma:I\to G$, its velocity is the $\frakg$-valued function $\xi(t)=\theta_G(\dot\gamma(t))$. It is related to the logarithmic derivative by $\xi\dd t=\delta\gamma$. Thus, the development of $\omega$ along $\gamma$ is the unique path $\wt\gamma:I\to G$ such that 
-    \[\omega(\dot\gamma)=\theta_G(\dot{\tilde\gamma}).\]
+    \[\omega(\dot\gamma)=\theta_G(\dot{\wt\gamma}).\]
     Since $\theta_G$ defines a bundle isomorphism $\T G\to G\times\frakg$, this means that 
-    \[\dot{\tilde\gamma}=\omega^{-1}(\xi(t))(\wt\gamma(t)),\]
+    \[\dot{\wt\gamma}=\omega^{-1}(\xi(t))(\wt\gamma(t)),\]
     where on the right hand side we have the value of the constant vector field $\omega^{-1}(\xi(t))$ at the point $\wt\gamma(t)$. Since the developed curve is independent of the parametrization of $\gamma$, the geometric interpretation of development is that $G$ is being ``rolled without slipping'' on $M$: the velocity of the contact point between $M$ and $G$ is equal to the velocity of that point in $M$ as it follows $\gamma$ and in $G$ as it follows $\wt\gamma$. See Figure~\ref{fig:development}.
 \end{rem}
 
@@ -719,8 +719,23 @@ Before we prove this, we will need the following generalization of the Fundament
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.2]{figures/development.png}
-    \caption{Development of a path in $(M,\omega)$ to a path in $(G,\theta_G)$. As the mouse follows the path in $M$, the contact point traces out a developed path in $G$.}
+    \begin{tikzpicture}[line width=.6pt,scale=.62]
+        % the surface M
+        \draw plot[smooth cycle,tension=.7] coordinates {(0,1.25) (.7,2.45) (2.6,3.05) (5,3.15) (7.6,3.2) (9.2,2.65) (9.5,1.45) (8.3,.45) (5.5,.12) (2.5,.18) (.6,.55)};
+        \draw (3.3,1.95) .. controls (3.9,1.45) and (5.1,1.45) .. (5.7,1.95);
+        \draw (3.6,1.72) .. controls (4.1,2.05) and (4.9,2.05) .. (5.4,1.72);
+        \node at (1.5,.95) {$M$};
+        % the path in M, rolled along by G
+        \draw[line width=1.3pt] (1.4,1.55) .. controls (2.4,1.65) and (2.9,2.35) .. (3.6,2.55) .. controls (4.4,2.8) and (5.4,2.6) .. (6,2.65);
+        \draw[line width=1.3pt,densely dotted] (6,2.65) .. controls (6.5,2.7) and (6.9,2.73) .. (7.2,2.75);
+        % G touching M
+        \filldraw[fill=gray!12] (7.2,3.95) circle (1.2);
+        \draw[densely dashed] (6,3.95) arc[start angle=180,end angle=360,x radius=1.2,y radius=.3];
+        \draw[line width=1.3pt,densely dashed] (7.2,2.75) .. controls (6.75,2.85) and (6.35,3.2) .. (6.2,3.6);
+        \fill (7.2,2.75) circle (1.8pt);
+        \node at (7.7,4.55) {$G$};
+    \end{tikzpicture}
+    \caption{Development of a path in $(M,\omega)$ to a path in $(G,\theta_G)$. As $G$ rolls without slipping along the path in $M$ (solid), the point of contact traces out the developed path in $G$ (dashed).}
     \label{fig:development} 
 \end{figure}
 
@@ -731,7 +746,7 @@ Before we prove this, we will need the following generalization of the Fundament
 \begin{proof}
     Local solutions exist by the same argument as in the Local Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}. The main ingredient leading to global existence is the ability to develop $\omega$ along arbitrary paths (thus lifting those paths to $G$) with the help of the completeness of $\eta$.
 
-    Let $\gamma:I\to M$ be a path and $g_0\in G$ a point. We would like to show that the form $\gamma^\ast \omega\in \Omega^1(I;\frakg)$ can be developed to give a path $\wt\gamma$ in $G$ starting at $g_0$ such that $\eta(\dot{\tilde\gamma}(t))=\omega(\dot\gamma(t))$. The completeness of $\eta$ will be crucial in constructing $\wt\gamma$.
+    Let $\gamma:I\to M$ be a path and $g_0\in G$ a point. We would like to show that the form $\gamma^\ast \omega\in \Omega^1(I;\frakg)$ can be developed to give a path $\wt\gamma$ in $G$ starting at $g_0$ such that $\eta(\dot{\wt\gamma}(t))=\omega(\dot\gamma(t))$. The completeness of $\eta$ will be crucial in constructing $\wt\gamma$.
 
     \emph{Step 1:} construct \emph{exponential maps} on $G$. At every point $g\in G$, we define the exponential map $\exp_g:\frakg\to G$ using the flows of the constant vector fields $\eta^{-1}(A)$, $A\in\frakg$. Let us denote the flow of $\eta^{-1}(A)$ by $F^A_t$, and put 
     \[\exp_g(A)\coloneqq F^A_1(g),\quad g\in G,\;A\in\frakg.\]
@@ -757,9 +772,21 @@ Before we prove this, we will need the following generalization of the Fundament
 \end{proof}
 
 \begin{figure}[tp]
-    \def\svgwidth{0.5\linewidth}
     \centering
-    \import{figures/}{develop.pdf_tex}
+    \begin{tikzpicture}[x=.75mm,y=.75mm]
+        \begin{scope}
+            \clip (0,0) rectangle (82,73);
+            \draw[densely dashed,thin,gray] (13.117,2.872) circle[radius=35.272];
+            \draw[densely dashed,thin,gray] (14.076,36.318) circle[radius=24.843];
+        \end{scope}
+        \draw (12.688,2.744) -- (13.742,35.919) -- (43.927,57.960) -- (77.754,49.576);
+        \draw[very thick] (12.674,2.770) .. controls (12.893,29.601) and (18.128,64.286) .. (77.898,49.452);
+        \foreach \p in {(12.674,2.770),(13.735,36.061),(27.840,46.208),(43.921,57.901),(77.898,49.452)} \fill \p circle (1.5pt);
+        \node[below left=-1pt] at (13.735,36.061) {$g_i$};
+        \node[above left=-1pt] at (27.840,46.208) {$g_{i+1}$};
+        \node[left] at (20,41) {$\sigma_i$};
+        \node[below] at (50,50) {$\wt\gamma$};
+    \end{tikzpicture}
     \caption{Piecewise-linear approximations to a development.\label{fig:develop}}
 \end{figure}
 
@@ -2836,7 +2863,7 @@ Throughout this section, let $(M,G,\Phi)$ be a Lie group action and let $\frakg$
 \[\Phi_{\rme^{tA}}\circ\Phi_{\rme^{sA}}=\Phi_{\rme^{(t+s)A}},\]
 hence the assignment $(m,t)\mapsto \Phi_{\rme^{tA}}(m)$ defines a \gls{ops} of diffeomorphisms of $M$, that is, a complete flow.
 
-\begin{defn}[Killing vector field]\index{Killing vector field}
+\begin{defn}[Killing vector field]\label{def killing vector field action}\index{Killing vector field}
     The vector field on $M$ defined by the flow $\Phi_{\rme^{tA}}$ is called the Killing vector field (or the \emph{fundamental vector field}) generated by $A\in\frakg$. It will be denoted by $A_\ast$. Its value at $m\in M$ may be expressed in several equivalent ways:
     \[(A_\ast)_m=\restr{\frac{\dd}{\dd t}}{t=0}\Phi_{\rme^{tA}}(m)=\restr{\frac{\dd}{\dd t}}{t=0}\Phi^m\left(\rme^{tA}\right)=\Phi^m_{\ast e}\cdot A.\label{eq 6.2.1 RS1}\]
 \end{defn}
@@ -5024,7 +5051,7 @@ The last map is generally not surjective.
 
 First we recall our definition of reductions of principal bundles.
 
-\begin{defn}[Bundle reduction]\index{Bundle reduction}
+\begin{defn}[Bundle reduction]\label{def bundle reduction}\index{Bundle reduction}
     A vertical morphism $(\vartheta,\lambda)$ of principal bundles $Q(M,H)$ and $P(M,G)$ is called a $\lambda$-reduction, or simply a reduction of $P$ to $H$, if $Q$ is a subbundle of $P$. That is, if $\vartheta$ and $\lambda$ are injective immersions. In this case, $P$ is called $\lambda$-reducible to $H$ and $Q$ is called a $\lambda$-reduction of $P$.
 \end{defn}
 

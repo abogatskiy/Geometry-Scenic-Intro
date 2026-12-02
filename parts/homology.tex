@@ -1211,7 +1211,26 @@ Simplicial homology is the simplest homology theory in that it can be formulated
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.3]{figures/barycentric.png}
+    \begin{tikzpicture}
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4,0);
+        \coordinate (C) at (2,3.46);
+        \coordinate (D) at (3,1.73);
+        \coordinate (E) at (1,1.73);
+        \coordinate (F) at (2,0);
+        \coordinate (P) at (2,1.155);
+        \fill[gray!15] (A) -- (B) -- (C) -- cycle;
+        \draw[dashed] (A) -- (D) (B) -- (E) (C) -- (F);
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \foreach \p in {A,B,C,D,E,F,P} \fill (\p) circle (1.8pt);
+        \node[below left] at (A) {$A\,(1,0,0)$};
+        \node[below right] at (B) {$B\,(0,1,0)$};
+        \node[above] at (C) {$C\,(0,0,1)$};
+        \node[right] at (D) {$D\,(0,\tfrac12,\tfrac12)$};
+        \node[left] at (E) {$E\,(\tfrac12,0,\tfrac12)$};
+        \node[below] at (F) {$F\,(\tfrac12,\tfrac12,0)$};
+        \node[right=3pt,fill=gray!15,inner sep=1pt] at (P) {$P\,(\tfrac13,\tfrac13,\tfrac13)$};
+    \end{tikzpicture}
     \caption{Barycentric coordinates of a 2-simplex. Here, the simplex is $s=\langle A,B,C\rangle$ and the triples of numbers next to each point $\alpha\in |s|$ in this triangle correspond to the list of values $(\alpha(A),\alpha(B),\alpha(C))$. The values of $\alpha$ thus represent the proportions in which $A,B,C$ have to be ``mixed'' to get a point inside this geometric realization of the simplex.\label{fig. simplex}}
 \end{figure}
 
@@ -1274,7 +1293,19 @@ Intuitively, $H^\Delta_p$ detects the ``$p$-dimensional holes'' in the complex, 
 \begin{xca}
     Triangulate the M\"obius band as in the figure.
     \begin{center}
-        \includegraphics[scale=0.2]{figures/mobius.png}
+        \begin{tikzpicture}[>=stealth,x=1.5cm,y=1.5cm]
+            \draw[thick] (0,0) rectangle (3,1);
+            \foreach \k in {0,1,2} {
+                \draw[thick] (\k,0) -- (\k+1,1);
+                \draw[thick] (\k,0) -- (\k,1);
+                \draw[->] (\k+.33,.67) ++(-60:.2) arc[start angle=-60,end angle=230,radius=.2];
+                \draw[->] (\k+.67,.33) ++(-60:.2) arc[start angle=-60,end angle=230,radius=.2];
+            }
+            \draw[very thick,->] (0,1) -- (0,.45);
+            \draw[very thick,->] (3,0) -- (3,.55);
+            \foreach \x/\l in {0/0,1/2,2/3,3/1} \node[above] at (\x,1) {$p_\l$};
+            \foreach \x/\l in {0/1,1/4,2/5,3/0} \node[below] at (\x,0) {$p_\l$};
+        \end{tikzpicture}
     \end{center}
     Show that $H^\Delta_2(K)=0$ and $H^\Delta_1(K)=\bbZ$. In fact, the generator of $H^\Delta_1$ is the loop going from the bottom left to the top right corner in the diagram above.
 \end{xca}
@@ -1282,7 +1313,22 @@ Intuitively, $H^\Delta_p$ detects the ``$p$-dimensional holes'' in the complex, 
 \begin{xca}
     Triangulate the real projective plane $\RP^2$ (which is homeomorphic to a disk whose antipodal boundary points have been identified) as in the figure.
     \begin{center}
-        \includegraphics[scale=0.2]{figures/projectiveplane.png}
+        \begin{tikzpicture}[x=.012cm,y=-.012cm,lab/.style={fill=white,inner sep=1pt}]
+            \coordinate (a1) at (105,40);  \coordinate (a2) at (272,40);  \coordinate (a3) at (357,180);
+            \coordinate (b1) at (272,318); \coordinate (b2) at (105,318); \coordinate (b3) at (37,180);
+            \coordinate (v4) at (150,245); \coordinate (v5) at (150,113); \coordinate (v6) at (272,180);
+            \draw[thick] (a1) -- (a2) -- (a3) -- (b1) -- (b2) -- (b3) -- cycle;
+            \draw (a1) -- (v5) -- (a2) -- (v6) -- (b1) -- (v4) -- (b2)
+                  (b3) -- (v5) -- (v4) -- (b3)
+                  (v5) -- (v6) -- (v4)
+                  (v6) -- (a3);
+            \foreach \p in {a1,a2,a3,b1,b2,b3,v4,v5,v6} \fill (\p) circle (1.3pt);
+            \node[above left] at (a1) {$1$};  \node[above right] at (a2) {$2$}; \node[right] at (a3) {$3$};
+            \node[below right] at (b1) {$1$}; \node[below left] at (b2) {$2$};  \node[left] at (b3) {$3$};
+            \node[lab,above right=1pt] at (v4) {$4$};
+            \node[lab,below right=1pt] at (v5) {$5$};
+            \node[lab,above left=1pt] at (v6) {$6$};
+        \end{tikzpicture}
     \end{center}
     Show that $H^\Delta_2(K)=0$ and $H^\Delta_1(K)=\bbZ_2$.
 \end{xca}
@@ -1718,7 +1764,23 @@ Here we show that singular homology is homotopy invariant.
 
 \begin{figure}[tp]
     \begin{center}
-        \includegraphics[width=0.2\textwidth]{figures/prism.pdf}
+        \begin{tikzpicture}[thick]
+            \draw (0,0) rectangle (1.6,1.6) (0,0) -- (1.6,1.6);
+            \node[below left=-1pt] at (0,0) {$v_0$};  \node[below right=-1pt] at (1.6,0) {$v_1$};
+            \node[above left=-1pt] at (0,1.6) {$w_0$}; \node[above right=-1pt] at (1.6,1.6) {$w_1$};
+            \begin{scope}[yshift=-3.6cm]
+                \coordinate (v0) at (0,0);   \coordinate (v1) at (1.75,0);   \coordinate (v2) at (1.22,.39);
+                \coordinate (w0) at (0,1.47); \coordinate (w1) at (1.75,1.47); \coordinate (w2) at (1.22,1.87);
+                % the lines behind the front face v0 v1 w1 w0 first, then its edge w0 w1 and diagonal v0 w1 over them
+                \draw (v0) -- (v1) -- (w1) (w0) -- (v0) (w0) -- (w2) -- (w1) (v0) -- (v2) -- (v1) (v2) -- (w2) (v0) -- (w2) -- (v1);
+                \draw[white,line width=3pt,shorten <=14pt,shorten >=8pt] (w0) -- (w1);
+                \draw[white,line width=3pt,shorten <=14pt,shorten >=8pt] (v0) -- (w1);
+                \draw (w0) -- (w1) (v0) -- (w1);
+                \node[below left=-1pt] at (v0) {$v_0$};  \node[below right=-1pt] at (v1) {$v_1$};
+                \node[anchor=south west,inner sep=.5pt] at (v2) {$v_2$};
+                \node[above left=-1pt] at (w0) {$w_0$}; \node[right] at (w1) {$w_1$}; \node[above] at (w2) {$w_2$};
+            \end{scope}
+        \end{tikzpicture}
     \end{center}
     \caption{Triangulation of a prism, see Proposition~\ref{thm 2.10 Hatcher}.\label{Prism fig}}
 \end{figure}

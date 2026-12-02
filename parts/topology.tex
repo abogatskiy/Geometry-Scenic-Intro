@@ -1408,7 +1408,7 @@ This can be interpreted as saying that the embedding $\sigma_X$ looks the same r
 \end{xca}
 %
 \begin{xca}[From \cite{Leinster}]
-    Let $\mathsf{FinBij}$ be the category of finite sets and bijections. Given $X\in\mathsf{FinBij}$, let $\mathrm{Sym}(X)$ be the set of permutations on $X$ (the set of all bijections $\pi:X\to X$) and let $\mathrm{Ord}(X)$ be the set of all total orders on $X$ (which are essentially just strings $x_0\le x_1\le\cdots\le x_n$). Extend $\mathrm{Sym}$ and $\mathrm{Ord}$ to functors $\mathsf{FinBij}\to\mathsf{Set}$ (i.e., provide an arrow map, an object map has already been given) \emph{in a natural way} (it is important that $\mathsf{FinBij}$ is equipped with bijections only whereas $\mathsf{Set}$ is not). Exhibit isomorphisms $\mathrm{Sym}(X)\simeq\mathrm{Ord}(X)$ for every finite set $X$, but show that it is \emph{impossible} for there to exist a natural isomorphism (or indeed, any natural transformation at all!) $\alpha:\mathrm{Sym}\to\mathrm{Ord}$. \emph{Hint}: consider identity permutations.
+    Let $\mathsf{FinBij}$ be the category of finite sets and bijections. Given $X\in\mathsf{FinBij}$, let $\mathrm{Sym}(X)$ be the set of permutations on $X$ (the set of all bijections $\pi:X\to X$) and let $\mathrm{Ord}(X)$ be the set of all total orders on $X$ (which are essentially just strings $x_0\le x_1\le\cdots\le x_n$). Extend $\mathrm{Sym}$ and $\mathrm{Ord}$ to functors $\mathsf{FinBij}\to\mathsf{Set}$ (i.e., provide an arrow map, an object map has already been given) \emph{in a natural way} (it is important that $\mathsf{FinBij}$ is equipped with bijections only whereas $\mathsf{Set}$ is not). Exhibit isomorphisms $\mathrm{Sym}(X)\simeq\mathrm{Ord}(X)$ for every finite set $X$, but show that it is \emph{impossible} for there to exist a natural isomorphism (or indeed, any natural transformation at all!) $\alpha:\mathrm{Sym}\to\mathrm{Ord}$. \emph{Hint:} consider identity permutations.
 \end{xca}
 %
 \begin{defn}[Skeleton]\index{Skeleton}
@@ -3574,13 +3574,55 @@ Note, however, that the ``background square'' involving $\pi_1(U\cap V),\pi_1(U)
     The goal is therefore to decompose any homotopy of loops into a sequence of moves like this. A homotopy is a continuous map defined on the unit square, $H:[0,1]\times[0,1]\to X$, whose value on the left and right edges of the square is $x_0$. Now we need to subdivide this square into smaller squares as in the Figure, so that each square is mapped entirely into only one of the open sets $U_\alpha$, and so that the resulting subdivisions of the top and bottom edges of the square are refinements of the subdivisions implied in the two factorizations at hand (that is, each interval of the new subdivision is entirely contained in an interval from the old). Lastly, we can ``perturb'' the squares in the central rows so that each point is contained in at most three squares (this is why triple intersections were required to be path-connected).
 
     \begin{center}
-        \includegraphics[scale=0.75]{figures/subdivision.pdf}
+        \begin{tikzpicture}[x=.72cm,y=.72cm]
+            \foreach \dx/\c in {0/1,5.2/2} {
+                \begin{scope}[xshift=\dx*.72cm]
+                    \draw (0,0) rectangle (4,3) (0,1) -- (4,1) (0,2) -- (4,2);
+                    \foreach \x in {1,2,3} \draw (\x,0) -- (\x,1) (\x+.07,1) -- (\x+.07,2) (\x,2) -- (\x,3);
+                    \foreach \n in {1,...,12} {
+                        \pgfmathsetmacro\cx{mod(\n-1,4)+.5}
+                        \pgfmathsetmacro\cy{floor((\n-1)/4)+.5}
+                        \node at (\cx,\cy) {$\n$};
+                    }
+                    \draw[very thick] (0,1) -- (\c,1) -- (\c,0) -- (4,0);
+                \end{scope}
+            }
+        \end{tikzpicture}
     \end{center}
 
     Now we proceed to define a sequence of paths along the edges of the subdivision from the left to the right side of the square that progressively ``capture'' more and more of the squares. For each segment we need to specify which of the open sets in $X$ its image is supposed to belong to, which is exactly the second move (in other words, $i_{\alpha\beta\ast}([\gamma_i])$ and $i_{\beta\alpha\ast}([\gamma_i])$ belong to the same coset in the quotient group). Further, each successive path is homotopic to the last via a deformation of a loop inside one $U_\alpha$. All together, this proves that any two factorizations of the same loop are equivalent in the sense that they differ only by relations that define the group $N$. The illustration below is from \cite[Chapter 10]{LeeTop}.
 
     \begin{center}
-        \includegraphics[scale=1]{figures/kernel of Phi.pdf}
+        \begin{tikzpicture}[>=stealth,x=.0166cm,y=-.0166cm]
+            \def\tip{\tikz\draw[-stealth,line width=.7pt] (0,0) -- (1pt,0);}
+            % the square I x I with the subdivision
+            \draw (12,47) rectangle (248,275);
+            \foreach \x in {59.2,106.4,153.6,200.8} \draw[dashed] (\x,47) -- (\x,275);
+            \foreach \y in {92.6,138.2,183.8,229.4} \draw[dashed] (12,\y) -- (248,\y);
+            \foreach \x/\t in {35.6/a_{1n},83/\ldots,130/a_{in},177.2/\ldots,224.4/a_{nn}} \node[above] at (\x,47) {$\t$};
+            \foreach \x/\t in {35.6/a_{10},83/\ldots,130/a_{i0},177.2/\ldots,224.4/a_{n0}} \node[below] at (\x,275) {$\t$};
+            % the small square S_ij
+            \draw (106.4,183.8) -- node[sloped,allow upside down]{\tip} (153.6,183.8) -- node[sloped,allow upside down]{\tip} (153.6,138.2);
+            \draw (106.4,183.8) -- node[sloped,allow upside down]{\tip} (106.4,138.2) -- node[sloped,allow upside down]{\tip} (153.6,138.2);
+            \foreach \p in {(106.4,183.8),(153.6,183.8),(106.4,138.2),(153.6,138.2)} \fill \p circle (1.5pt);
+            \node at (131,162) {$S_{ij}$};
+            % the map H
+            \draw[->] (296,72) .. controls (316,52) and (340,52) .. (358,70) node[pos=.5,above] {$H$};
+            % the image
+            \draw plot[smooth cycle,tension=.8] coordinates {(336,209) (350,110) (390,42) (470,14) (630,24) (690,82) (660,170) (560,262) (450,302) (370,282)};
+            \coordinate (p) at (418,267); \coordinate (T) at (542,45); \coordinate (M) at (463,152);
+            \coordinate (Q) at (593,185); \coordinate (R) at (665,125);
+            \draw (p) .. controls (420,170) and (445,70) .. node[pos=.55,sloped,allow upside down]{\tip} (T);
+            \draw (T) .. controls (590,45) and (640,70) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.55,above right=-2pt]{$a_{ij}$} (R);
+            \draw (p) .. controls (430,215) and (445,180) .. node[pos=.5,sloped,allow upside down]{\tip} (M);
+            \draw (M) .. controls (490,125) and (510,95) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.6,below right=-2pt]{$b_{i-1,j}$} (T);
+            \draw (M) .. controls (505,150) and (550,158) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.55,above right=-1pt]{$a_{i,j-1}$} (Q);
+            \draw (Q) .. controls (600,150) and (615,130) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.5,above left=-1pt]{$b_{ij}$} (R);
+            \draw (p) .. controls (470,215) and (530,195) .. node[pos=.5,sloped,allow upside down]{\tip} (Q);
+            \draw (p) .. controls (500,250) and (620,240) .. node[pos=.5,sloped,allow upside down]{\tip} (R);
+            \foreach \q in {p,T,M,Q,R} \fill (\q) circle (1.5pt);
+            \node[left] at (p) {$p$};
+        \end{tikzpicture}
     \end{center}
 
     See \cite[Thm.~1.20]{Hatcher} for more details of the proof.
@@ -3652,7 +3694,7 @@ The following is a straightforward consequence of the Seifert-van~Kampen Theorem
 \end{xca}
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.6]{figures/crosscap.pdf}
+    \input{figures/crosscap}
     \caption{Construction of the projective plane out of a disk. Adding a hole to this surface creates a crosscap, which is homeomorphic to a M\"obius band, see Exercises~\ref{RP2 exercise} and \ref{crosscap exercise}.}
     \label{fig:crosscap}
 \end{figure}
@@ -3715,7 +3757,16 @@ To define loop spaces, we equip the set $Y^X=C(X,Y)$ with the compact-open topol
 
     In item 3, such maps can be denoted $f_{t,s}(x)$, where $t$ is the parameter in $\Sigma X$ and $s$ is the one in $\Omega Y$. The two multiplications differ only in which of these two parameters maps get concatenated along. The idea is then to homotopically deform one into the other. This can be done by using a deformation retract of the square $[0,1]^2$ into a smaller square in the center.  Since we're working with pointed spaces, the whole boundary of the square gets mapped to the basepoint $y_0$. Hence we can replace $f$ and $g$ with their retractions to the smaller square, whereas outside of that square the value is just $y_0$. Now the two different concatenations are clearly homotopic to each other since we can continuously ``slide'' the domains of $f$ and $g$ around each other, and then undo the original deformation retract. This proves both the equality of the two products and their commutativity. See figure.
     \begin{center}
-    \includegraphics[scale=1]{figures/higher-homotopy.png}
+    \begin{tikzpicture}[>=stealth,box/.style={draw,fill=white,minimum size=.42cm,inner sep=0pt}]
+        \def\s{1.5}
+        \foreach \k in {0,1,2} \filldraw[fill=gray!30] (2.3*\k,0) rectangle ++(\s,\s);
+        \draw (6.9,0) rectangle ++(\s,\s) (6.9+.5*\s,0) -- ++(0,\s);
+        \node[box] at (.47,.75) {$f$};   \node[box] at (1.03,.75) {$g$};
+        \node[box] at (3.05,1.03) {$f$}; \node[box] at (3.05,.47) {$g$};
+        \node[box] at (5.07,.75) {$g$};  \node[box] at (5.63,.75) {$f$};
+        \node at (6.9+.25*\s,.75) {$g$}; \node at (6.9+.75*\s,.75) {$f$};
+        \foreach \k in {0,1,2} \draw[->,thick] (2.3*\k+\s+.15,.75) -- ++(.5,0);
+    \end{tikzpicture}
     \end{center}
 \end{proof}
 
@@ -5301,7 +5352,27 @@ Aside from homotopies, one can try to lift arbitrary mappings into the base spac
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.7\textwidth]{figures/discont_lift.pdf}
+    \begin{tikzpicture}[>=stealth,x=.0083cm,y=-.0083cm]
+        % W: the "sin 1/x" curve x=90+90/s, s in [1,10], together with its limit segment and a loop closing it up
+        \draw[line width=.5pt] (90,210) -- (90,400);
+        \draw[line width=.4pt] plot[domain=1:10,samples=400] ({90+90/\x},{305-95*cos(180*\x)});
+        \draw (180,400) .. controls (200,415) and (230,420) .. (255,385) .. controls (285,330) and (280,210) .. (360,207)
+            .. controls (470,205) and (530,300) .. (522,420) .. controls (515,540) and (420,585) .. (290,585)
+            .. controls (150,585) and (90,560) .. (90,470) -- (90,400);
+        \draw[densely dashed] (62,183) rectangle (217,430);
+        \node[font=\footnotesize,below left] at (217,183) {$1$};
+        \node at (430,540) {$W$};
+        % S^1 and R
+        \draw (835,410) circle[radius=185];
+        \node at (905,520) {$\bbS^1$};
+        \draw (535,87) -- (1025,87);
+        \fill (835,87) circle (1.3pt) (835,225) circle (1.3pt);
+        \node[above] at (835,87) {$0$}; \node[above] at (975,87) {$\bbR$};
+        \draw[->] (835,95) -- node[right] {$\exp$} (835,220);
+        \node[below] at (835,225) {$1$};
+        \draw[->] (540,395) -- node[above] {$f$} (640,395);
+        \draw[->,dashed] (510,250) -- node[above left] {$g$} (800,105);
+    \end{tikzpicture}
     \caption{The map $f$ here collapses the entire ``$\sin 1/x$'' part of the space on the left into the basepoint $1$ on the circle. If a lifting map $g$ into the real line existed, then the vertical part of the ``$\sin 1/x$'' curve would have to be mapped to $0$, whereas the wiggly part would map to $1$ under $g$, making it discontinuous. From \cite[Fig.~III-6]{Bredon}.}
     \label{fig:discont_lift}
 \end{figure}
@@ -5389,7 +5460,49 @@ One can show that the existence of a simply connected covering space is equivale
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/uni_open_set.pdf}
+    \begin{tikzpicture}[>=stealth]
+        \def\ah#1#2#3{\fill[shift={#1},rotate=#2] (0,0) -- (-#3,.4*#3) -- (-.7*#3,0) -- (-#3,-.4*#3) -- cycle;}
+        % the homotopy between the paths f and g (with the fibres of the homotopy), the path alpha and the open set U
+        \draw[line width=.5pt] (0.06,1.16) .. controls (0.40,0.92) and (0.14,1.14) .. (0.27,1.03) .. controls (0.40,0.91) and (1.24,0.97) .. (1.78,1.13) .. controls (2.33,1.30) and (2.94,1.49) .. (3.51,1.61) .. controls (4.09,1.73) and (4.78,1.77) .. (5.34,1.57);
+        \draw[line width=.5pt] (0.06,1.16) .. controls (0.40,1.01) and (0.14,0.97) .. (0.69,0.89) .. controls (1.24,0.82) and (1.72,0.92) .. (2.23,0.98) .. controls (2.74,1.04) and (3.21,1.12) .. (3.72,1.13) .. controls (4.23,1.14) and (4.71,1.06) .. (5.16,0.89);
+        \draw[line width=.5pt] (4.83,1.79) .. controls (4.96,2.18) and (5.55,2.43) .. (5.89,2.13) .. controls (6.23,1.82) and (6.28,1.37) .. (6.15,0.95) .. controls (6.03,0.53) and (5.75,0.19) .. (5.30,0.12) .. controls (4.86,0.05) and (4.49,0.49) .. (4.57,0.94);
+        \draw[line width=.5pt] (0.72,0.97) .. controls (0.71,0.94) and (0.71,0.92) .. (0.72,0.89);
+        \draw[line width=.5pt] (0.87,0.97) .. controls (0.87,0.94) and (0.88,0.91) .. (0.87,0.88);
+        \draw[line width=.5pt] (1.04,0.99) .. controls (1.03,0.95) and (1.03,0.91) .. (1.04,0.87);
+        \draw[line width=.5pt] (1.17,1.01) .. controls (1.16,0.96) and (1.18,0.91) .. (1.17,0.87);
+        \draw[line width=.5pt] (1.30,1.02) .. controls (1.29,0.97) and (1.31,0.92) .. (1.30,0.87);
+        \draw[line width=.5pt] (1.42,1.05) .. controls (1.41,0.99) and (1.42,0.94) .. (1.42,0.88);
+        \draw[line width=.5pt] (1.54,1.07) .. controls (1.50,1.03) and (1.58,0.94) .. (1.54,0.89);
+        \draw[line width=.5pt] (1.68,1.10) .. controls (1.62,1.07) and (1.72,0.96) .. (1.68,0.91);
+        \draw[line width=.5pt] (1.81,1.14) .. controls (1.76,1.11) and (1.81,1.07) .. (1.81,1.04) .. controls (1.80,1.00) and (1.84,0.96) .. (1.81,0.93);
+        \draw[line width=.5pt] (1.97,1.19) .. controls (1.91,1.17) and (1.98,1.11) .. (1.97,1.07) .. controls (1.97,1.04) and (2.03,0.96) .. (1.97,0.95);
+        \draw[line width=.5pt] (2.14,1.24) .. controls (2.08,1.22) and (2.14,1.15) .. (2.14,1.11) .. controls (2.14,1.07) and (2.17,1.00) .. (2.14,0.97);
+        \draw[line width=.5pt] (2.31,1.29) .. controls (2.24,1.27) and (2.31,1.18) .. (2.31,1.14) .. controls (2.31,1.10) and (2.39,1.01) .. (2.31,0.99);
+        \draw[line width=.5pt] (2.48,1.34) .. controls (2.41,1.33) and (2.47,1.22) .. (2.48,1.18) .. controls (2.48,1.14) and (2.55,1.03) .. (2.48,1.01);
+        \draw[line width=.5pt] (2.66,1.39) .. controls (2.56,1.38) and (2.65,1.26) .. (2.65,1.22) .. controls (2.65,1.18) and (2.73,1.05) .. (2.66,1.04);
+        \draw[line width=.5pt] (2.79,1.43) .. controls (2.74,1.39) and (2.79,1.28) .. (2.79,1.23) .. controls (2.80,1.19) and (2.87,1.07) .. (2.79,1.05);
+        \draw[line width=.5pt] (2.97,1.48) .. controls (2.90,1.44) and (2.97,1.33) .. (2.97,1.28) .. controls (2.97,1.22) and (3.03,1.12) .. (2.97,1.07);
+        \draw[line width=.5pt] (3.14,1.52) .. controls (3.09,1.46) and (3.15,1.36) .. (3.14,1.30) .. controls (3.14,1.24) and (3.22,1.11) .. (3.14,1.09);
+        \draw[line width=.5pt] (3.31,1.56) .. controls (3.25,1.52) and (3.32,1.39) .. (3.31,1.33) .. controls (3.31,1.26) and (3.40,1.12) .. (3.31,1.11);
+        \draw[line width=.5pt] (3.46,1.60) .. controls (3.39,1.56) and (3.46,1.41) .. (3.47,1.35) .. controls (3.48,1.30) and (3.57,1.15) .. (3.47,1.12);
+        \draw[line width=.5pt] (3.61,1.63) .. controls (3.58,1.55) and (3.60,1.43) .. (3.61,1.36) .. controls (3.63,1.29) and (3.72,1.17) .. (3.61,1.12);
+        \draw[line width=.5pt] (3.80,1.66) .. controls (3.77,1.58) and (3.80,1.47) .. (3.80,1.39) .. controls (3.81,1.31) and (3.85,1.20) .. (3.80,1.13);
+        \draw[line width=.5pt] (3.99,1.68) .. controls (4.01,1.64) and (3.98,1.50) .. (3.98,1.41) .. controls (3.99,1.32) and (4.03,1.19) .. (3.99,1.13);
+        \draw[line width=.5pt] (4.19,1.70) .. controls (4.17,1.61) and (4.18,1.52) .. (4.19,1.41) .. controls (4.19,1.31) and (4.19,1.21) .. (4.19,1.11);
+        \draw[line width=.5pt] (4.36,1.71) .. controls (4.40,1.66) and (4.35,1.50) .. (4.36,1.40) .. controls (4.37,1.31) and (4.34,1.15) .. (4.36,1.09);
+        \draw[line width=.5pt] (4.55,1.71) .. controls (4.57,1.62) and (4.53,1.48) .. (4.55,1.38) .. controls (4.57,1.27) and (4.51,1.12) .. (4.55,1.06);
+        \draw[line width=.5pt] (4.72,1.70) .. controls (4.78,1.66) and (4.69,1.47) .. (4.72,1.35) .. controls (4.75,1.24) and (4.69,1.06) .. (4.72,1.02);
+        \draw[line width=.5pt] (4.93,1.67) .. controls (4.96,1.61) and (4.90,1.42) .. (4.94,1.30) .. controls (4.97,1.18) and (4.79,0.98) .. (4.93,0.97);
+        \draw[line width=.5pt] (5.11,1.64) .. controls (5.15,1.59) and (5.06,1.39) .. (5.11,1.24) .. controls (5.16,1.10) and (4.90,0.89) .. (5.11,0.91);
+        \draw[line width=1.6pt,line cap=round] (5.34,1.57) .. controls (5.26,1.47) and (5.23,1.34) .. (5.27,1.22) .. controls (5.31,1.11) and (5.24,0.97) .. (5.16,0.89);
+        \ah{(5.284,1.151)}{-90.8}{0.191}
+        \ah{(3.555,1.615)}{11.4}{0.174}
+        \ah{(3.599,1.124)}{2.3}{0.174}
+        \node at (3.53,1.795) {$f$};
+        \node at (3.589,0.849) {$g$};
+        \node at (5.488,1.186) {$\alpha$};
+        \node at (5.86,1.812) {$U$};
+    \end{tikzpicture}
     \caption{Topology of the universal cover.\label{fig univ cover}}
 \end{figure}
 
@@ -5581,7 +5694,22 @@ In other words, normal subgroups of $\pi_1(M,x_0)$ correspond to regular connect
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.4\textwidth]{figures/threefold_cover.pdf}
+    \begin{tikzpicture}[>=stealth]
+        % the threefold cover of the figure eight: three sheets over the base point (on the vertical line) with the lifts of the loops a and b
+        \begin{scope}[line width=.5pt]
+        \draw (2.98,6.02) .. controls (2.59,6.29) and (1.99,6.38) .. (1.48,6.30) .. controls (0.98,6.22) and (0.43,5.87) .. (0.44,5.31) .. controls (0.46,4.75) and (0.97,4.36) .. (1.47,4.26) .. controls (1.97,4.16) and (2.55,4.27) .. (3.00,4.46);
+        \draw (2.98,6.02) .. controls (3.38,6.33) and (3.91,6.48) .. (4.44,6.46) .. controls (4.98,6.44) and (5.54,6.09) .. (5.52,5.53) .. controls (5.51,4.96) and (5.04,4.57) .. (4.55,4.42) .. controls (4.07,4.26) and (3.47,4.30) .. (3.00,4.46) .. controls (2.69,4.81) and (2.16,5.16) .. (1.83,5.42) .. controls (1.50,5.69) and (0.62,5.90) .. (0.62,5.33) .. controls (0.61,4.76) and (1.73,5.11) .. (1.87,5.27);
+        \draw (2.07,5.39) .. controls (2.37,5.57) and (2.69,5.81) .. (2.98,6.02) .. controls (3.36,5.86) and (3.76,5.77) .. (4.16,5.66) .. controls (4.56,5.54) and (4.98,5.49) .. (5.33,5.24);
+        \draw (3.00,4.46) .. controls (3.26,4.76) and (3.60,4.99) .. (3.97,5.09) .. controls (4.34,5.19) and (4.82,5.17) .. (5.11,4.95);
+        \draw (5.52,5.03) .. controls (5.58,4.91) and (5.59,4.74) .. (5.53,4.61);
+        \draw (3.01,2.94) .. controls (3.36,3.24) and (3.77,3.44) .. (4.17,3.66) .. controls (4.57,3.88) and (4.98,4.07) .. (5.34,4.36);
+        \draw (3.01,2.94) .. controls (3.39,2.81) and (3.87,2.77) .. (4.28,2.87) .. controls (4.68,2.97) and (5.05,3.20) .. (5.30,3.55) .. controls (5.56,3.90) and (5.59,4.39) .. (5.33,4.75);
+        \draw (3.01,2.94) .. controls (2.78,2.70) and (2.24,2.64) .. (1.90,2.65) .. controls (1.56,2.66) and (0.85,2.66) .. (0.83,2.93) .. controls (0.81,3.19) and (1.54,3.21) .. (1.88,3.21) .. controls (2.21,3.21) and (2.76,3.16) .. (3.01,2.94);
+        \draw (2.97,0.63) .. controls (3.21,0.83) and (3.75,0.93) .. (4.08,0.92) .. controls (4.41,0.91) and (5.13,0.93) .. (5.14,0.65) .. controls (5.14,0.38) and (4.42,0.38) .. (4.09,0.37) .. controls (3.76,0.36) and (3.22,0.45) .. (2.97,0.63);
+        \draw (2.97,0.63) .. controls (2.74,0.43) and (2.18,0.35) .. (1.85,0.36) .. controls (1.52,0.38) and (0.79,0.38) .. (0.80,0.64) .. controls (0.82,0.91) and (1.53,0.91) .. (1.87,0.92) .. controls (2.21,0.92) and (2.74,0.84) .. (2.97,0.63);
+        \draw[->] (2.98,2.52) -- (2.98,0.98);
+        \end{scope}
+    \end{tikzpicture}
     \caption{This threefold cover of the figure eight space is not regular. Indeed, its group of automorphisms is trivial.}
     \label{fig:threefold-cover}
 \end{figure}
@@ -5794,7 +5922,29 @@ Let $\pi:E\to B$ be a connected covering. The subgroup $\pi_\ast(\pi_1(E,p_0))\s
 \end{example}
 \begin{figure}[tp]
     \centering
-        \includegraphics[scale=0.15]{figures/Cayley.pdf}
+        \begin{tikzpicture}[>=stealth]
+            % edges of the Cayley graph of F(a,b): from (#1,#2) draw the edges of length #3 in all directions except #5, recursively #4 levels deep
+            \def\cayley#1#2#3#4#5{%
+                \ifnum#4>0
+                    \foreach \d in {0,1,2,3}{%
+                        \ifnum\d=#5\else
+                            \pgfmathsetmacro\nx{#1+#3*cos(90*\d)}%
+                            \pgfmathsetmacro\ny{#2+#3*sin(90*\d)}%
+                            \pgfmathsetmacro\nl{#3/2}%
+                            \pgfmathtruncatemacro\nb{mod(\d+2,4)}%
+                            \pgfmathtruncatemacro\nd{#4-1}%
+                            \pgfmathsetmacro\lw{.35+.6*#3}\draw[line width=\lw pt] (#1,#2) -- (\nx,\ny);
+                            \edef\next{\noexpand\cayley{\nx}{\ny}{\nl}{\nd}{\nb}}\next
+                        \fi}%
+                \fi}
+            \cayley{0}{0}{1.1}{6}{9}
+            \draw[line width=1.4pt] (0,0) -- (1.1,0);
+            \draw[line width=1.4pt] (0,0) -- (0,1.1);
+            \foreach \p in {(0,0),(1.1,0),(0,1.1)} \fill \p circle (2.2pt);
+            \node[below left,inner sep=2pt] at (0,0) {$e$};
+            \node[below left,inner sep=2pt] at (1.1,0) {$a$};
+            \node[below left,inner sep=2pt] at (0,1.1) {$b$};
+        \end{tikzpicture}
     \caption{This graph is the universal cover of the figure eight, which is $\varGamma=\bbS^1 \vee \bbS^1$. It is also the Cayley graph of the fundamental group of $\varGamma$, i.e., the free group with two generators $a$ and $b$, $\pi_1(\varGamma)=F(\{a,b\})\cong\bbZ\ast\bbZ$. \label{Fig. Cayley}}
 \end{figure}
 
@@ -5839,14 +5989,231 @@ We can now use the theory of covering spaces to prove a very important basic the
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.6\textwidth]{figures/sixfold.pdf}
+    \begin{tikzpicture}[>=stealth,lab/.style={font=\footnotesize}]
+        \def\tip{\tikz\draw[-stealth,line width=.7pt] (0,0) -- (1pt,0);}
+        \tikzset{ar/.style={sloped,allow upside down,inner sep=0pt,pos=.5}}
+        \def\R{1.75}\def\r{.6}
+        \foreach \a in {90,210,330} {
+            % outer circle, traversed clockwise
+            \draw (\a:\R) arc[start angle=\a,end angle=\a-120,radius=\R] node[ar,pos=.5]{\tip};
+            \node[lab] at (\a-60:\R+.25) {$\alpha$};
+            % lens of two beta-edges
+            \draw (\a:\R) to[bend left=35] node[ar]{\tip} (\a:\r);
+            \draw (\a:\r) to[bend left=35] node[ar]{\tip} (\a:\R);
+            \node[lab] at ([shift={(\a+90:.45)}]\a:{(\R+\r)/2}) {$\beta$};
+            \node[lab] at ([shift={(\a-90:.45)}]\a:{(\R+\r)/2}) {$\beta$};
+            % inner triangle, traversed counterclockwise
+            \draw (\a:\r) to[bend right=15] node[ar]{\tip} (\a+120:\r);
+            \node[lab] at (\a+60:\r*.5+.23) {$\alpha$};
+            \fill (\a:\R) circle (1.3pt) (\a:\r) circle (1.3pt);
+        }
+        \draw[->] (2.2,0) -- (3.1,0);
+        \begin{scope}[xshift=4.75cm]
+            \draw (0,0) arc[start angle=0,end angle=-360,x radius=.65,y radius=.3] node[ar,pos=.25]{\tip};
+            \draw (0,0) arc[start angle=180,end angle=540,x radius=.65,y radius=.3] node[ar,pos=.25]{\tip};
+            \fill (0,0) circle (1.3pt);
+            \node[lab] at (-.65,-.5) {$\alpha$};
+            \node[lab] at (.65,-.5) {$\beta$};
+        \end{scope}
+    \end{tikzpicture}
     \caption{A sixfold regular covering space of the figure eight. The fundamental group $\pi_1(E,p_0)$ is clearly generated by six loops. This makes it easy to guess that the stabilizer of any vertex is the normal subgroup of the free group $F(\alpha,\beta)$ generated by the six elements $\alpha^3,\beta^2,\left(\alpha\beta^{-1}\right)^2, \left(\alpha^{-1}\beta\right)^2, \alpha\beta^2\alpha^{-1}, \alpha^{-1}\beta^2\alpha$. To find the group of deck transformations, we factor the free group by this normal subgroup, which is equivalent to adding these six generators as relations. It is easy to check that these relations define the permutation group $\rmS_3=\langle a,b\mid a^2,b^2,ababab\rangle$. If we reversed the arrows on the inner triangle of $\alpha$'s, we'd get $\bbZ_2\times \bbZ_3$ instead. From \cite[Fig.~III-7]{Bredon}.}
     \label{fig:sixfold covering}
 \end{figure}
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.67\textwidth]{figures/coverings_8.pdf}
+    \begin{tikzpicture}[>=stealth,line width=.8pt,
+            ar/.style={sloped,allow upside down,inner sep=0pt,pos=#1},ar/.default=.5,
+            l/.style={font=\scriptsize,inner sep=1pt}]
+        \def\tip{\tikz\draw[-stealth,line width=.8pt] (0,0) -- (1pt,0);}
+        \def\bp(#1){\fill (#1) circle (1.7pt);}
+        % tree edges from (#1,#2): length #3, #4 levels, skipping direction #5, directions rotated by #6 degrees
+        \def\cay#1#2#3#4#5#6{%
+            \ifnum#4>0
+                \foreach \d in {0,1,2,3}{%
+                    \ifnum\d=#5\else
+                        \pgfmathsetmacro\nx{#1+#3*cos(90*\d+#6)}%
+                        \pgfmathsetmacro\ny{#2+#3*sin(90*\d+#6)}%
+                        \pgfmathsetmacro\nl{#3/2}%
+                        \pgfmathtruncatemacro\nb{mod(\d+2,4)}%
+                        \pgfmathtruncatemacro\nd{#4-1}%
+                        \draw[line width=.5pt] (#1,#2) -- (\nx,\ny);
+                        \edef\next{\noexpand\cay{\nx}{\ny}{\nl}{\nd}{\nb}{#6}}\next
+                    \fi}%
+            \fi}
+        % table
+        \draw[gray!60,line width=.4pt] (-2.95,.875) rectangle (8.85,-11.375) (2.95,.875) -- (2.95,-11.375);
+        \foreach \r in {1,...,6} \draw[gray!60,line width=.4pt] (-2.95,.875-1.75*\r) -- (8.85,.875-1.75*\r);
+        \foreach \k in {1,...,14} {
+            \pgfmathsetmacro\px{mod(\k-1,2)*5.9-2.88}
+            \pgfmathsetmacro\py{.82-1.75*floor((\k-1)/2)}
+            \node[l,anchor=north west] at (\px,\py) {(\k)};
+        }
+        % (1)
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (P) at (-1.5,0); \coordinate (Q) at (-.75,0);
+            \draw (P) to[out=120,in=90,looseness=1.3] node[ar=1]{\tip} (-2.2,0) to[out=-90,in=-120,looseness=1.3] (P);
+            \draw (Q) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (P);
+            \draw (P) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (Q);
+            \draw (Q) to[out=-60,in=-90,looseness=1.3] node[ar=1]{\tip} (-.05,0) to[out=90,in=60,looseness=1.3] (Q);
+            \bp(P)
+            \node[l] at (-2.36,0) {$a$}; \node[l] at (.11,0) {$a$};
+            \node[l] at (-.98,.42) {$b$}; \node[l] at (-1.27,-.42) {$b$};
+            \node[l] at (1.6,0) {$\langle a,b^2,bab^{-1}\rangle$};
+        \end{scope}
+        % (2)
+        \begin{scope}[shift={(5.9,0)}]
+            \coordinate (T) at (-1.1,.6); \coordinate (B) at (-1.1,-.6);
+            \draw (T) arc[start angle=90,end angle=270,radius=.6] node[ar]{\tip};
+            \draw (B) arc[start angle=-90,end angle=90,radius=.6] node[ar]{\tip};
+            \draw (T) to[bend right=35] node[ar]{\tip} (B);
+            \draw (B) to[bend right=35] node[ar]{\tip} (T);
+            \bp(B)
+            \node[l] at (-1.86,0) {$b$}; \node[l] at (-.34,0) {$b$};
+            \node[l] at (-1.08,.3) {$a$}; \node[l] at (-1.12,-.3) {$a$};
+            \node[l] at (1.6,0) {$\langle a^2,b^2,ab\rangle$};
+        \end{scope}
+        % (3) and (4)
+        \foreach \sx/\base/\gens in {0/V2/{$\langle a^2,b^2,aba^{-1},bab^{-1}\rangle$},5.9/V1/{$\langle a,b^2,ba^2b^{-1},baba^{-1}b^{-1}\rangle$}} {
+            \begin{scope}[shift={(\sx+1.4,-1.6)}]
+                \coordinate (V1) at (-2.05,0); \coordinate (V2) at (-1.4,0); \coordinate (V3) at (-.75,0);
+                \draw (V1) to[out=120,in=90,looseness=1.3] node[ar=1]{\tip} (-2.6,0) to[out=-90,in=-120,looseness=1.3] (V1);
+                \draw (V2) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (V1);
+                \draw (V1) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (V2);
+                \draw (V3) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (V2);
+                \draw (V2) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (V3);
+                \draw (V3) to[out=-60,in=-90,looseness=1.3] node[ar=1]{\tip} (-.2,0) to[out=90,in=60,looseness=1.3] (V3);
+                \bp(\base)
+                \node[l] at (-2.76,0) {$a$}; \node[l] at (-.04,0) {$b$};
+                \node[l] at (-1.58,.4) {$b$}; \node[l] at (-1.87,-.4) {$b$};
+                \node[l] at (-.93,.4) {$a$}; \node[l] at (-1.22,-.4) {$a$};
+                \node[l] at (-1.4,-.7) {\gens};
+            \end{scope}
+        }
+        % (5) and (6): b-triangle traversed counterclockwise resp. clockwise
+        \foreach \sx/\gens/\rev in {0/{$\langle a^3,b^3,ab^{-1},b^{-1}a\rangle$}/0,5.9/{$\langle a^3,b^3,ab,ba\rangle$}/1} {
+            \begin{scope}[shift={(\sx-1.75,-3.5)}]
+                \foreach \t in {30,150,270} {
+                    \draw (\t:.62) arc[start angle=\t,end angle=\t+120,radius=.62] node[ar]{\tip};
+                    \node[l] at (\t+60:.8) {$a$};
+                    \ifnum\rev=0
+                        \draw (\t:.62) -- node[ar]{\tip} (\t+120:.62);
+                    \else
+                        \draw (\t+120:.62) -- node[ar]{\tip} (\t:.62);
+                    \fi
+                    \node[l] at (\t+60:.47) {$b$};
+                }
+                \bp(270:.62)
+                \node[l] at (2.65,0) {\gens};
+            \end{scope}
+        }
+        % (7)
+        \begin{scope}[shift={(-1.75,-5.25)}]
+            \foreach \t in {0,90,180,270} {
+                \draw (\t:.62) arc[start angle=\t,end angle=\t+90,radius=.62] node[ar]{\tip};
+                \node[l] at (\t+45:.8) {$a$};
+                \draw (\t+90:.62) to[bend right=30] node[ar]{\tip} (\t:.62);
+                \node[l] at (\t+45:.47) {$b$};
+            }
+            \bp(270:.62)
+            \node[l] at (2.65,0) {$\langle a^4,b^4,ab,ba,a^2b^2\rangle$};
+        \end{scope}
+        % (8)
+        \begin{scope}[shift={(4.15,-5.25)}]
+            \foreach \t/\o/\i in {0/b/a,90/a/b,180/b/a,270/a/b} {
+                \draw (\t:.62) arc[start angle=\t,end angle=\t+90,radius=.62] node[ar]{\tip};
+                \node[l] at (\t+45:.8) {$\o$};
+                \draw (\t+90:.62) to[bend right=30] node[ar]{\tip} (\t:.62);
+                \node[l] at (\t+45:.47) {$\i$};
+            }
+            \bp(270:.62)
+            \node[l] at (2.75,0) {$\langle a^2,b^2,(ab)^2,(ba)^2,ab^2a\rangle$};
+        \end{scope}
+        % (9)
+        \begin{scope}[shift={(-.35,-6.92)},scale=.82]
+            \draw (-1.552,.459) arc[start angle=66.7,end angle=293.3,radius=.5] node[ar]{\tip};
+            \draw (-1.552,-.459) arc[start angle=-66.7,end angle=66.7,radius=.5] node[ar]{\tip};
+            \draw (-.548,.459) arc[start angle=42.4,end angle=137.6,radius=.68] node[ar]{\tip};
+            \draw (-1.552,.459) arc[start angle=137.6,end angle=222.4,radius=.68] node[ar]{\tip};
+            \draw (-1.552,-.459) arc[start angle=222.4,end angle=317.6,radius=.68] node[ar]{\tip};
+            \draw (-.548,-.459) arc[start angle=317.6,end angle=402.4,radius=.68] node[ar]{\tip};
+            \draw (-.548,.459) arc[start angle=113.3,end angle=246.7,radius=.5] node[ar]{\tip};
+            \draw (-.548,-.459) arc[start angle=246.7,end angle=473.3,radius=.5] node[ar]{\tip};
+            \bp(-1.552,-.459)
+            \node[l] at (-2.4,0) {$a$}; \node[l] at (-1.95,0) {$b$}; \node[l] at (-1.5,0) {$a$};
+            \node[l] at (-.6,0) {$a$}; \node[l] at (-.15,0) {$b$}; \node[l] at (.3,0) {$a$};
+            \node[l] at (-1.05,.52) {$b$}; \node[l] at (-1.05,-.52) {$b$};
+            \node[l,anchor=south east] at (3.85,-1.02) {$\langle a^2,b^4,ab,ba^2b^{-1},bab^{-2}\rangle$};
+        \end{scope}
+        % (10)
+        \begin{scope}[shift={(5.9,-6.85)}]
+            \draw (-1.75,0) -- (-1.43,0) (1.43,0) -- (1.75,0);
+            \node[l] at (-1.95,0) {$\cdots$}; \node[l] at (1.95,0) {$\cdots$};
+            \foreach \c in {-1.15,0,1.15} {
+                \draw (\c+.28,0) arc[start angle=0,end angle=180,radius=.28] node[ar]{\tip};
+                \draw (\c-.28,0) arc[start angle=180,end angle=360,radius=.28] node[ar]{\tip};
+                \draw (\c-.28,0) -- node[ar]{\tip} (\c+.28,0);
+                \node[l] at (\c,.42) {$a$}; \node[l] at (\c,-.42) {$a$}; \node[l] at (\c,.15) {$b$};
+            }
+            \foreach \x in {-.87,.28} {\draw (\x,0) -- node[ar]{\tip} node[l,above=1pt]{$b$} (\x+.59,0);}
+            \bp(-.28,0)
+            \node[l] at (0,-.68) {$\langle b^{2n}ab^{-2n-1},\,b^{2n+1}ab^{-2n}\mid n\in\bbZ\rangle$};
+        \end{scope}
+        % (11)
+        \begin{scope}[shift={(0,-8.8)}]
+            \foreach \x in {-2.1,-1.05,0,1.05} \draw (\x,0) -- node[ar]{\tip} node[l,above=1pt,pos=.4]{$b$} (\x+1.05,0);
+            \node[l] at (-2.3,0) {$\cdots$}; \node[l] at (2.3,0) {$\cdots$};
+            \foreach \x in {-1.05,0,1.05} {
+                \draw (\x,0) .. controls +(55:.95) and +(125:.95) .. node[ar]{\tip} (\x,0);
+                \node[l] at (\x,.72) {$a$};
+            }
+            \bp(0,0)
+            \node[l] at (0,-.42) {$\langle b^nab^{-n}\mid n\in\bbZ\rangle$};
+        \end{scope}
+        % (12)
+        \begin{scope}[shift={(5.9,-8.55)}]
+            \coordinate (X) at (-1.1,0);
+            \draw (X) .. controls +(55:.95) and +(125:.95) .. node[ar]{\tip} (X);
+            \node[l] at (-1.1,.72) {$a$};
+            \draw (-1.55,-.35) -- node[ar]{\tip} node[l,above left]{$b$} (X);
+            \draw (X) -- node[ar]{\tip} node[l,above right]{$b$} (-.65,-.35);
+            \cay{-1.55}{-.35}{.22}{3}{0}{45}
+            \cay{-.65}{-.35}{.22}{3}{1}{45}
+            \bp(X)
+            \node[l] at (1.6,0) {$\langle a\rangle$};
+        \end{scope}
+        % (13)
+        \begin{scope}[shift={(0,-10.5)}]
+            \coordinate (X) at (-1.5,0); \coordinate (Y) at (-.7,0);
+            \draw (Y) to[out=135,in=45] node[ar]{\tip} node[l,above]{$b$} (X);
+            \draw (X) to[out=-45,in=-135] node[ar]{\tip} node[l,below]{$a$} (Y);
+            \foreach \t/\s in {135/3,225/0} {
+                \draw[line width=.5pt] (X) -- ++(\t:.4);
+                \pgfmathsetmacro\cx{-1.5+.4*cos(\t)}\pgfmathsetmacro\cy{.4*sin(\t)}
+                \edef\next{\noexpand\cay{\cx}{\cy}{.2}{2}{\s}{45}}\next
+            }
+            \foreach \t/\s in {45/2,315/1} {
+                \draw[line width=.5pt] (Y) -- ++(\t:.4);
+                \pgfmathsetmacro\cx{-.7+.4*cos(\t)}\pgfmathsetmacro\cy{.4*sin(\t)}
+                \edef\next{\noexpand\cay{\cx}{\cy}{.2}{2}{\s}{45}}\next
+            }
+            \bp(X)
+            \node[l] at (1.6,0) {$\langle ab\rangle$};
+        \end{scope}
+        % (14)
+        \begin{scope}[shift={(5.9,-10.6)}]
+            \coordinate (L) at (-1.95,0); \coordinate (X) at (-1.3,0); \coordinate (Y) at (-.65,0); \coordinate (R) at (0,0);
+            \draw (L) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (X);
+            \draw (X) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (Y);
+            \draw (Y) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (R);
+            \foreach \c in {X,Y} \draw (\c) .. controls +(55:.9) and +(125:.9) .. node[ar]{\tip} (\c);
+            \node[l] at (-1.3,.68) {$a$}; \node[l] at (-.65,.68) {$a$};
+            \cay{-1.95}{0}{.3}{3}{0}{0}
+            \cay{0}{0}{.3}{3}{2}{0}
+            \bp(X)
+            \node[l] at (1.75,0) {$\langle a,bab^{-1}\rangle$};
+        \end{scope}
+    \end{tikzpicture}
     \caption{Examples of covering spaces of the figure eight space. Each one is a graph with a marked basepoint $p_0$ such that the neighborhood of each vertex locally looks the same as in the base space: two incoming edges (labeled $a,b$) and two outgoing (also labeled $a,b$). The label of an edge indicates which generator of $\pi_1(M)$ it is projected onto by $\pi$. Next to the space is the list of the generators of the local fundamental group $\pi_1(E,p_0)$ expressed in terms of $a,b$, which means that, viewed as part of $\pi_1(M)$, they generate the stabilizer $G_{p_0}=\pi_\ast(\pi_1(E,p_0))$. The number of sheets matches the index of this subgroup. Two vertices are related by a deck transformation iff their stabilizers coincide, otherwise the stabilizers are merely conjugate. For regular coverings (1,2,5,6,7,8,9,11), all stabilizers coincide and therefore are normal. From \cite[p.~58]{Hatcher}.}
     \label{fig:coverings of 8}
 \end{figure}
@@ -6250,7 +6617,31 @@ The case of Hausdorff $X$ will suffice for our needs, so the above proof is comp
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.5\textwidth]{figures/cylinder.pdf}
+    \begin{tikzpicture}[>=stealth]
+        % the cylinder X x I over Y (left) and the mapping cylinder Z_f (right)
+        \begin{scope}[line width=.8pt]
+        \draw (1.66,1.62) ellipse[x radius=0.64,y radius=0.18];
+        \draw (1.02,1.62) -- (0.99,0.99) (2.30,1.62) -- (2.30,0.99);
+        \draw (0.99,0.99) arc[start angle=180,end angle=360,x radius=0.65,y radius=0.17];
+        \draw[densely dashed] (2.30,0.99) arc[start angle=0,end angle=180,x radius=0.65,y radius=0.17];
+        \draw (1.65,0.46) ellipse[x radius=0.90,y radius=0.25];
+        \draw (1.45,0.37) .. controls (1.45,0.42) and (1.58,0.39) .. (1.58,0.44) .. controls (1.57,0.49) and (1.48,0.46) .. (1.43,0.46) .. controls (1.39,0.46) and (1.32,0.45) .. (1.27,0.45) .. controls (1.22,0.46) and (1.13,0.44) .. (1.12,0.49) .. controls (1.12,0.54) and (1.20,0.55) .. (1.25,0.56) .. controls (1.29,0.57) and (1.35,0.58) .. (1.41,0.58) .. controls (1.46,0.59) and (1.51,0.59) .. (1.57,0.59) .. controls (1.62,0.59) and (1.68,0.59) .. (1.74,0.59) .. controls (1.79,0.59) and (1.85,0.58) .. (1.90,0.58) .. controls (1.95,0.57) and (2.01,0.56) .. (2.06,0.55) .. controls (2.11,0.54) and (2.17,0.52) .. (2.18,0.47) .. controls (2.19,0.42) and (2.11,0.40) .. (2.07,0.38) .. controls (2.02,0.37) and (1.96,0.35) .. (1.91,0.35) .. controls (1.86,0.34) and (1.81,0.33) .. (1.75,0.33) .. controls (1.70,0.33) and (1.64,0.32) .. (1.59,0.33) .. controls (1.54,0.33) and (1.45,0.33) .. cycle;
+        \draw[->,preaction={draw=white,line width=3pt}] (2.62,0.81) -- (2.20,0.53);
+        \draw (4.63,0.54) ellipse[x radius=0.90,y radius=0.25];
+        \draw[densely dashed] (5.11,0.65) arc[start angle=8,end angle=172,x radius=0.48,y radius=0.03];
+        \draw[preaction={draw=white,line width=3pt}] (4.41,0.55) .. controls (4.31,0.54) and (4.19,0.52) .. (4.10,0.55) .. controls (4.07,0.88) and (4.03,1.21) .. (4.01,1.54) .. controls (4.17,1.67) and (4.40,1.69) .. (4.62,1.69) .. controls (4.85,1.69) and (5.08,1.67) .. (5.24,1.54) .. controls (5.22,1.20) and (5.19,0.86) .. (5.16,0.53) .. controls (5.06,0.45) and (4.93,0.43) .. (4.81,0.41) .. controls (4.68,0.40) and (4.54,0.40) .. (4.42,0.44);
+        \draw (5.24,1.47) .. controls (5.06,1.37) and (4.84,1.35) .. (4.62,1.35) .. controls (4.40,1.35) and (4.19,1.37) .. (4.01,1.47);
+        \draw[preaction={draw=white,line width=3pt}] (4.50,1.03) -- (4.43,0.44);
+        \draw[densely dashed] (4.50,0.92) -- (4.56,0.56) .. controls (4.56,0.51) and (4.53,0.49) .. (4.48,0.49);
+        \end{scope}
+        \draw[line width=.6pt] (5.74,1.74) .. controls (5.91,1.74) and (5.82,1.02) .. (5.95,1.00) .. controls (5.82,0.99) and (5.91,0.28) .. (5.74,0.28);
+        \node[font=\small] at (0.46,1.27) {$X\times I$};
+        \node[font=\small] at (2.92,0.99) {$f(X)$};
+        \node[font=\small] at (0.57,0.51) {$Y$};
+        \node[font=\small] at (3.77,1.51) {$X$};
+        \node[font=\small] at (3.56,0.57) {$Y$};
+        \node[font=\small] at (6.20,0.95) {$Z_f$};
+    \end{tikzpicture}
     \caption{Mapping cylinder of $f$.}
     \label{fig:mapping cyl}
 \end{figure}
@@ -6273,7 +6664,7 @@ The images $j(X)$ and $s(Y)$ are homeomorphic to $X$ and $Y$ respectively. When 
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.3\textwidth]{figures/hep_example.pdf}
+    \input{figures/hep_example}
     \caption{Mapping cylinder neighborhood from Example~\ref{example Z_f hep}.}
     \label{fig: Z_f hep}
 \end{figure}
@@ -6426,7 +6817,7 @@ For homotopy theory of $CW$ complexes it turns out to be sufficient to work with
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[width=0.7\textwidth]{figures/cell_approx.pdf}
+    \input{figures/cell_approx}
     \caption{Subdivision from the proof of Lemma~\ref{lem 4.10 hatcher}.}
     \label{fig:cell_approx}
 \end{figure}
@@ -6747,7 +7138,73 @@ The following proposition shows that instead of having to prepare spaces in the 
     All we need is a reparametrization of $\bbD^{n+1}$ that transforms the ``initial disk'' $\bbD^n\times\{0\}$ into the union of that disk and the sides of the cylinder $\bbD^n\times I$. Indeed, there exists such a homeomorphism $k:(\bbD^n\times I,\bbD^n\times\{0\}\cup \bbS^{n-1}\times I)\to (\bbD^n\times I,\bbD^n\times\{0\})$ of pairs, shown in Figure~\ref{fig:homeomorphism of pairs}.
     \begin{figure}[tp]
         \centering
-        \includegraphics[width=0.5\textwidth]{figures/hom_of_pairs.pdf}
+        \begin{tikzpicture}[>=stealth]
+            % the homeomorphism of pairs (D^n x I, D^n x 0 u S^{n-1} x I) -> (D^n x I, D^n x 0): ellipses and lines fitted to the original figure
+            \begin{scope}[line width=.6pt]
+            \begin{scope}\clip (1.106,0.516) ellipse[x radius=0.692,y radius=0.188];
+            \draw[line width=.35pt] (0.216,0.291) -- (0.488,0.742) (0.314,0.291) -- (0.585,0.742) (0.411,0.291) -- (0.683,0.742) (0.509,0.291) -- (0.78,0.742) (0.606,0.291) -- (0.877,0.742) (0.704,0.291) -- (0.975,0.742) (0.801,0.291) -- (1.072,0.742) (0.898,0.291) -- (1.17,0.742) (0.996,0.291) -- (1.267,0.742) (1.093,0.291) -- (1.365,0.742) (1.191,0.291) -- (1.462,0.742) (1.288,0.291) -- (1.559,0.742) (1.386,0.291) -- (1.657,0.742) (1.483,0.291) -- (1.754,0.742) (1.58,0.291) -- (1.852,0.742) (1.678,0.291) -- (1.949,0.742) (1.775,0.291) -- (2.047,0.742);
+            \end{scope}
+            \draw (1.115,1.995) ellipse[x radius=0.679,y radius=0.169];
+            \draw (0.437,1.995) -- (0.414,0.516) (1.794,1.995) -- (1.798,0.516);
+            \draw (0.414,0.516) arc[start angle=180,end angle=360,x radius=0.692,y radius=0.188];
+            \draw[densely dashed,line width=.35pt] (1.798,0.516) arc[start angle=0,end angle=180,x radius=0.692,y radius=0.188];
+            \draw[line width=.35pt] (0.491,1.929) -- (0.465,0.446);
+            \draw[line width=.35pt] (0.549,1.902) -- (0.519,0.417);
+            \draw[line width=.35pt] (0.619,1.88) -- (0.589,0.391);
+            \draw[line width=.35pt] (0.695,1.862) -- (0.669,0.371);
+            \draw[line width=.35pt] (0.79,1.847) -- (0.764,0.353);
+            \draw[line width=.35pt] (0.856,1.839) -- (0.834,0.343);
+            \draw[line width=.35pt] (0.949,1.831) -- (0.926,0.335);
+            \draw[line width=.35pt] (1.031,1.827) -- (1.02,0.33);
+            \draw[line width=.35pt] (1.13,1.826) -- (1.111,0.328);
+            \draw[line width=.35pt] (1.225,1.828) -- (1.202,0.33);
+            \draw[line width=.35pt] (1.33,1.835) -- (1.315,0.337);
+            \draw[line width=.35pt] (1.451,1.848) -- (1.421,0.349);
+            \draw[line width=.35pt] (1.547,1.865) -- (1.525,0.367);
+            \draw[line width=.35pt] (1.663,1.895) -- (1.64,0.397);
+            \draw[line width=.35pt] (1.735,1.926) -- (1.716,0.428);
+            \draw[->,line width=.9pt] (0.133,0.853) -- (0.39,0.853);
+            \draw[->,line width=.9pt] (2.013,0.874) -- (1.765,0.874);
+            \begin{scope}\clip (2.805,0.484) ellipse[x radius=0.337,y radius=0.059];
+            \draw[line width=.35pt] (2.423,0.413) -- (2.478,0.555) (2.515,0.413) -- (2.569,0.555) (2.606,0.413) -- (2.661,0.555) (2.698,0.413) -- (2.752,0.555) (2.789,0.413) -- (2.844,0.555) (2.881,0.413) -- (2.935,0.555) (2.972,0.413) -- (3.027,0.555) (3.064,0.413) -- (3.118,0.555);
+            \end{scope}
+            \draw (2.815,1.995) ellipse[x radius=0.688,y radius=0.171];
+            \draw (2.127,1.995) -- (2.468,0.484) (3.504,1.995) -- (3.141,0.484);
+            \draw (2.468,0.484) arc[start angle=180,end angle=360,x radius=0.337,y radius=0.059];
+            \draw[densely dashed,line width=.35pt] (3.141,0.484) arc[start angle=0,end angle=180,x radius=0.337,y radius=0.059];
+            \draw[line width=.35pt] (2.277,1.888) -- (2.529,0.45);
+            \draw[line width=.35pt] (2.443,1.851) -- (2.608,0.436);
+            \draw[line width=.35pt] (2.623,1.831) -- (2.686,0.429);
+            \draw[line width=.35pt] (2.797,1.824) -- (2.77,0.425);
+            \draw[line width=.35pt] (3.018,1.831) -- (2.869,0.426);
+            \draw[line width=.35pt] (3.25,1.862) -- (2.98,0.434);
+            \draw[line width=.35pt] (3.396,1.903) -- (3.103,0.457);
+            \draw[->,line width=.9pt] (2.17,1.169) -- (2.17,0.49);
+            \draw[->,line width=.9pt] (2.297,0.939) -- (2.297,0.49);
+            \draw[->,line width=.9pt] (3.292,0.892) -- (3.292,0.49);
+            \draw[->,line width=.9pt] (3.392,1.101) -- (3.392,0.49);
+            \begin{scope}\clip (4.329,0.487) ellipse[x radius=0.675,y radius=0.165];
+            \draw[line width=.35pt] (3.45,0.288) -- (3.679,0.685) (3.574,0.288) -- (3.803,0.685) (3.698,0.288) -- (3.927,0.685) (3.822,0.288) -- (4.051,0.685) (3.946,0.288) -- (4.175,0.685) (4.07,0.288) -- (4.299,0.685) (4.194,0.288) -- (4.423,0.685) (4.318,0.288) -- (4.547,0.685) (4.442,0.288) -- (4.671,0.685) (4.566,0.288) -- (4.795,0.685) (4.69,0.288) -- (4.919,0.685) (4.814,0.288) -- (5.043,0.685) (4.938,0.288) -- (5.167,0.685);
+            \end{scope}
+            \draw (4.333,1.978) ellipse[x radius=0.328,y radius=0.075];
+            \draw (4.006,1.978) -- (3.653,0.487) (4.661,1.978) -- (5.004,0.487);
+            \draw (3.653,0.487) arc[start angle=180,end angle=360,x radius=0.675,y radius=0.165];
+            \draw[densely dashed,line width=.35pt] (5.004,0.487) arc[start angle=0,end angle=180,x radius=0.675,y radius=0.165];
+            \draw[densely dashed,line width=.35pt] (4.006,1.978) -- (4.006,0.487)  arc[start angle=180,end angle=360,x radius=0.328,y radius=0.075] (4.661,0.487) -- (4.661,1.978);
+            \draw[->,line width=.9pt] (3.882,1.721) -- (3.655,1.721);
+            \draw[->,line width=.9pt] (4.768,1.742) -- (4.995,1.742);
+            \begin{scope}\clip (6.035,0.437) ellipse[x radius=0.682,y radius=0.158];
+            \draw[line width=.35pt] (5.208,0.247) -- (5.427,0.627) (5.314,0.247) -- (5.533,0.627) (5.42,0.247) -- (5.64,0.627) (5.527,0.247) -- (5.746,0.627) (5.633,0.247) -- (5.852,0.627) (5.739,0.247) -- (5.959,0.627) (5.846,0.247) -- (6.065,0.627) (5.952,0.247) -- (6.171,0.627) (6.058,0.247) -- (6.277,0.627) (6.164,0.247) -- (6.384,0.627) (6.271,0.247) -- (6.49,0.627) (6.377,0.247) -- (6.596,0.627) (6.483,0.247) -- (6.703,0.627) (6.59,0.247) -- (6.809,0.627) (6.696,0.247) -- (6.915,0.627);
+            \end{scope}
+            \draw (6.035,1.943) ellipse[x radius=0.682,y radius=0.169];
+            \draw (5.353,1.943) -- (5.353,0.437) (6.717,1.943) -- (6.717,0.437);
+            \draw (5.353,0.437) arc[start angle=180,end angle=360,x radius=0.682,y radius=0.158];
+            \draw[densely dashed,line width=.35pt] (6.717,0.437) arc[start angle=0,end angle=180,x radius=0.682,y radius=0.158];
+            \end{scope}
+            \node at (2.006,1.263) {$\approx$};
+            \node at (3.576,1.29) {$\approx$};
+            \node at (5.116,1.287) {$\approx$};
+        \end{tikzpicture}
         \caption{Homeomorphism of pairs.}
         \label{fig:homeomorphism of pairs}
     \end{figure}
@@ -7730,7 +8187,20 @@ If $\varphi^i:\bbD^i\to P^i$ is the standard characteristic map for the $i$-cell
     is a homeomorphism from $(P^{n-1}\setminus P^{n-2})\times\SO_{n-1}$ onto $\SO_n\setminus\SO_{n-1}$. Here we view $\SO_{n-1}$ as the subgroup of $\SO_n$ fixing the vector $\bf{e}_n$. To construct an inverse to this homeomorphism, let $h\in\SO_n\setminus \SO_{n-1}$ be given. Then $h\cdot \bf{e}_n\neq \bf{e}_n$ so by the preceding paragraph there is a unique $v_h\in P^{n-1}\setminus P^{n-2}$ with $\rho(v_h)\cdot \bf{e}_n=h\cdot \bf{e}_n$, and $v_h$ depends continuously on $h$ since $h\cdot \bf{e}_n$ does. The composition $g_h=\rho(v_h)^{-1}h$ then fixes $h$, hence lies in $\SO_{n-1}$. Since $\rho(v_h)g_h=h$, the map $h\mapsto (v_h,g_h)$ is an inverse to $H$ on $\SO_n\setminus\SO_{n-1}$.
     \begin{figure}[tp]
         \centering
-        \includegraphics[scale=0.7]{figures/CW_SOn.pdf}
+        \begin{tikzpicture}[>=stealth]
+            \def\R{1.1}
+            \draw[thick] (0,0) circle (\R);
+            \draw (0,\R) -- (0,-\R);
+            \draw (122:\R) -- (-58:\R);
+            \draw (0,0) -- (-26:\R);
+            \node[above] at (0,\R) {$\bf{e}_n$};
+            \node[below] at (0,-\R) {$-\bf{e}_n$};
+            \node[below right=-1pt] at (-58:\R) {$v$};
+            \node[right] at (-26:\R) {$p(v)$};
+            \node at (106:.55) {$\theta$};
+            \node at (-74:.55) {$\theta$};
+            \node at (-42:.62) {$\theta$};
+        \end{tikzpicture}
         \caption{Reflections defined in the proof of Proposition~\ref{prop 3D.1 Hatcher}.}
         \label{fig:CW_SOn}
     \end{figure}

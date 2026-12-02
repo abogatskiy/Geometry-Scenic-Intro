@@ -359,7 +359,23 @@ Now we can try to give a local bundle-free definition of Klein manifolds. Since 
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=1.2]{figures/Klein.pdf}
+    \begin{tikzpicture}[line width=.6pt]
+        % a surface M of genus 2 and the model G/H; two charts of M, overlapping in M, are developed into G/H
+        \def\handle#1{\begin{scope}[shift={#1}]\draw (-.42,.04) .. controls (-.15,-.18) and (.15,-.18) .. (.42,.04); \draw (-.3,-.06) .. controls (-.1,.08) and (.1,.08) .. (.3,-.06);\end{scope}}
+        \draw plot[smooth cycle,tension=.7] coordinates {(-2.15,0) (-1.9,.58) (-1.1,.78) (-.45,.52) (0,.45) (.45,.52) (1.1,.78) (1.9,.58) (2.15,0) (1.9,-.58) (1.1,-.78) (.45,-.52) (0,-.45) (-.45,-.52) (-1.1,-.78) (-1.9,-.58)};
+        \handle{(-1.1,.02)} \handle{(1.1,.02)}
+        \filldraw[fill=gray!20] plot[smooth cycle] coordinates {(-.45,.2) (-.25,.42) (.05,.3) (.1,-.05) (-.15,-.25) (-.4,-.1)};
+        \filldraw[fill=gray!45,densely dashed] plot[smooth cycle] coordinates {(-.05,.25) (.2,.38) (.45,.22) (.4,-.15) (.1,-.28) (-.1,-.05)};
+        \node at (0,-1.05) {$M$};
+        \begin{scope}[xshift=3.5cm]
+            \draw (0,0) circle (.8);
+            \draw (-.8,0) arc[start angle=180,end angle=360,x radius=.8,y radius=.2];
+            \draw[densely dashed] (-.8,0) arc[start angle=180,end angle=0,x radius=.8,y radius=.2];
+            \filldraw[fill=gray!20] plot[smooth cycle] coordinates {(-.55,.25) (-.35,.5) (-.05,.4) (-.05,.05) (-.3,-.1) (-.55,0)};
+            \filldraw[fill=gray!45,densely dashed] plot[smooth cycle] coordinates {(.15,.05) (.4,.22) (.62,.08) (.58,-.28) (.3,-.38) (.12,-.2)};
+            \node at (0,-1.05) {$G\slash H$};
+        \end{scope}
+    \end{tikzpicture}
     \caption{Effective locally Klein geometry.}
     \label{fig:klein}
 \end{figure}
@@ -970,7 +986,7 @@ The next fundamental result shows that, in certain situations, one can reduce qu
 
 The geometric version of Frobenius reciprocity immediately allows us to reduce questions about the existence of invariant Riemannian metrics and other invariant tensor fields to problems of finite-dimensional representation theory: if $M=G\slash H$ is a homogeneous space, then from Proposition~\ref{prop 1.4.3 Cap} we know that the tensor bundle $\bbT^k_lM$ is associated to $G\to M$ w.r.t.\ the representation $\bbT^k_l(\frakg\slash \frakh)$. By Frobenius reciprocity, $G$-invariant sections of this bundle are in bijective correspondence with $H$-invariant elements in the representation. Since invariant elements are the same as homomorphisms from the trivial representation, this can be rephrased in such a way that the dimension of invariant tensor fields of rank $(k,l)$
 on $G\slash H$ equals the multiplicity of the trivial representation in $\bbT^k_l(\frakg\slash\frakh)$. Moreover, the proof of Theorem~\ref{thm 1.4.4 Cap} gives an explicit construction of the invariant tensor field from the invariant element in the representation. Clearly, the whole construction respects symmetries of any kind, so invariant tensor fields having certain symmetries are in correspondence with invariant elements of the representations having the same symmetries. Finally, if we consider (pointwise) questions of non-degeneracy they clearly reduce to the analogous non-degeneracy properties in the representation. In particular, the set of $G$-invariant Riemannian metrics on $G\slash H$ is in bijective correspondence with the set of $H$-invariant inner products on $\frakg\slash\frakh$. Hence, we get
-\begin{cor}
+\begin{cor}\label{cor invariant riemannian metrics}
     A homogeneous space $G\slash H$ admits a $G$-invariant Riemannian metric iff the image $H_1=\underline{\Ad}(H)\subset \GL(\frakg\slash\frakh)$ of $H$ under the isotropy representation of $H$ (Definition~\ref{def isotropy rep}) has compact closure in $\GL(\frakg\slash\frakh)$.
 \end{cor}
 \begin{proof}
@@ -1668,7 +1684,7 @@ is not of the form \eqref{eq 3.2.5 Kras}. Consequently, maximal integral manifol
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.5]{figures/oscillator.png}
+    \input{figures/oscillator}
     \caption{A generalized trajectory of the harmonic oscillator and its projection to the $qu$-plane.}
     \label{fig:oscillator}
 \end{figure}
@@ -3102,7 +3118,7 @@ Of particular interest are the \emph{null Lagrangians}, which, by definition, ar
     Two Lagrangians define the same Euler-Lagrange expressions (not equations!) iff they differ by a total divergence.
 \end{cor}
 
-\begin{rem}
+\begin{rem}\label{rem inequivalent lagrangians}
     It is possible for two Lagrangians to give rise to the same Euler-Lagrange equations even though they do not differ by a divergence. For instance, both scalar functionals $\int u_x^2\dd x$ and $\int \sqrt{1+u_x^2}\dd x$ lead to the same Euler-Lagrange equation $u_{xx}=0$. The characterization of such ``inequivalent Lagrangians'' is a problem of importance in the theory of integrable systems.
 \end{rem}
 
@@ -5356,7 +5372,7 @@ Clearly, $\mu^{(r)}:P^{(r)}\to \rmJ^r$ is invariant under the lifted action. As 
     Let $I\left(z^{(r)}\right)$ be an ordinary differential invariant. Then we can write $I\left(z^{(r)}\right)=I\left(g^{(r)}\cdot z^{(r)}\right)=I\left(\mu^{(r)}\right)$ as the same function of the lifted differential invariants.
 \end{thm}
 
-\begin{rem}
+\begin{rem}\label{rem thomas replacement}
     In the special case of Riemannian geometry, this theorem becomes the Thomas Replacement Theorem, which allows one to obtain any invariant affine tensor (in general a function of Christoffel symbols and their coordinate derivatives) from its expression in normal coordinates, where the Christoffel symbols vanish.
 \end{rem}
 
@@ -5888,7 +5904,7 @@ For example, for $r=1$, this section is simply the local frame made up from the 
 
 In particular, the standard coordinate system on $\bbR^n$ generates a canonical section of the frame bundle $\bbR^n\times \GL_n^r(\bbR)$. By applying the action of $G$ to this canonical section of $\bbR^n\times \GL_n^r(\bbR)$ from the right, we span the whole ``flat'' $G$-structure $\bbR^n\times G<\bbR^n\times \GL_n^r(\bbR)$. Any choice of local coordinates on $M$ establishes a correspondence between the two canonical, for those coordinates,  frames on $M$ and $\bbR^n$ (which is why both frames are usually denoted by, e.g., $\partial\slash\partial x^i$ in the first-order case).  Since any isomorphism of principal bundles is completely determined by its action on any one section, this leads to the following general definition of integrability.
 
-\begin{defn}[Integrable $G$-structure]\index{$G$-structure!Integrable}\index{$G$-structure!Flat}\index{Integrable $G$-structure!see {$G$-structure}}
+\begin{defn}[Integrable $G$-structure]\label{def integrable G-structure}\index{$G$-structure!Integrable}\index{$G$-structure!Flat}\index{Integrable $G$-structure!see {$G$-structure}}
     A $G$-structure $P<\Fr^r(M)$ on a manifold $M$ is called \emph{integrable}, or \emph{flat}, if it is locally equivalent to the canonical flat $G$-structure on $\bbR^n$ given by the subbundle $\bbR^n\times G < \bbR^n\times\GL_n^r(\bbR)$. 
 
     A geometric structure $\varphi:\Fr^r(M)\to F$, where $F$ carries an action (usually a linear representation) of the jet group $\GL_n^r(\bbR)$, and whose image contains a point $f\in F$ with stabilizer $G$, is called integrable, or locally flat, if it is locally equivalent to the canonical flat geometric structure on $\bbR^n$ uniquely determined (via equivariance) by its (constant) value $f$ on the canonical $G$-structure $\bbR^n\times G < \bbR^n\times\GL_n^r(\bbR)$ defined above. 
@@ -8163,7 +8179,7 @@ This means that we can calculate the retracting space by finding a minimal set o
             \item \emph{Thermodynamics.} The thermodynamic phase space with coordinates $(U,S,V,T,P,\ldots)$ carries the contact form $\dd U-T\dd S+P\dd V$, the equilibrium states of a system are Legendre submanifolds, and the internal energy $U$ plays the role of $u$. Here the value of $U$ itself is physically meaningful, and thermodynamic processes are described by contact flows with generating functions that depend on it.
             \item \emph{Nonlinear transport.} For the quasilinear equation $u_t+a(u)u_x=0$ we have $F=p_t+a(u)p_x$, and \eqref{eq 14 Bryant} shows that $u$ is constant along the characteristics, whose projections are the lines $x=x_0+a(u_0)t$. Thus the propagation speed depends on the value of the solution itself, and the crossing of these lines leads to the formation of shocks. Note, however, that the dependence on $u$ can sometimes be removed by changing the unknown: the inviscid Burgers equation $v_t+vv_x=0$ is obtained by differentiating the $u$-independent Hamilton--Jacobi equation $u_t+\frac12 u_x^2=0$ in $x$ and setting $v=u_x$. Accordingly, the shocks of Burgers' equation correspond to the caustics of the Hamilton--Jacobi equation, where the projections of the bicharacteristics to $\bbR^n$ cross.
         \end{itemize}
-        \item \emph{Brackets.} For functions $F,G$ that do not depend on $u$, the Jacobi, Mayer and Poisson brackets of \sect~\ref{sec: contact transformations} all reduce to the canonical Poisson bracket on $\T^\ast\bbR^n$,
+        \item \emph{Brackets.} For functions $F,G$ that do not depend on $u$, the Jacobi, Mayer and Poisson brackets of \S\ref{sec: contact transformations} all reduce to the canonical Poisson bracket on $\T^\ast\bbR^n$,
         \[\{F,G\}=\sum_i\left(F_{x^i}G_{p_i}-F_{p_i}G_{x^i}\right)=X_F(G),\]
         cf.~\eqref{eq jacobi br}. Thus $G$ is constant along the bicharacteristics of $F$ iff $\{F,G\}=0$.
         \item \emph{Systems in involution.} Consider now a system $F^1=\cdots=F^R=0$ of first-order equations for a single unknown function, with $F^\lambda=F^\lambda(\bf{x},\bf{p})$ and $\dd F^1,\ldots,\dd F^R$ linearly independent along $\varSigma=\{F^\lambda=0\}\subset \T^\ast\bbR^n$. If $\varphi$ is a solution, then $\graph(\dd\varphi)$ is a Lagrangian submanifold contained in $\varSigma$. Each $X_{F^\lambda}$ is symplectically orthogonal to $\T\varSigma$, so it is tangent to every Lagrangian submanifold contained in $\varSigma$. Therefore $\{F^\lambda,F^\mu\}=X_{F^\lambda}(F^\mu)$ must vanish on $\graph(\dd\varphi)$. Hence the brackets $\{F^\lambda,F^\mu\}$ are integrability conditions: unless they vanish on $\varSigma$, they must be adjoined to the system, which shrinks the space of solutions. Conversely, the system is said to be \emph{in involution} if
@@ -10466,7 +10482,32 @@ The full process for describing the integral manifolds of a system is thus summa
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.7]{figures/algorithm.pdf}
+    \begin{tikzpicture}[>=stealth,font=\footnotesize,
+            box/.style={draw,align=center,inner sep=4pt}]
+        % diamond decision node: \decision{x}{y}{half width}{half height}{text}
+        \def\decision#1#2#3#4#5{%
+            \draw (#1-#3,#2) -- (#1,#2+#4) -- (#1+#3,#2) -- (#1,#2-#4) -- cycle;
+            \node[align=center] at (#1,#2) {#5};}
+        \node[box,minimum height=1.05cm] (ren) at (1.5,-1.3) {Rename $M'$ as $M$};
+        \node[box,double,double distance=1.2pt] (in) at (5.5,-1.15) {\textbf{Input}:\\ linear Pfaffian system\\ $(I,J)$ on $M$;\\ calculate $\dd I\bmod I$};
+        \node[box] (pro) at (9.6,-1.15) {Prolong to a component\\ of $\calV^n(\calI,\sfv)$,\\ rename component as $M$,\\ canonical system\\ becomes $(I,J)$};
+        \decision{1.5}{-3.75}{1.05}{.62}{Is $M'$ empty?}
+        \decision{5.5}{-3.75}{1.05}{.62}{Is $[T]=0$?}
+        \decision{9.6}{-3.75}{1.25}{.82}{Is tableau\\ involutive?}
+        \node[box] (d1) at (1.5,-5.8) {\textbf{Done}:\\ there are no\\ integral manifolds};
+        \node[box] (res) at (5.5,-5.55) {Restrict to $M'\subset M$\\ defined by $[T]=0$\\ and $\sfv|_{M'}\neq 0$};
+        \node[box] (d2) at (9.6,-5.8) {\textbf{Done}:\\ local existence of\\ integral manifolds};
+        \draw[->] (ren.east) -- (ren.east -| in.west);
+        \draw[->] (pro.west) -- (pro.west -| in.east);
+        \draw[->] (in) -- (5.5,-3.13);
+        \draw[->] (6.55,-3.75) -- node[pos=.1,above] {Y} (8.35,-3.75);
+        \draw[->] (5.5,-4.37) -- node[pos=.35,right] {N} (res);
+        \draw[->] (res.west) -- (2.1,-4.12);
+        \draw[->] (1.5,-3.13) -- node[pos=.25,right] {N} (ren);
+        \draw[->] (1.5,-4.37) -- node[pos=.35,right] {Y} (d1);
+        \draw[->] (9.6,-2.93) -- node[pos=.3,right] {N} (pro);
+        \draw[->] (9.6,-4.57) -- node[pos=.3,right] {Y} (d2);
+    \end{tikzpicture}
     \caption{Flow chart of Cartan's algorithm for linear Pfaffian systems. From \cite{Ivey}.}
     \label{fig cartan algorithm}
 \end{figure}
@@ -11694,7 +11735,7 @@ The next two examples deal with curves in Euclidean space of dimension $2$ and h
     This way, the acceleration $\ddot{\gamma}(t)$ decomposes into longitudinal and normal components:
     \[\ddot\gamma=a_{\parallel}e_1+a_{\perp}e_2=\dot ve_1+\lambda ve_2.\]
     Now we compute the logarithmic derivative:
-    \[\delta\wt\gamma(t)=\wt\gamma(t)^{-1}\dot{\tilde\gamma}(t)=
+    \[\delta\wt\gamma(t)=\wt\gamma(t)^{-1}\dot{\wt\gamma}(t)=
     \begin{pmatrix}
         \frake^\top  & -\frake^\top \cdot\gamma\\
         0 & 1
@@ -11920,7 +11961,7 @@ Let $\varSigma$ be an oriented\footnote{The assumption of orientability is not e
 \[\bbE^3=\SE_3(\bbR)\slash \SO_3(\bbR).\]
 We will often view $\varSigma$ as a subset of $\bbE^3$, and describe this setting as an \emph{immersed surface}, although non-injective immersions are allowed. The standard Euclidean dot product of (tangent) vectors will be denoted by $\<\,,\,\>$. This dot product can be restricted to tangent vectors of $\varSigma$ to produce a metric $\sfg\in\Gamma^\infty\left(\bigodot\nolimits^2\T\varSigma\right)$ on $\T\varSigma$ that has a special name for historic reasons.
 
-\begin{defn}[First Fundamental Form]\index{First Fundamental Form}
+\begin{defn}[First Fundamental Form]\label{def first fundamental form}\index{First Fundamental Form}
     The First Fundamental Form of an immersed surface $i:\varSigma\hookrightarrow \bbR^3$ is the non-degenerate quadratic form $\sfI\in\Gamma^0_2(\varSigma)$ defined by 
     \[\sfI(X_m,Y_m)=\<X_m,Y_m\>,\quad X_m,Y_m\in \T_m \varSigma.\]
     It is obviously positive definite and can be identified with a metric tensor $\sfg\coloneqq i^\ast\sfI$ on $\varSigma$. It is conventional to denote its components in an arbitrary local parametrization $\bf{ x}: \bbR^2\supset U\to\bbE^3$ of $\varSigma$ by a pair of real variables $(u,v)\in U$ as follows:
@@ -12427,7 +12468,7 @@ Thus, Darboux frames provide the necessary unique lifting of $\varSigma$ into $\
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.5]{figures/helicoid.pdf}
+    \input{figures/helicoid}
     \caption{A $1$-parameter family of minimal ($H=0$) isometric immersions of a surface connecting the helicoid (top left) to the catenoid (bottom right). From \cite{Spivak3}.}
     \label{fig:helicoid}
 \end{figure}
@@ -12913,7 +12954,7 @@ The next two examples are adapted from Cartan's 1945 treatise \cite{cartan45}.
     \]
     Since $-\lambda^{-1}\dd\lambda$ and $\wb\omega^2_1-\omega^2_1$ are independent modulo $J$, there is no intrinsic torsion, and $(s_1,s_2)=(2,0)$, so the tableau is involutive. Solutions depend on two functions of one variable. We may make this dependence explicit as follows.
 
-    Specify parametrized curves $\gamma:\bbR\to \varSigma$ and $\wb\gamma:\bbR\to \wb\varSigma$ and look for conformal maps $\phi$ such that $\phi\circ \gamma=\wb\gamma$. The claim is that up to constants there is a unique such map. In fact, choose an orthonormal frame $e_1,e_2$ on $\varSigma$ such that $e_1$ is tangent to $\gamma(\bbR)$, and adapt similarly on $\wb\varSigma$. Set $\lambda=\dot{\bar\gamma}/\dot\gamma$, then the map is uniquely determined up to constants.
+    Specify parametrized curves $\gamma:\bbR\to \varSigma$ and $\wb\gamma:\bbR\to \wb\varSigma$ and look for conformal maps $\phi$ such that $\phi\circ \gamma=\wb\gamma$. The claim is that up to constants there is a unique such map. In fact, choose an orthonormal frame $e_1,e_2$ on $\varSigma$ such that $e_1$ is tangent to $\gamma(\bbR)$, and adapt similarly on $\wb\varSigma$. Set $\lambda=\dot{\wb\gamma}/\dot\gamma$, then the map is uniquely determined up to constants.
 
     Conformal maps are exactly the injective holomorphic and anti-holomorphic maps between surfaces (using the complex structures induced by the metric). These are determined by their restriction to an arc, so picking parametrized arcs determines a holomorphic or anti-holomorphic map. Even without knowing the coincidence of Lie groups $\GL_1(\bbC)\cong\CO_2$, one might have guessed this by observing that the tableau above is the same as that of the Cauchy-Riemann equations, augmented with zeros.
 \end{example}
@@ -13295,7 +13336,33 @@ Finally, $\tau_{\mathrm{g}}$ measures what the torsion (as a curve in $\bbE^3$) 
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=1]{figures/geodesic.pdf}
+    \begin{tikzpicture}[>=stealth]
+        \draw[line width=.5pt] (0.57,0.45) .. controls (0.73,0.97) and (0.90,1.45) .. (1.30,1.86) .. controls (1.70,2.26) and (2.19,2.47) .. (2.61,2.80);
+        \draw[line width=.5pt] (2.61,2.80) .. controls (2.76,2.81) and (2.90,2.84) .. (3.06,2.86);
+        \draw[line width=.5pt] (3.64,2.90) .. controls (4.11,2.91) and (4.53,2.86) .. (4.98,2.80) .. controls (5.42,2.73) and (5.81,2.58) .. (6.22,2.44);
+        \draw[line width=.5pt] (6.22,2.44) .. controls (5.84,2.27) and (5.43,2.04) .. (5.14,1.68) .. controls (4.85,1.31) and (4.72,0.94) .. (4.54,0.55);
+        \draw[line width=.5pt] (4.54,0.55) .. controls (3.90,0.73) and (3.25,0.79) .. (2.55,0.74) .. controls (1.85,0.68) and (1.22,0.61) .. (0.57,0.45);
+        \draw[line width=.5pt] (2.50,1.67) .. controls (2.74,1.65) and (2.94,1.65) .. (3.16,1.72) .. controls (3.37,1.80) and (3.48,2.00) .. (3.60,2.18);
+        \draw[line width=.5pt] (3.60,2.18) .. controls (3.71,2.15) and (3.47,2.26) .. (4.54,2.37);
+        \draw[->,line width=.5pt] (3.603,2.178) -- (5.572,3.607);
+        \draw[->,line width=.5pt] (3.603,2.178) -- (2.996,3.74);
+        \draw[->,line width=.5pt] (3.62,3.259) -- (3.62,4.922);
+        \draw[->,line width=.5pt] (3.004,2.465) -- (1.417,3.296);
+        \draw[densely dashed,line width=.5pt] (3.004,2.465) -- (3.004,3.689);
+        % the components kappa_g, kappa_n of the curvature vector (green in the original)
+        \draw[line width=1.6pt] (3.004,2.465) -- (3.603,2.178) (3.603,2.178) -- (3.62,3.259);
+        \fill (3.603,2.178) circle (1.6pt);
+        \draw[line width=.5pt] (3.603,3.048) arc[start angle=90.0,end angle=111.2,radius=0.87];
+        \node at (3.717,5.118) {$e_3$};
+        \node at (3.026,4.036) {$\ddot\gamma$};
+        \node at (5.911,3.717) {$\dot\gamma$};
+        \node at (0.734,3.229) {$e_3\times\dot\gamma$};
+        \node at (3.429,3.386) {$\varpi$};
+        \node at (3.938,2.656) {$\kappa_{\mathrm{n}}$};
+        \node at (3.047,2.168) {$\kappa_{\mathrm{g}}$};
+        \node at (2.304,1.702) {$\gamma$};
+        \node at (1.231,1.023) {$\varSigma$};
+    \end{tikzpicture}
     \caption{Geodesic and normal curvatures of a curve on a surface.}
     \label{fig:geodesic curvature}
 \end{figure}
@@ -13345,7 +13412,7 @@ and $2u$ is the angle between the $x$ and $y$-curves. From here it is easy to se
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.2]{figures/SG1soliton.png}
+    \input{figures/SG1soliton}
     \caption{The $1$-soliton solution \eqref{eq SGE 1-soliton} (with lines of constant $y$) of \gls{sge} and the corresponding pseudospherical surfaces for different values of $\lambda^2$. The first three surfaces have the lines of curvature marked on them. The rightmost is the pseudosphere $\lambda=1$ with the asymptotic lines marked on it. Note the asymptotic lines becoming tangent at the edge of the surface.}
     \label{fig: SGE 1-soliton}
 \end{figure}
@@ -13370,7 +13437,7 @@ gives the standard \emph{pseudosphere} when $\lambda^2=1$ and \emph{Dini's surfa
 
 \begin{figure}[tp]
     \centering 
-    \includegraphics[scale=0.8]{figures/poincare.png}
+    \input{figures/poincare}
     \caption{Poincar\'e's hyperbolic half-plane and disk models with some of their geodesics.}
     \label{fig:hyperbolic plane}
 \end{figure}
@@ -13973,7 +14040,7 @@ One can prove directly that $\ind X=\chi(\varSigma)$ for any admissible $X$, as 
 
 \begin{figure}[tp]
     \centering
-    \includegraphics[scale=0.8]{figures/poincare-hopf.pdf}
+    \input{figures/poincare-hopf}
     \caption{A standard vector field associated to a triangulation in the direct proof of Poincar\'e's Theorem. From \cite{Ivey}. \label{fig poincare-hopf}}
 \end{figure}
 

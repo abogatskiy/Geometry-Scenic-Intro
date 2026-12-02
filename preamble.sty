@@ -93,6 +93,10 @@
 \usepackage{fontspec}
 \usepackage{newtxtext}
 \usepackage[varvw]{newtxmath}
+% sans serif (text and \mathsf): TeX Gyre Heros, a Helvetica clone matching Times, instead of the default Latin Modern Sans
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]
+\DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}
+\SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}
 % \usepackage{pzccal}
 \DeclareFontFamily{OT1}{pzc}{}
 \DeclareFontShape{OT1}{pzc}{m}{it}{<-> s * [1.10] pzcmi7t}{}
@@ -129,8 +133,13 @@
 \newcommand{\altI}{I}
 
 \usepackage{scalerel}
-\newcommand\wh[1]{\hstretch{1.42}{\hat{\hstretch{.7}{#1\mkern2mu}}}\mkern-2mu} %requires \usepackage{graphicx,scalerel}
-\newcommand\wt[1]{\hstretch{1.42}{\tilde{\hstretch{.7}{#1\mkern2mu}}}\mkern-2mu}
+% The inner accent is a plain \mathaccent (not amsmath's \mathaccentV), so that outer accents such as \dot{\wt\gamma} work:
+% amsmath counts nested accents in a test box, and \hstretch typesets its argument several times, which breaks the count.
+\makeatletter
+\def\wt@plainaccent#1#2#3#4#5{\mathaccent"\accentclass@#2#3#4{#5}}
+\newcommand\wh[1]{{\let\mathaccentV\wt@plainaccent\hstretch{1.42}{\hat{\hstretch{.7}{#1\mkern2mu}}}\mkern-2mu}} %requires \usepackage{graphicx,scalerel}
+\newcommand\wt[1]{{\let\mathaccentV\wt@plainaccent\hstretch{1.42}{\tilde{\hstretch{.7}{#1\mkern2mu}}}\mkern-2mu}}
+\makeatother
 
     %%%% \newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
     %%%% \newcommand\wb[1]{\hstretch{1.42}{\bar{\hstretch{.7}{#1\mkern2mu}}}\mkern-2mu}
@@ -138,7 +147,9 @@
 % define a slightly wider bar \wb
 \makeatletter
 \renewcommand*\rel@kern[1]{\kern#1\dimexpr\macc@kerna}
+% \wb sets amsmath's global \macc@nucleus; restore it afterwards, so that outer accents such as \dot{\wb\gamma} don't repeat the nucleus
 \newcommand*\wb[1]{%
+  \global\let\wb@savednucleus\macc@nucleus
   \begingroup
   \def\mathaccent##1##2{%
     \rel@kern{0.8}%
@@ -152,6 +163,7 @@
   \let\mathaccentV\macc@nested@a
   \macc@nested@a\relax111{#1}%
   \endgroup
+  \global\let\macc@nucleus\wb@savednucleus
 }
 \makeatother
 
@@ -437,6 +449,8 @@
 \newcommand{\bbT}{\mathbb{T}}
 \newcommand{\bbQ}{\mathbb{Q}}
 \newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbU}{\mathbb{U}}
 \newcommand{\bbS}{\mathbb{S}}
 
 \newcommand{\rmA}{\mathrm{A}}
@@ -618,6 +632,7 @@
 \DeclareMathOperator{\Inn}{Inn}
 \DeclareMathOperator{\Mat}{Mat}
 \DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
 \DeclareMathOperator{\aut}{\mathfrak{aut}}
 \DeclareMathOperator{\cha}{\mathfrak{char}}
 \DeclareMathOperator{\sym}{\mathfrak{sym}}
