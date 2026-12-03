@@ -2222,7 +2222,7 @@ The curvature tensor is expressed in terms of covariant derivatives as before, b
     \end{align}
 \end{proof}
 
-\begin{cor}[Ricci identity]\index{Equation!Ricci identity}
+\begin{cor}[Ricci identity]\index{Equation!Ricci identity}\label{cor ricci identity}
     If the affine connection $\nabla$ is torsion-free, then 
     \[\sfR(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{\nabla_X Y-\nabla_Y X},\]
     or
@@ -3761,7 +3761,7 @@ Various useful subcategories in $\Car_{(G,H)}$ can be defined by restrictions on
 
 More generally, the \emph{torsion} of a Cartan geometry is the composition of its curvature function with the quotient map $\frakg\to \frakg\slash\frakh$. Only in reductive geometries, where there is a chosen decomposition of $H$-modules $\frakg=\frakh\oplus\frakm$, torsion can be seen as a literal ``component'' of curvature.
 
-\begin{example}
+\begin{example}\label{ex curvature components}
     When $H$ is compact, it is known from representation theory of Lie groups that $(\frakg\slash\frakh)^\ast\otimes\frakh$ decomposes into a direct sum of irreducible representations of $H$. Each irreducible component defines ``a component of curvature''. For example, in the Riemannian case it splits into three components, corresponding to the scalar, the Ricci, and the Weyl curvatures.\index{Curvature!Weyl}\index{Curvature!Ricci} In dimension $4$, the Weyl curvature further splits into a self-dual and an anti-self-dual part. If $H$ is noncompact, then a decomposition into irreducibles may not be possible, but it may still contain submodules worth examining. For example, the composite mapping 
     \begin{align}
         \bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\frakh\overset{\id\otimes \ad}{\to}&\bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\End(\frakg\slash\frakh)\cong \notag\\
@@ -4655,7 +4655,7 @@ Naturally, $(\frakg,H)$ is called \emph{reductive} if $\frakg$ has a reductive s
 
 With this, a useful notion for the next \sect is that of \emph{mutation} of Cartan geometries, which preserves only its infinitesimal model but changes its homogeneous model. While an isomorphism is a pair of Lie group homomorphisms $(\vartheta,\lambda)$ where $\lambda=\restr{\vartheta}{H}$, a mutation replaces $\vartheta$ with a linear isomorphism of Lie algebras as vector spaces which agrees with $\lambda$ in a natural way.  In the following definition, we consider a pair of models $(\frakg,H)$, $(\frakg',H)$, where it is implied that the Lie algebra $\frakh$ of $H$ is embedded into $\frakg$ and $\frakg'$ so that we can treat it as a subspace of both (this way, the isomorphism between these two copies of $\frakh$ can be replaced with the identity map).
 
-\begin{defn}[Mutation]\index{Mutation}
+\begin{defn}[Mutation]\index{Mutation}\label{def mutation}
     Let $(\frakg,H)$ and $(\frakg',H')$ be two infinitesimal models. A \emph{mutation map} is a local Lie group isomorphism $\lambda:H\to H'$ and a vector space isomorphism $\varLambda:\frakg\to \frakg'$ satisfying 
     \begin{enumerate}
         \item $\restr{\varLambda}{\frakh}=\restr{\lambda_{\ast e}}{\frakh}$,

@@ -142,7 +142,7 @@ Here is a list of examples that will accompany us through this and the next chap
 
 \begin{example}[Lie groups and homogeneous spaces]\label{ex invariant metrics}
     \begin{enumerate}
-        \item Let $G$ be a Lie group. Any inner product on $\frakg=\T_eG$ extends uniquely to a left-invariant metric on $G$ by left translations, $\langle X_g,Y_g\rangle\coloneqq\langle \rmL_{g\ast}^{-1}X_g,\rmL_{g\ast}^{-1}Y_g\rangle$. It is bi-invariant iff the inner product is $\Ad$-invariant; such inner products exist iff $\Ad(G)$ has compact closure, which is stronger than unimodularity (Example~\ref{ex invariant metrics homogeneous}(4)). For example, the trace form $\langle A,B\rangle=\tr(A^\top B)$ on $\Mat_n(\bbR)\cong\bbE^{n^2}$ induces a metric on $\Or_n$ that is bi-invariant, since $\tr((QA)^\top QB)=\tr(A^\top B)=\tr((AQ)^\top BQ)$ for $Q\in\Or_n$. Bi-invariant metrics on compact groups will be studied in \S\ref{sec: geometry of compact groups}.
+        \item Let $G$ be a Lie group. Any inner product on $\frakg=\T_eG$ extends uniquely to a left-invariant metric on $G$ by left translations, $\langle X_g,Y_g\rangle\coloneqq\langle \rmL_{g\ast}^{-1}X_g,\rmL_{g\ast}^{-1}Y_g\rangle$. It is bi-invariant iff the inner product is $\Ad$-invariant; such inner products exist iff $\Ad(G)$ has compact closure, which is stronger than unimodularity (Example~\ref{ex invariant metrics homogeneous}(4)). For example, the trace form $\langle A,B\rangle=\tr(A^\top B)$ on $\Mat_n(\bbR)\cong\bbE^{n^2}$ induces a metric on $\Or_n$ that is bi-invariant, since $\tr((QA)^\top QB)=\tr(A^\top B)=\tr((AQ)^\top BQ)$ for $Q\in\Or_n$.
         \item By Corollary~\ref{cor invariant riemannian metrics}, a homogeneous space $G\slash H$ admits a $G$-invariant metric iff the image of $H$ under the isotropy representation has compact closure, and the invariant metrics are exactly the $H$-invariant inner products on $\frakg\slash\frakh$. In particular, $\bbS^n=\Or_{n+1}\slash\Or_n$ carries the round metric (unique up to scale), $\RP^n=\Or_{n+1}\slash(\Or_1\times\Or_n)$ carries a metric for which $\bbS^n\to\RP^n$ is a local isometry, and $\CP^n=\U_{n+1}\slash(\U_1\times\U_n)$ carries an invariant metric, the \emph{Fubini--Study metric}\index{Fubini-Study metric}. Similarly, $\bbH^n=\SO^+_{n,1}\slash\SO_n$ carries its invariant hyperbolic metric.
     \end{enumerate}
 \end{example}
@@ -208,7 +208,7 @@ Thus a Riemannian manifold is flat precisely when its $\Or_n$-structure is flat 
     By Corollary~\ref{cor flat cartan locally model}, the Cartan geometry is flat iff it is locally isomorphic to the model $\rmE_n\to\rmE_n\slash\Or_n=\bbE^n$, whose Cartan connection is the Maurer-Cartan form of $\rmE_n$, and $\rmE_n$ is the orthonormal frame bundle of $\bbE^n$ (Proposition~\ref{prop models frame-homogeneous}). Thus it suffices to show that local isomorphisms of these Cartan geometries are the same as lifts of local isometries. If $f:U\to\bbE^n$ is an isometry onto an open set, then $f_\ast$ maps orthonormal frames to orthonormal frames; it preserves the soldering forms by construction and the Levi-Civita connection forms by the uniqueness of the Levi-Civita connection, hence preserves $\eta=\omega+\theta$. Conversely, a local isomorphism $F$ of the Cartan geometries is an $\Or_n$-equivariant map preserving $\theta$, so it covers a local diffeomorphism $f$ with $f_\ast(u)=F(u)$ for every orthonormal frame $u$; hence $f$ maps orthonormal frames to orthonormal frames, i.e., it is a local isometry.
 \end{proof}
 
-Writing $\eta=\omega+\theta$, the Cartan curvature splits into the torsion $\dd\theta+\omega\wedge\theta$, which vanishes for the Levi-Civita connection, and the curvature $\dd\omega+\frac12[\omega,\omega]$ of the Levi-Civita connection. Hence flatness reduces to the vanishing of the curvature tensor of the Levi-Civita connection (Proposition~\ref{prop 2.1.19 RS2}), the Riemann curvature tensor of \S\ref{sec: riemannian connections}.
+Writing $\eta=\omega+\theta$, the Cartan curvature splits into the torsion $\dd\theta+\omega\wedge\theta$, which vanishes for the Levi-Civita connection, and the curvature $\dd\omega+\frac12[\omega,\omega]$ of the Levi-Civita connection. Hence flatness reduces to the vanishing of the curvature tensor of the Levi-Civita connection (Proposition~\ref{prop 2.1.19 RS2}), the Riemann curvature tensor.
 
 \begin{cor}
     All one-dimensional Riemannian manifolds are flat.
@@ -554,8 +554,8 @@ By Corollary~\ref{cor 2.1.23 RS2}, or directly by the local existence theorem fo
     All geodesics of $\CP^n$ are closed of length $\pi$. The geodesics from $o$ reach the hyperplane $\CP^{n-1}=\{z_0=0\}$ at $t=\frac\pi2$, and the ball of radius $\frac\pi2$ in $\T_o\CP^n$ is mapped by $\exp_o$ diffeomorphically onto the affine chart $\bbC^n$, by $t\bf{v}\mapsto\tan t\,\bf{v}$.
 \end{example}
 
-\begin{cor}
-    If $\gamma:(-\varepsilon,\varepsilon)\to M$ is a geodesic, then $\gamma^\lambda(t)\coloneqq \gamma(\lambda t):(-\varepsilon/\lambda,\varepsilon/\lambda)\to M$ is also a geodesic with $\dot\gamma^\lambda(0)=\lambda\dot\gamma(0)$, i.e., $\gamma_{\lambda v}(t)=\gamma_v(\lambda t)$ (the rescaling lemma {{\cite[Lem.~5.8]{LieRiem}}}). Since $\gamma_v$ depends smoothly on $v$ and the unit sphere $S=\{v\in \T_mM\mid \lVert v\rVert=1\}$ is compact, $\exists\,\varepsilon_0>0$ such that the domain of $\gamma_v$ for all $v\in S$ contains $[0,\varepsilon_0]$. Then for all $\lVert v\rVert\leq \varepsilon_0$, the geodesics $\gamma_v$ are defined on $[0,1]$.
+\begin{cor}[Rescaling lemma {{\cite[Lem.~5.8]{LieRiem}}}]
+    If $\gamma:(-\varepsilon,\varepsilon)\to M$ is a geodesic, then $\gamma^\lambda(t)\coloneqq \gamma(\lambda t):(-\varepsilon/\lambda,\varepsilon/\lambda)\to M$ is also a geodesic with $\dot\gamma^\lambda(0)=\lambda\dot\gamma(0)$, i.e., $\gamma_{\lambda v}(t)=\gamma_v(\lambda t)$ (the rescaling lemma). Since $\gamma_v$ depends smoothly on $v$ and the unit sphere $S=\{v\in \T_mM\mid \lVert v\rVert=1\}$ is compact, $\exists\,\varepsilon_0>0$ such that the domain of $\gamma_v$ for all $v\in S$ contains $[0,\varepsilon_0]$. Then for all $\lVert v\rVert\leq \varepsilon_0$, the geodesics $\gamma_v$ are defined on $[0,1]$.
 \end{cor}
 \begin{defn}[Exponential mapping]\label{defn exponential map}\index{Exponential mapping}
     Consider the set $\calE_m=\{v\in \T_m M\mid \gamma_v \text{ exists on }\allowbreak [0,1]\}$. This set is non-empty and is an open neighborhood of the origin in $\T_m M$ by the local solvability of the geodesic equation. We define the exponential mapping of the Riemannian manifold $(M,\sfg)$ as
@@ -779,7 +779,7 @@ Uniqueness \emph{in $M$} is what makes convexity behave well under intersections
     \end{enumerate}
 \end{proof}
 
-In particular, every manifold has a \emph{good cover} by convex balls, each lying in a uniformly normal neighborhood, all of whose nonempty finite intersections are convex and therefore contractible; this will be used in \Part~\ref{Part Homology}.
+In particular, every manifold has a \emph{good cover} by convex balls, each lying in a uniformly normal neighborhood, all of whose nonempty finite intersections are convex and therefore contractible.
 
 \begin{cor}[{{\cite[Cor.~10.8]{Milnor}}}]
     If $(M,\sfg)$ is compact, there exists $r_0>0$ such that any two points $m,m'\in M$ with $d(m,m')< r_0$ can be connected by exactly one minimizing geodesic. This geodesic depends smoothly on $m$ and $m'$.
@@ -870,12 +870,12 @@ The Koszul formula expresses $\nabla$ through the metric and Lie brackets alone,
     and $f$ maps parallel vector fields along a curve $\gamma$ to parallel vector fields along $f\circ\gamma$. The same holds for local isometries, on every open set that $f$ maps isometrically onto an open set.
 \end{prop}
 \begin{proof}
-    An orthonormal frame $u:\bbR^n\to\T_mM$ goes to the orthonormal frame $f_\ast\circ u$, so $F$ is an isomorphism of the $\Or_n$-structures covering $f$ (isometries are exactly the isomorphisms of $\Or_n$-structures \cite[Ex.~2.2.16]{RS2}). It preserves the soldering forms, since $\theta'(F_\ast Y)=(f_\ast\circ u)^{-1}f_\ast\pi_\ast Y=u^{-1}\pi_\ast Y=\theta(Y)$. Hence $F^\ast\omega'$ is an $\frakso_n$-valued principal connection form on $\Fr_{\Or_n}(\T M)$ with torsion $F^\ast(\dd\theta'+\omega'\wedge\theta')=\dd\theta+F^\ast\omega'\wedge\theta=0$, and by uniqueness of the Levi-Civita connection, $F^\ast\omega'=\omega$. Thus $F$ maps horizontal curves to horizontal curves, i.e., parallel frames along $\gamma$ to parallel frames along $f\circ\gamma$, and since $\nabla$ is determined by $\omega$ and $\theta$ through \eqref{eq 2.1.31 RS2}, the formula for $\nabla$ follows.
+    An orthonormal frame $u:\bbR^n\to\T_mM$ goes to the orthonormal frame $f_\ast\circ u$, so $F$ is an isomorphism of the $\Or_n$-structures covering $f$ (isometries are exactly the isomorphisms of $\Or_n$-structures). It preserves the soldering forms, since $\theta'(F_\ast Y)=(f_\ast\circ u)^{-1}f_\ast\pi_\ast Y=u^{-1}\pi_\ast Y=\theta(Y)$. Hence $F^\ast\omega'$ is an $\frakso_n$-valued principal connection form on $\Fr_{\Or_n}(\T M)$ with torsion $F^\ast(\dd\theta'+\omega'\wedge\theta')=\dd\theta+F^\ast\omega'\wedge\theta=0$, and by uniqueness of the Levi-Civita connection, $F^\ast\omega'=\omega$. Thus $F$ maps horizontal curves to horizontal curves, i.e., parallel frames along $\gamma$ to parallel frames along $f\circ\gamma$, and since $\nabla$ is determined by $\omega$ and $\theta$ through \eqref{eq 2.1.31 RS2}, the formula for $\nabla$ follows.
 \end{proof}
 
 Together with Proposition~\ref{prop naturality of exp}, this says that isometries preserve geodesics, parallel transport, and, as we will now see, curvature.
 
-In \S\ref{sec: Riemannian mfds} we reduced flatness to the flatness of the Cartan geometry, $\Omega^\eta=0$ (Proposition~\ref{prop flat riemannian cartan}), and observed that $\Omega^\eta$ has two components, the torsion $\Theta=\dd\theta+\omega\wedge\theta$, which vanishes for the Levi-Civita connection, and the curvature $\Omega^\omega=\dd\omega+\frac12[\omega,\omega]$. So the curvature of the Levi-Civita connection is the only local invariant that can distinguish a Riemannian manifold from Euclidean space.
+In Proposition~\ref{prop flat riemannian cartan} we reduced flatness to the flatness of the Cartan geometry, $\Omega^\eta=0$, and observed that $\Omega^\eta$ has two components, the torsion $\Theta=\dd\theta+\omega\wedge\theta$, which vanishes for the Levi-Civita connection, and the curvature $\Omega^\omega=\dd\omega+\frac12[\omega,\omega]$. So the curvature of the Levi-Civita connection is the only local invariant that can distinguish a Riemannian manifold from Euclidean space.
 
 \begin{defn}[Riemann curvature tensor]\label{defn riemann curvature}\index{Curvature!Riemann}\index{Riemann curvature tensor}
     The Riemann curvature tensor $\sfR\in\Gamma^1_3(M)$ of a Riemannian manifold $(M,\sfg)$ is the curvature tensor of its Levi-Civita connection (Proposition~\ref{prop 2.1.19 RS2}),
@@ -884,7 +884,7 @@ In \S\ref{sec: Riemannian mfds} we reduced flatness to the flatness of the Carta
 
 In practice, $\sfR$ is computed from the structure equations \eqref{eq 2.1.15 RS2} in a local orthonormal frame $\{e_i\}$ with dual coframe $\{\theta^i\}$. If $\nabla e_j=\omega^i{}_j\,e_i$, then $\omega^i{}_j=-\omega^j{}_i$, the $1$-forms $\omega^i{}_j$ are determined by the torsion-free equation $\dd\theta^i=-\omega^i{}_j\wedge\theta^j$, and
 \[\sfR(X,Y)e_j=\Omega^i{}_j(X,Y)\,e_i,\qquad \Omega^i{}_j=\dd\omega^i{}_j+\omega^i{}_k\wedge\omega^k{}_j.\]
-By the Ricci identity of \Chap~\ref{ch: connections}, $\sfR(X,Y)Z=(\nabla\nabla Z)(X,Y)-(\nabla\nabla Z)(Y,X)$ measures the failure of second covariant derivatives to commute. By Proposition~\ref{prop naturality LC}, $f^\ast\sfR'=\sfR$ for every local isometry $f$.
+By the Ricci identity (Corollary~\ref{cor ricci identity}), $\sfR(X,Y)Z=(\nabla\nabla Z)(X,Y)-(\nabla\nabla Z)(Y,X)$ measures the failure of second covariant derivatives to commute. By Proposition~\ref{prop naturality LC}, $f^\ast\sfR'=\sfR$ for every local isometry $f$.
 
 \begin{thm}[{{\cite[Ex.~2.2.16]{RS2}, \cite[Thm.~7.3]{LieRiem}}}]\label{thm flat iff curvature vanishes}
     A Riemannian manifold is flat iff its Riemann curvature tensor vanishes identically.
@@ -925,17 +925,17 @@ The tensor $\sfR$ has $n^4$ components, but far fewer of them are independent.
 \end{proof}
 
 \begin{rem}
-    Under the isomorphism $\frakso(\T_mM)\cong\bigwedge\nolimits^2\T_mM$ given by the metric, (1), (2) and (4) say that $\sfR_m$ is a symmetric bilinear form on $\bigwedge\nolimits^2\T_mM$, the \emph{curvature operator}, and (3) says that its image in $\bigwedge\nolimits^4\T^\ast_mM$ under $(\alpha\wedge\beta)\otimes(\gamma\wedge\delta)\mapsto\alpha\wedge\beta\wedge\gamma\wedge\delta$ vanishes \cite[Prop.~2.3.8]{RS2}. Hence the \emph{algebraic curvature tensors} form a space of dimension $\frac12N(N+1)-\binom n4=\frac1{12}n^2(n^2-1)$, $N=\binom n2$: this is the curvature module $K_0=\rmH^{1,2}(\frakso_n)$ of Examples~\ref{ex levi-civita} and~\ref{ex generality riemannian}, where we saw that every element of it is the curvature of some metric at a point. Its dimension is $1$ for $n=2$, $6$ for $n=3$, and $20$ for $n=4$. As an $\Or_n$-module it splits into the scalar, the trace-free Ricci, and, for $n\geq 4$, the Weyl component \cite[(2.3.21)]{RS2}, as anticipated in \Chap~\ref{ch: cartan geom}; all three are described below (Proposition~\ref{prop curvature module decomposition}).
+    Under the isomorphism $\frakso(\T_mM)\cong\bigwedge\nolimits^2\T_mM$ given by the metric, (1), (2) and (4) say that $\sfR_m$ is a symmetric bilinear form on $\bigwedge\nolimits^2\T_mM$, the \emph{curvature operator}, and (3) says that its image in $\bigwedge\nolimits^4\T^\ast_mM$ under $(\alpha\wedge\beta)\otimes(\gamma\wedge\delta)\mapsto\alpha\wedge\beta\wedge\gamma\wedge\delta$ vanishes \cite[Prop.~2.3.8]{RS2}. Hence the \emph{algebraic curvature tensors} form a space of dimension $\frac12N(N+1)-\binom n4=\frac1{12}n^2(n^2-1)$, $N=\binom n2$: this is the curvature module $K_0=\rmH^{1,2}(\frakso_n)$ of Examples~\ref{ex levi-civita} and~\ref{ex generality riemannian}, where we saw that every element of it is the curvature of some metric at a point. Its dimension is $1$ for $n=2$, $6$ for $n=3$, and $20$ for $n=4$. As an $\Or_n$-module it splits into the scalar, the trace-free Ricci, and, for $n\geq 4$, the Weyl component \cite[(2.3.21)]{RS2}, as anticipated in Example~\ref{ex curvature components}; all three are described below (Proposition~\ref{prop curvature module decomposition}).
 \end{rem}
 
 The covariant derivative of the curvature satisfies a differential identity, which is the Bianchi identity $\rmD^\omega\Omega=0$ of Proposition~\ref{prop 2.1.13 RS2} translated to $M$.
 
-\begin{prop}[Second Bianchi identity {{\cite[Exercise~2.3.3]{RS2}, \cite[Prop.~7.5]{LieRiem}}}]\label{prop second bianchi}
+\begin{prop}[Second Bianchi identity {{\cite[\S~2.3, Exercise~2.3.3]{RS2}, \cite[Prop.~7.5]{LieRiem}}}]\label{prop second bianchi}
     For all vector fields $X,Y,Z$,
     \[(\nabla_X\sfR)(Y,Z)+(\nabla_Y\sfR)(Z,X)+(\nabla_Z\sfR)(X,Y)=0.\]
 \end{prop}
 \begin{proof}
-    This is Corollary~\ref{cor 1.5.9 Cap}(2) for the Cartan geometry of Example~\ref{ex Riemannian cartan geom}, whose induced connection on $\T M$ is the Levi-Civita connection, so that $\sfT=0$. Directly, following \cite[\S~2.3]{RS2}: evaluate $\rmD^\omega\Omega=0$ \eqref{eq 2.1.16 RS2} on three horizontal standard vector fields $B(\bf{x}),B(\bf{y}),B(\bf{z})$ (Proposition~\ref{prop 2.1.22 RS2}). Their brackets are vertical, since $\theta([B(\bf{x}),B(\bf{y})])=-\dd\theta(B(\bf{x}),B(\bf{y}))=(\omega\wedge\theta-\Theta)(B(\bf{x}),B(\bf{y}))=0$, and $\Omega$ is horizontal, so only the terms $B(\bf{x})\cdot\Omega(B(\bf{y}),B(\bf{z}))$ survive; by \eqref{eq 1.5.3 RS2} these are the components of $(\nabla_X\sfR)(Y,Z)$ in the frame.
+    This is Corollary~\ref{cor 1.5.9 Cap}(2) for the Cartan geometry of Example~\ref{ex Riemannian cartan geom}, whose induced connection on $\T M$ is the Levi-Civita connection, so that $\sfT=0$. Directly: evaluate $\rmD^\omega\Omega=0$ \eqref{eq 2.1.16 RS2} on three horizontal standard vector fields $B(\bf{x}),B(\bf{y}),B(\bf{z})$ (Proposition~\ref{prop 2.1.22 RS2}). Their brackets are vertical, since $\theta([B(\bf{x}),B(\bf{y})])=-\dd\theta(B(\bf{x}),B(\bf{y}))=(\omega\wedge\theta-\Theta)(B(\bf{x}),B(\bf{y}))=0$, and $\Omega$ is horizontal, so only the terms $B(\bf{x})\cdot\Omega(B(\bf{y}),B(\bf{z}))$ survive; by \eqref{eq 1.5.3 RS2} these are the components of $(\nabla_X\sfR)(Y,Z)$ in the frame.
 \end{proof}
 
 The curvature tensor has $\frac1{12}n^2(n^2-1)$ independent components at each point, too many to grasp directly, so we look for simpler invariants extracted from it. The simplest are its traces. Contracting the upper index of $\sfR$ with one of the three lower ones gives, up to sign, only one nonzero result: $\tr(Z\mapsto\sfR(X,Y)Z)=0$ because $\sfR(X,Y)$ is skew-adjoint, and $\tr(Z\mapsto\sfR(X,Z)Y)=-\tr(Z\mapsto\sfR(Z,X)Y)$. The remaining trace is a symmetric bilinear form, of the same type as the metric itself. Its meaning is geometric: if $v$ is a unit vector and $e_1=v,e_2,\ldots,e_n$ an orthonormal basis, then $\tr(Z\mapsto\sfR(Z,v)v)=\sum_{k\geq2}\langle\sfR(e_k,v)v,e_k\rangle$, and the $k$-th term is the curvature of the plane spanned by $v$ and $e_k$ (Proposition~\ref{prop sectional curvature riemann} below). So this trace, divided by $n-1$, is the average curvature of the planes containing $v$.
@@ -1098,11 +1098,11 @@ The three summands are irreducible for $n\geq 4$ \cite[Thm.~1.114]{Besse}, \cite
 \end{proof}
 
 \begin{defn}[Weyl and Schouten tensors]\label{defn weyl tensor}\index{Curvature!Weyl}\index{Weyl tensor}\index{Schouten tensor}
-    For $n\geq 3$, the tensors $P$ and $\mathsf{W}$ of Corollary~\ref{cor weyl decomposition} are the \emph{Schouten tensor} and the \emph{Weyl tensor} of $(M,\sfg)$. We also write $\mathsf{W}(X,Y)Z$ for the corresponding $(3,1)$-tensor, $\langle\mathsf{W}(X,Y)Z,W\rangle=\mathsf{W}(X,Y,Z,W)$.
+    For $n\geq 3$, the tensors $P$ and $\mathsf{W}$ of Corollary~\ref{cor weyl decomposition} are the Schouten tensor and the Weyl tensor of $(M,\sfg)$. We also write $\mathsf{W}(X,Y)Z$ for the corresponding $(3,1)$-tensor, $\langle\mathsf{W}(X,Y)Z,W\rangle=\mathsf{W}(X,Y,Z,W)$.
 \end{defn}
 
 \begin{rem}[The three components of curvature]
-    The scalar and trace-free Ricci components of $\sfR$ are determined by $\mathsf{Sc}$ and $\Ric_0$, and the Weyl component is $\mathsf{W}$. The metric is Einstein iff $\Ric_0=0$, and all planes at $m$ have the same sectional curvature iff $\Ric_0=0$ and $\mathsf{W}=0$ at $m$. The Weyl tensor is the part of the curvature that the Ricci tensor does not see. For $n=4$ and an orientation, $\mathcal{W}$ splits further under $\SO_4$ into self-dual and anti-self-dual parts, as anticipated in \Chap~\ref{ch: cartan geom}.
+    The scalar and trace-free Ricci components of $\sfR$ are determined by $\mathsf{Sc}$ and $\Ric_0$, and the Weyl component is $\mathsf{W}$. The metric is Einstein iff $\Ric_0=0$, and all planes at $m$ have the same sectional curvature iff $\Ric_0=0$ and $\mathsf{W}=0$ at $m$. The Weyl tensor is the part of the curvature that the Ricci tensor does not see. For $n=4$ and an orientation, $\mathcal{W}$ splits further under $\SO_4$ into self-dual and anti-self-dual parts, as anticipated in Example~\ref{ex curvature components}.
 \end{rem}
 
 \begin{rem}[Einstein metrics in low dimensions]
@@ -1124,7 +1124,7 @@ Now we can compute the curvature of the model spaces.
     If $c>0$ is a constant, the Koszul formula \eqref{eq 2.2.40 RS2} shows that $c^2\sfg$ has the same Levi-Civita connection, hence the same $\sfR$, as $\sfg$, so its sectional curvatures are those of $\sfg$ times $c^{-2}$. Since $\bf{x}\mapsto R\bf{x}$ is an isometry $(\bbS^n,R^2\mathring{\sfg})\to\bbS^n_R$, the curvature of $\bbS^n_R$ is $R^{-2}$. Finally, flat tori and $\RP^n$ are locally isometric to $\bbE^n$ and $\bbS^n$ (Examples~\ref{ex flat tori} and~\ref{ex invariant metrics}), and curvature is a local invariant.
 \end{proof}
 
-Equivalently, this is the curvature formula of Proposition~\ref{prop 5.6.3 Sharpe}(i) for the mutation of Example~\ref{ex mutation space forms}: the Riemannian Cartan connection $\eta=\omega^0+\theta^0$ of $\bbS^n$ or $\bbH^n$ is the flat Maurer-Cartan form of $\Or_{n+1}$ or $\Or^+_{n,1}$ read in $\frakse_n$, and the difference of the brackets produces the curvature. Conversely, a complete simply connected manifold of constant curvature $\epsilon$ is isometric to the corresponding model, which generalizes Corollary~\ref{cor complete flat riemannian}; this follows from the uniformization of Cartan space forms (Theorem~\ref{thm uniformization of cartan space forms}) and will be proved in \S\ref{sec: symmetric spaces}.
+Equivalently, this is the curvature formula of Proposition~\ref{prop 5.6.3 Sharpe}(i) for the mutation of Example~\ref{ex mutation space forms}: the Riemannian Cartan connection $\eta=\omega^0+\theta^0$ of $\bbS^n$ or $\bbH^n$ is the flat Maurer-Cartan form of $\Or_{n+1}$ or $\Or^+_{n,1}$ read in $\frakse_n$, and the difference of the brackets produces the curvature. Conversely, a complete simply connected manifold of constant curvature $\epsilon$ is isometric to the corresponding model, which generalizes Corollary~\ref{cor complete flat riemannian}; this follows from the uniformization of Cartan space forms (Theorem~\ref{thm uniformization of cartan space forms}).
 
 \begin{xca}[{{\cite[Problem~8-7]{LieRiem}}}]\label{xca product curvature}
     Show that the Levi-Civita connection of a product $(M_1\times M_2,\sfg_1\oplus\sfg_2)$ is $\nabla^1\oplus\nabla^2$, so that $\sfR(X_1+X_2,Y_1+Y_2)(Z_1+Z_2)=\sfR_1(X_1,Y_1)Z_1+\sfR_2(X_2,Y_2)Z_2$ for $X_i,Y_i,Z_i\in\T M_i$. Deduce that a plane spanned by $X_1\in\T M_1$ and $X_2\in\T M_2$ has sectional curvature $0$.
@@ -1135,7 +1135,7 @@ Equivalently, this is the curvature formula of Proposition~\ref{prop 5.6.3 Sharp
 \end{example}
 
 \begin{example}[Bi-invariant metrics {{\cite[Lem.~21.1, Thm.~21.3, Cor.~21.4]{Milnor}}}]\label{ex bi-invariant metrics}
-    Let $G$ be a Lie group and $\langle\cdot,\cdot\rangle$ an $\Ad$-invariant inner product on $\frakg$, for example the average of any inner product if $G$ is compact (\S\ref{subsec: invariant diff forms}) \cite[Cor.~5.5.9]{RS1}. Infinitesimally, $\Ad$-invariance says that every $\ad_A$ is skew-adjoint, $\langle[A,B],C\rangle=-\langle B,[A,C]\rangle$. Extend $\langle\cdot,\cdot\rangle$ to a left-invariant metric $\sfg$ on $G$. It is also right-invariant, since $(\rmR_g)_\ast(\rmL_x)_\ast A=(\rmL_{xg})_\ast\Ad_{g^{-1}}A$ has the same length as $(\rmL_x)_\ast A$.
+    Let $G$ be a Lie group and $\langle\cdot,\cdot\rangle$ an $\Ad$-invariant inner product on $\frakg$, for example the average of any inner product if $G$ is compact (Proposition~\ref{prop 5.5.6 RS1}) \cite[Cor.~5.5.9]{RS1}. Infinitesimally, $\Ad$-invariance says that every $\ad_A$ is skew-adjoint, $\langle[A,B],C\rangle=-\langle B,[A,C]\rangle$. Extend $\langle\cdot,\cdot\rangle$ to a left-invariant metric $\sfg$ on $G$. It is also right-invariant, since $(\rmR_g)_\ast(\rmL_x)_\ast A=(\rmL_{xg})_\ast\Ad_{g^{-1}}A$ has the same length as $(\rmL_x)_\ast A$.
 
     The torsion-free canonical connection $\nabla^0$ of Examples~\ref{ex connections on G, part 3} and~\ref{ex connections on G, part 4} is $\nabla_{A_\rmL}B_\rmL=\frac12[A,B]_\rmL$ on left-invariant fields. Since $\langle B_\rmL,C_\rmL\rangle$ is constant, compatibility with $\sfg$ on left-invariant fields is exactly the skew-adjointness of $\ad_A$, so $\nabla^0$ is the Levi-Civita connection of $\sfg$. By Examples~\ref{ex connections on G, part 3} and~\ref{ex connections on G, part 5},
     \[\sfR(A_\rmL,B_\rmL)C_\rmL=-\tfrac14[[A,B],C]_\rmL,\]
@@ -1211,7 +1211,7 @@ For the model spaces, this is the computation in the proof of Proposition~\ref{p
     so $\CP^n$ is an Einstein manifold, and for $n\geq 2$ it does not have constant curvature: $\CP^2$ is a $4$-dimensional example of the kind announced in the remark following Schur's theorem. Finally, $\nabla\sfR=0$: the unitary map $s_o=\diag(1,-\rmI_n)$ is an isometry fixing $o$ with $(s_o)_{\ast o}=-\id$, so it maps the $5$-linear form $\nabla\sfR$ at $o$ to its negative, while preserving it; by homogeneity, $\nabla\sfR=0$ everywhere.
 \end{example}
 
-The Weyl tensor has a geometric meaning, which it owes to its behavior under conformal changes of the metric (Definition~\ref{defn conformal metrics}). Theorem~\ref{thm flat iff curvature vanishes} says which metrics are locally isometric to $\bbE^n$. A weaker question asks which metrics are locally conformal to $\bbE^n$, i.e., admit coordinates in which $\sfg=\rme^{2f}\sum_i(\dd x^i)^{\otimes 2}$. Such coordinates measure angles correctly, though not lengths, like the Mercator projection of a map of the Earth. Many metrics are of this kind: the ball and half-space models of $\bbH^n$ (Example~\ref{ex hyperbolic space}), the round sphere (by the same computation, stereographic projection gives $\sfg=4\sum_i(\dd x^i)^{\otimes 2}\slash(1+\lVert\bf{x}\rVert^2)^2$), and the cylinder $\bbR\times\bbS^{n-1}$ with the product metric $\dd t^{\otimes 2}+\mathring{\sfg}$: in polar coordinates on $\bbE^n\setminus\{0\}$ with $r=\rme^t$,
+The Weyl tensor has a geometric meaning, which it owes to its behavior under conformal changes of the metric. Theorem~\ref{thm flat iff curvature vanishes} says which metrics are locally isometric to $\bbE^n$. A weaker question asks which metrics are locally conformal to $\bbE^n$, i.e., admit coordinates in which $\sfg=\rme^{2f}\sum_i(\dd x^i)^{\otimes 2}$. Such coordinates measure angles correctly, though not lengths, like the Mercator projection of a map of the Earth. Many metrics are of this kind: the ball and half-space models of $\bbH^n$ (Example~\ref{ex hyperbolic space}), the round sphere (by the same computation, stereographic projection gives $\sfg=4\sum_i(\dd x^i)^{\otimes 2}\slash(1+\lVert\bf{x}\rVert^2)^2$), and the cylinder $\bbR\times\bbS^{n-1}$ with the product metric $\dd t^{\otimes 2}+\mathring{\sfg}$: in polar coordinates on $\bbE^n\setminus\{0\}$ with $r=\rme^t$,
 \[\dd r^{\otimes2}+r^2\mathring{\sfg}=\rme^{2t}\left(\dd t^{\otimes 2}+\mathring{\sfg}\right).\]
 
 \begin{defn}[Conformally flat metrics]\label{defn conformally flat}\index{Conformally flat metric}
@@ -1441,10 +1441,10 @@ Conversely, every Jacobi field is the variation field of a variation through geo
 
 The variation $\exp_m(t(v+sw))$ through the geodesics from $m$ shows how Jacobi fields compute the differential of the exponential map.
 
-\begin{lem}\label{lem dexp jacobi}
-    Let $v\in\calE_m$, the domain of $\exp_m$ (Definition~\ref{defn exponential map}), $\gamma(t)=\exp_m(tv)$, and $w\in\T_mM$. The Jacobi field $J_w$ along $\gamma$ with $J_w(0)=0$, $J_w'(0)=w$ is
+\begin{lem}[{{\cite[Lem.~10.7]{LieRiem}}}]\label{lem dexp jacobi}
+    Let $v\in\calE_m$, the domain of $\exp_m$, $\gamma(t)=\exp_m(tv)$, and $w\in\T_mM$. The Jacobi field $J_w$ along $\gamma$ with $J_w(0)=0$, $J_w'(0)=w$ is
     \[J_w(t)=(\exp_m)_{\ast tv}(tw),\]
-    where $\T_{tv}(\T_mM)$ is identified with $\T_mM$. In Riemann normal coordinates at $m$, $J_w(t)=tw^i\partial_i$ \cite[Lem.~10.7]{LieRiem}.
+    where $\T_{tv}(\T_mM)$ is identified with $\T_mM$. In Riemann normal coordinates at $m$, $J_w(t)=tw^i\partial_i$.
 \end{lem}
 \begin{proof}
     $\varGamma(s,t)=\exp_m(t(v+sw))$ is a variation of $\gamma$ through geodesics (by the rescaling lemma), so its variation field $\partial_s\varGamma(0,t)=(\exp_m)_{\ast tv}(tw)$ is a Jacobi field. It vanishes at $t=0$, and by Lemma~\ref{lem two-parameter maps}(1), its derivative at $t=0$ is $\nabla_s\partial_t\varGamma(s,0)\vert_{s=0}=\frac{\dd}{\dd s}(v+sw)=w$, since $\partial_t\varGamma(s,0)=v+sw$ is a curve in the single tangent space $\T_mM$. In normal coordinates, $\varGamma(s,t)$ has coordinates $t(v^i+sw^i)$ (Figure~\ref{fig jacobi fields}(c)).
@@ -1469,7 +1469,7 @@ the solution of $\ddot u+ku=0$ with $u(0)=0$, $\dot u(0)=1$.
     (2) By the Gauss lemma (Corollary~\ref{cor polar coordinates}), $\sfg=\dd r^{\otimes2}+\sfg_{\varphi\varphi}$, and it remains to compute the length of a vector $X_{m'}$ tangent to the geodesic sphere of radius $r$ at $m'=\exp_m(rv)$, $\lVert v\rVert=1$. Write $X_{m'}=(\exp_m)_{\ast rv}(w)$ with $w\in\T_mM$ tangent to the sphere of radius $r$ in $\T_mM$, i.e., $w\perp v$. By Lemma~\ref{lem dexp jacobi}, $X_{m'}=J(r)$ for the Jacobi field along $\gamma(t)=\exp_m(tv)$ with $J(0)=0$, $J'(0)=w\slash r$, which is normal by Lemma~\ref{lem normal jacobi fields}. By (1), $\lVert X_{m'}\rVert=\operatorname{sn}_k(r)\lVert w\rVert\slash r$. Since the Euclidean metric of $\T_mM$ in polar coordinates is $\dd r^{\otimes 2}+r^2\mathring{\sfg}$, we have $\lVert w\rVert\slash r=\lVert w\rVert_{\mathring{\sfg}}$, i.e., $\lVert X_{m'}\rVert=\operatorname{sn}_k(r)\lVert w\rVert_{\mathring{\sfg}}$. The last claim follows by comparing normal coordinates at any two points.
 \end{proof}
 
-For $\bbS^2$ we recover $\dd\theta^{\otimes2}+\sin^2\theta\,\dd\varphi^{\otimes2}$, and for $\bbH^n$ the polar form $\dd r^{\otimes2}+\sinh^2r\,\mathring{\sfg}$, in which the circumference of a geodesic circle grows exponentially. The local uniqueness also follows from the uniformization of Cartan space forms (\S\ref{sec: symmetric spaces}), which gives the global statement as well.
+For $\bbS^2$ we recover $\dd\theta^{\otimes2}+\sin^2\theta\,\dd\varphi^{\otimes2}$, and for $\bbH^n$ the polar form $\dd r^{\otimes2}+\sinh^2r\,\mathring{\sfg}$, in which the circumference of a geodesic circle grows exponentially. The local uniqueness also follows from the uniformization of Cartan space forms (Theorem~\ref{thm uniformization of cartan space forms}), which gives the global statement as well.
 
 On the round sphere, every Jacobi field vanishing at $m$ is $\sin(t)E(t)$ plus a tangential part, so all of them vanish again at $t=\pi$, the antipodal point: the whole family of geodesics from $m$ refocuses there (Figure~\ref{fig jacobi curvature}, bottom left).
 
@@ -1493,9 +1493,9 @@ By Lemma~\ref{lem normal jacobi fields}, Jacobi fields vanishing at two points a
     By the proposition, it is the set of critical values of the smooth map $\exp_m:\calE_m\to M$, which has measure zero by Sard's Theorem~\ref{thm sard}.
 \end{proof}
 
-Already the Jacobi fields of Lemma~\ref{lem dexp jacobi} give a quantitative refinement: the size of $J_w(t)$ compared with $t\lVert w\rVert$ measures how much $\exp_m$ stretches or shrinks lengths, which is the starting point of the comparison theorems of \S\ref{sec: comparison theorems}.
+Already the Jacobi fields of Lemma~\ref{lem dexp jacobi} give a quantitative refinement: the size of $J_w(t)$ compared with $t\lVert w\rVert$ measures how much $\exp_m$ stretches or shrinks lengths.
 
-Beyond constant curvature, the Jacobi equation can be solved explicitly whenever the curvature tensor is parallel, $\nabla\sfR=0$. Such manifolds are called \emph{locally symmetric}\index{Locally symmetric!Riemannian manifold}, the Riemannian case of Definition~\ref{defn locally symmetric cartan}; they are the subject of \S\ref{sec: symmetric spaces}, where we will see that they include the spheres, projective spaces, Grassmannians and compact Lie groups.
+Beyond constant curvature, the Jacobi equation can be solved explicitly whenever the curvature tensor is parallel, $\nabla\sfR=0$. Such manifolds are called \emph{locally symmetric}\index{Locally symmetric!Riemannian manifold}, the Riemannian case of Definition~\ref{defn locally symmetric cartan}; the spheres, $\CP^n$ and Lie groups with bi-invariant metrics are examples (Examples~\ref{ex fubini-study curvature} and~\ref{ex bi-invariant metrics}).
 
 \begin{prop}[{{\cite[Thm.~20.5]{Milnor}}}]\label{prop conjugate points locally symmetric}
     Let $\nabla\sfR=0$ and let $\gamma$ be a geodesic with $\gamma(0)=m$. Let $\kappa_1,\ldots,\kappa_n$ be the eigenvalues of the Jacobi operator $\sfR_{\dot\gamma(0)}$ on $\T_mM$. Then the points conjugate to $m$ along $\gamma$ are the points $\gamma\left(\pi l\slash\sqrt{\kappa_i}\right)$ with $l\in\bbZ\setminus\{0\}$ and $\kappa_i>0$, and the multiplicity of $\gamma(t)$ is the number of indices $i$ with $\kappa_i>0$ and $t\in\pi\bbZ\slash\sqrt{\kappa_i}$.
@@ -1504,9 +1504,9 @@ Beyond constant curvature, the Jacobi equation can be solved explicitly whenever
     Since $\sfR_{\dot\gamma(0)}$ is self-adjoint, $\T_mM$ has an orthonormal eigenbasis, $\sfR_{\dot\gamma(0)}E_i=\kappa_iE_i$. Extend it to a parallel frame $E_i(t)$ along $\gamma$. Since $\sfR$ and $\dot\gamma$ are parallel, so is $\sfR_{\dot\gamma}E_i-\kappa_iE_i$, which vanishes at $t=0$ and hence everywhere: $\sfR_{\dot\gamma}E_i=\kappa_iE_i$ along all of $\gamma$. Writing $J=w^iE_i$, the Jacobi equation decouples into $\ddot w^i+\kappa_iw^i=0$, and the solutions with $w^i(0)=0$ are $w^i=c_i\operatorname{sn}_{\kappa_i}(t)$. Such a solution vanishes at $t\neq 0$ iff $\kappa_i>0$ and $t\in\pi\bbZ\slash\sqrt{\kappa_i}$.
 \end{proof}
 
-For $\bbS^n$ and unit speed, $\sfR_{\dot\gamma}$ has eigenvalue $0$ on $\dot\gamma$ and $1$ on $\dot\gamma^\perp$, recovering the conjugate points at $t\in\pi\bbZ$ with multiplicity $n-1$. Lie groups give a second example, in which the result can be compared with our earlier computation of the differential of the group exponential.
+For $\bbS^n$ and unit speed, $\sfR_{\dot\gamma}$ has eigenvalue $0$ on $\dot\gamma$ and $1$ on $\dot\gamma^\perp$, recovering the conjugate points at $t\in\pi\bbZ$ with multiplicity $n-1$. For a group with a bi-invariant metric, the result can be compared with our earlier computation of the differential of the group exponential.
 
-\begin{example}[Conjugate points of Lie groups {{\cite[Thm.~21.7]{Milnor}}}]\label{ex jacobi bi-invariant}
+\begin{example}[Conjugate points of Lie groups {{\cite[proof of Thm.~21.7]{Milnor}}}]\label{ex jacobi bi-invariant}
     Let $G$ carry a bi-invariant metric as in Example~\ref{ex bi-invariant metrics}, so that $\nabla\sfR=0$ and the geodesics through $e$ are the one-parameter subgroups.
 
     Along $\gamma(t)=\exp(tA)$ we have $\dot\gamma=A_\rmL$, so the Jacobi operator acts on left-invariant fields by $\sfR_{\dot\gamma}B=-\frac14[[B,A],A]=-\frac14\ad_A^2B$. Since $\ad_A$ is skew-adjoint, $\frakg$ is the orthogonal sum of $\ker\ad_A$ and of planes on which $\ad_A$ acts as $\lambda_j>0$ times a rotation by $\frac\pi2$. So $\sfR_{\dot\gamma(0)}$ has eigenvalue $0$ on $\ker\ad_A$ and $\kappa_j=\lambda_j^2\slash 4$ on the $j$-th plane, and by Proposition~\ref{prop conjugate points locally symmetric}, the points conjugate to $e$ along $\gamma$ are the $\gamma(2\pi l\slash\lambda_j)$, $l\neq 0$. Their multiplicities are \emph{even}, since each $\kappa_j$ comes with a whole plane.
@@ -1565,7 +1565,7 @@ So every geodesic from $m$ touches the caustic tangentially at its first conjuga
 
 \section{Second variation and the index theorem}\label{sec: second variation}
 
-Short geodesics minimize length (Proposition~\ref{prop radial geodesics minimize}), but long ones need not: a great circle arc on $\bbS^n$ longer than $\pi$ is a geodesic, yet it can be shortened (Figure~\ref{fig index}(a)). Where exactly does a geodesic stop minimizing, and in how many independent directions can it then be shortened? For a function on $\bbR^N$, the answer at a critical point is given by the second derivative: the number of negative eigenvalues of the Hessian counts the independent directions in which the function decreases. We follow the same route for the energy functional, whose critical points are the geodesics, and find that the answer is given by the conjugate points of \S\ref{sec: jacobi fields}: each time the geodesics leaving $\gamma(a)$ refocus on $\gamma$, one more direction of descent appears.
+Short geodesics minimize length (Proposition~\ref{prop radial geodesics minimize}), but long ones need not: a great circle arc on $\bbS^n$ longer than $\pi$ is a geodesic, yet it can be shortened (Figure~\ref{fig index}(a)). Where exactly does a geodesic stop minimizing, and in how many independent directions can it then be shortened? For a function on $\bbR^N$, the answer at a critical point is given by the second derivative: the number of negative eigenvalues of the Hessian counts the independent directions in which the function decreases. We follow the same route for the energy functional, whose critical points are the geodesics, and find that the answer is given by conjugate points: each time the geodesics leaving $\gamma(a)$ refocus on $\gamma$, one more direction of descent appears.
 
 Since a curve shortened by ``cutting a corner'' is only piecewise smooth, we must allow piecewise smooth competitors. Let $\gamma:[a,b]\to M$ be a curve, i.e., a piecewise smooth map as in \S\ref{sec: Riemannian mfds}. A \emph{variation} of $\gamma$ is a continuous map $\varGamma:(-\varepsilon,\varepsilon)\times[a,b]\to M$ with $\varGamma(0,t)=\gamma(t)$ that is smooth on each strip $(-\varepsilon,\varepsilon)\times[t_{i-1},t_i]$ of some partition $a=t_0<\cdots<t_k=b$; it is \emph{proper} if it fixes the endpoints, $\varGamma(s,a)=\gamma(a)$ and $\varGamma(s,b)=\gamma(b)$. We write $\varGamma_s=\varGamma(s,\cdot)$ for the varied curves. The transverse curves $s\mapsto\varGamma(s,t)$ are smooth for every $t$, including the break points, so $\partial_s\varGamma$ is continuous on the whole rectangle, and so is its covariant derivative $\nabla_s\partial_s\varGamma$, the acceleration of the transverse curves. In particular, the \emph{variation field} $X(t)=\partial_s\varGamma(0,t)$ is a continuous, piecewise smooth vector field along $\gamma$, and $X(a)=X(b)=0$ if $\varGamma$ is proper. Lemma~\ref{lem two-parameter maps} applies on each strip. The velocity $\dot\gamma$ may jump at the break points, and we write $\Delta_i\dot\gamma=\dot\gamma(t_i^+)-\dot\gamma(t_i^-)$ for the jump at $t_i$, $0<i<k$; similarly for piecewise smooth fields $X$ along $\gamma$, $\Delta_iX'=X'(t_i^+)-X'(t_i^-)$.
 
@@ -1702,7 +1702,7 @@ The converse of Theorem~\ref{thm no minimizing past conjugate} fails: a geodesic
     Let $m\in M$, and for a unit vector $v\in\T_mM$ let $t_c(v)\in(0,\infty]$ be the supremum of the $t$ such that $\restr{\gamma_v}{[0,t]}$ is defined and minimizing. If $t_c(v)<\infty$ and $\gamma_v$ is defined at $t_c(v)$, the point $\gamma_v(t_c(v))$ is the \emph{cut point} of $m$ along $\gamma_v$. The cut locus of $m$ is the set of its cut points.
 \end{defn}
 
-By Theorem~\ref{thm no minimizing past conjugate}, the cut point comes no later than the first conjugate point: the cut locus lies ``inside'' the first caustic (Definition~\ref{defn caustic}). It can come strictly earlier, for a global reason that the index cannot see.
+By Theorem~\ref{thm no minimizing past conjugate}, the cut point comes no later than the first conjugate point: the cut locus lies ``inside'' the first caustic. It can come strictly earlier, for a global reason that the index cannot see.
 \begin{enumerate}
     \item On the flat torus $\bbR^n\slash\bbZ^n$, the cut locus of $0$ is the image of the boundary of the cube $\left[-\frac12,\frac12\right]^n$, while the caustic is empty.
     \item On $\CP^n$, the cut locus of $o$ is $\CP^{n-1}$, at distance $\frac\pi2$ (Example~\ref{ex fubini-study jacobi}), and coincides with the first caustic (Example~\ref{ex caustics}).
@@ -1770,7 +1770,7 @@ For $G=\SU_2\cong\bbS^3$ with the metric of Example~\ref{ex bi-invariant metrics
 \end{example}
 
 \begin{rem}\label{rem index caustic crossings}
-    In terms of the caustic of $\gamma(a)$ (Definition~\ref{defn caustic}), the index theorem says that the index of $\restr{\gamma}{[a,\tau]}$ jumps exactly when $\gamma(\tau)$ crosses the caustic, by the multiplicity of the crossing: $\ind(\gamma)$ counts the sheets of the caustic crossed by $\gamma$ before its endpoint. In Figure~\ref{fig index}(b), the jumps at the odd multiples of $\frac\pi2$ are the crossings of the first caustic $\CP^{n-1}$ of $\CP^n$, and those at the multiples of $\pi$ are the returns to $o$. In \Chap~\ref{ch symplectic geom}, this count becomes the Maslov index of a path of Lagrangian subspaces.
+    In terms of the caustic of $\gamma(a)$, the index theorem says that the index of $\restr{\gamma}{[a,\tau]}$ jumps exactly when $\gamma(\tau)$ crosses the caustic, by the multiplicity of the crossing: $\ind(\gamma)$ counts the sheets of the caustic crossed by $\gamma$ before its endpoint. In Figure~\ref{fig index}(b), the jumps at the odd multiples of $\frac\pi2$ are the crossings of the first caustic $\CP^{n-1}$ of $\CP^n$, and those at the multiples of $\pi$ are the returns to $o$.
 \end{rem}
 
 
@@ -1843,9 +1843,9 @@ To pass from ``local diffeomorphism'' to a global statement we need a criterion 
                 \fill ({1.5*\i},{1.5*\j}) circle (1.3pt);
             }
             \draw[very thick] (0,0) -- (3,1.5);
-            \node[below left] at (0,0) {$\wt m_\alpha$};
-            \node[above right] at (3,1.5) {$\wt m_\beta$};
-            \node[above left] at (1.5,3) {$\wt U_\gamma$};
+            \node[anchor=north east] at (-0.33,-0.33) {$\wt m_\alpha$};
+            \node[anchor=south west] at (3.33,1.83) {$\wt m_\beta$};
+            \node[anchor=south] at (1.5,3.5) {$\wt U_\gamma$};
             \node at (1.5,-0.85) {$\wt M=\bbR^2$};
         \end{scope}
         \draw[->] (3.9,1.5) -- node[above] {$\pi$} (5.3,1.5);
@@ -1863,12 +1863,12 @@ To pass from ``local diffeomorphism'' to a global statement we need a criterion 
             \draw[very thick] (0,1.125) -- (0.75,1.5);
             \draw[very thick] (0.75,0) -- (1.5,0.375);
             \draw[very thick] (0,0.375) -- (0.75,0.75);
-            \fill (0.75,0.75) circle (1.3pt) node[below right] {$m$};
-            \node at (0.75,-0.4) {$U$};
+            \fill (0.75,0.75) circle (1.3pt);
+            \node at (0.86,0.4) {$m$};
             \node at (0.75,-0.85) {$M=\bbR^2\slash\bbZ^2$};
         \end{scope}
     \end{tikzpicture}
-    \caption{Lemma~\ref{lem local isometry covering} for the flat torus. The lifts $\tilde m_\alpha$ of $m$ have disjoint $\varepsilon$-balls $\tilde U_\alpha$ (shaded), because a geodesic from $\tilde m_\alpha$ to $\tilde m_\beta$ (thick) projects to a geodesic loop at $m$, which must leave the ball $U=B_\varepsilon(m)$ and return.}
+    \caption{Lemma~\ref{lem local isometry covering} for the flat torus. The lifts $\tilde m_\alpha$ of $m$ have disjoint $\varepsilon$-balls $\tilde U_\alpha$ (shaded), because a geodesic from $\tilde m_\alpha$ to $\tilde m_\beta$ (thick) projects to a geodesic loop at $m$, which must leave the ball $U=B_\varepsilon(m)$ (shaded) and return.}
     \label{fig local isometry covering}
 \end{figure}
 
@@ -1918,7 +1918,7 @@ Now the positive side. A lower bound on the curvature cannot prevent geodesics f
 
 The theorem is sharp: the unit sphere has $\Ric=(n-1)\sfg$ and diameter $\pi$. Both assumptions in (2) matter. An open hemisphere satisfies the Ricci bound but is not complete, and the paraboloid $\{y=\lVert\bf{x}\rVert^2\}\subset\bbR^{n+1}$ is complete with $\sec>0$ but not compact, since its curvature tends to $0$ at infinity \cite[Exercise~11.1]{LieRiem}. For $\RP^n$ the theorem gives the finite $\pi_1=\bbZ_2$; and a complete Einstein manifold with $\Ric=\lambda\sfg$, $\lambda>0$, is compact with finite fundamental group.
 
-Our favorite source of examples gives a classical theorem of Lie theory almost for free. Recall the Cartan-Killing form $\sfK(A,B)=\tr(\ad_A\ad_B)$ of Remark~\ref{rem killing form}, which is $\Ad$-invariant.
+For groups with bi-invariant metrics, the theorem gives a classical result. Recall the Cartan-Killing form $\sfK(A,B)=\tr(\ad_A\ad_B)$ of Remark~\ref{rem killing form}, which is $\Ad$-invariant.
 
 \begin{cor}[Weyl {{\cite[Cor.~21.5]{Milnor}}}]\label{cor weyl theorem}\index{Theorem!Weyl}
     A connected Lie group $G$ whose Cartan-Killing form is negative definite is compact and has finite fundamental group. This applies to every compact connected $G$ with finite center.
@@ -1930,28 +1930,106 @@ Our favorite source of examples gives a classical theorem of Lie theory almost f
 For example, $\SO_n$, $n\geq3$, has the finite fundamental group $\bbZ_2$, while for $\U_n$ the Killing form vanishes on the center $\rmi\bbR\rmI_n$ and $\pi_1(\U_n)\cong\bbZ$ is infinite: a bi-invariant metric on $\U_n$ has $\Ric(A,A)=0$ for central $A$, and the circle of central elements $\rme^{\rmi t}\rmI_n$ is a closed geodesic along which no refocusing happens.
 
 \begin{hrem*}
-    Bonnet (1855) proved the diameter bound for surfaces with curvature bounded below, and Myers (1941) replaced sectional by Ricci curvature. Hadamard (1898) studied surfaces of negative curvature, and \'E.~Cartan (1928) proved the general theorem in his work on symmetric spaces, together with the fixed point theorem of \S\ref{sec: npc fixed points}. Weyl's theorem (1925) was proved algebraically; the proof above is from Milnor's \emph{Morse Theory}.
+    Bonnet (1855) proved the diameter bound for surfaces with curvature bounded below, and Myers (1941) replaced sectional by Ricci curvature. Hadamard (1898) studied surfaces of negative curvature, and \'E.~Cartan (1928) proved the general theorem in his work on symmetric spaces, together with a fixed point theorem for groups of isometries. Weyl's theorem (1925) was proved algebraically; the proof above is from Milnor's \emph{Morse Theory}.
 \end{hrem*}
 
 
 \section{Curvature in dimension four}\label{sec: dimension four}
 
-Planned content, following \cite[\S~2.8]{RS2}, with the linear algebra of the Hodge star from \cite[\S~4.5]{RS1}. The narrative continues the decomposition of the curvature tensor of \S\ref{sec: riemannian connections} (Proposition~\ref{prop curvature module decomposition}, Definition~\ref{defn weyl tensor}): in dimension $4$, and only there, the Hodge star acts on $2$-forms with $\star^2=1$, so the representation $\bigwedge\nolimits^2\bbR^4$ of $\SO_4$ splits, and with it the Weyl tensor.
-\begin{itemize}
-    \item The Hodge star on an oriented inner product space $V$ of dimension $n$: the inner product on $\bigwedge\nolimits^kV^\ast$ (orthonormal basis $\vartheta^{i_1}\wedge\cdots\wedge\vartheta^{i_k}$, $i_1<\cdots<i_k$), and $\star:\bigwedge\nolimits^kV^\ast\to\bigwedge\nolimits^{n-k}V^\ast$ by $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\vartheta^1\wedge\cdots\wedge\vartheta^n$; $\star\star=(-1)^{k(n-k)}$, $\star$ is an $\SO(V)$-equivariant isometry \cite[Def.~4.5.1, Prop.~4.5.3]{RS1}, so it acts pointwise on the forms of an oriented Riemannian manifold. This is the formula used on $\bbR^4$ in Example~\ref{ex self-dual equations}; refer back to it. Only the pointwise operator is needed in this \sect.
-    \item Linear algebra in dimension $4$: $\bigwedge\nolimits^2V^\ast=\bigwedge\nolimits^+\oplus\bigwedge\nolimits^-$ into the $(\pm1)$-eigenspaces of $\star$, each $3$-dimensional, with the bases $\vartheta^1\wedge\vartheta^2\pm\vartheta^3\wedge\vartheta^4$, $\vartheta^1\wedge\vartheta^3\mp\vartheta^2\wedge\vartheta^4$, $\vartheta^1\wedge\vartheta^4\pm\vartheta^2\wedge\vartheta^3$ \cite[Rem.~2.8.1, Lem.~2.8.2]{RS2}; these are the self-dual and anti-self-dual forms of Example~\ref{ex self-dual equations}. Identifying $\bigwedge\nolimits^2\bbR^4$ with $\frakso_4$, the splitting is $\frakso_4\cong\frakso_3\oplus\frakso_3$, i.e., the double cover $\SO_4\to\SO_3\times\SO_3$ of Example~\ref{example universal covering groups of so3 and so4} acting on $\bigwedge\nolimits^\pm$. The orientation matters: reversing it exchanges $\bigwedge\nolimits^\pm$.
-    \item The curvature operator: by Proposition~\ref{prop symmetries of curvature}, $\sfR$ defines a symmetric endomorphism $\mathcal R$ of $\bigwedge\nolimits^2\T^\ast M$. Singer-Thorpe decomposition \cite[Lems.~2.8.4, 2.8.5, Rem.~2.8.6, Thm.~2.8.7, Rem.~2.8.8]{RS2}: in the splitting $\bigwedge\nolimits^+\oplus\bigwedge\nolimits^-$,
-    \[\mathcal R=\begin{pmatrix}W^++\frac{\mathsf{Sc}}{12}&B\\B^\top&W^-+\frac{\mathsf{Sc}}{12}\end{pmatrix},\]
-    where $W^\pm$ are trace-free (the two halves of the Weyl tensor) and $B$ is the trace-free Ricci tensor. Derive it from Proposition~\ref{prop curvature module decomposition} by checking which pieces commute with $\star$ (Kulkarni-Nomizu products with $\sfg$ commute with $\star$ up to the trace-free Ricci part, which anticommutes), so that the $\Or_4$-irreducible Weyl module splits into two $\SO_4$-irreducible ones. Notation $\Ric$, $\mathsf{Sc}$ as in Definition~\ref{defn ricci scalar}; fix the sign convention of $\mathcal R$ so that $\langle\mathcal R(X\wedge Y),X\wedge Y\rangle=\sec(X,Y)$ for orthonormal $X,Y$ (RS2 uses the opposite sign).
-    \item Consequences: $M$ is Einstein iff $B=0$ \cite[after Def.~2.8.9]{RS2}, equivalently iff $\sec(\varPi)=\sec(\varPi^\perp)$ for all planes (Singer-Thorpe; verify the reference or prove it from the block form, since $\varPi\mapsto\varPi^\perp$ corresponds to $\star$ on decomposable unit $2$-forms). Define self-dual and anti-self-dual metrics ($W^-=0$, resp.\ $W^+=0$) \cite[Def.~2.8.9]{RS2}; by Proposition~\ref{prop weyl conformal} these are conformally invariant conditions, and conformally flat means both (Theorem~\ref{thm weyl schouten}).
-    \item Examples \cite[Ex.~2.8.10]{RS2}, computed from what we have: $\bbS^4$, $\bbH^4$ and flat $T^4$ have $W=0$ (Corollary~\ref{cor constant curvature tensor}); $\bbS^1\times\bbS^3$ is conformally flat; $\bbS^2\times\bbS^2$ is Einstein with $W^\pm\neq0$ (Exercise~\ref{xca product curvature}); $\CP^2$ is Einstein and self-dual but not conformally flat, by evaluating the curvature of Example~\ref{ex fubini-study curvature} on the basis of $\bigwedge\nolimits^\pm$: the K\"ahler form spans an eigenline of $W^+$ with the largest eigenvalue, and $W^-=0$. A check of the Einstein condition: complex lines and their orthogonal complements both have $\sec=4$, totally real planes and their complements both have $\sec=1$.
-    \item Figure: none needed; a displayed table of the six basis $2$-forms of $\bigwedge\nolimits^\pm$ with the corresponding pairs of orthogonal planes is enough.
-\end{itemize}
+The decomposition of the curvature tensor into scalar, trace-free Ricci and Weyl parts (Corollary~\ref{cor weyl decomposition}) used only the action of $\Or_n$. An orientation reduces the symmetry to $\SO_n$, and for most $n$ nothing changes. Dimension $4$ is the exception: there an orientation splits the $2$-forms into two halves, the Weyl tensor splits with them, and the geometry of a $4$-manifold acquires a left and a right half. The tool is the Hodge star, which we met on $\bbR^n$ in Example~\ref{ex self-dual equations}; we only need it pointwise.
+
+\begin{defn}[Hodge star]\label{defn hodge star}\index{Hodge star}
+    Let $V$ be an oriented inner product space of dimension $n$, with a positively oriented orthonormal basis $e_1,\ldots,e_n$ and dual basis $\vartheta^1,\ldots,\vartheta^n$. Give $\bigwedge\nolimits^kV^\ast$ the inner product in which the $\vartheta^{i_1}\wedge\cdots\wedge\vartheta^{i_k}$, $i_1<\cdots<i_k$, are orthonormal. The Hodge star is the linear map $\star:\bigwedge\nolimits^kV^\ast\to\bigwedge\nolimits^{n-k}V^\ast$ with
+    \[\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\,\vartheta^1\wedge\cdots\wedge\vartheta^n\qquad\text{for all }\alpha,\beta\in\textstyle\bigwedge\nolimits^kV^\ast.\]
+\end{defn}
+
+\begin{prop}[{{\cite[Def.~4.5.1, Prop.~4.5.3]{RS1}}}]\label{prop hodge star}
+    The Hodge star exists and is unique, $\star\left(\vartheta^{i_1}\wedge\cdots\wedge\vartheta^{i_k}\right)=\pm\vartheta^{j_1}\wedge\cdots\wedge\vartheta^{j_{n-k}}$ for the complementary indices, with the sign making $\vartheta^{i_1}\wedge\cdots\wedge\vartheta^{i_k}\wedge\vartheta^{j_1}\wedge\cdots\wedge\vartheta^{j_{n-k}}$ positively oriented, and $\star$ is an isometry with $\star\star=(-1)^{k(n-k)}$. It does not depend on the basis, so it commutes with $\SO(V)$, and it changes sign if the orientation is reversed.
+\end{prop}
+\begin{proof}
+    The wedge product $\bigwedge\nolimits^k\times\bigwedge\nolimits^{n-k}\to\bigwedge\nolimits^n\cong\bbR$ is a perfect pairing, so $\beta\mapsto\star\beta$ is determined by the defining identity, and testing it on basis elements gives the formula. On basis elements $\star$ is a signed permutation, hence an isometry, and $\star\star$ is the sign of moving $k$ factors past $n-k$ factors. The defining identity involves only the inner product and the orientation, which proves the last two claims.
+\end{proof}
+
+On an oriented Riemannian manifold, $\star$ acts pointwise on the forms, and the volume form $\sfv_\sfg$ is $\star1$. In dimension $4$ and degree $2$, $\star\star=1$, so the $2$-forms split into the eigenspaces of $\star$,
+\[\textstyle\bigwedge\nolimits^2V^\ast=\bigwedge\nolimits^+\oplus\bigwedge\nolimits^-,\qquad\star=\pm1\text{ on }\bigwedge\nolimits^\pm,\]
+the \emph{self-dual} and \emph{anti-self-dual} forms. We identify $V$ with $V^\ast$ by the inner product and write $e_{ij}=e_i\wedge e_j$. Then $\bigwedge\nolimits^\pm$ have the orthonormal bases
+\[\omega_1^\pm=\tfrac1{\sqrt2}(e_{12}\pm e_{34}),\qquad\omega_2^\pm=\tfrac1{\sqrt2}(e_{13}\mp e_{24}),\qquad\omega_3^\pm=\tfrac1{\sqrt2}(e_{14}\pm e_{23}),\]
+so both are $3$-dimensional, and reversing the orientation exchanges them. Each basis element pairs a coordinate plane with its orthogonal complement, e.g., $\omega_1^\pm$ pairs $\langle e_1,e_2\rangle$ with $\langle e_3,e_4\rangle$; this is no accident.
+
+\begin{prop}\label{prop decomposable two-forms}
+    Let $\dim V=4$, and write $\omega=\omega^++\omega^-$ with $\omega^\pm\in\bigwedge\nolimits^\pm$. Then $\omega$ is decomposable, $\omega=x\wedge y$, iff $\lVert\omega^+\rVert=\lVert\omega^-\rVert$. If $\omega=x\wedge y$ is the unit $2$-form of an oriented plane $\varPi$, then $\star\omega=\omega^+-\omega^-$ is the unit $2$-form of $\varPi^\perp$, with $\lVert\omega^\pm\rVert^2=\frac12$. So the oriented planes in $V$ correspond to the pairs of vectors in $\bigwedge\nolimits^+\times\bigwedge\nolimits^-$ of length $\frac1{\sqrt2}$, and taking the orthogonal plane changes the sign of the second component.
+\end{prop}
+\begin{proof}
+    Since $\omega^+\perp\omega^-$, $\omega\wedge\omega=\langle\omega,\star\omega\rangle\,e_{1234}=\left(\lVert\omega^+\rVert^2-\lVert\omega^-\rVert^2\right)e_{1234}$. A $2$-form on a $4$-dimensional space is decomposable iff $\omega\wedge\omega=0$: in a suitable basis $\omega=ae_{12}+be_{34}$, and $\omega\wedge\omega=2ab\,e_{1234}$. If $\omega=e_1\wedge e_2$ for an oriented orthonormal basis, then $\star\omega=e_3\wedge e_4$ spans $\varPi^\perp$, and $\omega^\pm=\frac1{\sqrt2}\omega_1^\pm$.
+\end{proof}
+
+The splitting has a group-theoretic meaning. Identify $\bigwedge\nolimits^2V$ with $\frakso(V)$ by the $\SO(V)$-equivariant isomorphism
+\[x\wedge y\mapsto\left(z\mapsto\langle x,z\rangle y-\langle y,z\rangle x\right).\] Now take $V=\bbH$ with the basis $\bf{1},\bf{i},\bf{j},\bf{k}$. Left multiplication by $\bf{i}$ maps $\bf{1}\mapsto\bf{i}$, $\bf{i}\mapsto-\bf{1}$, $\bf{j}\mapsto\bf{k}$, $\bf{k}\mapsto-\bf{j}$, so it is $e_{12}+e_{34}$, while right multiplication by $\bf{i}$ is $e_{12}-e_{34}$; similarly for $\bf{j}$ and $\bf{k}$. Hence $\bigwedge\nolimits^+$ is the Lie algebra of left multiplications by imaginary quaternions and $\bigwedge\nolimits^-$ that of right multiplications. These commute, so
+\[\frakso_4=\textstyle\bigwedge\nolimits^+\oplus\bigwedge\nolimits^-\cong\frakso_3\oplus\frakso_3\]
+is a sum of two commuting ideals. On the group level this is the double cover $\Sp_1\times\Sp_1\to\SO_4$, $(\bf{a},\bf{b})\mapsto\left(\bf{q}\mapsto\bf{a}\bf{q}\wb{\bf{b}}\right)$, of Example~\ref{example universal covering groups of so3 and so4}: the factor $\bf{a}$ acts on $\bigwedge\nolimits^+$ by rotations and trivially on $\bigwedge\nolimits^-$, and $\bf{b}$ the other way around.
+
+Now the curvature. By the symmetries of Proposition~\ref{prop symmetries of curvature}, the curvature tensor at a point of a Riemannian manifold of any dimension defines a symmetric operator on $\bigwedge\nolimits^2\T_mM$.
+
+\begin{defn}[Curvature operator]\label{defn curvature operator}\index{Curvature!operator}
+    The curvature operator $\mathcal R:\bigwedge\nolimits^2\T_mM\to\bigwedge\nolimits^2\T_mM$ is defined by $\langle\mathcal R(x\wedge y),z\wedge w\rangle=\langle\sfR(x,y)w,z\rangle$.
+\end{defn}
+
+Here $\langle x\wedge y,z\wedge w\rangle=\langle x,z\rangle\langle y,w\rangle-\langle x,w\rangle\langle y,z\rangle$. The right side is antisymmetric in $x,y$ and in $z,w$, so $\mathcal R$ is well defined, and symmetric in the pairs, so $\mathcal R$ is self-adjoint. For orthonormal $x,y$, $\langle\mathcal R(x\wedge y),x\wedge y\rangle=\sec(x,y)$; for constant curvature $k$, $\mathcal R=k\id$ (Corollary~\ref{cor constant curvature tensor}); and $\tr\mathcal R=\sum_{i<j}\sec(e_i,e_j)=\frac12\mathsf{Sc}$. More generally, a computation from the definition shows that the Kulkarni-Nomizu product $h\owedge\sfg$ with a symmetric bilinear form $h$, viewed as a symmetric operator on $V$, corresponds to the derivation extension
+\[h_\ast(x\wedge y)=hx\wedge y+x\wedge hy;\]
+in particular $\sfg\owedge\sfg$ corresponds to $2\id$.
+
+In dimension $4$, the first Bianchi identity becomes a single condition on $\mathcal R$, and the components of Corollary~\ref{cor weyl decomposition} become blocks.
+
+\begin{thm}[Singer-Thorpe {{\cite[Lems.~2.8.4, 2.8.5, Thm.~2.8.7, Rem.~2.8.8]{RS2}}}]\label{thm singer-thorpe}\index{Theorem!Singer-Thorpe}
+    Let $V$ be an oriented $4$-dimensional inner product space.
+    \begin{enumerate}
+        \item A symmetric operator $\mathcal R$ on $\bigwedge\nolimits^2V$ comes from an algebraic curvature tensor iff $\tr(\star\mathcal R)=0$.
+        \item In the splitting $\bigwedge\nolimits^2V=\bigwedge\nolimits^+\oplus\bigwedge\nolimits^-$, the curvature operator of a Riemannian $4$-manifold is
+        \[\mathcal R=\begin{pmatrix}\mathsf{W}^++\frac{\mathsf{Sc}}{12}&B\\B^\top&\mathsf{W}^-+\frac{\mathsf{Sc}}{12}\end{pmatrix},\]
+        where $\mathsf{W}=\mathsf{W}^+\oplus\mathsf{W}^-$ is the Weyl tensor, $\mathsf{W}^\pm$ are trace-free, and the off-diagonal block corresponds to $\frac12(\Ric_0)_\ast$, so that $B=0$ iff the metric is Einstein.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) A $4$-linear form with the symmetries (1), (2), (4) of Proposition~\ref{prop symmetries of curvature} satisfies the first Bianchi identity iff its totally antisymmetric part vanishes, and in dimension $4$ this is the single equation $\sfR(e_1,e_2,e_4,e_3)-\sfR(e_1,e_3,e_4,e_2)+\sfR(e_1,e_4,e_3,e_2)=0$, as one checks by writing out the Bianchi identity for $e_1,e_2,e_4$ and rearranging with the pair symmetry. Since $\star e_{12}=e_{34}$, $\star e_{13}=-e_{24}$, $\star e_{14}=e_{23}$ and $\star$ is self-adjoint, $\tr(\star\mathcal R)$ is twice the left side.
+
+    (2) For a trace-free symmetric $h$ with eigenbasis $e_i$ and eigenvalues $\lambda_i$, $h_\ast e_{ij}=(\lambda_i+\lambda_j)e_{ij}$ and $\lambda_k+\lambda_l=-(\lambda_i+\lambda_j)$ for the complementary indices, so $h_\ast$ anticommutes with $\star$: it maps $\bigwedge\nolimits^\pm$ to $\bigwedge\nolimits^\mp$. The map $h\mapsto h_\ast$ is injective (Proposition~\ref{prop curvature module decomposition}), and both the trace-free symmetric bilinear forms and the operators $\bigwedge\nolimits^+\to\bigwedge\nolimits^-$ form $9$-dimensional spaces, so every symmetric operator anticommuting with $\star$ is of the form $h_\ast$, and it satisfies (1). By Proposition~\ref{prop curvature module decomposition}, $\mathsf{W}$ is orthogonal to all $h_\ast$, so it commutes with $\star$, i.e., it is block diagonal; its blocks have equal traces by (1) and total trace $\frac12\mathsf{Sc}(\mathsf{W})=0$, since $c(\mathsf{W})=0$. Now read off the blocks of $\sfR=\frac{\mathsf{Sc}}{24}\sfg\owedge\sfg+\frac12\Ric_0\owedge\sfg+\mathsf{W}$ (Corollary~\ref{cor weyl decomposition} with $n=4$): $\frac{\mathsf{Sc}}{24}\cdot2\id$ on the diagonal, $\frac12(\Ric_0)_\ast$ off the diagonal.
+\end{proof}
+
+The dimensions match the decomposition of Proposition~\ref{prop curvature module decomposition}, $20=1+9+10$, with $\dim\mathsf{W}^\pm=5$. In terms of the two factors of $\SO_4$: $\mathsf{W}^+$ is a trace-free symmetric operator on $\bigwedge\nolimits^+$, seen only by the first factor; $\mathsf{W}^-$ by the second; and $B$, a map $\bigwedge\nolimits^-\to\bigwedge\nolimits^+$, by both. The off-diagonal block has a direct geometric meaning.
+
+\begin{cor}[Singer-Thorpe]\label{cor einstein dimension four}
+    A Riemannian $4$-manifold is Einstein iff $\sec(\varPi)=\sec(\varPi^\perp)$ for every plane $\varPi$ in every tangent space.
+\end{cor}
+\begin{proof}
+    For the unit $2$-form $\omega=\omega^++\omega^-$ of $\varPi$, Proposition~\ref{prop decomposable two-forms} and the block form give
+    \[\sec(\varPi)-\sec(\varPi^\perp)=\langle\mathcal R\omega,\omega\rangle-\langle\mathcal R\star\omega,\star\omega\rangle=4\langle B\omega^-,\omega^+\rangle.\]
+    As $\varPi$ varies, $\omega^\pm$ run independently through the spheres of radius $\frac1{\sqrt2}$ in $\bigwedge\nolimits^\pm$, so this vanishes for all $\varPi$ iff $B=0$.
+\end{proof}
+
+\begin{defn}[Self-dual metrics]\label{defn self-dual metric}\index{Self-dual metric}
+    An oriented Riemannian $4$-manifold is self-dual if $\mathsf{W}^-=0$, and \emph{anti-self-dual} if $\mathsf{W}^+=0$.
+\end{defn}
+
+Both conditions are conformally invariant: the Weyl tensor is (Proposition~\ref{prop weyl conformal}), and so is $\star$ on $2$-forms in dimension $4$: rescaling the metric by $\rme^{2f}$ multiplies the inner product of $2$-forms by $\rme^{-4f}$ and the volume form by $\rme^{4f}$, which leaves the defining identity unchanged. A metric is self-dual and anti-self-dual iff $\mathsf{W}=0$, i.e., by the Weyl-Schouten Theorem~\ref{thm weyl schouten}, iff it is locally conformally flat. Reversing the orientation exchanges the two notions.
+
+\begin{example}[Curvature operators in dimension four]\label{ex dimension four}
+    \begin{enumerate}
+        \item Spaces of constant curvature $k$ have $\mathcal R=k\id$: $\mathsf{W}^\pm=0$, $B=0$. The products $\bbS^1\times\bbS^3$ and $\bbS^2\times\bbH^2$ are locally conformally flat (the cylinder computation and the example following Theorem~\ref{thm weyl schouten}), so $\mathsf{W}^\pm=0$, but they are not Einstein, so $B\neq0$.
+        \item On $\bbS^2\times\bbS^2$, with $e_1,e_2$ tangent to the first factor and $e_3,e_4$ to the second, Exercise~\ref{xca product curvature} gives $\mathcal Re_{12}=e_{12}$, $\mathcal Re_{34}=e_{34}$, and $\mathcal R=0$ on the four mixed $e_{ij}$. In the bases above, $\mathcal R\omega_1^\pm=\omega_1^\pm$ and $\mathcal R\omega_{2,3}^\pm=0$, so $B=0$ (Einstein), $\mathsf{Sc}=4$, and $\mathsf{W}^\pm=\diag(1,0,0)-\frac13=\diag\left(\frac23,-\frac13,-\frac13\right)$. Both halves are nonzero.
+        \item $\CP^2$, with the orientation of $\T_o\CP^2=\bbC^2$ given by the oriented basis $e_1=\bf{v}$, $e_2=\rmi\bf{v}$, $e_3=\bf{w}$, $e_4=\rmi\bf{w}$, $\bf{v},\bf{w}$ a unitary basis. By Example~\ref{ex fubini-study curvature}, $\Ric=6\sfg$, so $B=0$ and $\mathsf{Sc}=24$. The isotropy group contains $\SU_2$, acting on $\bbC^2$ by matrix multiplication. It fixes the form $e_{12}+e_{34}$, which is $\langle\rmi\,\cdot,\cdot\rangle$, and the real and imaginary parts of the complex determinant, which are $e_{13}-e_{24}$ and $e_{14}+e_{23}$. So it acts trivially on $\bigwedge\nolimits^+$, hence through the full $\SO_3$ on $\bigwedge\nolimits^-$, and the block of $\mathcal R$ on $\bigwedge\nolimits^-$, commuting with all rotations, is a multiple $c\id$. The totally real plane $\langle\bf{v},\bf{w}\rangle$ has $\sec=1$, and $e_{13}=\frac1{\sqrt2}(\omega_2^++\omega_2^-)$; the complex line $\langle\bf{v},\rmi\bf{v}\rangle$ has $\sec=4$, and $e_{12}=\frac1{\sqrt2}(\omega_1^++\omega_1^-)$. By Proposition~\ref{prop curvature symmetric pairs}, every $\sfR(x,y)$ is complex linear, i.e., lies in $\fraku_2\subset\frakso_4$; identifying $\bbC^2$ with $\bbH$ so that multiplication by $\rmi$ is left multiplication by $\bf{i}$, i.e., $\sqrt2\,\omega_1^+$, the complex linear skew maps are spanned by $\omega_1^+$ and the right multiplications $\bigwedge\nolimits^-$. So $\mathcal R$ maps into $\bbR\omega_1^+\oplus\bigwedge\nolimits^-$, and being symmetric it vanishes on $\omega_2^+,\omega_3^+$: the block on $\bigwedge\nolimits^+$ is $\diag(a,0,0)$, and the two sectional curvatures give $\frac12c=1$ and $\frac12(a+c)=4$. Hence $c=2=\frac{\mathsf{Sc}}{12}$, $a=6$, and
+        \[\mathsf{W}^-=0,\qquad\mathsf{W}^+=\diag(4,-2,-2).\]
+        So $\CP^2$ is self-dual but not conformally flat, with the K\"ahler form $e_{12}+e_{34}$ as the eigenvector of $\mathsf{W}^+$ of largest eigenvalue. With the opposite orientation it is anti-self-dual.
+    \end{enumerate}
+\end{example}
+
+\begin{hrem*}
+    The decomposition of Theorem~\ref{thm singer-thorpe} is due to Singer and Thorpe (1969). Atiyah, Hitchin and Singer (1978) showed that self-dual metrics are exactly those whose twistor space, a bundle of complex structures over the manifold, is a complex $3$-manifold, after Penrose's twistor theory in Lorentzian signature. The splitting $\frakso_4=\frakso_3\oplus\frakso_3$ also splits the curvature of a connection on any bundle over a $4$-manifold into self-dual and anti-self-dual parts, which is the origin of instantons in gauge theory.
+\end{hrem*}
 
 
 \section{Geometry of submanifolds}\label{sec: geometry of submanifolds}
 
-A submanifold $S$ of a Riemannian manifold $M$ inherits a metric (Proposition~\ref{prop pullback metric}), and its intrinsic geometry differs from that of $M$ by the way $S$ bends inside $M$. For surfaces in $\bbE^3$ this was the theme of \Chap~\ref{chap curves and surfaces}: the second fundamental form measures the bending, and the Theorema Egregium~\ref{thm egregium} expresses the intrinsic Gauss curvature through it. Here we do the same for $S\emb M$ in general, in a few lines, since the Levi-Civita connection does all the work. Three applications follow: totally geodesic submanifolds, which will be the building blocks of symmetric spaces in \S\ref{sec: symmetric spaces}; a second proof of Riemann's interpretation of sectional curvature; and focal points, the caustics of submanifolds, which generalize the conjugate points of \S\ref{sec: jacobi fields}.
+A submanifold $S$ of a Riemannian manifold $M$ inherits a metric (Proposition~\ref{prop pullback metric}), and its intrinsic geometry differs from that of $M$ by the way $S$ bends inside $M$. For surfaces in $\bbE^3$ this was the theme of \Chap~\ref{chap curves and surfaces}: the second fundamental form measures the bending, and the Theorema Egregium~\ref{thm egregium} expresses the intrinsic Gauss curvature through it. Here we do the same for $S\emb M$ in general, in a few lines, since the Levi-Civita connection does all the work. Three applications follow: totally geodesic submanifolds; a second proof of Riemann's interpretation of sectional curvature; and focal points, the caustics of submanifolds, which generalize conjugate points.
 
 Throughout, $S\emb M$ is an embedded submanifold of dimension $k$ with the induced metric, $\nabla$ and $\wb\nabla$ are the Levi-Civita connections of $S$ and $M$, and $\restr{\T M}{S}=\T S\oplus\rmN S$ (Corollary~\ref{cor normal bundle}), with projections $X\mapsto X^\top$ and $X\mapsto X^\perp$. Vector fields on $S$ are extended arbitrarily to $M$ when we differentiate them with $\wb\nabla$; the results do not depend on the extensions, since $\wb\nabla_XY$ at a point of $S$ only depends on $Y$ along a curve tangent to $X$.
 
@@ -1979,7 +2057,7 @@ The second fundamental form also measures the acceleration of curves: if $\gamma
     \[\sec_S(X,Y)=\sec_M(X,Y)+\langle\sfII(X,X),\sfII(Y,Y)\rangle-\lVert\sfII(X,Y)\rVert^2.\]
 \end{thm}
 \begin{proof}
-    By the Gauss formula, $\wb\nabla_X\wb\nabla_YZ=\wb\nabla_X\left(\nabla_YZ+\sfII(Y,Z)\right)$, whose tangential part is $\nabla_X\nabla_YZ-W_{\sfII(Y,Z)}X$ by the Gauss formula and the Weingarten equation. Antisymmetrizing in $X,Y$ and subtracting $\wb\nabla_{[X,Y]}Z$, whose tangential part is $\nabla_{[X,Y]}Z$, gives $\left(\wb\sfR(X,Y)Z\right)^\top=\sfR(X,Y)Z-W_{\sfII(Y,Z)}X+W_{\sfII(X,Z)}Y$. Pair with $W$ and use the definition of $W_N$. For the second claim, take $Z=Y$, $W=X$ and compare with Definition~\ref{defn sectional curvature}.
+    By the Gauss formula, $\wb\nabla_X\wb\nabla_YZ=\wb\nabla_X\left(\nabla_YZ+\sfII(Y,Z)\right)$, whose tangential part is $\nabla_X\nabla_YZ-W_{\sfII(Y,Z)}X$ by the Gauss formula and the Weingarten equation. Antisymmetrizing in $X,Y$ and subtracting $\wb\nabla_{[X,Y]}Z$, whose tangential part is $\nabla_{[X,Y]}Z$, gives $\left(\wb\sfR(X,Y)Z\right)^\top=\sfR(X,Y)Z-W_{\sfII(Y,Z)}X+W_{\sfII(X,Z)}Y$. Pair with $W$ and use the definition of $W_N$. For the second claim, take $Z=Y$, $W=X$.
 \end{proof}
 
 For a surface in $\bbE^3$, $\wb\sfR=0$ and the Gauss equation is the Theorema Egregium, $K=\det W_{e_3}$. For $\bbS^n\subset\bbE^{n+1}$ it gives $\sec=0+1-0=1$, a third proof after Proposition~\ref{prop curvature of models}. It also gives a second proof of Proposition~\ref{prop sectional curvature riemann} \cite[Prop.~8.8]{LieRiem}: the first part of its proof shows that the geodesics of $S_\varPi$ through $m$ are geodesics of $M$, so $\sfII(v,v)=0$ for all $v\in\varPi$, hence $\sfII=0$ at $m$ by polarization, and the Gauss equation at $m$ says that the Gauss curvature of $S_\varPi$ is $\sec(\varPi)$.
@@ -2023,7 +2101,7 @@ The submanifolds that do not bend at all are the natural ``subspaces'' of a Riem
     \begin{enumerate}
         \item The great subspheres $\bbS^n\cap W$, $W\subset\bbR^{n+1}$ a linear subspace, are totally geodesic: they are the fixed sets of the reflections in $W$. The same argument shows that $\RP^k\subset\RP^n$, $\CP^k\subset\CP^n$, and $\RP^n\subset\CP^n$ (the fixed set of complex conjugation, as used in Example~\ref{ex fubini-study geodesics}) are totally geodesic. By Proposition~\ref{prop totally geodesic}, $\RP^n\subset\CP^n$ has $\sec=1$ and $\CP^1\subset\CP^n$ has $\sec=4$, the two extreme curvatures of Example~\ref{ex fubini-study curvature}.
         \item In a Lie group $G$ with a bi-invariant metric, every closed subgroup $K$, with the restricted bi-invariant metric, is totally geodesic: the geodesics of $K$ through $e$ are its one-parameter subgroups, which are geodesics of $G$, and left translations by $K$ are isometries of both. In particular, the closure of a one-parameter subgroup is a closed connected abelian subgroup, so it is a flat (Example~\ref{ex bi-invariant metrics}) totally geodesic submanifold of $G$.
-        \item A totally geodesic submanifold is not determined by its tangent space at one point alone: given a subspace $V\subset\T_mM$, the image $\exp_m(V\cap B_\varepsilon(0))$ is totally geodesic only if the curvature preserves $V$ by Proposition~\ref{prop totally geodesic}. In $\CP^n$, a $2$-plane $\varPi$ spanned by $\bf{v}$ and $\bf{w}$ with $0<\lvert\langle\rmi\bf{v},\bf{w}\rangle\rvert<1$ fails this, so $S_\varPi$ is not totally geodesic. In symmetric spaces, the subspaces that do occur are exactly the Lie triple systems (\S\ref{sec: symmetric spaces}).
+        \item A totally geodesic submanifold is not determined by its tangent space at one point alone: given a subspace $V\subset\T_mM$, the image $\exp_m(V\cap B_\varepsilon(0))$ is totally geodesic only if the curvature preserves $V$ by Proposition~\ref{prop totally geodesic}. In $\CP^n$, a $2$-plane $\varPi$ spanned by $\bf{v}$ and $\bf{w}$ with $0<\lvert\langle\rmi\bf{v},\bf{w}\rangle\rvert<1$ fails this, so $S_\varPi$ is not totally geodesic.
     \end{enumerate}
 \end{example}
 
@@ -2035,7 +2113,7 @@ Now we turn to the caustics of submanifolds. The geodesics leaving $S$ orthogona
     The point $\gamma(t_0)$, $0<t_0\leq b$, is a focal point of $S$ along $\gamma$ if a nonzero $S$-Jacobi field vanishes at $t_0$; the dimension of the space of such fields is its \emph{multiplicity}. The \emph{focal set} of $S$ is the set of all its focal points.
 \end{defn}
 
-For $S=\{m\}$, the $S$-Jacobi fields are the Jacobi fields with $J(0)=0$, the focal points of $S$ are the conjugate points of $m$, and the focal set is the caustic of $m$ (Definition~\ref{defn caustic}). The boundary condition is the one satisfied by the variation fields of variations through normal geodesics: if $c(s)$ is a curve in $S$ and $N(s)\in\rmN_{c(s)}S$, then $\varGamma(s,t)=\exp(tN(s))$ has variation field $J$ with $J(0)=\dot c(0)$ and $J'(0)=\wb\nabla_{\dot c}N$, whose tangential part is $-W_{N(0)}J(0)$ by the Weingarten equation. The $S$-Jacobi fields along $\gamma$ form an $n$-dimensional space (choose $J(0)\in\T S$ and the normal part of $J'(0)$ freely), and the argument of Proposition~\ref{prop conjugate points critical exp} gives:
+For $S=\{m\}$, the $S$-Jacobi fields are the Jacobi fields with $J(0)=0$, the focal points of $S$ are the conjugate points of $m$, and the focal set is the caustic of $m$. The boundary condition is the one satisfied by the variation fields of variations through normal geodesics: if $c(s)$ is a curve in $S$ and $N(s)\in\rmN_{c(s)}S$, then $\varGamma(s,t)=\exp(tN(s))$ has variation field $J$ with $J(0)=\dot c(0)$ and $J'(0)=\wb\nabla_{\dot c}N$, whose tangential part is $-W_{N(0)}J(0)$ by the Weingarten equation. The $S$-Jacobi fields along $\gamma$ form an $n$-dimensional space (choose $J(0)\in\T S$ and the normal part of $J'(0)$ freely), and the argument of Proposition~\ref{prop conjugate points critical exp} gives:
 
 \begin{prop}\label{prop focal critical}
     The point $\exp^\perp(v)$ is a focal point of $S$ along $t\mapsto\exp^\perp(tv)$ of multiplicity $\mu$ iff $\dim\ker\left(\exp^\perp\right)_{\ast v}=\mu$. Hence the focal set is the set of critical values of $\exp^\perp$, and it has measure zero.
@@ -2050,7 +2128,7 @@ In Euclidean space the focal points are the classical centers of curvature. For 
     The focal points of $S\emb\bbE^N$ along the normal line $m+t\bf{v}$, $\lVert\bf{v}\rVert=1$, are the points $m+\kappa_i^{-1}\bf{v}$, where $\kappa_i\neq0$ runs over the principal curvatures of $S$ at $m$ in the direction $\bf{v}$, each with the multiplicity of $\kappa_i$ as an eigenvalue of $W_{\bf{v}}$. \qed
 \end{prop}
 
-For a surface in $\bbE^3$ the focal set consists of the two \emph{focal surfaces} swept by the two centers of curvature; these are the focal surfaces of the normal line congruence in the sense of \Chap~\ref{chap curves and surfaces}. For a plane curve $c$ with curvature $\kappa$, the focal set is the \emph{evolute}\index{Evolute}, the curve $c+\kappa^{-1}\bf{n}$ of its centers of curvature, and by Proposition~\ref{prop caustic envelope}, adapted to $\exp^\perp$, it is the envelope of the normals. Differentiating $c+\kappa^{-1}\bf{n}$ by the Frenet formula $\dot{\bf{n}}=-\kappa\dot c$ (arc length) gives $\frac{\dd}{\dd s}\left(\kappa^{-1}\right)\bf{n}$, so the evolute has a cusp where $\dot\kappa=0$, at the \emph{vertices} of the curve. A simple closed convex curve has at least four vertices \cite[\S~1-7]{doCarmo}, so its evolute has at least four cusps (Figure~\ref{fig evolute}). The fronts $c+r\bf{n}$, the curves parallel to $c$, are smooth as long as they do not reach the evolute, and develop cusps on it.
+For a surface in $\bbE^3$ the focal set consists of the two \emph{focal surfaces} swept by the two centers of curvature; these are the focal surfaces of the normal line congruence in the sense of Definition~\ref{def line congruence}. For a plane curve $c$ with curvature $\kappa$, the focal set is the \emph{evolute}\index{Evolute}, the curve $c+\kappa^{-1}\bf{n}$ of its centers of curvature, and by Proposition~\ref{prop caustic envelope}, adapted to $\exp^\perp$, it is the envelope of the normals. Differentiating $c+\kappa^{-1}\bf{n}$ by the Frenet formula $\dot{\bf{n}}=-\kappa\dot c$ (arc length) gives $\frac{\dd}{\dd s}\left(\kappa^{-1}\right)\bf{n}$, so the evolute has a cusp where $\dot\kappa=0$, at the \emph{vertices} of the curve. A simple closed convex curve has at least four vertices \cite[\S~1-7]{doCarmo}, so its evolute has at least four cusps (Figure~\ref{fig evolute}). The fronts $c+r\bf{n}$, the curves parallel to $c$, are smooth as long as they do not reach the evolute, and develop cusps on it.
 
 \begin{figure}[tp]
     \centering
@@ -2069,7 +2147,7 @@ For a surface in $\bbE^3$ the focal set consists of the two \emph{focal surfaces
         \draw plot[smooth cycle,domain=0:358,samples=180,variable=\t] ({2*cos(\t)-0.7*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-0.7*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
         \draw plot[domain=0:360,samples=360,variable=\t] ({2*cos(\t)-1.45*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-1.45*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
     \end{tikzpicture}
-    \caption{The normals of an ellipse (thick), drawn as thin lines, envelope its evolute (dashed), the focal set, which has four cusps at the centers of curvature of the four vertices. Two parallel curves (solid): the inner one has crossed the evolute and has developed cusps on it.}
+    \caption{The focal set of an ellipse. The normal lines of the ellipse (thick) are drawn as thin lines, each up to a little beyond its center of curvature. They envelope the evolute (dashed), the curve of centers of curvature, which is the focal set; its four cusps are the centers of curvature of the four vertices. The two solid curves inside are parallel curves at distances $0.7$ and $1.45$ from the ellipse: the first is smooth, the second reaches beyond the evolute and has cusps on it.}
     \label{fig evolute}
 \end{figure}
 
@@ -2117,6 +2195,33 @@ which is where the $S$-Jacobi condition comes from.
     \end{enumerate}
 \end{example}
 
+Three loci have now appeared: the caustic of a point, its cut locus, and the focal set of a submanifold. The cut locus of a submanifold $S$ is defined like that of a point: along each unit-speed normal geodesic, the \emph{cut point} is where it stops minimizing the distance to $S$. By Theorem~\ref{thm focal index}, a normal geodesic does not minimize beyond its first focal point, so cut points come no later than first focal points, just as cut points of a point come no later than first conjugate points (Theorem~\ref{thm no minimizing past conjugate}). Figure~\ref{fig caustic cut focal} shows both situations. In each, the cut locus is an arc whose interior points are reached by two minimizing geodesics of the same length, and whose endpoints are cusps of the focal set, resp.\ of the caustic, where the two minimizing geodesics come together. For the ellipse this is elementary: a point $(x_0,0)$ of the major axis with $\lvert x_0\rvert<(a^2-b^2)\slash a$ has the two nearest points $(a\cos t,\pm b\sin t)$, $\cos t=ax_0\slash(a^2-b^2)$, which merge at the cusp $\lvert x_0\rvert=(a^2-b^2)\slash a$ of the evolute; for the ellipsoid the picture was computed numerically, and that the cut locus is such an arc is a theorem of Itoh and Kiyohara \cite{ItohKiyohara}.
+
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,rays/.style={gray!70,line width=0.08pt}]
+        % (a) the ellipse c(t)=(2cos t,1.5 sin t), scale 1.3: evolute (focal set) dashed, cut locus = segment |x|<=1.75/2 on the major axis
+        \begin{scope}[scale=1.3]
+            \draw[very thick] (0,0) ellipse (2 and 1.5);
+            \draw[thick,dashed] plot[smooth cycle,domain=0:355,samples=72,variable=\t] ({0.875*cos(\t)^3},{-1.1667*sin(\t)^3});
+            \draw[line width=1.8pt] (-0.875,0) -- (0.875,0);
+            % a cut point x=(0.4,0) and its two nearest points (2cos t,+-1.5 sin t), cos t = 2*0.4/1.75
+            \draw[thick] (0.4,0) -- (0.914,1.334);
+            \draw[thick] (0.4,0) -- (0.914,-1.334);
+            \fill (0.4,0) circle (1.4pt);
+            \node[above right] at (1.35,1.15) {$S$};
+            \node at (-2.05,1.55) {(a)};
+        \end{scope}
+        % (b) a point m on the ellipsoid (far side): conjugate locus dashed, cut locus thick
+        \begin{scope}[xshift=6.05cm]
+            \input{figures/caustic_cut}
+            \node at (-2.75,2.0) {(b)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Cut loci versus focal sets and caustics. (a) For the ellipse $S$, $x^2\slash4+y^2\slash2.25=1$, the focal set is the evolute (dashed; Figure~\ref{fig evolute}), and the cut locus inside the ellipse is the segment of the major axis (thick) joining two cusps of the evolute. From a cut point, two normals of the same length (solid) reach the two nearest points of $S$. (b) For the point $m$ on the far side of the ellipsoid of Figure~\ref{fig ellipsoid caustic}: the first caustic (dashed) and the cut locus (thick), an arc joining two opposite cusps of the caustic. Two minimizing geodesics from $m$ (solid) meet at a cut point.}
+    \label{fig caustic cut focal}
+\end{figure}
+
 
 \section{Symmetric spaces}\label{sec: symmetric spaces}
 
@@ -2145,11 +2250,12 @@ By naturality (Proposition~\ref{prop naturality of exp}), $s_m(\exp_m v)=\exp_m(
     \begin{tikzpicture}[>=stealth,scale=1]
         % a geodesic drawn as a gently curved arc; parameter u in [-1.5,4] maps to (1.6u, 0.25 sin(0.6u))
         \draw[thick] plot[smooth,domain=-1.6:4.2,samples=40,variable=\u] ({1.6*\u},{0.3*sin(0.6*\u r)});
-        \foreach \u/\lab/\pos in {0/{\gamma(0)}/below,1/{\gamma(\frac t2)}/below,-1.2/{\gamma(-u)}/below,1.2/{\gamma(u)}/below,3.2/{\gamma(u+t)}/below} {
+        % u=0.7, t=3.4: points at -0.7, 0, 0.7, 1.7 (=t/2), 4.1 (=u+t)
+        \foreach \u/\lab/\pos in {0/{\gamma(0)}/below,1.7/{\gamma(\frac t2)}/above,-0.7/{\gamma(-u)}/below,0.7/{\gamma(u)}/below,4.1/{\gamma(u+t)}/above} {
             \fill ({1.6*\u},{0.3*sin(0.6*\u r)}) circle (1.5pt) node[\pos] {$\lab$};
         }
-        \draw[->,dashed] ({1.6*1.2},{0.3*sin(0.72 r)+0.15}) to[bend right=35] node[above] {$s_{\gamma(0)}$} ({1.6*-1.2},{0.3*sin(-0.72 r)+0.15});
-        \draw[->>,dashed] ({1.6*-1.2},{0.3*sin(-0.72 r)-0.45}) to[bend right=20] node[below] {$s_{\gamma(t\slash2)}$} ({1.6*3.2},{0.3*sin(1.92 r)-0.45});
+        \draw[->,dashed] ({1.6*0.7},{0.3*sin(0.42 r)+0.15}) to[bend right=50] node[above] {$s_{\gamma(0)}$} ({1.6*-0.7},{0.3*sin(-0.42 r)+0.15});
+        \draw[->>,dashed] ({1.6*-0.7},{0.3*sin(-0.42 r)-0.55}) to[bend right=22] node[below] {$s_{\gamma(t\slash2)}$} ({1.6*4.1},{0.3*sin(2.46 r)-0.3});
     \end{tikzpicture}
     \caption{The symmetry $s_{\gamma(0)}$ (single arrow) reverses the geodesic $\gamma$ about $\gamma(0)$, and $s_{\gamma(t\slash2)}$ (double arrow) about $\gamma(t\slash2)$; their composition, the transvection $T_t$, translates $\gamma$ by $t$ (Proposition~\ref{prop symmetric space basics}).}
     \label{fig transvection}
@@ -2184,10 +2290,10 @@ so $\frakg=\frakh\oplus\frakm$ is a reductive decomposition of exactly the type 
     In (1)-(3), $\sigma$ is conjugation by a diagonal matrix $J$ with $J^2=\rmI$, and $\frakm$ consists of the block off-diagonal matrices.
     \begin{enumerate}
         \item The sphere $\bbS^n=\SO_{n+1}\slash\SO_n$ and $\CP^n=\U_{n+1}\slash(\U_1\times\U_n)$ with $J=\diag(1,-\rmI_n)$; Example~\ref{ex fubini-study curvature} was the computation of (3).
-        \item More generally, the Grassmannians $\Gr_k(\bbR^n)=\Or_n\slash(\Or_k\times\Or_{n-k})$, $\Gr_k(\bbC^n)=\U_n\slash(\U_k\times\U_{n-k})$ and $\Gr_k(\bbH^n)=\Sp_n\slash(\Sp_k\times\Sp_{n-k})$ (\S\ref{sec: flag manifolds}), with $J=\diag(\rmI_k,-\rmI_{n-k})$.
+        \item More generally, the Grassmannians $\Gr_k(\bbR^n)=\Or_n\slash(\Or_k\times\Or_{n-k})$, $\Gr_k(\bbC^n)=\U_n\slash(\U_k\times\U_{n-k})$ and $\Gr_k(\bbH^n)=\Sp_n\slash(\Sp_k\times\Sp_{n-k})$, with $J=\diag(\rmI_k,-\rmI_{n-k})$.
         \item Hyperbolic space $\bbH^n=\SO^+_{n,1}\slash\SO_n$, with $J=\diag(\rmI_n,-1)$; here $\frakm$ consists of the symmetric matrices $\left(\begin{smallmatrix}0&\bf{x}\\\bf{x}^\top&0\end{smallmatrix}\right)$, and $\sfR(X,Y)Z=-[[X,Y],Z]$ gives curvature $-1$.
         \item A Lie group $G$ with a bi-invariant metric is $(G\times G)\slash\Delta G$ with $\sigma(a,b)=(b,a)$, via $(a,b)\mapsto ab^{-1}$; the symmetry at $e$ is $g\mapsto g^{-1}$, and at $m$ it is $g\mapsto mg^{-1}m$.
-        \item The positive definite matrices $P_n=\GL_n(\bbR)\slash\Or_n$, with $\sigma(g)=(g^\top)^{-1}$; $\frakm$ is the space of symmetric matrices, and the symmetry at $\rmI_n$ is $A\mapsto A^{-1}$. More examples: $\SO_{2n}\slash\U_n$ (orthogonal complex structures on $\bbR^{2n}$), $\U_n\slash\Or_n$ (the real forms $g\bbR^n$, $g\in\U_n$, of $\bbC^n$; these are the Lagrangian subspaces of \Chap~\ref{ch symplectic geom}), and the Siegel upper half-space $\Sp_{2n}(\bbR)\slash\U_n$ (Example~\ref{ex siegel upper half-space}).
+        \item The positive definite matrices $P_n=\GL_n(\bbR)\slash\Or_n$, with $\sigma(g)=(g^\top)^{-1}$; $\frakm$ is the space of symmetric matrices, and the symmetry at $\rmI_n$ is $A\mapsto A^{-1}$. More examples: $\SO_{2n}\slash\U_n$ (orthogonal complex structures on $\bbR^{2n}$), $\U_n\slash\Or_n$ (the real forms $g\bbR^n$, $g\in\U_n$, of $\bbC^n$), and the Siegel upper half-space $\Sp_{2n}(\bbR)\slash\U_n$ (Example~\ref{ex siegel upper half-space}).
     \end{enumerate}
 \end{example}
 
@@ -2216,10 +2322,10 @@ Now the converse: parallel curvature alone produces the symmetric pair. Here the
     The Lie algebra $\frakg$ of the theorem is the curvature-deformed bracket that already appeared for the space forms: for $\bbS^n$, $\bbE^n$, $\bbH^n$ it gives $\frakso_{n+1}$, $\frakse_n$, $\frakso_{1,n}$, the mutants of Example~\ref{ex mutation space forms}. By the Ambrose-Singer Theorem~\ref{thm 1.7.15 RS2 Ambrose-Singer}, the holonomy algebra of $M$ is spanned by the values of $F$, i.e., it is $[\frakm,\frakm]\subset\frakh$, and one may replace $\frakh$ by it \cite[Prop.~2.5.4, Rem.~2.5.6]{RS2}. Not every locally symmetric space is homogeneous: a compact surface of genus $\geq2$ with curvature $-1$ has a finite isometry group, and it is the quotient $\varGamma\bslash\bbH^2$ of part (2).
 \end{rem}
 
-Now the curvature sign. Since we will mostly use semisimple groups, we use the Cartan-Killing form $\sfK$ (Remark~\ref{rem killing form}), which is invariant under all automorphisms of $\frakg$, in particular under $\sigma_\ast$, so $\frakh\perp_\sfK\frakm$. Call a symmetric pair \emph{effective} if $\frakh$ contains no nonzero ideal of $\frakg$. Then $\frakh$ acts faithfully on $\frakm$ by skew-adjoint maps, and as in the proof of Corollary~\ref{cor weyl theorem}, $\sfK$ is negative definite on $\frakh$.
+Now the curvature sign. For semisimple groups, it is convenient to use the Cartan-Killing form $\sfK$ (Remark~\ref{rem killing form}), which is invariant under all automorphisms of $\frakg$, in particular under $\sigma_\ast$, so $\frakh\perp_\sfK\frakm$. Call a symmetric pair \emph{effective} if $\frakh$ contains no nonzero ideal of $\frakg$. Then $\frakh$ acts faithfully on $\frakm$ by skew-adjoint maps, and as in the proof of Corollary~\ref{cor weyl theorem}, $\sfK$ is negative definite on $\frakh$.
 
 \begin{defn}[Compact and noncompact type]\label{defn symmetric type}\index{Symmetric space!of compact type}\index{Symmetric space!of noncompact type}
-    An effective Riemannian symmetric pair with $\frakg$ semisimple is of \emph{compact type} if $\sfK$ is negative definite on $\frakm$, and of \emph{noncompact type} if $\sfK$ is positive definite on $\frakm$.
+    An effective Riemannian symmetric pair with $\frakg$ semisimple is of compact type if $\sfK$ is negative definite on $\frakm$, and of noncompact type if $\sfK$ is positive definite on $\frakm$.
 \end{defn}
 
 \begin{prop}[{{\cite[Prop.~2.5.26]{RS2}, \cite[Ch.~V, Thm.~3.1]{Helgason}}}]\label{prop symmetric curvature sign}
@@ -2235,7 +2341,7 @@ Now the curvature sign. Since we will mostly use semisimple groups, we use the C
 
 In the noncompact case, the space is a Hadamard manifold by the theorem of Cartan-Hadamard: if $G\slash H$ is simply connected, $\exp_o:\frakm\to G\slash H$, $X\mapsto\exp(X)\cdot o$, is a diffeomorphism that does not decrease lengths (Corollary~\ref{cor metric comparison}). The space $P_n$ is not of noncompact type in this sense ($\frakgl_n(\bbR)$ is not semisimple), but Theorem~\ref{thm symmetric pairs}(3) gives $\sec\leq0$ directly: for the metric $\langle X,Y\rangle=\tr(xy)$ on symmetric matrices and orthonormal $X,Y$, $\sec(X,Y)=-\tr([[X,Y],Y]X)=\tr([X,Y]^2)=-\lVert[X,Y]\rVert^2$, since $[X,Y]$ is skew-symmetric. Since $P_n$ is a convex subset of the symmetric matrices, it is simply connected, so $\exp_o:X\mapsto\rme^X\rmI_n\rme^X=\rme^{2x}$ is a diffeomorphism from the symmetric matrices onto $P_n$ that does not decrease lengths. In the compact case, Proposition~\ref{prop conjugate points locally symmetric} locates the conjugate points along $\exp(tx)\cdot o$ at $t=\pi l\slash\lambda$ for the positive eigenvalues $\lambda^2$ of $\sfR_X=-\ad_X^2$ on $\frakm$, exactly as for groups in Example~\ref{ex jacobi bi-invariant}.
 
-The two types are exchanged by \emph{duality}, which is a mutation. Inside the complexification $\frakg_\bbC$, the subspace $\frakg^\ast=\frakh\oplus\rmi\frakm$ is a real Lie algebra with the same $\frakh$-module $\frakm\cong\rmi\frakm$ and the bracket $[\rmi X,\rmi Y]=-[X,Y]$, i.e., curvature $-F$. The identity map $\frakh\oplus\frakm\to\frakh\oplus\rmi\frakm$ is a mutation in the sense of \S\ref{sec: mutations}, and both are mutants of the flat model $\frakh\ltimes\frakm$, generalizing Example~\ref{ex mutation space forms} \cite[Ch.~V, \S~2]{Helgason}. Since $\sfK$ changes sign on $\frakm$, duality exchanges compact and noncompact type:
+The two types are exchanged by \emph{duality}, which is a mutation. Inside the complexification $\frakg_\bbC$, the subspace $\frakg^\ast=\frakh\oplus\rmi\frakm$ is a real Lie algebra with the same $\frakh$-module $\frakm\cong\rmi\frakm$ and the bracket $[\rmi X,\rmi Y]=-[X,Y]$, i.e., curvature $-F$. The identity map $\frakh\oplus\frakm\to\frakh\oplus\rmi\frakm$ is a mutation in the sense of Definition~\ref{def mutation}, and both are mutants of the flat model $\frakh\ltimes\frakm$, generalizing Example~\ref{ex mutation space forms} \cite[Ch.~V, \S~2]{Helgason}. Since $\sfK$ changes sign on $\frakm$, duality exchanges compact and noncompact type:
 \[\bbS^n\leftrightarrow\bbH^n,\qquad\CP^n\leftrightarrow\SU_{n,1}\slash\U_n,\qquad\SU_n\slash\SO_n\leftrightarrow\SL_n(\bbR)\slash\SO_n,\qquad G\leftrightarrow G_\bbC\slash G,\]
 the last for $G$ compact semisimple, e.g., $\SU_2\cong\bbS^3\leftrightarrow\SL_2(\bbC)\slash\SU_2\cong\bbH^3$.
 
@@ -2259,7 +2365,7 @@ Finally, the classification. A simply connected symmetric space is a product of 
 
 \section{Nonpositive curvature and fixed points}\label{sec: npc fixed points}
 
-A compact group acting linearly, or more generally by affine maps, on $\bbR^n$ has a fixed point: the average of any orbit. This simple observation, combined with the Haar measure, gave the invariant inner products of \S\ref{subsec: invariant diff forms}. \'E.~Cartan observed that it survives in nonpositive curvature, if the average is defined by a minimum property rather than by a formula, and used it to prove that maximal compact subgroups of semisimple groups are conjugate. The only geometric input is the comparison theorem of \S\ref{sec: comparison theorems}: in a Hadamard manifold, $\exp_m$ is a diffeomorphism that does not decrease lengths.
+A compact group acting linearly, or more generally by affine maps, on $\bbR^n$ has a fixed point: the average of any orbit. This simple observation, combined with the Haar measure, gave the invariant inner products of Proposition~\ref{prop 5.5.6 RS1}. \'E.~Cartan observed that it survives in nonpositive curvature, if the average is defined by a minimum property rather than by a formula, and used it to prove that maximal compact subgroups of semisimple groups are conjugate. The only geometric input is the comparison of Corollary~\ref{cor metric comparison}: in a Hadamard manifold, $\exp_m$ is a diffeomorphism that does not decrease lengths.
 
 \begin{lem}[Barycenters]\label{lem flat barycenter}
     Let a compact group $K$ act continuously on a finite-dimensional real vector space $V$ by affine maps, let $\dd k$ be the normalized Haar measure, and let $v\in V$. Then the barycenter $b=\int_Kk\cdot v\,\dd k$ of the orbit $K\cdot v$ is fixed by $K$, and for any inner product on $V$ it is the unique minimum of $J(w)=\int_K\lVert w-k\cdot v\rVert^2\dd k$.
@@ -2315,13 +2421,13 @@ In $\bbE^n$ this is an equality, and it fails on the unit sphere: for antipodal 
     If $m_1$ and $m_2$ are both minima, then $J(m)\leq J(m_1)-\frac14d(m_1,m_2)^2$ forces $m_1=m_2$: the minimum $m_\ast$ is unique. Since $d(k\cdot m,k'\cdot m_0)=d(m,k^{-1}k'\cdot m_0)$, invariance of the Haar measure gives $J(k\cdot m)=J(m)$, so $k\cdot m_\ast$ is also a minimum, i.e., $k\cdot m_\ast=m_\ast$.
 \end{proof}
 
-Simple connectivity is needed: a compact group of translations of a flat torus has no fixed point. Here are the first applications; their structural consequences for Lie groups follow in \S\ref{sec: maximal compact subgroups}.
+Simple connectivity is needed: a compact group of translations of a flat torus has no fixed point. Here are two first applications.
 
 \begin{cor}[Polar decomposition {{\cite[Prop.~4.3.3]{HN}}}]\label{cor polar decomposition}
     Every $A\in\GL_n(\bbR)$ can be written uniquely as $A=k\rme^S$ with $k\in\Or_n$ and $S$ symmetric, and $(k,S)\mapsto k\rme^S$ is a diffeomorphism $\Or_n\times\Sym_n(\bbR)\to\GL_n(\bbR)$. The same holds for $\GL_n(\bbC)$ with $\U_n$ and Hermitian matrices.
 \end{cor}
 \begin{proof}
-    By \S\ref{sec: symmetric spaces}, $\exp$ is a diffeomorphism from the symmetric matrices onto the positive definite ones, with inverse $\log$. Given $A$, the only possible $S$ is $\frac12\log(A^\top A)$, and then $k=A\rme^{-S}$ satisfies $k^\top k=\rme^{-S}A^\top A\rme^{-S}=\rmI_n$. The inverse $A\mapsto\left(A\rme^{-\frac12\log(A^\top A)},\frac12\log(A^\top A)\right)$ is smooth. The complex case is the same.
+    By the Cartan-Hadamard Theorem~\ref{thm cartan-hadamard}, applied to $P_n$ as after Proposition~\ref{prop symmetric curvature sign}, $\exp$ is a diffeomorphism from the symmetric matrices onto the positive definite ones, with inverse $\log$. Given $A$, the only possible $S$ is $\frac12\log(A^\top A)$, and then $k=A\rme^{-S}$ satisfies $k^\top k=\rme^{-S}A^\top A\rme^{-S}=\rmI_n$. The inverse $A\mapsto\left(A\rme^{-\frac12\log(A^\top A)},\frac12\log(A^\top A)\right)$ is smooth. The complex case is the same.
 \end{proof}
 
 \begin{cor}\label{cor compact subgroups of GL}
@@ -2331,7 +2437,7 @@ Simple connectivity is needed: a compact group of translations of a flat torus h
     A compact subgroup $K<\GL_n(\bbR)$ is closed, hence a Lie group, so by Proposition~\ref{prop 5.5.6 RS1} it preserves some inner product on $\bbR^n$. If $h\in\GL_n(\bbR)$ maps the standard basis to an orthonormal basis for it, then $h^{-1}Kh\subset\Or_n$. The complex case is the same.
 \end{proof}
 
-The fixed point theorem gives a second proof, which generalizes to semisimple groups in \S\ref{sec: maximal compact subgroups}: $\GL_n(\bbR)$ acts on the Hadamard manifold $P_n$ (\S\ref{sec: symmetric spaces}) by the isometries $A\mapsto gAg^\top$, so by Theorem~\ref{thm cartan fixed point}, a compact $K$ fixes some $hh^\top$, and $khh^\top k^\top=hh^\top$ says that $h^{-1}kh\in\Or_n$ for all $k\in K$. Here the fixed point $hh^\top$, an invariant inner product written as a positive definite matrix, is found as the minimum of $J$ rather than as a linear average, as in the second half of Lemma~\ref{lem flat barycenter}. For instance, $\SL_2(\bbR)$ acts on the hyperbolic plane $\bbC^+$ by M\"obius transformations, which are isometries (Example~\ref{ex siegel upper half-space}), so every compact subgroup of $\SL_2(\bbR)$ fixes a point $z_0\in\bbC^+$ and is conjugate into the stabilizer $\SO_2$ of $\rmi$. In particular, the finite-order elements of $\SL_2(\bbR)$ are all conjugate to rotations.
+The fixed point theorem gives a second proof: $\GL_n(\bbR)$ acts on the Hadamard manifold $P_n$ (Example~\ref{ex symmetric spaces}) by the isometries $A\mapsto gAg^\top$, so by Theorem~\ref{thm cartan fixed point}, a compact $K$ fixes some $hh^\top$, and $khh^\top k^\top=hh^\top$ says that $h^{-1}kh\in\Or_n$ for all $k\in K$. Here the fixed point $hh^\top$, an invariant inner product written as a positive definite matrix, is found as the minimum of $J$ rather than as a linear average, as in the second half of Lemma~\ref{lem flat barycenter}. For instance, $\SL_2(\bbR)$ acts on the hyperbolic plane $\bbC^+$ by M\"obius transformations, which are isometries (Example~\ref{ex siegel upper half-space}), so every compact subgroup of $\SL_2(\bbR)$ fixes a point $z_0\in\bbC^+$ and is conjugate into the stabilizer $\SO_2$ of $\rmi$. In particular, the finite-order elements of $\SL_2(\bbR)$ are all conjugate to rotations.
 
 \begin{hrem*}
     Cartan proved the fixed point theorem in 1929, to show that all maximal compact subgroups of a semisimple Lie group are conjugate. The barycenter argument with the semi-parallelogram law is the modern form of his proof; it works verbatim in complete metric spaces satisfying the semi-parallelogram law, the CAT(0) spaces, which include trees and buildings.
@@ -2340,9 +2446,9 @@ The fixed point theorem gives a second proof, which generalizes to semisimple gr
 
 \section{Morse theory}\label{sec: morse theory}
 
-The index theorem of \S\ref{sec: second variation} was the infinite-dimensional analog of a simple finite-dimensional fact: near a nondegenerate critical point, a function looks like a quadratic form, and its index counts the directions in which it decreases. Morse theory turns this local fact into global topology. Imagine a manifold $M$ filled with water up to level $a$, i.e., consider the sublevel sets
+The index Theorem~\ref{thm morse index} was the infinite-dimensional analog of a simple finite-dimensional fact: near a nondegenerate critical point, a function looks like a quadratic form, and its index counts the directions in which it decreases. Morse theory turns this local fact into global topology. Imagine a manifold $M$ filled with water up to level $a$, i.e., consider the sublevel sets
 \[M^a=f^{-1}(-\infty,a]\]
-of a smooth function $f:M\to\bbR$. As $a$ rises, $M^a$ changes its shape only when $a$ passes a critical value, and when it passes a nondegenerate critical point of index $\lambda$, a $\lambda$-dimensional cell is attached (Figure~\ref{fig morse torus}). So the critical points of one well-chosen function build $M$ as a $CW$-complex. In \S\ref{sec: morse path spaces}, the same will be done for the energy on path spaces, with the geodesics and their indices as critical points and cells.
+of a smooth function $f:M\to\bbR$. As $a$ rises, $M^a$ changes its shape only when $a$ passes a critical value, and when it passes a nondegenerate critical point of index $\lambda$, a $\lambda$-dimensional cell is attached (Figure~\ref{fig morse torus}). So the critical points of one well-chosen function build $M$ as a $CW$-complex.
 
 \begin{defn}[Morse function]\label{defn morse function}\index{Morse function}
     Let $f:M\to\bbR$ be smooth and $m$ a critical point, $\dd f_m=0$. The \emph{Hessian} of $f$ at $m$ is the symmetric bilinear form $\operatorname{Hess}_mf(X,Y)=X_m(\wt Yf)$ on $\T_mM$, where $\wt Y$ is any vector field extending $Y$; in a chart it is the matrix $\partial_i\partial_jf(m)$. The critical point is \emph{nondegenerate} if the Hessian is, and then its \emph{index} $\ind_m(f)$ is the largest dimension of a subspace on which the Hessian is negative definite. A Morse function is a smooth function all of whose critical points are nondegenerate.
@@ -2361,7 +2467,7 @@ The Hessian is well defined because $X_m(\wt Yf)-Y_m(\wt Xf)=[\wt X,\wt Y]_mf=0$
     At $x=0$, $B^t_{ij}(0)=\partial_i\partial_jf(0)$ is invertible for all $t$, so by compactness of $[0,1]$, $B^t(x)$ is invertible for $x$ in a neighborhood $U$ of $0$, and $X_t^i=(B^t)^{-1}_{ji}F_{jk}x^k$ solves the equation. Since $X_t(0)=0$, the flow exists up to time $1$ on a smaller neighborhood, and $\varPhi_1^{-1}$ is a chart in which $f=h$. Diagonalizing the quadratic form $h$ (Sylvester) gives the normal form.
 \end{proof}
 
-The same method proves Darboux's theorem in symplectic geometry (\Chap~\ref{ch symplectic geom}). Morse functions exist in abundance; we use the focal-point computation of \S\ref{sec: geometry of submanifolds}.
+Morse functions exist in abundance, as the computation of the index of distance functions in Proposition~\ref{prop distance function index} shows.
 
 \begin{prop}[{{\cite[Thm.~6.6, Cor.~6.7]{Milnor}, \cite[Rem.~8.9.5]{RS1}}}]\label{prop morse functions exist}
     Every manifold $M$ carries a Morse function $f\geq0$ with all sublevel sets $M^a$ compact.
@@ -2398,25 +2504,22 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
 \begin{figure}[tp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
-        % (a) upright torus: outer ellipse rx 1.2 ry 2, hole ellipse rx 0.45 ry 1.0; critical points on the vertical axis
-        \begin{scope}
-            \draw[thick] (0,0) ellipse (1.2 and 2);
-            \draw[thick] (0,0) ellipse (0.45 and 1);
-            \foreach \y/\l in {-2/{m_1},-1/{m_2},1/{m_3},2/{m_4}} {
-                \draw[gray,dashed] (-1.8,\y) -- (1.8,\y);
-                \fill (0,\y) circle (1.5pt);
-                \node[right] at (1.8,\y) {$\l$};
+        % (a) torus with radii 1.35, 0.65 standing on its rim, axis horizontal, seen obliquely and 20 degrees from above (patch data in
+        % figures/morse_torus.tex); the critical points at heights -2, -0.7, 0.7, 2 project to x=0, y=0.94*height; m_1, m_3 are on the hidden side;
+        % the dashed guides start just right of the outline (outline at x=0.69, 1.68, 1.51, 0.24 at these heights)
+        \begin{scope}[line join=round]
+            \input{figures/morse_torus}
+            \foreach \y/\l/\h/\x in {-1.88/{m_1}/1/0.77,-0.66/{m_2}/0/1.76,0.66/{m_3}/1/1.59,1.88/{m_4}/0/0.32} {
+                \draw[gray,dashed] (\x,\y) -- (2.0,\y);
+                \ifnum\h=1 \filldraw[fill=white] (0,\y) circle (1.5pt); \else \fill (0,\y) circle (1.5pt); \fi
+                \node[right] at (2.0,\y) {$\l$};
             }
-            \fill[gray!25] (-1.2,0) arc (180:360:1.2 and 2) -- (0.45,0) arc (0:-180:0.45 and 1) -- cycle;
-            \draw[thick] (0,0) ellipse (1.2 and 2);
-            \draw[thick] (0,0) ellipse (0.45 and 1);
-            \draw[gray] (-1.2,0) -- (-0.45,0); \draw[gray] (0.45,0) -- (1.2,0);
-            \node at (-1.6,0) {$M^a$};
-            \draw[->] (2.6,-2.1) -- (2.6,2.2) node[above] {$f$};
-            \node at (-1.9,2.3) {(a)};
+            \node at (-2.1,-1.2) {$M^a$};
+            \draw[->] (2.8,-2.1) -- (2.8,2.2) node[above] {$f$};
+            \node at (-2.1,2.3) {(a)};
         \end{scope}
         % (b) local picture near a critical point of index 1 in the plane: f=c-u^2+v^2
-        \begin{scope}[xshift=6.3cm]
+        \begin{scope}[xshift=6.6cm]
             \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v) -- (2,1.6) -- (2,-1.6) -- cycle;
             \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({-sqrt(\v*\v+0.36)},\v) -- (-2,1.6) -- (-2,-1.6) -- cycle;
             \draw plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v);
@@ -2432,7 +2535,7 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
             \node at (-2.3,2.1) {(b)};
         \end{scope}
     \end{tikzpicture}
-    \caption{(a) The height function $f$ on an upright torus has critical points of indices $0,1,1,2$; the sublevel set $M^a$ (shaded) for $f(m_2)<a<f(m_3)$ is a cylinder, i.e., a point with a $1$-cell attached. (b) Near a critical point of index $1$, $f=c-(x^1)^2+(x^2)^2$: $M^{c-\varepsilon}$ is shaded (bounded by the solid hyperbolas), $f=c+\varepsilon$ is dashed, and $M^{c+\varepsilon}$ retracts onto $M^{c-\varepsilon}$ with the cell $e^1$ (thick) attached.}
+    \caption{(a) The height function $f$ on a torus standing on its rim has critical points of indices $0,1,1,2$ (hollow ones on the hidden side); the thin curves are level sets of $f$, those through the saddles $m_2,m_3$ being figure eights; the sublevel set $M^a$ (darker) for $f(m_2)<a<f(m_3)$ is a cylinder, i.e., a point with a $1$-cell attached. (b) Near a critical point of index $1$, $f=c-(x^1)^2+(x^2)^2$: $M^{c-\varepsilon}$ is shaded (bounded by the solid hyperbolas), $f=c+\varepsilon$ is dashed, and $M^{c+\varepsilon}$ retracts onto $M^{c-\varepsilon}$ with the cell $e^1$ (thick) attached.}
     \label{fig morse torus}
 \end{figure}
 
@@ -2458,8 +2561,6 @@ If $f^{-1}(c)$ contains several nondegenerate critical points, cells are attache
     \end{enumerate}
 \end{example}
 
-Lie groups provide Morse functions that are as explicit as these, and they give the first glimpse of Bott's theorem that $\pi_2(G)=0$.
-
 \begin{example}[A Morse function on $\U_n$ {{\cite[Rem.~8.9.10(4)]{RS1}}}]\label{ex morse unitary}
     Let $A=\diag(a_1,\ldots,a_n)$ with $0<a_1<\cdots<a_n$, and $f(g)=\Re\tr(Ag)$ on $\U_n$. Tangent vectors at $g$ are $gX$, $X$ skew-Hermitian, and along $t\mapsto g\rme^{tX}$,
     \[\frac{\dd}{\dd t}f=\Re\tr(AgX),\qquad\frac{\dd^2}{\dd t^2}f\Big\vert_{t=0}=\Re\tr(AgX^2).\]
@@ -2471,9 +2572,9 @@ Lie groups provide Morse functions that are as explicit as these, and they give 
     \[\pi_1(\U_n)\cong\bbZ,\qquad\pi_2(\U_n)=0.\]
 \end{example}
 
-The same computation on $\SO_n$ (real $X$, so no diagonal terms, and $\prod\varepsilon_j=1$) gives indices $\sum_{k:\,\varepsilon_k=1}(k-1)$, and on $\Sp_n$ indices $\sum_{k:\,\varepsilon_k=1}(4k-1)$. Positivity of the $a_j$ matters: for $A=\diag(1,-1)$ on $\SO_2$, $f$ is identically zero. In \Chap~\ref{ch applications in Lie groups} we will prove $\pi_2(G)=0$ for all Lie groups, by Morse theory on loop spaces (\S\ref{sec: morse path spaces}).
+The same computation on $\SO_n$ (real $X$, so no diagonal terms, and $\prod\varepsilon_j=1$) gives indices $\sum_{k:\,\varepsilon_k=1}(k-1)$, and on $\Sp_n$ indices $\sum_{k:\,\varepsilon_k=1}(4k-1)$. Positivity of the $a_j$ matters: for $A=\diag(1,-1)$ on $\SO_2$, $f$ is identically zero.
 
-For the energy functional, critical points come in families (the geodesic loops of a sphere through a point and its antipode), and Bott's lemma in \S\ref{sec: morse path spaces} needs a version of Theorem~\ref{thm morse cw} that only uses lower bounds on indices.
+Critical points need not be isolated: on a sphere, the geodesics from a point to its antipode form a whole family of minima of the energy. Lower bounds on the indices still give cells of high dimension.
 
 \begin{prop}[{{\cite[Props.~17.1.2, 17.1.3]{Shen}, \cite[Lem.~22.4]{Milnor}}}]\label{prop degenerate morse}
     Let $f$ be a smooth function on $M$, let $a<b$ be regular values with $f^{-1}[a,b]$ compact, and suppose that at every critical point in $f^{-1}[a,b]$ the Hessian is negative definite on some $\lambda$-dimensional subspace. Then $M^b$ is homotopy equivalent, relative to $M^a$, to $M^a$ with finitely many cells of dimensions $\geq\lambda$ attached, and $\pi_i(M^b,M^a)=0$ for $i<\lambda$.
@@ -2565,7 +2666,7 @@ By Theorem~\ref{thm path space homotopy equivalence}, the same holds for $\Omega
 \begin{example}[Loop spaces of spheres {{\cite[Cor.~17.4]{Milnor}}}]\label{ex loop space sphere}
     Let $m,m'\in\bbS^n$ with $m'\neq\pm m$. The geodesics from $m$ to $m'$ run along the great circle through $m$ and $m'$: the short arc $\gamma_0$, the long arc $\gamma_1$, and the arcs $\gamma_k$ that wind around further, passing $k$ times through $m$ or its antipode $-m$ in their interior (Figure~\ref{fig sphere path space}). Each of these interior points is conjugate to $m$ with multiplicity $n-1$, and there are no other conjugate points (Example~\ref{ex index sphere}), so $\ind(\gamma_k)=k(n-1)$. By Theorem~\ref{thm morse path space}, $\Omega\bbS^n$ is weakly homotopy equivalent to a $CW$-complex
     \[K=e^0\cup e^{n-1}\cup e^{2(n-1)}\cup\cdots,\]
-    and by Corollary~\ref{cor morse homotopy groups}, $\pi_{k}(\bbS^n)\cong\pi_{k-1}(\Omega\bbS^n)\cong\pi_{k-1}(K)=0$ for $1<k<n$, while $\pi_1(\bbS^n)\cong\pi_0(\Omega\bbS^n)$ is trivial since $K$ has a single $0$-cell and $n\geq2$. For $\SU_2\cong\bbS^3$ the cells are even-dimensional, which is the special case of Bott's theorem for Lie groups in \S\ref{sec: pi2 of lie groups}: by Corollary~\ref{cor index bi-invariant}, all indices of geodesics in compact Lie groups are even.
+    and by Corollary~\ref{cor morse homotopy groups}, $\pi_{k}(\bbS^n)\cong\pi_{k-1}(\Omega\bbS^n)\cong\pi_{k-1}(K)=0$ for $1<k<n$, while $\pi_1(\bbS^n)\cong\pi_0(\Omega\bbS^n)$ is trivial since $K$ has a single $0$-cell and $n\geq2$.
 \end{example}
 
 \begin{rem}
@@ -2601,7 +2702,7 @@ Sometimes it is better to choose $m$ and $m'$ in special position, such that the
     Let $m'=-m$ on $\bbS^{n+1}$. The minimal geodesics are $\varGamma(x,t)=\cos(\pi t)m+\sin(\pi t)x$, with $x$ in the unit sphere $N\cong\bbS^n$ of $\T_m\bbS^{n+1}$, and $x\mapsto\varGamma\left(x,\frac12\right)=x$ is an embedding. A non-minimal geodesic from $m$ to $-m$ has length $(2l+1)\pi$ with $l\geq1$, so it passes $-m$ and $m$ in its interior, each conjugate to $m$ with multiplicity $n$; its index is $\geq2n$. Theorem~\ref{thm bott lemma} with $\lambda_0=2n$ and $\Omega^{d_0}\cong\bbS^n$ gives the claim.
 \end{proof}
 
-This recovers part of the Freudenthal suspension Theorem~\ref{thm 6.4.6 tomDieck freudenthal}, now from geodesics, and it is the prototype of Bott's proof of the periodicity theorem (\S\ref{sec: bott periodicity}), where the spaces of minimal geodesics in $\U_{2n}$, $\SO_{2n}$ and further symmetric spaces are Grassmannians and further symmetric spaces, and the indices are computed with the Lie algebra (Corollary~\ref{cor index bi-invariant}, Proposition~\ref{prop symmetric curvature sign}).
+This recovers part of the Freudenthal suspension Theorem~\ref{thm 6.4.6 tomDieck freudenthal}, now from geodesics, and it is the prototype of Bott's proof of the periodicity theorem (\S\ref{sec: bott periodicity}), where the spaces of minimal geodesics in $\U_{2n}$, $\SO_{2n}$ and further symmetric spaces are again symmetric spaces, and the indices are computed with the Lie algebra (Corollary~\ref{cor index bi-invariant}, Proposition~\ref{prop symmetric curvature sign}).
 
 \begin{hrem*}
     Morse developed the calculus of variations in the large in the 1920s and 1930s, with the aim of proving that every pair of points on a sphere-like manifold is joined by infinitely many geodesics. Bott's work in the 1950s turned the method around, using geodesics in Lie groups and symmetric spaces, where the indices are computable, to determine the topology of loop spaces; this led to the periodicity theorem of 1959. The book of Milnor, which our presentation follows, made the method standard.
