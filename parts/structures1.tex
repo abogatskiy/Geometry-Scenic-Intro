@@ -974,7 +974,7 @@ The next fundamental result shows that, in certain situations, one can reduce qu
     \[(1-x^2)\psi_{xx}-2x\psi_x+\left(\ell(\ell+1)-\frac{q^2}{4}\right)\psi=\frac{\left(m+\frac{q}{2}x\right)^2}{1-x^2}\psi,\]
     where $x=\cos\theta$. The solutions can be expressed in terms of the Jacobi polynomials $P^{(\alpha,\beta)}_n(x)$: 
     \begin{align}
-        Y^m_{q,\ell}(x)&\propto \left(\frac{1+x}{1-x}\right)^{q/4}(1-x^2)^{-m/2}P^{(-\frac{q}{2}-m,\frac{q}{2}-m)}_{\ell+m}(x)\rme^{\i (q/2+m)\varphi},\\
+        Y^m_{q,\ell}(x)&\propto \left(\frac{1+x}{1-x}\right)^{q/4}(1-x^2)^{-m/2}P^{\left(-\frac{q}{2}-m,\frac{q}{2}-m\right)}_{\ell+m}(x)\rme^{\i (q/2+m)\varphi},\\
         P^{(\alpha,\beta)}_n(x)&= \frac{(-1)^n}{2^n n!} (1-x)^{-\alpha}(1+x)^{-\beta}\frac{\dd^n}{\dd x^n}\left[(1-x)^{\alpha+n}(1+x)^{\beta+n}\right],
     \end{align}
     where $n,n+\alpha,n+\beta,n+\alpha+\beta\in\bbZ_{\geq 0}$.
@@ -993,11 +993,12 @@ on $G\slash H$ equals the multiplicity of the trivial representation in $\bbT^k_
     From above we know that existence of an invariant Riemannian metric is equivalent to existence of an $H_1$-invariant positive definite inner product on $\frakg\slash\frakh$. If such an inner product exists, then $H_1$ is contained in the orthogonal group of this  product, which is compact. Hence $H_1$ has compact closure. Conversely, if $K\subset \GL(\frakg\slash\frakh)$ is a compact subgroup containing $H_1$, then averaging any inner product on $\frakg\slash\frakh$ over $K$ (as in Proposition~\ref{prop 5.5.6 RS1}) gives a $K$-invariant and thus a $H_1$-invariant inner product.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{ex invariant metrics homogeneous}
     \begin{enumerate}
         \item Viewing the sphere $\bbS^n$ as the homogeneous space $\Or_{n+1}\slash \Or_n$, we have $H=\Or_n$ and the $H$-representation $\frakg\slash\frakh\cong\bbR^n$ is just the standard one, so the set of $\Or_{n+1}$-invariant Riemannian metrics on $\bbS^n$ consists exactly of all constant positive multiples of the standard metric (since the same statement holds on $\bbR^{n+1}$).
         \item The description of invariant Riemannian metrics on $\bbR^n$, viewed as a homogeneous space of the Euclidean group $\SE_n$ is exactly the same. 
         \item For the projective sphere we have $H_1=\GL(\frakg\slash\frakh)$, so there is certainly no $\SL_{n+1}(\bbR)$-invariant metric on $\bbS^n$. Similarly, one shows that on the contact, conformal, and CR spheres there are no invariant Riemannian metrics.
+        \item A Lie group $G$ is the homogeneous space $(G\times G)\slash\Delta G$ for the action $(g,h)\cdot x=gxh^{-1}$, and the isotropy representation of $\Delta G$ on $(\frakg\times\frakg)\slash\Delta\frakg\cong\frakg$ is $\Ad$. So $G$ admits a bi-invariant Riemannian metric iff $\Ad(G)$ has compact closure in $\GL(\frakg)$, for instance if $G$ is compact, and the bi-invariant metrics correspond to the $\Ad$-invariant inner products on $\frakg$. Since a bi-invariant metric has a bi-invariant volume form, $G$ must then be unimodular (Remark~\ref{rem biinvariant measures}). This is not sufficient: $\SL_2(\bbR)$ and the Heisenberg group are unimodular, but in the first $\Ad$ is unbounded, and in the second an $\Ad$-invariant inner product would make every $\ad_A$ skew-adjoint and nilpotent, hence zero.
     \end{enumerate}
 \end{example}
 
@@ -1054,7 +1055,7 @@ Using $\calC$, one can give a geometric interpretation to the well-known method 
     and identify $\wt\theta$ with $\theta^0$ using the new change of coordinates
     \[x'\coloneqq \frac{p_1^2}{2},\quad u'\coloneqq u,\quad p'\coloneqq \frac{1}{p_2},\]
     then we would have found another equivalent first-order equation with $u'$ serving as the independent variable and $x'$ as the dependent one:
-    \[F(u',\pm\sqrt{2x'},x'_{u'})=0.\]
+    \[F\left(u',\pm\sqrt{2x'},x'_{u'}\right)=0.\]
 \end{example}
 
 
@@ -2378,7 +2379,7 @@ Note that, as mentioned above, contact transformations locally take $r$-graphs o
     \[\exp(\epsilon X_6)\cdot u=\frac{1}{\sqrt{1+4\epsilon t}}\exp\frac{-\epsilon x^2}{1+4\epsilon t}u\left(\frac{t}{1+4\epsilon t},\frac{x}{1+4\epsilon t}\right).\]
     The symmetries $G_3$ and $G_\alpha$ simply express the fact that the heat equation is linear: $\rme^{\epsilon X_\alpha}\cdot u=u+\epsilon\alpha$. The groups $G_1$ and $G_2$ demonstrate the time- and space-translation invariance of the equation. The well-known scaling symmetry turns up in $G_4$, while $G_5$ represents a kind of Galilean boost to a moving coordinate frame. The last group $G_6$ is a genuinely local group of transformations which allows one to obtain genuinely new solutions of the equation. If we let $u=c$ be a constant, then we immediately conclude that the function 
     \[u=\frac{c}{\sqrt{1+4\epsilon t}}\exp\frac{-\epsilon x^2}{1+4\epsilon t}\]
-    is a solution. In particular, if we set $c=\sqrt{\epsilon/\pi}$, we obtain the fundamental solution to the heat equation at the point $(t_0,x_0)=(-\frac{1}{4\epsilon},0)$. To obtain the fundamental solution 
+    is a solution. In particular, if we set $c=\sqrt{\epsilon/\pi}$, we obtain the fundamental solution to the heat equation at the point $(t_0,x_0)=\left(-\frac{1}{4\epsilon},0\right)$. To obtain the fundamental solution 
     \[u=\frac{1}{\sqrt{4\pi t}}\exp\frac{-x^2}{4t},\]
     we need to translate this solution in $t$ using $G_2$ (with $\epsilon$ replaced by $-1/4\epsilon$).
 \end{example}
@@ -3142,7 +3143,7 @@ Consider a fiber-preserving transformation $g$, whose first prolongation is give
    \wb{x} = \chi(x), \quad \wb{u} = \psi(x,u), \quad \wb{p} = \frac{\alpha p + \beta}{\delta}, \quad \begin{matrix}\alpha = \psi_u, \; \beta = \psi_x, \\ \delta = \chi_x.\end{matrix} \label{eq:7.11:OlverEquiv}
 \end{equation}
 
-A function $u = f(x)$ defined on a domain $\varOmega \subset M$ will be mapped under \eqref{eq:7.11:OlverEquiv} to the function $\wb{u} = \wb{f}\left(\wb{x}\right)$ defined on the transformed domain $\wb{\varOmega} = g\cdot\varOmega$. We require that the two functionals have the same values, $\calS_\varOmega[f] = \wb{\calS}_{\wb{\varOmega}}[\wb{f}]$, or, more explicitly,
+A function $u = f(x)$ defined on a domain $\varOmega \subset M$ will be mapped under \eqref{eq:7.11:OlverEquiv} to the function $\wb{u} = \wb{f}\left(\wb{x}\right)$ defined on the transformed domain $\wb{\varOmega} = g\cdot\varOmega$. We require that the two functionals have the same values, $\calS_\varOmega[f] = \wb{\calS}_{\wb{\varOmega}}\left[\wb{f}\right]$, or, more explicitly,
 \begin{equation}
    \int_\varOmega L\left(x,f(x),f'(x)\right)\dd x = \int_{\wb{\varOmega}} \wb{L}\left(\wb{x},\wb{f}\left(\wb{x}\right),\wb{f}'\left(\wb{x}\right)\right)\dd\wb{x}. \label{eq:7.12:OlverEquiv}
 \end{equation}
@@ -4469,7 +4470,7 @@ Using the moving frame lift $g=\rho(m,h)$, $w=I(m)$, to pull back these $1$-form
     \[\eta_0^2=\delta^2u_x\dd x=J\dd x=J\eta_0^4.\]
     This leads to the first normalization $\delta=1/\sqrt{u_x}$ resulting from setting $J=1$. Substituting this normalized value into \eqref{eq 5.5 OlverCo}, \eqref{eq 5.6 OlverCo}, provides the first-order moving frame. Furthermore, substituting into \eqref{eq 5.7 OlverCo} produces the second-order moving coframe, with semibasic components
     \[\eta_2^1=\frac{2\alpha u_x^{3/2}+uu_{xx}-2u_x^2}{2uu_x}\dd x,\quad \eta_2^2=\eta_2^4=\dd x,\quad \eta_2^3=\frac{\sqrt{u_x}}{u}(\dd\alpha-\alpha\eta_2^1).\]
-    Now we normalize the coefficient of $\eta_2^1$ to $0$ by setting $\alpha=u_x^{-3/2}(u_x^2-\frac12 uu_{xx})$. The final moving frame (of order $2$) is 
+    Now we normalize the coefficient of $\eta_2^1$ to $0$ by setting $\alpha=u_x^{-3/2}\left(u_x^2-\frac12 uu_{xx}\right)$. The final moving frame (of order $2$) is 
     \[a_2=\frac{1}{u_x^{3/2}}\begin{pmatrix}
         u_x^2-\frac12 uu_{xx} &  uu_x\\ -\frac12u_{xx} & u_x
     \end{pmatrix},\quad w=x.\label{eq 5.9 OlverCo}\]
@@ -4699,7 +4700,7 @@ In particular, the differential $\dd\mu$ of the fundamental lifted invariant $\m
     In other words, the coefficients of the Maurer-Cartan forms in \eqref{eq 3.8 OlverCo2} are the lifted invariant counterparts of the coefficients of the infinitesimal generators \eqref{eq 3.7 OlverCo2}, obtained by replacing $\bf{x}$ by the lifted invariant $\bm\mu$.
 \end{thm}
 \begin{proof}
-    Let $A_\ast\in\fX(M)$ be the Killing vector field corresponding to the right-invariant vector field $A\in \frakg^\rmR$ (since we are dealing with the right Lie algebra, $A\mapsto A_\ast$ is a homomorphism). For simplicity, we use the same notation for the corresponding vertical and horizontal vector fields on $P$, which generate the actions $(h,m)\mapsto (\rme^{tA}h,m)$ and $(h,m)\mapsto (h,\Fl^{A_\ast}_t(m))$, respectively. (The generators of the left regularization, then are the sums $A+A_\ast$.)  We then notice that the Lie derivative of the fundamental lifted invariant
+    Let $A_\ast\in\fX(M)$ be the Killing vector field corresponding to the right-invariant vector field $A\in \frakg^\rmR$ (since we are dealing with the right Lie algebra, $A\mapsto A_\ast$ is a homomorphism). For simplicity, we use the same notation for the corresponding vertical and horizontal vector fields on $P$, which generate the actions $(h,m)\mapsto (\rme^{tA}h,m)$ and $(h,m)\mapsto \left(h,\Fl^{A_\ast}_t(m)\right)$, respectively. (The generators of the left regularization, then are the sums $A+A_\ast$.)  We then notice that the Lie derivative of the fundamental lifted invariant
     \[\Lie_A \mu=\restr{\frac{\dd}{\dd t}}{t=0}((\rme^{t A}g)\cdot m)=\restr{\frac{\dd}{\dd t}}{t=0}\Fl^{A_\ast}_t(\mu)=A_\ast(\mu)\]
     coincides with the value of the vector field $A_\ast$ at the point $\mu=g\cdot m$. (We are being sloppy with notation in the above computation -- it becomes rigorous when written in local coordinates.) Therefore, in local coordinates, 
     \[\Lie_{\bf t_\nu}\mu^i=f^i_\nu(\bm\mu),\quad i=1,\ldots,n,\;\nu=1,\ldots,d.\]
@@ -5271,7 +5272,7 @@ In particular, $S$ has maximal symmetry iff it has rank $0$, meaning that all th
 \end{rem}
 
 \begin{example}[{\cite[Example~7.9]{OlverCo2}}]\label{ex 7.9 OlverCo2}
-    Consider the abelian Lie group $G=\bbR^3$ acting by translation on $M=\bbR^3$. A $G$-coframe is given by the coordinate $1$-forms $\varTheta=(\dd x,\dd y,\dd u)$. The surface $S=\{x^2+2yu= 0\mid y\neq 0\}$ satisfies the transversality condition $\restr{\dd x\wedge \dd y}{S}\neq 0$. Parametrizing $S$ by $i:(x,y)\mapsto (x,y,-\frac12 x^2/y)$, we see that the restricted $1$-forms $\varOmega=i^\ast\varTheta$ satisfy the linear relation $\dd u=-(x/y)\dd x+\frac12(x/y)^2\dd y$, leading to the functionally dependent invariants $-x/y$ and $x^2/(2y^2)$. Therefore, the restricted coframe on $S$ is 
+    Consider the abelian Lie group $G=\bbR^3$ acting by translation on $M=\bbR^3$. A $G$-coframe is given by the coordinate $1$-forms $\varTheta=(\dd x,\dd y,\dd u)$. The surface $S=\{x^2+2yu= 0\mid y\neq 0\}$ satisfies the transversality condition $\restr{\dd x\wedge \dd y}{S}\neq 0$. Parametrizing $S$ by $i:(x,y)\mapsto \left(x,y,-\frac12 x^2/y\right)$, we see that the restricted $1$-forms $\varOmega=i^\ast\varTheta$ satisfy the linear relation $\dd u=-(x/y)\dd x+\frac12(x/y)^2\dd y$, leading to the functionally dependent invariants $-x/y$ and $x^2/(2y^2)$. Therefore, the restricted coframe on $S$ is 
     \[\varUpsilon=\left\{\dd x,\dd y,-\frac{x}{y},\frac{x^2}{2 y^2}\right\}.\]
 
     However, $\varUpsilon$ is not involutive since $\dd(x/y)=y^{-1}\dd x-xy^{-2}\dd y$, so that the derived coframe\footnote{Actually, since the second invariant $x^2/(2y^2)$ is a function of the first, its derived invariants are redundant, as their functional dependencies are automatically determined.}
@@ -6098,7 +6099,48 @@ Therefore, let us focus on first-order $G$-structures for the moment. In the fir
     \[\theta_u(X)=\iota_u^{-1}(\pi_\ast(X)),\quad u\in\Fr(\T M),\; X\in \T_u \Fr(\T M).\]
 \end{defn}
 
-Simply put, the soldering form at frame $u$ evaluates the coordinates of the projection $\pi^1_\ast X\in \T M$ in the frame $u$ itself, which is why it is sometimes called the \emph{tautological form}. It also has the \emph{reproducing property} that for any local section $s:M\supset U\to P$, the local representative of $\theta$ at $m\in M$ in the local trivialization corresponding to $s$ is
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1]
+        % M: parallelogram patch; frame bundle: box of vertical fibers above it
+        \draw (0,0) -- (4.6,0) -- (5.6,1.8) -- (1,1.8) -- cycle;
+        \node at (0.85,0.3) {$M$};
+        \draw (0.8,2.3) rectangle (4.8,5.0);
+        \foreach \x in {1.2,4.4} \draw[thin] (\x,2.3) -- (\x,5.0);
+        \draw[thick] (2.6,2.3) -- (2.6,5.0);
+        \node[above] at (2.6,5.0) {$\Fr_m(\T M)$};
+        \node[left] at (0.8,4.7) {$\Fr(\T M)$};
+        \draw[->] (5.3,3.6) -- node[right] {$\pi$} (5.3,2.0);
+        % points u, u.g on the fiber; X and a vertical vector at u
+        \fill (2.6,3.0) circle (1.5pt) node[left] {$u$};
+        \fill (2.6,4.4) circle (1.5pt) node[left] {$u\cdot g$};
+        \draw[->,very thick] (2.6,3.0) -- (3.6,3.35) node[right] {$X$};
+        \draw[->,thick] (2.6,3.0) -- (2.6,3.7);
+        \node[right] at (2.65,3.85) {$\theta=0$};
+        % at m: frame u=(e_1,e_2), pi_* X = 1.2 e_1 + 0.9 e_2, e_1=(0.9,0.12), e_2=(0.15,0.55)
+        \fill (2.4,0.45) circle (1.5pt) node[below left] {$m$};
+        \draw[->,thick] (2.4,0.45) -- (3.3,0.57) node[below right] {$e_1$};
+        \draw[->,thick] (2.4,0.45) -- (2.55,1.0) node[left] {$e_2$};
+        \draw[dashed] (3.48,0.594) -- (3.615,1.089);
+        \draw[dashed] (2.535,0.945) -- (3.615,1.089);
+        \draw[->,very thick] (2.4,0.45) -- (3.615,1.089) node[right] {$\pi_\ast X$};
+        % V = R^2: coordinates of pi_* X in the frames u and u.g
+        \begin{scope}[xshift=7.0cm,yshift=0.8cm]
+            \draw[gray] (-0.3,0) -- (2.3,0);
+            \draw[gray] (0,-0.3) -- (0,2.2);
+            \draw[->,thick] (0,0) -- (1,0) node[below] {$\bf{e}_1$};
+            \draw[->,thick] (0,0) -- (0,1) node[left] {$\bf{e}_2$};
+            \draw[dashed] (1.2,0) -- (1.2,0.9) -- (0,0.9);
+            \draw[->,very thick] (0,0) -- (1.2,0.9) node[right] {$\theta_u(X)$};
+            \draw[->,very thick] (0,0) -- (0.47,1.43) node[above] {$\theta_{u\cdot g}(X)$};
+            \node at (1.9,2.3) {$V=\bbR^2$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{The soldering form at a frame $u$ reads off the coordinates of $\pi_\ast X$ in the frame $u$, and vanishes on vertical vectors. The same $X$ read at $u\cdot g$ gives $\theta_{u\cdot g}(X)=g^{-1}\theta_u(X)$.}
+    \label{fig soldering form}
+\end{figure}
+
+Simply put, the soldering form at frame $u$ evaluates the coordinates of the projection $\pi^1_\ast X\in \T M$ in the frame $u$ itself (Figure~\ref{fig soldering form}), which is why it is sometimes called the \emph{tautological form}. It also has the \emph{reproducing property} that for any local section $s:M\supset U\to P$, the local representative of $\theta$ at $m\in M$ in the local trivialization corresponding to $s$ is
 \[(s^\ast \theta)_m=\theta_{s(m)}\circ s_\ast=\iota_{s(m)}^{-1}\circ\pi_\ast\circ s_\ast=\iota_{s(m)}^{-1}:\quad \T_m M\to \bbR^n,\]
 which is clearly identified with the coframe dual to the frame $s(m)$. More generally, since the inverse local trivialization $\chi^{-1}:U\times G\to P$ is given by $\chi^{-1}(m,g)=\Phi_g(s(m))$ ($\Phi$ being the principal action, as usual), the full local representation of $\theta$ is $((\chi^{-1})^\ast\theta)_{(m,g)}=\iota^{-1}_{\Phi_g(s(m))}=\iota^{-1}_{\chi^{-1}(m,g)}$.
 
@@ -6372,11 +6414,40 @@ By counting dimensions, the kernel of any pseudo-connection $\omega$ at any poin
 
 On the other hand, if $p\in P$, then the soldering form $\theta$ maps $\T_p P$ surjectively onto $V$ and its kernel is exactly the vertical subspace $\ker\pi_{\ast}$. Thus, restricted to any horizontal subspace $\calH_p<\T_p P$, $\theta$ becomes an isomorphism. In other words, a pseudo-connection specifies ``horizontal'' directions in the bundle, and the soldering form identifies them with directions in the model tangent space of $M$, which we call $V$. Let us now show that the space of all possible choices of pseudo-connection is an affine space.
 
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1]
+        % P as a box of fibers over M (a line); two horizontal subspaces at p
+        \draw (-0.5,0) -- (6.6,0) node[right] {$M$};
+        \draw (-0.5,1) rectangle (6.6,4.6);
+        \node[left] at (-0.5,4.3) {$P$};
+        \draw[thick] (1.5,1) -- (1.5,4.6);
+        \node[above] at (1.5,4.6) {$\calV_pP$};
+        \draw (0.1,2.2-0.21) -- (4.2,2.2+0.405);
+        \node[left] at (0.1,2.2-0.21) {$\calH_1$};
+        \draw (0.1,2.2-0.7) -- (4.2,2.2+1.35);
+        \node[left] at (0.1,2.2-0.7) {$\calH_2$};
+        \fill (1.5,2.2) circle (1.5pt) node[above left] {$p$};
+        \draw[->,very thick] (1.5,2.2) -- (3.5,2.5);
+        \node[below] at (2.6,2.33) {$X_1$};
+        \draw[->,very thick] (1.5,2.2) -- (3.5,3.2) node[above left] {$X_2$};
+        \draw[->,thick] (3.5,2.5) -- (3.5,3.2);
+        \node[right] at (3.6,2.95) {$X_2-X_1=f(v)_\ast$};
+        \draw[->] (7.0,3) -- node[right] {$\pi$} (7.0,0.3);
+        \fill (1.5,0) circle (1.5pt) node[below] {$m$};
+        \draw[->,very thick] (1.5,0) -- (3.5,0);
+        \node[below right] at (3.5,0) {$\pi_\ast X_1=\pi_\ast X_2$};
+        \draw[dashed] (3.5,0) -- (3.5,2.4);
+    \end{tikzpicture}
+    \caption{Two horizontal subspaces at $p$. The lifts $X_1\in\calH_1$, $X_2\in\calH_2$ with the same value $\theta(X_i)=v$ project to the same vector, so they differ by a vertical vector $f(v)_\ast$, $f\in\Hom(V,\frakg)$.}
+    \label{fig affine horizontal spaces}
+\end{figure}
+
 \begin{prop}[{{\cite[p.~316]{Sternberg}}}]\label{eq affine hor spaces}
     Let $\pi:P\to M$ be a first-order $G$-structure, let $V$ be the model tangent space of $M$, and $\theta\in\Omega^1(P;V)$ the soldering form. Then the space of all horizontal subspaces at $p\in P$ is naturally an affine space modeled on the space of linear maps $\Hom(V,\frakg)$.
 \end{prop}
 \begin{proof}
-    Let $\calH_p$ and $\calH_p'$ be two horizontal subspaces at $p$ and let $X\in \calH_p$, $X'\in\calH_p'$ be such that $\theta(X)=\theta(X')=v\in V$. Then, by definition of $\theta$, $\iota_p(v)=\pi_\ast(X)=\pi_\ast(X')$, so $\pi_\ast(X'-X)=0$ and $X'-X$ is vertical. Since $\calV_p P$ is naturally identified with the Lie algebra $\frakg$ of $G$ via the map $\psi_p$ from Proposition~\ref{prop 8.1 Yuma}, we have constructed a linear map $V\to \frakg$ given by $v\mapsto \psi_p^{-1}(X'-X)$. Since, in any given horizontal space at $p$, there is only one vector projecting onto $\iota_p(v)$, this map depends only on $\calH_p$ and $\calH_p'$. Let us denote the map by $f_{\calH_p,\calH_p'}$. It is easy to see that, with $\calH_p$ fixed and $f\in \Hom(V,\frakg)$, there exists an $\calH_p'$ such that $f=f_{\calH_p,\calH_p'}$.
+    Let $\calH_p$ and $\calH_p'$ be two horizontal subspaces at $p$ and let $X\in \calH_p$, $X'\in\calH_p'$ be such that $\theta(X)=\theta(X')=v\in V$. Then, by definition of $\theta$, $\iota_p(v)=\pi_\ast(X)=\pi_\ast(X')$, so $\pi_\ast(X'-X)=0$ and $X'-X$ is vertical (Figure~\ref{fig affine horizontal spaces}). Since $\calV_p P$ is naturally identified with the Lie algebra $\frakg$ of $G$ via the map $\psi_p$ from Proposition~\ref{prop 8.1 Yuma}, we have constructed a linear map $V\to \frakg$ given by $v\mapsto \psi_p^{-1}(X'-X)$. Since, in any given horizontal space at $p$, there is only one vector projecting onto $\iota_p(v)$, this map depends only on $\calH_p$ and $\calH_p'$. Let us denote the map by $f_{\calH_p,\calH_p'}$. It is easy to see that, with $\calH_p$ fixed and $f\in \Hom(V,\frakg)$, there exists an $\calH_p'$ such that $f=f_{\calH_p,\calH_p'}$.
 \end{proof}
 
 Based on our discussion of the jet bundles in the preceding \chap, the total space of all horizontal subspaces is exactly the jet bundle $\rmJ^1 P\to P$.
@@ -6385,7 +6456,45 @@ Based on our discussion of the jet bundles in the preceding \chap, the total spa
 
 We have successfully lifted the coframe on $M$ to form a local coframe on $P$ in ``as close to canonical'' a way as possible and described the total space $\rmJ^1 P$ of such liftings. From here, we can essentially follow the solution of the equivalence problem for coframes: we compute the derivatives of the coframe on $P$ and extract the structure functions. The crucial complication is that, in a $G$-equivalence problem, there is \emph{no single coframe} on $P$, but rather a continuum of different liftings of the local coframe on $M$. Only the parts of the structure functions of these coframes on $P$ that are independent of the choice of this lifting (i.e., of the pseudo-connection) are intrinsic quantities of the $G$-structure. It is \emph{these} quantities that are called the \emph{structure functions of the $G$-structure}, or sometimes the \emph{intrinsic structure functions}. In common cases, it turns out to be possible to identify a \emph{canonical coframe} (potentially not on $P$ but on some prolongation) known as a \emph{Cartan geometry}, in which case these \emph{are} the structure functions of that coframe.\index{Cartan geometry}
 
-According to the solution of the equivalence problem for coframes, we need to start by looking at the exterior derivatives of the coframe components. Naturally, we start with the ``zeroth-order'' part of the coframe, $\theta$, and examine $\dd\theta$. For each $p\in P$, it supplies a linear map $(\dd\theta)_p:\bigwedge\nolimits^2 \T_p P\to V$. Let $\calH$ be a horizontal subspace at $p$. Then we have the restricted map $\bigwedge\nolimits^2\calH\to V$. However, as discussed above, $\theta$ also identifies $\calH$ with $V$, so we can turn it into a map $\bigwedge\nolimits^2 V\to V$:
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1]
+        % left: coordinate frame field; the two paths close up
+        \begin{scope}
+            \foreach \x in {0,1.2,2.4} {
+                \draw[->,thin] (\x,-0.5) -- ++(0.35,0);
+                \draw[->,thin] (\x,-0.5) -- ++(0,0.35);
+            }
+            \draw[very thick] (0.3,0.4) -- (1.9,0.4) -- (1.9,1.9);
+            \draw[very thick,dashed] (0.3,0.4) -- (0.3,1.9) -- (1.9,1.9);
+            \fill (0.3,0.4) circle (1.5pt);
+            \fill (1.9,1.9) circle (1.5pt);
+            \node at (1.3,-1.0) {$e_1=\partial_x$, $e_2=\partial_y$};
+        \end{scope}
+        % right: e_1 = d/dx, e_2 = d/dy + x d/dx; y displayed scaled by 2.5
+        \begin{scope}[xshift=4.6cm]
+            \foreach \x in {0,1.2,2.4} {
+                \draw[->,thin] (\x,-0.5) -- ++(0.35,0);
+                \draw[->,thin] (\x,-0.5) -- ++({0.35*\x/2.5},0.35);
+            }
+            % start (x,y)=(0.3,0); s=1.2, t=0.6; display (x, 0.4+2.5y)
+            \draw[very thick] (0.3,0.4) -- (1.5,0.4);
+            \draw[very thick] plot[smooth,domain=0:0.6,samples=15,variable=\t] ({1.5*exp(\t)},{0.4+2.5*\t});
+            \draw[very thick,dashed] plot[smooth,domain=0:0.6,samples=15,variable=\t] ({0.3*exp(\t)},{0.4+2.5*\t});
+            \draw[very thick,dashed] ({0.3*exp(0.6)},1.9) -- ({0.3*exp(0.6)+1.2},1.9);
+            \fill (0.3,0.4) circle (1.5pt);
+            \fill ({1.5*exp(0.6)},1.9) circle (1.5pt);
+            \fill ({0.3*exp(0.6)+1.2},1.9) circle (1.5pt);
+            \draw[<->] ({0.3*exp(0.6)+1.2},2.15) -- ({1.5*exp(0.6)},2.15);
+            \node[above] at ({0.9*exp(0.6)+0.6},2.15) {$\approx st\,[e_1,e_2]$};
+            \node at (1.4,-1.0) {$e_1=\partial_x$, $e_2=\partial_y+x\,\partial_x$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Flowing for time $s$ along $e_1$ and then for time $t$ along $e_2$, and in the opposite order. For a coordinate frame the two paths close up. For the frame $e_1=\partial_x$, $e_2=\partial_y+x\,\partial_x$, they miss by approximately $st\,[e_1,e_2]=st\,e_1$. In terms of the dual coframe $\theta=(\theta^1,\theta^2)=(\dd x-x\,\dd y,\dd y)$, the soldering form of this $\{e\}$-structure, the gap is measured by its torsion: $\theta([e_1,e_2])=-\dd\theta(e_1,e_2)=(1,0)$.}
+    \label{fig torsion parallelogram}
+\end{figure}
+
+According to the solution of the equivalence problem for coframes, we need to start by looking at the exterior derivatives of the coframe components. Naturally, we start with the ``zeroth-order'' part of the coframe, $\theta$, and examine $\dd\theta$. For an $\{e\}$-structure, $\dd\theta$ measures how far the frame is from a coordinate frame (Figure~\ref{fig torsion parallelogram}). For each $p\in P$, it supplies a linear map $(\dd\theta)_p:\bigwedge\nolimits^2 \T_p P\to V$. Let $\calH$ be a horizontal subspace at $p$. Then we have the restricted map $\bigwedge\nolimits^2\calH\to V$. However, as discussed above, $\theta$ also identifies $\calH$ with $V$, so we can turn it into a map $\bigwedge\nolimits^2 V\to V$:
 \[c_{\calH}:V\wedge V\to V,\quad u\wedge v\mapsto \dd \theta\left(\restr{\theta}{\calH}^{-1}(u),\restr{\theta}{\calH}^{-1}(v)\right).\]
 We have thus assigned a tensor $c_{\calH}\in \Hom\left(V\wedge V,V\right)$ to each horizontal subspace $\calH$ at $p$. Since the space of such horizontal subspaces is identified with $\rmJ^1 P$, we have defined a smooth function 
 \[c:\rmJ^1 P\to \Hom(V\wedge V,V),\quad \calH\mapsto c_\calH.\] 
@@ -6444,24 +6553,17 @@ we can form an \emph{invariant} function $[c]:P\to \coker\delta$.
 
 \begin{figure}[tp]
     \begin{center}
-        \begin{tikzpicture}
-            % Draw axes
-            \draw[gray, thick] (-2.5,0) -- (2.5,0);
-            \draw[gray, thick] (0,-2.5) -- (0,2.5);
-            
-            % Line C: passes through origin with slope -2
-            \draw[thick] (-1.25,2.5) -- (1.25,-2.5);
-            \node at (-1.2,1.8) {$C$};
-            
-            % Line im(delta): dashed, passes through origin with slope 1.5
-            \draw[thick, dashed] ({-2.5/1.5},-2.5) -- ({2.5/1.5},2.5);
-            \node at (1,2.3) {$\im \delta$};
-            
-            % Line im(c): parallel to im(delta), equation y = 1.5x - 1.5
-            \draw[thick] (-0.67,-2.5) -- (2.5,{1.5*2.5-1.5});
-            \node at (2.2,1.0) {$\im c$};
-            \node at ({3/7 + 0.3},{-6/7 - 0.1}) {$c_0$};
-        \end{tikzpicture} 
+        \begin{tikzpicture}[>=stealth,scale=1]
+                \draw[gray] (-2.5,0) -- (2.5,0);
+                \draw[gray] (0,-2.5) -- (0,2.5);
+                \draw[thick] (-1.25,2.5) -- (1.25,-2.5);
+                \node[left] at (-1.05,2.1) {$C$};
+                \draw[thick,dashed] ({-2.5/1.5},-2.5) -- ({2.5/1.5},2.5);
+                \node[left] at (1.45,2.2) {$\im\delta$};
+                \draw[thick] (-0.67,-2.5) -- (2.5,{1.5*2.5-1.5});
+                \node[right] at (2.3,1.95) {$\im c$};
+                \fill ({3/7},{-6/7}) circle (1.8pt) node[right=2pt] {$c_0$};
+            \end{tikzpicture} 
     \end{center}
     \caption{The values of the (representative of the) structure function $c$ inside $\Hom(V\wedge V,V)$ span an affine subspace modeled on $\im\delta$, and any complement $C$ is (non-canonically) isomorphic to $\coker\delta$. A choice of $C$ determines a representative $\{c_0\}=C\cap\im c$ of the equivalence class $[c]=\im c=c+\im \delta$, and, once $C$ is fixed, $c_0$ can be identified with $[c]$. The converse is false: $c_0$ does not determine $C$, and if $[c]=0$, then $c_0=0$ for every choice of $C$. \label{fig: imc in hom(vv,v)}}
 \end{figure}
@@ -6563,10 +6665,46 @@ The converse of Corollary~\ref{thm vii.2.2 Sternberg} is true for \emph{some} gr
     and so $\eta\circ c:P\to \Hom(V_1\wedge V_1,V\slash V_1)$.
 \end{rem}
 
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1]
+        % Horizontal lift of the square [0,a]^2, a=1.8, from the origin.
+        % ker dz: z = 0. ker(dz - (x dy - y dx)/2): dz = (x dy - y dx)/2, so z rises by a^2/2 along x=a and along y=a.
+        % projection (x,y,z) -> (x+0.6y, 0.45y+0.55z) (z drawn at scale 0.55); a^2 = 3.24.
+        % plane patches at corners and midpoints: spanned by u=(1,0,-k y/2), w=(0,1,k x/2), half-size 0.27
+        \foreach \panel/\k in {0/0,1/1} {
+            \begin{scope}[xshift=\panel*5.6cm]
+                \pgfmathsetmacro{\h}{\k*0.55*3.24}
+                \draw[dashed] (0,0) -- (1.8,0) -- (2.88,0.81) -- (1.08,0.81) -- cycle;
+                % points (x, y, z/a^2)
+                \foreach \px/\py/\pz in {0/0/0,0.9/0/0,1.8/0/0,1.8/0.9/0.25,1.8/1.8/0.5,0.9/1.8/0.75,0/1.8/1,0/0.9/1} {
+                    \pgfmathsetmacro{\cx}{\px+0.6*\py}
+                    \pgfmathsetmacro{\cy}{0.45*\py+\pz*\h}
+                    \pgfmathsetmacro{\uy}{0.27*0.55*(-\k*\py/2)}
+                    \pgfmathsetmacro{\wy}{0.27*(0.45+0.55*\k*\px/2)}
+                    \filldraw[fill=gray!15] ({\cx-0.27-0.162},{\cy-\uy-\wy}) -- ({\cx+0.27-0.162},{\cy+\uy-\wy}) -- ({\cx+0.27+0.162},{\cy+\uy+\wy}) -- ({\cx-0.27+0.162},{\cy-\uy+\wy}) -- cycle;
+                }
+                \draw[dashed] (2.88,0.81) -- (2.88,{0.81+\h/2});
+                \draw[dashed] (1.08,0.81) -- (1.08,{0.81+\h});
+                \draw[->,very thick] (0,0) -- (1.8,0) -- (2.88,{0.81+\h/2}) -- (1.08,{0.81+\h}) -- (0,{\h});
+                \fill (0,0) circle (1.5pt);
+            \end{scope}
+        }
+        \draw[<->] (5.6-0.4,0) -- node[left] {$a^2$} (5.6-0.4,{0.55*3.24});
+        \draw[->,gray] (-1.2,2.2) -- (-0.6,2.2) node[right] {$x$};
+        \draw[->,gray] (-1.2,2.2) -- (-0.84,2.47) node[above right] {$y$};
+        \draw[->,gray] (-1.2,2.2) -- (-1.2,2.8) node[above] {$z$};
+        \node at (1.4,-0.7) {$\ker\dd z$};
+        \node at (7.0,-0.7) {$\ker\left(\dd z-\frac12(x\,\dd y-y\,\dd x)\right)$};
+    \end{tikzpicture}
+    \caption{Lifting the boundary of a square of side $a$ in the $(x,y)$-plane to a path tangent to a plane field, with patches of the planes at the corners and midpoints. For $\ker\dd z$, tangent to the foliation by horizontal planes, the lift closes up. The contact planes $\ker\left(\dd z-\frac12(x\,\dd y-y\,\dd x)\right)$ tilt by $\frac x2$ in the $y$-direction and by $-\frac y2$ in the $x$-direction; the lift rises by $\frac{a^2}2$ along each of the sides $x=a$ and $y=a$, and returns $a^2$, the area of the square, above its starting point. This is the Frobenius obstruction to integrability, i.e., the intrinsic torsion. The vertical scale is compressed.}
+    \label{fig contact lift}
+\end{figure}
+
 \begin{example}[Intrinsic torsion of a distribution]
     Suppose $V_1<V$ is a $k$-dimensional subspace and $G<\GL(V)$ is the group of \emph{all} linear transformations leaving $V_1$ invariant, $G\cdot V_1<V_1$. One can immediately notice that $G$ has exactly the structure of the group in Example~\ref{ex foliation g-structure}, so a $G$-structure is the same as a rank $k$ distribution on $M$. Let us also give an explicit proof of this correspondence. Consider a $G$-structure $P\overset{\pi}{\to} M$, viewed as a subbundle of the frame bundle $\Fr(\T M)$. Let $p\in P$ and $m=\pi (p)$. Define the subspace $D_m<\T_m M$ by $D_m=p(V_1)$, where $p$ is interpreted as a frame, i.e., a linear isomorphism $V\to \T_m M$. For any $g\in G$, we have $(p\cdot g)(V_1)=p(g\cdot V_1)=p(V_1)$, so $D_m$ doesn't depend on the choice of $p\in P_m$. Thus, $P$ determines a rank $k$ distribution on $M$. Conversely, let $D$ be a  rank $k$ distribution on $M$ and let $P$ be the submanifold of $\Fr(\T M)$ consisting of those frames $p$ with $p^{-1}(D_m)=V_1$, where $m=\pi(p)$. Then $P$ is easily seen to be a $G$-structure.
 
-    Now, it is easy to check that for this $G$, in terms of Remark~\ref{rem p320 Sternberg}, $\im\delta=\ker\tau$, so $\eta$ is an isomorphism. But the vanishing of $\eta\circ c$ is \emph{precisely} the statement of involutivity of the distribution $D$, so by the Frobenius Theorem, $D$ is integrable in this case, and $P$ is locally flat. So for this group $G$, the converse of Corollary~\ref{thm vii.2.2 Sternberg} holds.
+    Now, it is easy to check that for this $G$, in terms of Remark~\ref{rem p320 Sternberg}, $\im\delta=\ker\tau$, so $\eta$ is an isomorphism. But the vanishing of $\eta\circ c$ is \emph{precisely} the statement of involutivity of the distribution $D$, so by the Frobenius Theorem, $D$ is integrable in this case, and $P$ is locally flat. So for this group $G$, the converse of Corollary~\ref{thm vii.2.2 Sternberg} holds. For example, the horizontal planes $\ker\dd z$ on $\bbR^3$ have vanishing intrinsic torsion, while the contact planes $\ker\left(\dd z-\frac12(x\,\dd y-y\,\dd x)\right)$ do not (Figure~\ref{fig contact lift}).
 \end{example}
 
 \begin{example}[Intrinsic torsion of an almost symplectic structure]
@@ -7784,7 +7922,7 @@ This shows that we can quotient out $I_m^2$, so at each point $m\in M$ we have a
     (\xi_1,\ldots,\xi_k)&\mapsto \frac{(-1)^k}{k!}(\ad_{f_1}\cdots \ad_{f_k}D)_m,\quad f_i\in I_m,\quad f_i\equiv \xi_i\mod I^2_m. \label{eq 104}
 \end{align}
 Since it's symmetric, this function is uniquely determined by 
-\[\sigma(D)(\xi)\coloneqq \sigma(D)(\underbrace{\xi,\ldots,\xi}_k).\]
+\[\sigma(D)(\xi)\coloneqq \sigma(D)\left(\underbrace{\xi,\ldots,\xi}_k\right).\]
 To obtain a more explicit description of $\sigma(D)$, we need the following classical lemma that identifies $I_m\slash I^2_m$ with the cotangent space $\T^\ast_m M$.
 
 \begin{lem}[Hadamard]\index{Lemma!Hadamard}
@@ -9766,7 +9904,7 @@ and so on for all $l$. In general, we define
 \end{xca}
 
 % \begin{defn}
-%     A tableau of order $p$ is a linear subspace $A<W\otimes\bigodot\nolimits^p V^\ast$. It determines a homogeneous constant-coefficient system of PDEs of order $p$ for $W$-valued functions on $V$. In particular, the $(p-1)$-st prolongation of a tableau (of order one) is a tableau of order $p$. For a tableau $A$ of order $p$, we define its prolongations by $A^{(l)}=(A\otimes V^{\ast \otimes l})\cap (W\otimes \bigodot\nolimits^{p+1}V^\ast)$.
+%     A tableau of order $p$ is a linear subspace $A<W\otimes\bigodot\nolimits^p V^\ast$. It determines a homogeneous constant-coefficient system of PDEs of order $p$ for $W$-valued functions on $V$. In particular, the $(p-1)$-st prolongation of a tableau (of order one) is a tableau of order $p$. For a tableau $A$ of order $p$, we define its prolongations by $A^{(l)}=(A\otimes V^{\ast \otimes l})\cap \left(W\otimes \bigodot\nolimits^{p+1}V^\ast\right)$.
 % \end{defn}
 
 % \begin{example}[Wave equation]
@@ -10151,7 +10289,7 @@ Note that since we have found that the characters $s'_p$ of $A_E$ are related to
 \section{Linear Pfaffian systems}\label{sec: lin Pfaffian systems}
 
 
-In this \sect\ we study \emph{linear Pfaffian systems}, which are generated only by $1$-forms $\{\theta^1,\ldots,\theta^{s_0}\}$ and have the additional property that the variety of integral elements through a point $m\in M$ is an affine space. This class includes all systems of PDEs expressed as \glspl{eds} on jet spaces, i.e., restrictions of the canonical contact system (Definition~\ref{def cartan distribution}) to equations $\calE\subset\rmJ^rE$ in the sense of Definition~\ref{def differential equation} (see the example below). One way in which a linear Pfaffian system is simpler than a general \gls{eds} is that an integral element $E\in\calV^n(J,\omega)_m$ passes Cartan's Test iff all integral elements at $m$ do. Meanwhile the general local analytic solvability criteria for the linearization of an arbitrary  nonlinear analytic \gls{eds} coincide with those of the full system by the implicit function theorem, which ultimately justifies the above process of linearization.
+In this \sect\ we study \emph{linear Pfaffian systems}, which are generated only by $1$-forms $\left\{\theta^1,\ldots,\theta^{s_0}\right\}$ and have the additional property that the variety of integral elements through a point $m\in M$ is an affine space. This class includes all systems of PDEs expressed as \glspl{eds} on jet spaces, i.e., restrictions of the canonical contact system (Definition~\ref{def cartan distribution}) to equations $\calE\subset\rmJ^rE$ in the sense of Definition~\ref{def differential equation} (see the example below). One way in which a linear Pfaffian system is simpler than a general \gls{eds} is that an integral element $E\in\calV^n(J,\omega)_m$ passes Cartan's Test iff all integral elements at $m$ do. Meanwhile the general local analytic solvability criteria for the linearization of an arbitrary  nonlinear analytic \gls{eds} coincide with those of the full system by the implicit function theorem, which ultimately justifies the above process of linearization.
 
 Recall that a Pfaffian system is an \gls{eds} on $M$ generated by $1$-forms $\theta^a\in \Omega^1(M)$, $a=1,\ldots,s_0$, i.e., 
 \[\calI=\<I\>_{\mathrm{diff}}, I=\<\theta^1,\ldots,\theta^{s_0}\>.\]
@@ -10423,7 +10561,7 @@ The second property follows intuitively from Theorem~\ref{thm iv.4.4 Bryant}, bu
 \end{example}
 
 \begin{example}[Prolongation of a PDE {{\cite[Example~IV.6.3]{Bryant}}}]
-    Consider a first-order PDE system $F^r(x^i,u^a,\partial_{x^i}u^a)=\const$ (with unspecified constant). On $M=\rmJ^1(\bbR^n,\bbR^{s_0})$ with coordinates $(x^i,u^a,p^a_i)$ this PDE system corresponds to the \gls{eds} $(\calI,\sfv)$ generated by the $1$-forms 
+    Consider a first-order PDE system $F^r(x^i,u^a,\partial_{x^i}u^a)=\const$ (with unspecified constant). On $M=\rmJ^1\left(\bbR^n,\bbR^{s_0}\right)$ with coordinates $(x^i,u^a,p^a_i)$ this PDE system corresponds to the \gls{eds} $(\calI,\sfv)$ generated by the $1$-forms 
     \[\dd F^r(\bf{x},\bf{u},\bf{p}),\quad \theta^a=\dd u^a-p^a_i\dd x^i\]
     and with independence condition $\sfv=\dd x^1\wedge\cdots\wedge\dd x^n$. In PDE theory, the prolongation of this PDE is usually defined by introducing new variables $p^a_i$ for $\partial_{x^i}u^a$ and differentiating $F^r=0$. We get the new first-order PDE system for unknown functions $u^a,p^a_i$:
     \[\left\{
@@ -10662,7 +10800,7 @@ The following important result is, as we will see, a generalization of both the 
     \emph{Step One.} First suppose that $\varOmega$ is an isomorphism and use it to identify $V$ with $W$. If we choose linear coordinates $x^1,\ldots,x^n$ on $V$, the elements in $C^{p,q}$ are 
     \[\varphi=\sum_{i_1<\cdots<i_q}\varphi_{i_1\ldots i_q}\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_q},\]
     where $\varphi_{i_1\ldots i_q}(\bf{x})\in \bigodot\nolimits^p W^\ast$ is a polynomial of degree $p$. For polynomials, we will simply write $x^i$ instead of $\dd x^i$ because then the commutative product is automatically implied. Thinking of $\varOmega$ as the identity map, we have 
-    \[\delta_\varOmega(x^{j_1}\cdots x^{j_p}\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_q})=\sum_\alpha x^{j_1}\cdots \wh{x}^{j_\alpha}\cdots x^{j_p}\dd x^{j_\alpha}\wedge \dd x^{i_1}\wedge\cdots \wedge\dd x^{i_q}.\]
+    \[\delta_\varOmega\left(x^{j_1}\cdots x^{j_p}\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_q}\right)=\sum_\alpha x^{j_1}\cdots \wh{x}^{j_\alpha}\cdots x^{j_p}\dd x^{j_\alpha}\wedge \dd x^{i_1}\wedge\cdots \wedge\dd x^{i_q}.\]
     This implies that
     \[\delta_\varOmega(\varphi)=\dd\varphi\]
     is the usual exterior derivative. We must show that 
@@ -10759,7 +10897,7 @@ and the resulting cohomology is the familiar Spencer cohomology that we first de
 %     \[\delta_j:\left(W\otimes \bigodot\nolimits^iV^\ast\right)\otimes \bigwedge\nolimits^j V^\ast\to W\otimes \bigodot\nolimits^{i-1}V^\ast\otimes \bigwedge\nolimits^{j+1}V^\ast\]
 %     be defined by 
 %     \[\delta_j(f\otimes \alpha)=\dd f\wedge \alpha,\]
-%     where, for $f\in W\otimes \bigodot\nolimits^i V^\ast$, $\alpha\in \bigwedge\nolimits^j V^\ast$, we define $\dd f$ by considering $f$ as an element of $\Hom(V^{\otimes i},W)$, and extend $\delta_j$ by linearity. In simpler terms, $\delta_j$ takes the last index of $f$ and antisymmetrizes over the union of that index with the indices of $\alpha$. Note that $\delta_j(A^{(i)}\otimes \bigwedge\nolimits^j V^\ast)\subset A^{(i-1)}\otimes\bigwedge\nolimits^{j+1}V^\ast$.
+%     where, for $f\in W\otimes \bigodot\nolimits^i V^\ast$, $\alpha\in \bigwedge\nolimits^j V^\ast$, we define $\dd f$ by considering $f$ as an element of $\Hom(V^{\otimes i},W)$, and extend $\delta_j$ by linearity. In simpler terms, $\delta_j$ takes the last index of $f$ and antisymmetrizes over the union of that index with the indices of $\alpha$. Note that $\delta_j\left(A^{(i)}\otimes \bigwedge\nolimits^j V^\ast\right)\subset A^{(i-1)}\otimes\bigwedge\nolimits^{j+1}V^\ast$.
 
 %     Then 
 %     \[\rmH^{i,j}(A)= \frac{\ker\restr{\delta_j}{A^{(i-1)}\otimes \bigwedge\nolimits^jV^\ast}}{\im \restr{\delta_{j-1}}{A^{(i)}\otimes \bigwedge\nolimits^{j-1}V^\ast}}.\]
@@ -11369,7 +11507,7 @@ Then $W$ and $X$ are both constant along the integral curves of $\calM_i$ (such 
         \dd\theta_2\equiv -(\dd t-q\rme^z \dd x)\wedge \dd y
     \end{matrix}\pmod{I}.
     \]
-    The characteristic system $\calM_1$ contains two exact derivatives, $\dd x$ and $\dd (r-\frac12 p^2)$, the latter obtained by adding multiples of $\dd x$ and $\theta_1$ to $\dd r-p\rme^z\dd y$. Similarly, $\dd y$ and $\dd(t-\frac12 q^2)$ are in $\calM_2$. Hence, 
+    The characteristic system $\calM_1$ contains two exact derivatives, $\dd x$ and $\dd \left(r-\frac12 p^2\right)$, the latter obtained by adding multiples of $\dd x$ and $\theta_1$ to $\dd r-p\rme^z\dd y$. Similarly, $\dd y$ and $\dd\left(t-\frac12 q^2\right)$ are in $\calM_2$. Hence, 
     \[r-\frac12 p^2=f(x),\quad t-\frac12 q^2=g(y)\label{eq 7.14 Ivey}\]
     for some functions that depend on the particular solution of Liouville's equation defining our integral surface. Again, we may use these functions to determine the solution. For, if we choose $f$ and $g$ arbitrarily, and then restrict $\calI$ to the codimension-two submanifold defined by \eqref{eq 7.14 Ivey}, then the restriction is a Frobenius system. This means that we can solve for $z(x,y)$ by solving systems of ODEs. In this example, we can solve the system 
     \[z_x=p,\quad p_x=f(x)+\frac12 p^2\label{eq 7.15 Ivey}\]
@@ -11424,7 +11562,7 @@ However, it is still useful to study equations of nonzero Pfaffian rank $k>0$. D
 
 \begin{thm}[Pfaff normal form, odd class, Darboux 1882]
     Let $\dim M=n$ and let $\theta\in\Omega^1(M)$ have Pfaff rank $k\geq 0$. Denote the class of $\theta$ by $p\coloneqq 2k+1$. Then at any point in $M$ where $\theta\wedge(\dd\theta)^{\wedge k}\neq 0$ there exist local coordinates $\{x^1,\ldots,x^n\}$ and a non-vanishing smooth local function $f$ such that in the case $k>0$,
-    \[\theta=f\cdot (\dd x^{n-p+1}\underbrace{-x^{n-p+2}\dd x^{n-p+3}-x^{n-p+4}\dd x^{n-p+5}-\cdots -x^{n-1}\dd x^n}_{k\text{ terms}}),\]
+    \[\theta=f\cdot \left(\dd x^{n-p+1}\underbrace{-x^{n-p+2}\dd x^{n-p+3}-x^{n-p+4}\dd x^{n-p+5}-\cdots -x^{n-1}\dd x^n}_{k\text{ terms}}\right),\]
     and in the case $k=0$, $\theta=f \dd x^n$. The maximum possible dimension of an integral manifold through $m$ is $(n-k-1)$, and for each such manifold the above coordinates can be adjusted so that it is described by 
     \[x^{n-p+1}=x^{n-p+2}=x^{n-p+4}=\cdots=x^{n-1}=0.\]
 \end{thm}
@@ -11440,7 +11578,7 @@ It is also possible that the matrix of $\dd\theta$ has odd rank, in which case t
 
 \begin{thm}[Pfaff normal form, even class, Darboux 1882]\label{thm pfaff normal form}
     Let $\dim M=n$ and let $\theta\in\Omega^1(M)$ be such that the class of the Pfaffian equation $\theta=0$ is even and equal to $p=2k>0$. Then at any point $m\in M$ there exist local coordinates $\{x^1,\ldots,x^n\}$ and a non-vanishing smooth local function $f$ such that 
-    \[\theta=f\cdot (\underbrace{x^{n-p+2}\dd x^{n-p+3}+x^{n-p+4}\dd x^{n-p+5}+\cdots +x^{n-1}\dd x^n}_{k\text{ terms}}).\]
+    \[\theta=f\cdot \left(\underbrace{x^{n-p+2}\dd x^{n-p+3}+x^{n-p+4}\dd x^{n-p+5}+\cdots +x^{n-1}\dd x^n}_{k\text{ terms}}\right).\]
 \end{thm}
 
 Another important theorem by Darboux provides a normal form for \emph{closed $2$-forms}. In fact, it is equivalent to the theorem about the normal (block-diagonal) form of an antisymmetric matrix.
@@ -12336,13 +12474,13 @@ We will later be able to interpret this equation as an integrability condition (
     Now, a local orthonormal frame and coframe is given by (here we imply pullbacks to $\varSigma$ along $\frake$)
     \[e_1=\frac{1}{\sqrt{E}}\partial_x,\quad e_2=\frac{1}{\sqrt{G}}\partial_y,\quad \theta^1=\sqrt{E}\dd x,\quad \theta^2=\sqrt{G}\dd y.\]
     We can find $\omega_1^2$ from the equation $\dd\theta^i(e_1,e_2)=\omega_1^2(e_i)$ (this is part of the structure equation~\eqref{eq structure for surfaces}):
-    \[\omega_1^2(e_1)=\dd\theta^1(e_1,e_2)=-\frac{E_y}{2\sqrt{E}\sqrt{EG}},\quad \omega_1^2(e_2)=\dd\theta^2(e_1,e_2)=\frac{E_x}{2\sqrt{G}\sqrt{EG}},\]
+    \[\omega_1^2(e_1)=\dd\theta^1(e_1,e_2)=-\frac{E_y}{2\sqrt{E}\sqrt{EG}},\quad \omega_1^2(e_2)=\dd\theta^2(e_1,e_2)=\frac{G_x}{2\sqrt{G}\sqrt{EG}},\]
     from whcih we conclude 
-    \[\omega_1^2=-\frac{E_y}{2\sqrt{EG}}\dd x+\frac{E_x}{2\sqrt{EG}}\dd y.\]
+    \[\omega_1^2=-\frac{E_y}{2\sqrt{EG}}\dd x+\frac{G_x}{2\sqrt{EG}}\dd y.\]
     Now we compute its derivative:
-    \[\dd\omega_1^2=\frac12\left(\left(\frac{E_x}{\sqrt{EG}}\right)_x+\left(\frac{E_y}{\sqrt{EG}}\right)_y\right)\dd x\wedge\dd y.\]
+    \[\dd\omega_1^2=\frac12\left(\left(\frac{G_x}{\sqrt{EG}}\right)_x+\left(\frac{E_y}{\sqrt{EG}}\right)_y\right)\dd x\wedge\dd y.\]
     By the Gauss equation, this should coincide with $-K\theta^1\wedge\theta^2=-K\sqrt{EG}\dd x\wedge\dd y$. We thus find that in orthogonal coordinates ($F=0$), 
-    \[K=-\frac{1}{2\sqrt{EG}}\left(\left(\frac{E_x}{\sqrt{EG}}\right)_x+\left(\frac{E_y}{\sqrt{EG}}\right)_y\right).\label{eq K in orthogonal coords}\]
+    \[K=-\frac{1}{2\sqrt{EG}}\left(\left(\frac{G_x}{\sqrt{EG}}\right)_x+\left(\frac{E_y}{\sqrt{EG}}\right)_y\right).\label{eq K in orthogonal coords}\]
 \end{example}
 
 
@@ -13575,7 +13713,7 @@ We can immediately observe that multiplying $f$ (or $\theta$) by a unit complex 
 \begin{xca}
     \begin{enumerate}
         \item Identify the surfaces corresponding to $f=1$ and $g$ being one of $0,z,z^{-1},\i z^{-1}$. The surface with $g(z)=z$ is called the \emph{Enneper surface}\index{Enneper surface} and is the only member of its associate family (in particular, conjugate to itself).
-        \item Conclude that the surface obtained by using $(f,g)=(\cos^2\frac{z}{2},\tan\frac{z}{2})$ is regular, and identify it with one of the surfaces in item 1. This shows that the Weierstrass representation of a given minimal surface is not unique.
+        \item Conclude that the surface obtained by using $(f,g)=\left(\cos^2\frac{z}{2},\tan\frac{z}{2}\right)$ is regular, and identify it with one of the surfaces in item 1. This shows that the Weierstrass representation of a given minimal surface is not unique.
     \end{enumerate}
 \end{xca}
 
@@ -13809,8 +13947,8 @@ Note that $J$ need not be transverse to the fibers of $\pr_1$ or $\pr_2$.
 In many important cases B\"acklund transformations relate two \emph{different} PDEs.
 
 \begin{example}[Wave and Liouville equations]
-    Let $M_1\subset \rmJ^2(\bbR^2,\bbR)$ be the submanifold defined by the hyperbolic Liouville equation $z_{xy}=\rme^z$, with the standard contact system $\calI_1$ generated by $\theta_0,\theta_1,\theta_2$ defined in Example~\ref{ex 7.3.6 Ivey}. We use the standard notation $(p,q,r,s,t)$ for the jet coordinates restricted to $M_1$. Then \eqref{eq 7.14 Ivey} implies that $(r-\frac12p^2)_y=0$ and $(t-\frac12q^2)_x=0$ for any solution. Thus, on $B=M_1\times \bbR$ with coordinate $v$ on the second factor, we may define an extension by letting $J=\<\theta_0,\theta_1,\theta_2,\eta\>$, where 
-    \[\eta\coloneqq \dd v-(r-\frac12 p^2)\dd x-(t-\frac12 q^2)\dd y.\]
+    Let $M_1\subset \rmJ^2(\bbR^2,\bbR)$ be the submanifold defined by the hyperbolic Liouville equation $z_{xy}=\rme^z$, with the standard contact system $\calI_1$ generated by $\theta_0,\theta_1,\theta_2$ defined in Example~\ref{ex 7.3.6 Ivey}. We use the standard notation $(p,q,r,s,t)$ for the jet coordinates restricted to $M_1$. Then \eqref{eq 7.14 Ivey} implies that $\left(r-\frac12p^2\right)_y=0$ and $\left(t-\frac12q^2\right)_x=0$ for any solution. Thus, on $B=M_1\times \bbR$ with coordinate $v$ on the second factor, we may define an extension by letting $J=\<\theta_0,\theta_1,\theta_2,\eta\>$, where 
+    \[\eta\coloneqq \dd v-\left(r-\frac12 p^2\right)\dd x-\left(t-\frac12 q^2\right)\dd y.\]
     Because $\dd\eta\equiv 0\pmod{\calI_1}$, $\calE=\<J\cup\calI_1\>_{\mathrm{alg}}$ is an integrable extension of $\calI_1$.
 
     Furthermore, let $M_2=\rmJ^2(\bbR^2,\bbR)$ with coordinates $\left(\wb{x},\wb{y},\wb u,\wb p,\wb q\right)$ and let $\calI_2$ be the standard \gls{ma} system for the wave equation $\wb{u}_{\wb x\wb y}=0$. Define a submersion $\pr_2:B\to M_2$ by 
@@ -13987,7 +14125,7 @@ This describes the oriented angle from $\dot\gamma(t_i-0)$ to $\dot\gamma(t_i+0)
     In particular, for a geodesic triangle, the total Gauss curvature equals $\iota_1+\iota_2+\iota_3-\pi$.
 \end{cor}
 
-We are now ready to compute the total curvature of a \emph{closed surface}, i.e., a compact one with no boundary. We do this under the assumption that the surface has a \emph{triangulation}, i.e., a (finite in this case) collection  $\{\sigma_i\}$ of diffeomorphic images of the standard triangle (\emph{2-simplex}) $\Delta_2\coloneqq \{\bf{x}\in\bbR^3:0\leq x^i\leq 1,\; \sum_{i=1}^3 x^i=1\}$ such that if two of them intersect, then the intersection must be an edge or a vertex. It is a difficult theorem that every smooth surface has a triangulation (and an analogous statement holds for all smooth manifolds of any dimensionality). For a given triangulation of $\varSigma$, which we treat as a ``curved'' polyhedron, we let 
+We are now ready to compute the total curvature of a \emph{closed surface}, i.e., a compact one with no boundary. We do this under the assumption that the surface has a \emph{triangulation}, i.e., a (finite in this case) collection  $\{\sigma_i\}$ of diffeomorphic images of the standard triangle (\emph{2-simplex}) $\Delta_2\coloneqq \left\{\bf{x}\in\bbR^3:0\leq x^i\leq 1,\; \sum_{i=1}^3 x^i=1\right\}$ such that if two of them intersect, then the intersection must be an edge or a vertex. It is a difficult theorem that every smooth surface has a triangulation (and an analogous statement holds for all smooth manifolds of any dimensionality). For a given triangulation of $\varSigma$, which we treat as a ``curved'' polyhedron, we let 
 \[(V,E,F)\coloneqq \text{number of (vertices, edges, faces)}.\]
 One can prove directly that the quantity $V-E+F$ is independent of the triangulation, but we will do so indirectly in the following main theorem.
 

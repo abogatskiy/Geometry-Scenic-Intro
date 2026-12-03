@@ -791,6 +791,22 @@
 }
 \newcommand{\tuple}[1]{\splitatcommas{#1}}
 
+% \dtuple{<open>}{<close>}{<list>}: delimiters sized as by \left...\right, but set as separate
+% open/close atoms, so that the line can still break at the commas of <list> (\left...\right
+% would make an unbreakable box). Shortcuts: \ptuple{...} (), \btuple{...} [], \stuple{...} \{\}.
+\makeatletter
+\newcommand{\dtuple}[3]{\mathpalette\dtuple@{{#1}{#2}{#3}}}
+\newcommand{\dtuple@}[2]{\dtuple@@#1#2}
+\newcommand{\dtuple@@}[4]{%
+  \setbox\z@\hbox{$\m@th#1#4$}%
+  \setbox\tw@\hbox{$\m@th\nulldelimiterspace\z@#1\left#2\vrule\@height\ht\z@\@depth\dp\z@\@width\z@\right.$}%
+  \setbox4\hbox{$\m@th\nulldelimiterspace\z@#1\left.\vrule\@height\ht\z@\@depth\dp\z@\@width\z@\right#3$}%
+  \mathopen{\box\tw@}\splitatcommas{#4}\mathclose{\box4}}
+\makeatother
+\newcommand{\ptuple}[1]{\dtuple(){#1}}
+\newcommand{\btuple}[1]{\dtuple[]{#1}}
+\newcommand{\stuple}[1]{\dtuple\{\}{#1}}
+
 
 % Define \widebar[widthpercent]{text}, custom sized \overline
 % You may need to replace \renewcommand with \newcommand depending on other packages

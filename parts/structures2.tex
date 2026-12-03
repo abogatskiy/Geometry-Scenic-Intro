@@ -228,7 +228,7 @@ We now examine to what extent a connection $\calV$ determines parallel transport
     \end{enumerate}
 \end{thm}
 \begin{proof}
-    The standard proof is the following. Let $F$ be the typical fiber and let $\chi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times F$ be a local trivialization for $E$ around $\gamma(0)$. Property (2) can equivalently be states as demanding that $\calV(\frac{\dd}{\dd t}T_\gamma(p,t))=0$. In the local chart this condition becomes
+    The standard proof is the following. Let $F$ be the typical fiber and let $\chi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times F$ be a local trivialization for $E$ around $\gamma(0)$. Property (2) can equivalently be states as demanding that $\calV\left(\frac{\dd}{\dd t}T_\gamma(p,t)\right)=0$. In the local chart this condition becomes
     \[\frac{\dd}{\dd t}\Phi_\gamma(p',t)=-\varGamma^\alpha\left(\dot\gamma(t),\Phi_\gamma(p',t)\right),\]
     where $\Phi_\gamma(p',t)=\pr_2\circ \chi_\alpha\circ T_\gamma(\chi_\alpha^{-1}(p'),t)\in F$. Now, the right hand side of this equation is a smooth time-dependent vector field, therefore from general theory of ODE's this equation has a unique maximal integral solution $\Phi_\gamma:U_\gamma'\to U_\alpha\times F$ on some open domain $D_\gamma'\subset U_\alpha\times F\times I$. Since $\chi_\alpha$ is a diffeomorphism, we obtain a map $T_\gamma:\calD_\gamma\to E$ by $T_\gamma(p,t)=\chi_\alpha^{-1}(\gamma(t),\Phi_\gamma(\chi_\alpha(p),t))$.
 
@@ -585,7 +585,7 @@ In gauge theories of physics, $\scrF_\alpha$ is precisely the tensor often calle
 
 \begin{rem}\label{rem 1.3.10 RS2}
     If $(U,\varphi)$ is a local chart on $M$ defining local coordinates $\{x^\mu\}_{\mu=1}^{\dim M}$ and $\{\bf{t}_a\}$ is a basis in $\frakg$, then a local frame in the bundle of $\frakg$-valued $k$-forms on $M$ is given by
-    \[\{\dd x^{\mu_1}\wedge\cdots\wedge \dd x^{\mu_k}\otimes\bf{t}_a\}.\]
+    \[\left\{\dd x^{\mu_1}\wedge\cdots\wedge \dd x^{\mu_k}\otimes\bf{t}_a\right\}.\]
     w.r.t.\ this frame, the local representatives $\scrA$ and $\scrF$ take the form (using Einstein notation)
     \[\scrA=\scrA_\mu^a \dd x^\mu \otimes\bf{t}_a.,\quad \scrF=\frac12 \scrF_{\mu\nu}^a \dd x^\mu\wedge\dd x^\nu\otimes \bf{t}_a.\]
     The structure equation in local form reads\index{Equation!Structure}
@@ -742,7 +742,7 @@ The following is immediate from $s_\alpha\cdot t_{\alpha\beta}=s_\beta$  or $\wt
     \[\scrF=-\frac{\dd z_\pm\wedge \dd\wb{z}_\pm}{1+|z_\pm|^2}=\frac{\rmi}{2}\sin\theta \dd\theta\wedge\dd\varphi.\]
     Note that this is proportional the standard area form on $\bbS^2$ induced from $\bbR^3$, as expected from the $\SO_3$-invariance of the canonical connection.
     % It is actually easier to consider an extension of this bundle to a principal $\bbC^\ast$-bundle $\calO^\ast(-1)$ over $\CP^1\cong\bbS^2$ defined over two charts $U_0=\bbC$ and $U_\infty=\wb{\bbC}\setminus \{0\}$, where $\wb{\bbC}=\CP^1=\bbC\cup\{\infty\}$, by the transition function $\tau_{0\infty}(z)=z^{-1}$. In this notation, the local coordinate on $U_\infty$ is $w(z)=\frac{1}{z}$, and we can readily verify that on the overlap
-    % \[\scrA_+(z)=\scrA_-(w)+\frac{1}{2}(\frac{1}{w}\dd w-\frac{1}{\wb w}\dd\wb{z})\]
+    % \[\scrA_+(z)=\scrA_-(w)+\frac{1}{2}\left(\frac{1}{w}\dd w-\frac{1}{\wb w}\dd\wb{z}\right)\]
     We will continue exploring connections related to this one in Example~\ref{ex connection on monopole bundles}.
 
     In contrast with the Hopf bundle, the canonical flat connection on the product bundle $P=\bbS^2\times\U_1$ in the parametrization $z=\rme^{\rmi \psi}$ of $\U_1$ reads $\omega=\dd\psi$.
@@ -893,7 +893,7 @@ Next, let us discuss the transformation properties of connections under principa
     \[\scrA_\alpha= \frac{\rmi e}{\hbar c}\bbA_\alpha,\]
     where $\hbar$ and $c$ are the Planck constant and the speed of light, respectively, and $e$ is the electron charge. The overall real coefficient $\frac{e}{\hbar c}$ is called the \emph{coupling constant}. The curvature of this connection is similarly scaled by 
     \[\scrF=\frac{\rmi e}{\hbar c} \bbF.\]
-    Note that, since the structure group of electromagnetism is abelian, all local representatives $\bbF_\alpha$ agree with each other, and hence can be stitched into a global \emph{field strength} $\bbF$. By Corollary~\ref{cor 1.3.12 RS2}, a passive local gauge transformation $t_{\alpha\beta}=\exp(\frac{\rmi e}{\hbar c}\varphi_{\alpha\beta})$ corresponds to the change of local gauge potential \[\bbA_\beta=\bbA_\alpha+\dd\varphi_{\alpha\beta},\]
+    Note that, since the structure group of electromagnetism is abelian, all local representatives $\bbF_\alpha$ agree with each other, and hence can be stitched into a global \emph{field strength} $\bbF$. By Corollary~\ref{cor 1.3.12 RS2}, a passive local gauge transformation $t_{\alpha\beta}=\exp\left(\frac{\rmi e}{\hbar c}\varphi_{\alpha\beta}\right)$ corresponds to the change of local gauge potential \[\bbA_\beta=\bbA_\alpha+\dd\varphi_{\alpha\beta},\]
     whereas the field strength is invariant in an abelian theory. In a spacetime with fixed local coordinates $(x^0,\ldots,x^4)=(t,\bf{x})$, the time component of $\bbA$ is called the \emph{electric potential} and the spatial components comprise the \emph{magnetic vector potential}. The above formula for gauge transformations then shows that a time-independent potential $\varphi_{\alpha\beta}(\bf{x})$ leaves the electric potential unchanged, whereas a time-dependent one does change the electric component.
 
 
@@ -1829,7 +1829,7 @@ It will often be useful to view the covariant derivative as a differential opera
         \[\nabla_{Y_m}s=(\nabla_X s)(m),\]
         where $X$ is an arbitrary extension of the tangent vector $Y_m\in \T_mM$ to a smooth vector field on $M$.
         \item The covariant derivative on $E$ naturally induces covariant derivatives on all tensor bundles over $E$: for the dual bundle $E^\ast$ we define
-        \[(\nabla^{E^\ast}_X s^\ast)(s)\coloneqq X(\<s^\ast,s\>)-\<s^\ast,\nabla_X^E s\>,\]
+        \[\left(\nabla^{E^\ast}_X s^\ast\right)(s)\coloneqq X(\<s^\ast,s\>)-\<s^\ast,\nabla_X^E s\>,\]
         where $X\in\fX(M)$, $s\in\Gamma^\infty(E)$ and $s^\ast\in\Gamma^\infty(E^\ast)$. Next, we extent $\nabla_X$ to any tensor product built from $E$ and $E^\ast$ by requiring that it be a derivation w.r.t.\ tensor products.
         \item Let $E_1,E_2$ be two \glspl{vb} over $M$ endowed with connections $\nabla^1$ and $\nabla^2$. Then
         \[\nabla(s_1\otimes s_2)\coloneqq (\nabla^1 s_1)\otimes s_2+s_1\otimes (\nabla^2 s_2), \quad s_i\in\Gamma^\infty(E_i),i=1,2\]
@@ -1977,7 +1977,7 @@ Clearly $\phi$ is a section of $E$ along $f$ iff $y\mapsto (y,\phi(y))$ is a sec
 
 Now, let $s\in\Gamma^\infty(f^\ast E)$ and let $Y\in\fX(N)$. Representing $s$ by a section $\phi\in \Gamma^\infty_f(E)$ and using Proposition~\ref{prop 1.5.6 RS2}, together with \eqref{eq 1.2.6 RS2}, \eqref{eq 1.5.15 RS2} and \eqref{eq 1.3.9 RS2}, we calculate
 \begin{align}
-    (\nabla^{\vartheta^\ast\omega}s)_{(y,e)}(Y)&=\omega^{f^\ast E}_{(y,e)}(s_\ast(Y))=\notag\\
+    \left(\nabla^{\vartheta^\ast\omega}s\right)_{(y,e)}(Y)&=\omega^{f^\ast E}_{(y,e)}(s_\ast(Y))=\notag\\
     &=\omega^{f^\ast E}_{(y,e)}((Y,\phi_\ast(Y))=\notag\\
     &=\iota_{(y,p)}\circ (\iota_{(y,p)})_\ast^{-1}(0,(\phi_\ast(Y))^v)=\notag\\
     &=(y,\iota_p\circ (\iota_p)_\ast^{-1}(\phi_\ast(Y))^v)=\notag\\
@@ -2009,7 +2009,7 @@ Finally, the following proposition gives a geometric interpretation of the covar
     and, thus, \eqref{eq 1.5.3 RS2}, \eqref{eq 1.7.8 RS2} imply the assertion.
 \end{proof}
 Rewriting \eqref{eq 1.7.11 RS2} as
-\[\nabla_X s(m)=\lim_{t\to 0}\frac{(\tra_{\gamma}^{\omega^E}(t))^{-1}\circ s(\gamma(t))-s(\gamma(0))}{t},\]
+\[\nabla_X s(m)=\lim_{t\to 0}\frac{\left(\tra_{\gamma}^{\omega^E}(t)\right)^{-1}\circ s(\gamma(t))-s(\gamma(0))}{t},\]
 we get a geometric interpretation of the covariant derivative. In particular, note that a section $s$ is parallel iff the curve $s\circ \gamma$ in $E$ is horizontal for any integral curve $\gamma$ of $X$.
 
 Now let us consider an arbitrary smooth path $\gamma:I\to M$. By definition, a section of $E$ along $\gamma$ is a map $\phi:I\to E$ such that $\pi_V\circ \phi=\gamma$. We have the canonical isomorphism between $\Gamma_\gamma^\infty(E)$ and $\Gamma^\infty(\gamma^\ast E)$, and there is an associated covariant derivative along $\gamma$. According to \eqref{eq 1.5.16 RS2}, it is given by
@@ -2173,7 +2173,7 @@ Since $\Omega$ and $\Theta$ are horizontal $2$-forms on $\Fr(\T M)$ of type $\Ad
     \sfT_m(X_1,X_2)\coloneqq &\iota_u^\vartheta\circ \Theta_u(Y_1,Y_2)=\vartheta^{-1}\circ (\dd^\omega \vartheta)_m(X_1,X_2).\\
     \sfR_m(X_1,X_2)\coloneqq & \iota_u^\vartheta\circ \Omega_u(Y_1,Y_2)\circ (\iota_u^\vartheta)^{-1}=\vartheta^{-1}\circ \sfR^\nabla_m(X_1,X_2)\circ \vartheta,
 \end{align}
-where $\pi(Y_i)=X_i$, $i=1,2$, and the $2$-form $\sfR^\nabla\in\Omega^2(M;\Fr(\T M)\times^{\GL_n(\bbR)}\bbR^n)$ was defined in \eqref{eq def Rnabla}. Since $\sfT$ takes values in $\T M$ and $\sfR$ in $\T M\otimes \T^\ast M$, they are actually regular tensor fields on $M$.
+where $\pi(Y_i)=X_i$, $i=1,2$, and the $2$-form $\sfR^\nabla\in\Omega^2\left(M;\Fr(\T M)\times^{\GL_n(\bbR)}\bbR^n\right)$ was defined in \eqref{eq def Rnabla}. Since $\sfT$ takes values in $\T M$ and $\sfR$ in $\T M\otimes \T^\ast M$, they are actually regular tensor fields on $M$.
 
 \begin{defn}[Curvature and torsion tensor fields]
     The $2$-forms $\sfR\in \Gamma_3^1(M)$ and $\sfT\in\Gamma_2^1(M)$ on $M$ defined above are called the curvature and the torsion tensor fields of the affine connection $\omega$, respectively.
@@ -2891,7 +2891,7 @@ This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: sp
 \end{example}
 
 
-\begin{example}[Conformal structure {{\cite[Example~2.2.17]{RS2}}}]\index{Conformal structure}\index{Conformal structure}
+\begin{example}[Conformal structure {{\cite[Example~2.2.17]{RS2}}}]\label{ex conformal structure}\index{Conformal structure}\index{Conformal structure}
     For $n\geq 3$, consider the conformal orthogonal group \index{Conformal orthogonal group}
     \[\CO_n\coloneqq \left\{a\in\GL_n(\bbR):a^\top a=c\rmI_n,\; c>0\right\}.\]
     Clearly, $\CO_n=\Or_n\times\bbR_+$. By the previous example, $\GL_n(\bbR)$ acts transitively on the space $\bigodot\nolimits^2_{k,l}V^\ast$. Thus it also acts transitively on the set of conformal equivalence classes of elements of $\bigodot\nolimits^2_{(k,l)}V^\ast$ defined by the relation $\eta\sim\eta'$ iff $\eta'=c\eta$ for some $c>0$. Clearly, the stabilizer of an element $[\eta]$ is $\CO_n$. Thus, $\CO_n$-structures are in one-to-one correspondence with conformal equivalence classes $[\sfg]$ of metrics on $M$, with the equivalence defined as follows: $\sfg'\sim\sfg$ iff $\sfg'_m=\rme^{\varphi(m)}\sfg_m$ for all $m\in M$ for some $\varphi\in C^\infty(M)$. The $\CO_n$-structure corresponding to class $[\sfg]$ is denoted by $\Fr_{\CO_n}M$ and is referred to as the bundle of conformal frames.
@@ -2899,7 +2899,7 @@ This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: sp
     \[\bbR_+\times\bbR\to \bbR,\quad (t,x)\mapsto t^r x.\]
     The number $r$ is called the \emph{conformal weight} of the representation under consideration. Let us denote this representation by $L^r$. Then a typical $\CO$-module is a tensor product of an $\Or_n$-module with $L^r$. Note that, w.r.t.\ the conformal structure $[\sfg]$, the tangent and the cotangent bundles can no longer be identified, because they correspond to the representations containing factors $L^r$ and $L^{-r}$, respectively. Clearly, at the level of \glspl{vb} over $M$, the additional factors $L^r$ correspond to building the tensor product with an associated line bundle characterized by $r$.
 
-    In a close relation to the previous example, one can show that a conformal structure is integrable iff it is locally conformally flat, that is, iff for every point of $M$ there is a neighborhood $U$ on which the metric is $\sfg=\rme^{\varphi}\sfg_0$, where $\sfg_0$ is the flat Euclidean metric and $\varphi\in C^\infty(U)$. If this condition holds globally, one says that $(M,\sfg)$ is conformally flat, or, equivalently, that $(M,[\sfg])$ is flat. A diffeomorphism $f:M\to M$ is an automorphism of a $\CO_n$-structure iff there exists a function $\varphi\in C^\infty(M)$ such that $f^\ast\sfg=\rme^\varphi \sfg$, where $\sfg$ is a representative of the structure. The automorphism group of a conformal structure $(M,[\sfg])$ is called the conformal group of $(M,[\sfg])$, denoted $\rmC(M,[\sfg])$. The following classical theorem holds: 
+    In a close relation to the previous example, one can show that a conformal structure is integrable iff it is locally conformally flat, that is, iff for every point of $M$ there is a neighborhood $U$ on which the metric is $\sfg=\rme^{\varphi}\sfg_0$, where $\sfg_0$ is the flat Euclidean metric and $\varphi\in C^\infty(U)$. For Riemannian metrics, the curvature conditions characterizing this are given by the Weyl-Schouten Theorem~\ref{thm weyl schouten}. If this condition holds globally, one says that $(M,\sfg)$ is conformally flat, or, equivalently, that $(M,[\sfg])$ is flat. A diffeomorphism $f:M\to M$ is an automorphism of a $\CO_n$-structure iff there exists a function $\varphi\in C^\infty(M)$ such that $f^\ast\sfg=\rme^\varphi \sfg$, where $\sfg$ is a representative of the structure. The automorphism group of a conformal structure $(M,[\sfg])$ is called the conformal group of $(M,[\sfg])$, denoted $\rmC(M,[\sfg])$. The following classical theorem holds: 
     \begin{thm}[Liouville {{\cite{Kobayashi}}}]\label{thm Liouville conformal}
         Let $(M,\sfg)$ be a connection $n$-dimensional Riemannian manifold with $n\geq 3$. The its conformal group $\rmC(M,[\sfg])$ is a Lie group of dimension at most $\frac12(n+1)(n+2)$.
     \end{thm}

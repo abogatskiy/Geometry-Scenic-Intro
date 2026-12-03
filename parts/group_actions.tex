@@ -1181,7 +1181,7 @@ This gives us a new interpretation of the Lie bracket as the  commutator of infi
 \end{proof}
 
 
-\begin{rem}[Singular points of $\exp$]
+\begin{rem}[Singular points of $\exp$]\label{rem singular points of exp}
     Since the integral derived above is elementary, the (left or right) logarithmic derivative of $\exp$ at $A\in\frakg$ can be given by the formal series
     \[\begin{aligned}
         \delta_A\exp= \left(\rmL_{\rme^{-A}}\right)_{\ast e}\circ \exp_{\ast A}&=\sum_{n=0}^\infty \frac{\left(-\ad_{A}\right)^n}{(n+1)!}=\frac{\rmI-\rme^{-\ad_A}}{\ad_A},\\
@@ -1203,7 +1203,7 @@ This gives us a new interpretation of the Lie bracket as the  commutator of infi
 \end{example}
 
 
-\begin{example}[Exponential map of $\SL_2(\bbC)$ and $\SU_2(\bbC)$]
+\begin{example}[Exponential map of $\SL_2(\bbC)$ and $\SU_2(\bbC)$]\label{ex exp of sl2}
 If $G=\SL_2(\bbC)$, then its Lie algebra $\frakg=\mathfrak{sl}_2(\bbC)$ consists of traceless matrices
 \[A=\begin{pmatrix}
     a&b\\c&-a
@@ -1576,7 +1576,7 @@ We will later show that every finite-dimensional real Lie algebra is the Lie alg
 
 To define $\mu(A,B)$ without using the exponential map, we recall that the curve $t\mapsto \rme^{tA}\rme^B$ is the integral curve of the right-invariant vector field $A_\rmR$ starting at $\rme^B$. Thus, if we define the analog of $A_\rmR$ in logarithmic coordinates, which is a vector field on (part of) the Lie algebra, then the value of the corresponding integral curve through $B$ at $t=1$ will determine $\mu(A,B)$. Now, on to the details.
 
-As one might suspect, the logarithmic analog of $A_\rmR$ should be defined using the inverse of the logarithmic derivative of $\exp$, cf.\ \ref{dexp series}. For any finite-dimensional Lie algebra $\frakg$, let $\frakg_e$ be the set of $Z\in \frakg$ such that the operator $f(\ad_Z)=(\rme^{\ad_Z}-\rmI)(\ad_Z)^{-1}$ is invertible. The set $\frakg_e$ is an open neighborhood of $0$ in $\frakg$ and, in view of the chain rule, the map
+As one might suspect, the logarithmic analog of $A_\rmR$ should be defined using the inverse of the logarithmic derivative of $\exp$, cf.\ \ref{dexp series}. For any finite-dimensional Lie algebra $\frakg$, let $\frakg_e$ be the set of $Z\in \frakg$ such that the operator $f(\ad_Z)=\left(\rme^{\ad_Z}-\rmI\right)(\ad_Z)^{-1}$ is invertible. The set $\frakg_e$ is an open neighborhood of $0$ in $\frakg$ and, in view of the chain rule, the map
 \[Z\mapsto \phi(\ad_Z)\coloneqq (f(\ad_Z))^{-1}=\frac{\ad_Z}{\rme^{\ad_Z}-\rmI}\label{eq 1.6.1 DK}\]
 is an analytic mapping $\frakg_e\to \Lin(\frakg)$ (the coefficients of its Taylor series are the Bernoulli numbers $B_k$). For each $A\in \frakg$ this formula defines a vector field $A^\rmR\in C^\infty(\frakg_e,\frakg)$ via
 \[A^\rmR:\frakg_e\to \frakg,\quad Z\mapsto \frac{\ad_Z}{\rme^{\ad_Z}-\rmI}(A).\]
@@ -1667,7 +1667,7 @@ From the definition of $Z(t)$ in the last \sect\ combined with $\Adg\circ \exp=\
 \[\rme^{\ad_{Z(t)}}=\rme^{t\ad_A}\circ \rme^{\ad_B}.\]
 This can also be verified without reference to the Lie group by applying $\ad$ to the differential equation \eqref{eq Z(t)} defining $Z(t)$ and then reading \eqref{8284} with $A,B,$ and $Z$ replaced by $\ad_A,\ad_B$, and $\ad_Z$, respectively (which can always be done by sticking both sides into $\Adg$ and using $\Adg\circ\exp=\exp\circ\ad$). Now:
 \begin{multline}
-    \dot Z(t)=\sum_{k=0}^\infty \frac{(-1)^k}{k+1}(\rme^{\ad_{Z(t)}}-\rmI)^k(A)=\sum_{k=0}^\infty \frac{(-1)^k}{k+1}(\rme^{t\ad_A}\circ \rme^{\ad_B}-\rmI)^k(A)=\\
+    \dot Z(t)=\sum_{k=0}^\infty \frac{(-1)^k}{k+1}\left(\rme^{\ad_{Z(t)}}-\rmI\right)^k(A)=\sum_{k=0}^\infty \frac{(-1)^k}{k+1}\left(\rme^{t\ad_A}\circ \rme^{\ad_B}-\rmI\right)^k(A)=\\
     =\sum_{k=0}^\infty \frac{(-1)^k}{k+1}\left(\sum_{l,m\geq 0,l+m>0}t^l\frac{(\ad_A)^l}{l!}\circ \frac{(\ad_B)^m}{m!}\right)^k (A)=\\
     =\sum_{k=0}^\infty \sum t^{l_1+\ldots l_k}
     \left(
@@ -1985,7 +1985,7 @@ It is almost obvious that the definition of the exponential map together with it
     $F_\ast v$ can be interpreted as $\Ad_F v$ if the space of vector fields on $M$ is viewed as the Lie algebra of the group of transformations, and then $\Fl^A$ can be interpreted as $\rme^A$. In order to avoid confusion we don't yet make these identifications here, but the following arguments will provide support for this point of view.
 
     Differentiating \eqref{13794} w.r.t.\ $t$, we get
-    \[\frac{\dd B}{\dd t}(t)=-[A,B(t)]+\left(\Fl^{tA}\right)_\ast^{-1}[A,\rme^{t\ad_A}B]=-[A,B(t)]+[A,B(t)]=0,\]
+    \[\frac{\dd B}{\dd t}(t)=-[A,B(t)]+\left(\Fl^{tA}\right)_\ast^{-1}\left[A,\rme^{t\ad_A}B\right]=-[A,B(t)]+[A,B(t)]=0,\]
     where we used the naturality of Lie brackets and $(\Fl^{tA})_\ast^{-1}A=A$. Because $B(0)=B$, the conclusion is that $B(t)=B$, or:
     \[\left(\Fl^{tA}\right)_\ast B=\rme^{t\ad_A}B\text{ on }V_{tA}.\label{47973}\]
     (This confirms the interpretation above, see Theorem~\ref{thm 1.5.2 DK}(a).) Now consider $Z(t)=\mu(tA,B)$. Then, using \eqref{2702} for the computation of $\partial_t \Fl^{Z(t)}(x)$, replacing $\epsilon$ and $t$ by $t$ and $1$, respectively, we obtain:
@@ -2085,7 +2085,7 @@ This version is weaker because it assumes that $\frakg$ fully consists of comple
 
 
 \begin{xca}
-    Verify that $U=(-\frac12,\frac12)$ is a local Lie group with (abelian) multiplication and inversion given by, respectively:
+    Verify that $U=\left(-\frac12,\frac12\right)$ is a local Lie group with (abelian) multiplication and inversion given by, respectively:
     \[\mu(x,y)=\frac{2xy-x-y}{xy-1},\quad \iota(x)=\frac{x}{2x-1}.\]
     Prove $\kappa:(-\infty,1)\to \bbR$ with $\kappa(x)=x/(x-1)$ satisfies $\kappa(x+y)=\mu(\kappa(x),\kappa(y))$ and $\kappa(-x)=\iota(\kappa(x))$ where defined. Deduce that $\mu$ and $\iota$ are the usual addition and inversion on $\bbR$ in a local chart for $\bbR$. 
 
@@ -2128,7 +2128,7 @@ We also provide a more analytic proof along the lines of the original argument b
 
 \begin{example}[Adjoint group]\label{ex adjoint group}\index{Adjoint group}
     Let $\frakg$ be a finite-dimensional Lie algebra. Since $\ad:\frakg\to \Lin(\frakg)$ is a homomorphism of Lie algebras, $\ad(\frakg)$ is a Lie subalgebra of $\Lin(\frakg)=\frakgl(\frakg)$. According to the Analytic Subgroup Theorem, the subgroup of $\GL(\frakg)$ generated by the $\rme^{\ad_A}, A\in\frakg$, is the unique connected Lie subgroup of $\GL(\frakg)$ with Lie algebra $\ad(\frakg)$. It is called the \emph{adjoint group of $\frakg$}:
-    \[\Ad(\frakg)\coloneqq \{\rme^{\ad_A}\mid A\in\frakg\}\emb \GL(\frakg).\]
+    \[\Ad(\frakg)\coloneqq \left\{\rme^{\ad_A}\mid A\in\frakg\right\}\emb \GL(\frakg).\]
     Note that it is, in general, different from the \emph{adjoint group of $G$}, which is the image of the adjoint representation $\Ad (G)\emb \GL(\frakg)$.
     
     By differentiating w.r.t.\ $t$ and using the Jacobi identity, it is easy to check that the map $t\mapsto \rme^{-t\ad_A}\left[\rme^{t\ad_A}B,\rme^{t\ad_A}C\right]$ is constant and equal to its value $[B,C]$ at $t=0$, i.e.
@@ -3691,7 +3691,7 @@ For the opposite inclusion we only need to integrate \emph{abelian} quotients, w
 \begin{proof}
     Since $[\frakk,\frakk]\subset\frakl$, the quotient $\frakk\slash\frakl$ is an abelian Lie algebra, i.e., the Lie algebra of the vector group $(\frakk\slash\frakl,+)$. Let $p:\wt K\to K$ be the universal covering group. By Lie's Second Theorem~\ref{thm second principle}, there is a homomorphism $\phi:\wt K\to\frakk\slash\frakl$ whose differential is the quotient map. It is a surjective submersion, so $\wt K$ is a fiber bundle over $\frakk\slash\frakl$ with fiber $N=\ker\phi$, a closed subgroup with Lie algebra $\frakl$. The exact homotopy sequence (Theorem~\ref{thm long exact sequence of serre fibration}) and $\pi_1(\frakk\slash\frakl)=0$ show that $N$ is connected, so $p(N)=L$.
 
-    Let $h\in H$. Conjugation by $h$ restricts to an automorphism of the Lie group $K$ (Theorem~\ref{thm initial subgroup}), which lifts to an automorphism $\wt c_h$ of $\wt K$. Its differential $\Ad_h|_\frakk$ induces the identity on $\frakk\slash\frakl$: for $h=\exp_G X$ with $X\in\frakh$, we have $(\rme^{\ad_X}-\rmI)\frakk\subset\frakl$ since $\ad_X\frakk\subset\frakl$ and $\ad_X\frakl\subset\frakl$, and $H$ is generated by such elements. Hence $\phi\circ\wt c_h$ and $\phi$ are homomorphisms with the same differential, so they coincide by the uniqueness in Lie II. Thus $\wt c_h(y)y^{-1}\in N$ for all $y\in\wt K$, and projecting by $p$ gives $hkh^{-1}k^{-1}\in L$ for all $k\in K$. Therefore $[H,K]\subset L$.
+    Let $h\in H$. Conjugation by $h$ restricts to an automorphism of the Lie group $K$ (Theorem~\ref{thm initial subgroup}), which lifts to an automorphism $\wt c_h$ of $\wt K$. Its differential $\Ad_h|_\frakk$ induces the identity on $\frakk\slash\frakl$: for $h=\exp_G X$ with $X\in\frakh$, we have $\left(\rme^{\ad_X}-\rmI\right)\frakk\subset\frakl$ since $\ad_X\frakk\subset\frakl$ and $\ad_X\frakl\subset\frakl$, and $H$ is generated by such elements. Hence $\phi\circ\wt c_h$ and $\phi$ are homomorphisms with the same differential, so they coincide by the uniqueness in Lie II. Thus $\wt c_h(y)y^{-1}\in N$ for all $y\in\wt K$, and projecting by $p$ gives $hkh^{-1}k^{-1}\in L$ for all $k\in K$. Therefore $[H,K]\subset L$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop 11.2.4 HN}]
@@ -3984,9 +3984,9 @@ Now we turn to solvable Lie subalgebras $\frakg$ of $\frakgl(V)$ and Lie's Theor
     and $y\cdot w=\lambda(y)w$ for $y\in\frakh$, we see by induction on $k$ that $\frakh\cdot W^k\subset W^k$ for each $k\in \bbZ_{>0}$.
 
     Now we choose $k_0\in\bbZ_{>0}$ maximal w.r.t.\ the property that 
-    \[\{w,x\cdot w,\ldots,x^{k_0}\cdot w\}\]
+    \[\left\{w,x\cdot w,\ldots,x^{k_0}\cdot w\right\}\]
     is a basis for $W^{k_0}$. Then $W^{k_0+m}=W^{k_0}$ for all $m\in\bbZ_{>0}$, and 
-    \[F=(0<W^1<\cdots<W^{k_0})\]
+    \[F=\left(0<W^1<\cdots<W^{k_0}\right)\]
     is a complete flag in $W^{k_0}$ which is invariant under $\frakh$. Thus, every $y\in\frakh$ corresponds to an upper triangular matrix $(y_{ij})$ w.r.t.\ the above basis for $W^{k_0}$. The diagonal entries $y_{ii}$ of this matrix are all equal to $\lambda(y)$ since $y\cdot w=\lambda(y)w$ and \eqref{eq 5.5 HN} imply by induction that 
     \[yx^k\cdot w\;\in\; \lambda(y)x^k\cdot w+W^{k-1}.\]
     Since $x$ and $y$ leave the space $W^{k_0}$ invariant, we have 
@@ -4848,7 +4848,7 @@ As an application of associated bundles, for the next proposition we briefly go 
     Let $(M,G,\Phi)$ be a proper Lie group action, \gls{wlog} assumed to be a left action. Let $\scrO$ be an orbit and let $m\in\scrO$. The action of the stabilizer $G_m$ on $G$ by right translation defines a right \gls{pfb}. After having turned this into a right \gls{pfb}, we can form the associated real \gls{vb} $G\times^{G_m}\rmN_m\scrO$, where $G_m$ acts on $\rmN_m\scrO$ by the slice representation. The action of $G$ on $G\times\rmN_m\scrO$ by left translation on the first factor induces a natural $G$-vector bundle structure on $G\times^{G_m}\rmN_m\scrO$. As a consequence of Lemma~\ref{lem 6.4.6 RS1}, in this structure,  $G\times^{G_m}\rmN_m\scrO$ is isomorphic to $\rmN\scrO$ (exercise). Thus, every orbit admits a tubular neighborhood taking values in $G\times^{G_m}\rmN_m\scrO$.
 
     More generally, one can prove the following. Let $G_m\acts W$ be a real linear representation of $G_m$ and let $\lambda:W\to \T_m M$ be an equivariant injective linear map onto a subspace complementary to $\T_m\scrO$. Then there exists a tubular neighborhood $\chi:U\to G\times^{G_m}W$ of $\scrO$ such that, under the natural identification 
-    \[\T_{[e,0]}(G\times^{G_m}W)\cong \frakg\slash\frakg_m\oplus W,\]
+    \[\T_{[e,0]}\left(G\times^{G_m}W\right)\cong \frakg\slash\frakg_m\oplus W,\]
     one has 
     \[\left(\chi^{-1}\right)_{\ast[(e,0)]}\left([A],w\right)=(A_\ast)_m+\lambda(w)\quad\text{for}\quad  [A]\in\frakg\slash\frakg_m,\; w\in W.\]
 \end{rem}
