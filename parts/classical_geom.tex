@@ -1211,6 +1211,54 @@ For the model spaces, this is the computation in the proof of Proposition~\ref{p
     so $\CP^n$ is an Einstein manifold, and for $n\geq 2$ it does not have constant curvature: $\CP^2$ is a $4$-dimensional example of the kind announced in the remark following Schur's theorem. Finally, $\nabla\sfR=0$: the unitary map $s_o=\diag(1,-\rmI_n)$ is an isometry fixing $o$ with $(s_o)_{\ast o}=-\id$, so it maps the $5$-linear form $\nabla\sfR$ at $o$ to its negative, while preserving it; by homogeneity, $\nabla\sfR=0$ everywhere.
 \end{example}
 
+Both $\CP^n$ and the Berger spheres of Example~\ref{ex milnor frames} are quotients of a round $\bbS^{2n+1}$ by a circle of isometries, and their curvatures, computed above by hand, can be read off from the sphere. The mechanism is general.
+
+\begin{defn}[Riemannian submersion]\label{defn riemannian submersion}\index{Riemannian submersion}
+    Let $\pi:M\to B$ be a surjective submersion between Riemannian manifolds. At $m\in M$, the \emph{vertical} space $\calV_m=\ker\pi_{\ast m}$ is the tangent space of the fiber, and the \emph{horizontal} space is $\calH_m=\calV_m^\perp$. The map $\pi$ is a Riemannian submersion if every $\pi_{\ast m}:\calH_m\to\T_{\pi(m)}B$ is an isometry.
+\end{defn}
+
+Every vector field $X$ on $B$ has a unique horizontal lift $\wt X$, with $\pi_\ast\wt X=X\circ\pi$; we call such lifts \emph{basic}. A basic field is $\pi$-related to its projection, so $[\wt X,\wt Y]$ is $\pi$-related to $[X,Y]$, i.e., its horizontal part is $\widetilde{[X,Y]}$, and $\langle\wt X,\wt Y\rangle=\langle X,Y\rangle\circ\pi$ is constant along the fibers. A vertical field $V$ is $\pi$-related to $0$, so $[\wt X,V]$ is vertical.
+
+\begin{example}[Riemannian submersions]\label{ex riemannian submersions}
+    \begin{enumerate}
+        \item The projection $(B\times F,\sfg_B\oplus\sfg_F)\to(B,\sfg_B)$ of a product.
+        \item Let a Lie group $K$ act freely and properly by isometries on $M$. Then $B=M\slash K$ is a manifold and $\pi:M\to B$ a submersion (Corollary~\ref{cor 6.5.1 RS1}). Since $K$ preserves the metric and permutes the fibers, it maps horizontal spaces onto horizontal spaces, so declaring each $\pi_{\ast m}:\calH_m\to\T_{\pi(m)}B$ to be an isometry gives a well-defined metric on $B$, the unique one for which $\pi$ is a Riemannian submersion. For the circle $\U_1$ acting on $\bbS^{2n+1}\subset\bbC^{n+1}$ by scalars, the vertical space at $\bf{x}$ is $\bbR\rmi\bf{x}$ and the horizontal space is $\bf{x}^{\perp_\bbC}$, so by Example~\ref{ex fubini-study} the quotient metric on $\CP^n$ is the Fubini-Study metric.
+        \item Let $G$ be a compact group with a bi-invariant metric, $H<G$ a closed subgroup, and $\frakm=\frakh^\perp\subset\frakg$, an $\Ad(H)$-invariant complement. Right multiplication by $H$ is free, proper and isometric, the horizontal space at $g$ is $(\rmL_g)_\ast\frakm$, and the quotient metric on $G\slash H$ is the $G$-invariant metric given by the inner product on $\frakm$ (Corollary~\ref{cor invariant riemannian metrics}). Such metrics are called \emph{normal homogeneous}.
+    \end{enumerate}
+\end{example}
+
+\begin{prop}[O'Neill {{\cite[Prop.~9.24, Thm.~9.28, Cor.~9.29]{Besse}}}]\label{prop oneill}
+    Let $\pi:M\to B$ be a Riemannian submersion. For horizontal vector fields $X,Y$ on $M$, let $A(X,Y)=(\nabla_XY)^{\calV}$ be the vertical part of $\nabla_XY$.
+    \begin{enumerate}
+        \item $A$ is an alternating tensor, $A(X,Y)=\frac12[X,Y]^{\calV}$, and for basic fields, $\nabla_{\wt X}\wt Y=\widetilde{\nabla^B_XY}+A(\wt X,\wt Y)$.
+        \item For orthonormal $x,y\in\calH_m$,
+        \[\sec_M(x,y)=\sec_B(\pi_\ast x,\pi_\ast y)-3\lVert A(x,y)\rVert^2.\]
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) In the Koszul formula \eqref{eq 2.2.40 RS2} for basic fields $\wt X,\wt Y,\wt Z$, all inner products are pulled back from $B$ and the horizontal parts of all brackets are lifts, so $\langle\nabla_{\wt X}\wt Y,\wt Z\rangle=\langle\nabla^B_XY,Z\rangle\circ\pi$. For a vertical $V$, the terms $\wt X\langle\wt Y,V\rangle$, $\wt Y\langle\wt X,V\rangle$ and $V\langle\wt X,\wt Y\rangle$ vanish, and so do $\langle[\wt X,V],\wt Y\rangle$ and $\langle[\wt Y,V],\wt X\rangle$, since these brackets are vertical; what remains is $2\langle\nabla_{\wt X}\wt Y,V\rangle=\langle[\wt X,\wt Y],V\rangle$. This proves the formula for basic fields, with $A(\wt X,\wt Y)=\frac12[\wt X,\wt Y]^\calV$. In general, $(\nabla_XY)^\calV$ is $C^\infty(M)$-linear in $X$, and also in $Y$, since $(\nabla_X(fY))^\calV=f(\nabla_XY)^\calV$ for horizontal $Y$. So $A$ is a tensor, determined by its values on basic fields, which span every $\calH_m$; it is therefore alternating, and $2A(X,Y)=(\nabla_XY-\nabla_YX)^\calV=[X,Y]^\calV$.
+
+    (2) Extend $x,y$ to basic fields $X,Y$, the lifts of $X_B,Y_B$, and use $\sfR(X,Y)Y=\nabla_X\nabla_YY-\nabla_Y\nabla_XY-\nabla_{[X,Y]}Y$. By (1), $\nabla_YY$ is the lift of $\nabla^B_{Y_B}Y_B$, so $\langle\nabla_X\nabla_YY,X\rangle=\langle\nabla^B_{X_B}\nabla^B_{Y_B}Y_B,X_B\rangle$. Next, $\nabla_XY$ is the lift of $\nabla^B_{X_B}Y_B$ plus $A(X,Y)$, and since $A(X,Y)\perp X$,
+    \[\langle\nabla_YA(X,Y),X\rangle=-\langle A(X,Y),\nabla_YX\rangle=-\langle A(X,Y),A(Y,X)\rangle=\lVert A(X,Y)\rVert^2,\]
+    so $\langle\nabla_Y\nabla_XY,X\rangle=\langle\nabla^B_{Y_B}\nabla^B_{X_B}Y_B,X_B\rangle+\lVert A(X,Y)\rVert^2$. Finally, $[X,Y]$ is the lift of $[X_B,Y_B]$ plus $V=2A(X,Y)$, and $\nabla_VY=\nabla_YV+[V,Y]$ with $[V,Y]$ vertical, so $\langle\nabla_VY,X\rangle=\langle\nabla_YV,X\rangle=-\langle V,A(Y,X)\rangle=2\lVert A(X,Y)\rVert^2$. Adding up, $\langle\sfR(X,Y)Y,X\rangle=\langle\sfR^B(X_B,Y_B)Y_B,X_B\rangle-3\lVert A(X,Y)\rVert^2$.
+\end{proof}
+
+So a Riemannian submersion never decreases sectional curvature, $\sec_B\geq\sec_M$ on horizontal planes, and the defect is the failure of the horizontal distribution to be integrable.
+
+\begin{example}[Curvature from submersions]\label{ex oneill examples}
+    \begin{enumerate}
+        \item $\CP^n$. On $\bbS^{2n+1}$, the vertical field $V(\bf{x})=\rmi\bf{x}$ has $\nabla_uV=\rmi u$ for $u\in\bf{x}^{\perp_\bbC}$, the tangential part of the derivative of $\bf{x}\mapsto\rmi\bf{x}$ (which is already tangent). For orthonormal $u,w\in\bf{x}^{\perp_\bbC}$, extend $w$ to a horizontal field $W$; then $\langle A(u,w),V\rangle=\langle\nabla_uW,V\rangle=-\langle w,\nabla_uV\rangle=-\langle w,\rmi u\rangle$. Since $\lVert V\rVert=1$ and $\sec_{\bbS^{2n+1}}=1$,
+        \[\sec_{\CP^n}(u,w)=1+3\langle\rmi u,w\rangle^2,\]
+        a second proof of Example~\ref{ex fubini-study curvature}.
+        \item Normal homogeneous spaces. For $X,Y\in\frakm$, the left-invariant fields $X_\rmL,Y_\rmL$ are horizontal, and $A(X,Y)=\frac12[X,Y]_\frakh$, the $\frakh$-component, since $[X_\rmL,Y_\rmL]=[X,Y]_\rmL$. With $\sec_G(X,Y)=\frac14\lVert[X,Y]\rVert^2$ (Example~\ref{ex bi-invariant metrics}), for orthonormal $X,Y\in\frakm$,
+        \[\sec_{G\slash H}(X,Y)=\tfrac14\lVert[X,Y]_\frakm\rVert^2+\lVert[X,Y]_\frakh\rVert^2\geq0.\]
+        So every normal homogeneous space has $\sec\geq0$. If $[\frakm,\frakm]\subset\frakh$, this is $\lVert[X,Y]\rVert^2=-\langle[[X,Y],Y],X\rangle$, in agreement with Proposition~\ref{prop curvature symmetric pairs}.
+        \item Berger spheres. In Example~\ref{ex milnor frames}(2), $\Ad_{\exp(sE_3)}$ fixes $E_3$ and rotates the plane of $E_1,E_2$, so right multiplication by the circle $\exp(\bbR E_3)$ is isometric for every $t$. Its orbits have the vertical field $(E_3)_\rmL$, the horizontal spaces are spanned by $(E_1)_\rmL,(E_2)_\rmL$, and neither they nor their metric depend on $t$: the base $B=\SU_2\slash\exp(\bbR E_3)$ and its metric are the same for all $t$. In the orthonormal basis $\bf{e}_1=E_1$, $\bf{e}_2=E_2$, $\bf{e}_3=E_3\slash t$, we have $A(\bf{e}_1,\bf{e}_2)=\frac12[E_1,E_2]=E_3=t\bf{e}_3$. For $t=1$, $\sec=1$ gives $\sec_B=1+3=4$, and then for every $t$,
+        \[\sec(\bf{e}_1,\bf{e}_2)=4-3t^2,\]
+        as found in Example~\ref{ex milnor frames}. The base is the round sphere of curvature $4$ for every $t$, while the fibers shrink or grow.
+    \end{enumerate}
+\end{example}
+
 The Weyl tensor has a geometric meaning, which it owes to its behavior under conformal changes of the metric. Theorem~\ref{thm flat iff curvature vanishes} says which metrics are locally isometric to $\bbE^n$. A weaker question asks which metrics are locally conformal to $\bbE^n$, i.e., admit coordinates in which $\sfg=\rme^{2f}\sum_i(\dd x^i)^{\otimes 2}$. Such coordinates measure angles correctly, though not lengths, like the Mercator projection of a map of the Earth. Many metrics are of this kind: the ball and half-space models of $\bbH^n$ (Example~\ref{ex hyperbolic space}), the round sphere (by the same computation, stereographic projection gives $\sfg=4\sum_i(\dd x^i)^{\otimes 2}\slash(1+\lVert\bf{x}\rVert^2)^2$), and the cylinder $\bbR\times\bbS^{n-1}$ with the product metric $\dd t^{\otimes 2}+\mathring{\sfg}$: in polar coordinates on $\bbE^n\setminus\{0\}$ with $r=\rme^t$,
 \[\dd r^{\otimes2}+r^2\mathring{\sfg}=\rme^{2t}\left(\dd t^{\otimes 2}+\mathring{\sfg}\right).\]
 
@@ -1929,8 +1977,91 @@ For groups with bi-invariant metrics, the theorem gives a classical result. Reca
 
 For example, $\SO_n$, $n\geq3$, has the finite fundamental group $\bbZ_2$, while for $\U_n$ the Killing form vanishes on the center $\rmi\bbR\rmI_n$ and $\pi_1(\U_n)\cong\bbZ$ is infinite: a bi-invariant metric on $\U_n$ has $\Ric(A,A)=0$ for central $A$, and the circle of central elements $\rme^{\rmi t}\rmI_n$ is a closed geodesic along which no refocusing happens.
 
+Bonnet-Myers turned positive Ricci curvature into finiteness of $\pi_1$. Positive sectional curvature acts on closed geodesics as well. On a compact manifold, every nontrivial free homotopy class of loops contains a shortest loop, and the second variation tells when it can be shortened.
+
+\begin{lem}\label{lem shortest closed geodesic}
+    Let $M$ be compact, and let $\mathcal C$ be a free homotopy class of loops in $M$ that does not contain constant loops. Then $\mathcal C$ contains a closed geodesic $\gamma$, i.e., a geodesic $\gamma:\bbR\to M$ with $\gamma(t+L)=\gamma(t)$, $L>0$, whose restriction to $[0,L]$ has minimal length among the loops in $\mathcal C$.
+\end{lem}
+\begin{proof}
+    By Lemma~\ref{lem uniformly normal} and compactness, there is $\varepsilon>0$ such that for every $x\in M$, $\exp_x$ maps $B_{2\varepsilon}(0)$ diffeomorphically onto the geodesic ball $B_{2\varepsilon}(x)$ (Corollary~\ref{cor geodesic balls are metric balls}); take a Lebesgue number of a finite cover by uniformly normal neighborhoods, smaller than their radii. In such a ball, any two curves with the same endpoints are homotopic relative to the endpoints, by the straight-line homotopy in normal coordinates. Let $\ell$ be the infimum of the lengths of the loops in $\mathcal C$, choose loops $c_j\in\mathcal C$ of length $<\ell+1\slash j$, parametrized proportionally to arc length on $[0,1]$, and fix $N$ with $(\ell+1)\slash N<\varepsilon$. The points $x^j_i=c_j(i\slash N)$, $i\in\bbZ_N$, satisfy $d(x^j_i,x^j_{i+1})<\varepsilon$, and replacing each arc of $c_j$ between them by the minimizing geodesic, which lies in the same ball $B_\varepsilon(x^j_i)$, gives a broken geodesic $b_j\in\mathcal C$ of length $\leq\rmL[c_j]$. By compactness of $M^N$, a subsequence of $(x^j_0,\ldots,x^j_{N-1})$ converges to some $(x_0,\ldots,x_{N-1})$, with $d(x_i,x_{i+1})<\varepsilon$; let $b$ be the broken geodesic through these points. For large $j$, the corresponding arcs of $b$ and $b_j$ lie in $B_{2\varepsilon}(x_i)$ and their endpoints are joined by short geodesics there, so $b$ is freely homotopic to $b_j$, i.e., $b\in\mathcal C$, and $\rmL[b]=\sum_id(x_i,x_{i+1})=\lim_j\rmL[b_j]\leq\ell$. So $b$ has the minimal length $\ell$, which is positive since $\mathcal C$ contains no constant loops. Parametrize $b$ by arc length on $[0,\ell]$. By Lemma~\ref{length<energy lemma}, it minimizes energy among the loops in $\mathcal C$ parametrized on $[0,\ell]$. A variation through loops, with variation field $X$, $X(0)=X(\ell)$, stays in $\mathcal C$, and the first variation formula (Theorem~\ref{thm first variation}), with the base point treated as one more break point, gives $0=-\sum_i\langle X(t_i),\Delta_i\dot b\rangle$. Choosing $X(t_i)=\Delta_i\dot b$ shows that $\dot b$ has no jumps, including at the base point, so $b$ extends periodically to a closed geodesic.
+\end{proof}
+
+\begin{thm}[Synge {{\cite[Thm.~6.1.2]{Jost}}}]\label{thm synge}\index{Theorem!Synge}
+    A compact orientable Riemannian manifold of even dimension with $\sec>0$ is simply connected.
+\end{thm}
+\begin{proof}
+    Suppose $\pi_1(M)\neq1$. A nontrivial element gives a free homotopy class without constant loops, which by Lemma~\ref{lem shortest closed geodesic} contains a closed geodesic $\gamma$ of minimal length, with unit speed and period $L$. Parallel transport $\tau$ around $\gamma$ fixes $\dot\gamma(0)=\dot\gamma(L)$, and it preserves the orientation, since a positively oriented parallel frame along $\gamma$ stays positively oriented. So $\tau$ restricts to an element of $\SO\left(\dot\gamma(0)^\perp\right)$, a rotation of an odd-dimensional space, which has the eigenvalue $1$: its eigenvalues other than $\pm1$ come in conjugate pairs, and $\det\tau=1$. Hence there is a parallel unit normal field $E$ along $\gamma$ with $E(L)=E(0)$. The variation $\varGamma(s,t)=\exp_{\gamma(t)}(sE(t))$ consists of loops in the class of $\gamma$. Its second derivative of energy is computed as in the proof of Theorem~\ref{thm second variation}; the boundary terms $\langle\nabla_s\partial_s\varGamma,\dot\gamma\rangle$ at $t=0$ and $t=L$ now cancel by periodicity instead of vanishing, so
+    \[\restr{\frac{\dd^2}{\dd s^2}E_\sfg[\varGamma_s]}{s=0}=\int_0^L\left(\lVert E'\rVert^2-\sec(E,\dot\gamma)\right)\dd t=-\int_0^L\sec(E,\dot\gamma)\,\dd t<0.\]
+    So for small $s\neq0$, $\rmL[\varGamma_s]^2\leq2LE_\sfg[\varGamma_s]<2LE_\sfg[\gamma]=\rmL[\gamma]^2$ (Lemma~\ref{length<energy lemma}), contradicting the minimality of $\gamma$.
+\end{proof}
+
+Both hypotheses matter. $\RP^{2}$ is not orientable and has $\pi_1=\bbZ_2$; in odd dimensions, the lens spaces $\bbS^{2n+1}\slash\bbZ_k$, quotients by the scalar action of $k$-th roots of unity, are orientable, have $\sec=1$ and $\pi_1=\bbZ_k$. Two consequences: in even dimensions, a compact manifold with $\sec>0$ has $\pi_1$ either trivial or $\bbZ_2$ (pass to the orientable double cover); and $\RP^2\times\RP^2$ has no metric with $\sec>0$, since its orientable double cover has $\pi_1=\bbZ_2$, contradicting the theorem.
+
+The comparison theorems so far concerned single geodesics. Integrating over all geodesics from a point compares volumes. We use the \emph{Riemannian measure}: the volume $\operatorname{vol}(U)$ of an open set is the integral of the density $\lvert\sfv_\sfg\rvert$, given in any chart by $\sqrt{\det(\sfg_{ij})}\,\dd x^1\cdots\dd x^n$, which needs no orientation. If $f:D\to M$ is a local diffeomorphism from an open subset of a Riemannian manifold, then $\operatorname{vol}(f(D))\leq\int_Df^\ast\lvert\sfv_\sfg\rvert$: cover $D$ by countably many open sets $U_i$ on which $f$ is injective, put $D_i=U_i\setminus\bigcup_{j<i}U_j$, and apply the change of variables to each $D_i$.
+
+In polar coordinates $\bbR_{>0}\times\bbS^{n-1}\to\T_mM$, $(t,v)\mapsto tv$, the pullback of $\lvert\sfv_\sfg\rvert$ by $\exp_m$ is $\mathcal J_v(t)\,\dd t\,\dd\sigma(v)$, where $\dd\sigma$ is the round measure on the unit sphere of $\T_mM$. Since $\frac{\dd}{\dd\varepsilon}\exp_m(t(v+\varepsilon e))=(\exp_m)_{\ast tv}(te)=J(t)$ for the Jacobi field along $\gamma_v$ with $J(0)=0$, $J'(0)=e$ (Lemma~\ref{lem dexp jacobi}), and $\partial_t$ maps to the unit vector $\dot\gamma_v\perp J(t)$ (Gauss lemma), we get
+\[\mathcal J_v(t)=\lVert J_1(t)\wedge\cdots\wedge J_{n-1}(t)\rVert,\]
+for the Jacobi fields $J_i$ with $J_i(0)=0$ and $J_i'(0)=e_i$, an orthonormal basis of $v^\perp$. In the model space of curvature $k$ (Proposition~\ref{prop jacobi constant curvature}), $\mathcal J_v=\operatorname{sn}_k^{n-1}$, and the volume of a ball is
+\[V_k(r)=\omega_{n-1}\int_0^{\min(r,\pi\slash\sqrt k)}\operatorname{sn}_k(t)^{n-1}\dd t,\qquad\omega_{n-1}=\operatorname{vol}(\bbS^{n-1}),\]
+where $\pi\slash\sqrt k$ is read as $\infty$ for $k\leq0$. For example, $V_0(r)=\omega_{n-1}r^n\slash n$, and $V_{-a^2}(r)$ grows like $\rme^{(n-1)ar}$.
+
+\begin{lem}[Index lemma]\label{lem index lemma}
+    Let $\gamma:[0,T]\to M$ be a geodesic without points conjugate to $\gamma(0)$ in $(0,T]$, let $J$ be a Jacobi field along $\gamma$ with $J(0)=0$, and $X$ a piecewise smooth field along $\gamma$ with $X(0)=0$ and $X(T)=J(T)$. Then, with $I(X,X)=\int_0^T\left(\lVert X'\rVert^2-\langle\sfR_{\dot\gamma}X,X\rangle\right)\dd t$,
+    \[\langle J'(T),J(T)\rangle=I(J,J)\leq I(X,X).\]
+\end{lem}
+\begin{proof}
+    By the Morse index Theorem~\ref{thm morse index} and Theorem~\ref{thm null space index form}, $I_\gamma$ has index $0$ and nullity $0$ on $\calV_0(\gamma)$, so it is positive definite there. For $Y=X-J\in\calV_0(\gamma)$, integration by parts as in \eqref{eq index form by parts} gives $I(J,Y)=\langle J',Y\rangle\vert_0^T=0$, so $I(X,X)=I(J,J)+I(Y,Y)\geq I(J,J)$. The same integration by parts gives $I(J,J)=\langle J'(T),J(T)\rangle$.
+\end{proof}
+
+\begin{thm}[Volume comparison {{\cite[Thm.~6.7.1]{Jost}}}]\label{thm volume comparison}
+    Let $M$ be a complete Riemannian $n$-manifold and $m\in M$.
+    \begin{enumerate}
+        \item (Bishop) If $\Ric(X,X)\geq(n-1)k\lVert X\rVert^2$, then along every unit-speed geodesic $\gamma_v$, $\mathcal J_v\slash\operatorname{sn}_k^{n-1}$ is nonincreasing up to the first conjugate point, and $\mathcal J_v\leq\operatorname{sn}_k^{n-1}$ there. Hence $\operatorname{vol}B_r(m)\leq V_k(r)$ for all $r>0$.
+        \item (G\"unther) If $\sec\leq k$, then $\mathcal J_v\geq\operatorname{sn}_k^{n-1}$ on $(0,\pi\slash\sqrt k)$. If $M$ is a Hadamard manifold, then $\operatorname{vol}B_r(m)\geq V_k(r)$ for all $r>0$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Fix $t_0$ before the first conjugate point; for $k>0$, $t_0<\pi\slash\sqrt k$ by Theorem~\ref{thm bonnet-myers}(1). Let $E_1,\ldots,E_{n-1}$ be parallel orthonormal fields along $\gamma=\gamma_v$, normal to $\dot\gamma$, and write $J_i=\sum_jA_{ji}E_j$, so that $\mathcal J_v=\lvert\det A\rvert$ and $(\log\mathcal J_v)'=\tr(A'A^{-1})$. Since $\gamma(t_0)$ is not conjugate to $m$, the Jacobi fields $W_i=\sum_jJ_j(A(t_0)^{-1})_{ji}$ satisfy $W_i(0)=0$ and $W_i(t_0)=E_i(t_0)$, and $\langle W_i'(t_0),E_i(t_0)\rangle=(A'(t_0)A(t_0)^{-1})_{ii}$. By Lemma~\ref{lem index lemma} on $[0,t_0]$, compared with $X_i=\frac{\operatorname{sn}_k(t)}{\operatorname{sn}_k(t_0)}E_i$,
+    \begin{align*}
+        (\log\mathcal J_v)'(t_0)&=\sum_iI(W_i,W_i)\leq\sum_iI(X_i,X_i)\\
+        &=\frac{1}{\operatorname{sn}_k(t_0)^2}\int_0^{t_0}\left((n-1)\operatorname{sn}_k'^2-\operatorname{sn}_k^2\Ric(\dot\gamma,\dot\gamma)\right)\dd t\\
+        &\leq\frac{n-1}{\operatorname{sn}_k(t_0)^2}\int_0^{t_0}\left(\operatorname{sn}_k'^2-k\operatorname{sn}_k^2\right)\dd t=(n-1)\frac{\operatorname{sn}_k'(t_0)}{\operatorname{sn}_k(t_0)},
+    \end{align*}
+    since $\left(\operatorname{sn}_k\operatorname{sn}_k'\right)'=\operatorname{sn}_k'^2-k\operatorname{sn}_k^2$. So $\log\left(\mathcal J_v\slash\operatorname{sn}_k^{n-1}\right)$ is nonincreasing, and since $J_i(t)=te_i+O(t^2)$, the ratio tends to $1$ as $t\to0$. For the volume, let $C\subset\T_mM$ be the set of $tv$ such that $\gamma_v$ has no conjugate point on $(0,t]$, a star-shaped set, open by continuity of $(\exp_m)_\ast$ and compactness of segments, on which $\exp_m$ is a local diffeomorphism (Proposition~\ref{prop conjugate points critical exp}). Every point of $B_r(m)$ is $\exp_m(tv)$ with $t=d(m,\exp_m(tv))<r$ and $\gamma_v$ minimizing on $[0,t]$ (Theorem~\ref{thm Hopf-Rinow}), hence without conjugate points in $(0,t)$ (Theorem~\ref{thm no minimizing past conjugate}). So $B_r(m)$ is contained in $\exp_m(C\cap B_r(0))$ together with a set of critical values of $\exp_m$, which has measure zero by Sard's Theorem~\ref{thm sard}. Therefore
+    \[\operatorname{vol}B_r(m)\leq\int_{C\cap B_r(0)}\exp_m^\ast\lvert\sfv_\sfg\rvert=\int_{\bbS^{n-1}}\int_0^{\min(r,t_c(v))}\mathcal J_v(t)\,\dd t\,\dd\sigma(v)\leq V_k(r),\]
+    where $t_c(v)$ is the first conjugate time, at most $\pi\slash\sqrt k$ for $k>0$.
+
+    (2) By Corollary~\ref{cor metric comparison}, $\exp_m^\ast\sfg\geq\dd r^{\otimes2}+\operatorname{sn}_k(r)^2\mathring\sfg$ as quadratic forms on $B_{\pi\slash\sqrt k}(0)$, and the density of a larger positive definite form is larger: if $P\geq Q>0$, then $Q^{-1\slash2}PQ^{-1\slash2}$ has all eigenvalues $\geq1$, so $\det P\geq\det Q$. Hence $\mathcal J_v\geq\operatorname{sn}_k^{n-1}$. On a Hadamard manifold, $\exp_m$ is a diffeomorphism (Theorem~\ref{thm cartan-hadamard}) mapping $B_r(0)$ onto $B_r(m)$, since radial geodesics are the only geodesics from $m$ and hence minimizing, and $\operatorname{vol}B_r(m)=\int_{B_r(0)}\exp_m^\ast\lvert\sfv_\sfg\rvert\geq V_k(r)$.
+\end{proof}
+
+Equality holds for the model spaces. For a compact group with the bi-invariant metric $-\sfK$, $\Ric=\frac14\sfg$ (Corollary~\ref{cor weyl theorem}), so $\operatorname{vol}(G)\leq V_k(\infty)$ with $k=\frac1{4(n-1)}$, the volume of the round sphere of radius $2\sqrt{n-1}$; for $\SU_2$, where $-\sfK$ is $8$ times the Euclidean metric, this is an equality, as $\SU_2$ is then the round sphere of radius $2\sqrt2$. A sharper statement, due to Gromov, is that $r\mapsto\operatorname{vol}B_r(m)\slash V_k(r)$ is nonincreasing; its proof needs the fact that the cut locus has measure zero \cite[Thm.~6.7.1]{Jost}.
+
+Volume growth sees the fundamental group. Let $\varGamma$ be a group generated by a finite symmetric set $S$, i.e., $S=S^{-1}$. The \emph{word length} $\lvert\beta\rvert_S$ of $\beta\in\varGamma$ is the least $l$ such that $\beta$ is a product of $l$ elements of $S$, and the \emph{growth function} is $N_S(R)=\#\{\beta:\lvert\beta\rvert_S\leq R\}$. For another finite generating set $S'$, every element of $S'$ has $S$-length at most some $c$, so $N_{S'}(R)\leq N_S(cR)$. Hence the following notions do not depend on $S$: $\varGamma$ has \emph{polynomial growth of degree $\leq d$} if $N_S(R)\leq CR^d$ for $R\geq1$, and \emph{exponential growth} if $N_S(R)\geq\rme^{cR}$ for some $c>0$ and large $R$. For example, $\bbZ^n$ has polynomial growth of degree $n$, and the free group on two generators has exponential growth.
+
+\begin{thm}[Milnor {{\cite{MilnorGrowth}}}]\label{thm milnor growth}\index{Theorem!Milnor growth}
+    Let $M$ be a compact Riemannian $n$-manifold. Then $\pi_1(M)$ is finitely generated, and
+    \begin{enumerate}
+        \item if $\Ric\geq0$, it has polynomial growth of degree $\leq n$;
+        \item if $\sec<0$, it has exponential growth.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    By Lemma~\ref{lem local isometry covering}(2), the universal cover $\wt M$ with the pulled-back metric is complete, and $\varGamma=\pi_1(M)$ acts on it by isometric deck transformations, freely and transitively on each fiber (Theorem~\ref{thm 6.8 Bredon}). Fix $\wt m\in\wt M$ and let $D=\operatorname{diam}M$. Every point of $\wt M$ lies within distance $D$ of the orbit $\varGamma\wt m$: lift a minimizing geodesic from its projection to $m$. A closed ball of $\wt M$ is compact (Theorem~\ref{thm Hopf-Rinow}), and the orbit is discrete and closed, so each ball contains finitely many orbit points. Let $S=\{\beta:d(\wt m,\beta\wt m)\leq2D+1\}$, a finite symmetric set.
+
+    \emph{Comparison of word length and distance} (\v{S}varc-Milnor). For $\beta\in\varGamma$, let $L=d(\wt m,\beta\wt m)$ and divide a minimizing geodesic from $\wt m$ to $\beta\wt m$ by points $x_0=\wt m,\ldots,x_l=\beta\wt m$ at distances $\leq1$, $l=\lceil L\rceil$. Choose $\beta_i$ with $d(x_i,\beta_i\wt m)\leq D$, with $\beta_0=e$ and $\beta_l=\beta$. Then $d(\beta_i\wt m,\beta_{i+1}\wt m)\leq2D+1$, i.e., $\beta_i^{-1}\beta_{i+1}\in S$, and $\beta=\prod_i\beta_i^{-1}\beta_{i+1}$. So $S$ generates $\varGamma$ and $\lvert\beta\rvert_S\leq L+1$. Conversely, $d(\wt m,\beta\wt m)\leq(2D+1)\lvert\beta\rvert_S$ by the triangle inequality. Hence
+    \[\#\{\beta:d(\wt m,\beta\wt m)\leq R-1\}\leq N_S(R)\leq\#\{\beta:d(\wt m,\beta\wt m)\leq(2D+1)R\}.\]
+
+    (1) Let $\varepsilon>0$ be smaller than half the distance from $\wt m$ to the other orbit points. The balls $B_\varepsilon(\beta\wt m)$ are disjoint, have the same volume $v_\varepsilon>0$, and for $d(\wt m,\beta\wt m)\leq\rho$ they lie in $B_{\rho+\varepsilon}(\wt m)$. By Theorem~\ref{thm volume comparison}(1) with $k=0$, $N_S(R)\,v_\varepsilon\leq V_0((2D+1)R+\varepsilon)\leq CR^n$.
+
+    (2) By compactness, $\sec\leq-a^2$ for some $a>0$, and $\wt M$ is a Hadamard manifold (Theorem~\ref{thm cartan-hadamard}). The ball $B_{R-1-D}(\wt m)$ is covered by the closed balls $\wb B_D(\beta\wt m)$ with $d(\wt m,\beta\wt m)\leq R-1$, so by Theorem~\ref{thm volume comparison}(2), $V_{-a^2}(R-1-D)\leq N_S(R)\operatorname{vol}\wb B_D(\wt m)$, and the left side grows like $\rme^{(n-1)aR}$.
+\end{proof}
+
+\begin{example}[Heisenberg nilmanifold]\label{ex heisenberg growth}
+    Let $\mathrm{H}_3$ be the group of real upper unitriangular $3\times3$ matrices, written $(a,b,c)$ for the entries above the diagonal, with $(a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab')$, and $\varGamma=\mathrm{H}_3(\bbZ)$ its integer points. Left multiplication by the discrete subgroup $\varGamma$ is a properly discontinuous action on $\mathrm{H}_3\cong\bbR^3$, so $\varGamma\backslash\mathrm{H}_3$ is a $3$-manifold covered by the simply connected $\mathrm{H}_3$, with $\pi_1=\varGamma$ (Theorem~\ref{thm 6.8 Bredon}); it is compact, since $(-p,-q,l)(a,b,c)=(a-p,b-q,c+l-pb)$ moves every point into the cube $[0,1]^3$. Let $x=(1,0,0)$, $y=(0,1,0)$, $z=(0,0,1)$. Then $x^py^q=(p,q,pq)$ and $y^qx^p=(p,q,0)$, so $x^py^qx^{-p}y^{-q}=z^{pq}$ has length $\leq4R$ for $\lvert p\rvert,\lvert q\rvert\leq R$. Writing $c=pR+r$ with $\lvert p\rvert,\lvert r\rvert\leq R$ shows that $z^c$ has length $\leq5R$ for $\lvert c\rvert\leq R^2$, and then $(a,b,c)=x^ay^bz^{c-ab}$ has length $\leq12R$ for $\lvert a\rvert,\lvert b\rvert\leq R$ and $\lvert c\rvert\leq R^2$. So for $S=\{x^{\pm1},y^{\pm1},z^{\pm1}\}$, $N_S(12R)\geq(2R+1)^2(2R^2+1)>R^4$, and $\varGamma$ does not have polynomial growth of degree $\leq3$. By Theorem~\ref{thm milnor growth}, the compact $3$-manifold $\varGamma\backslash\mathrm{H}_3$ carries no metric with $\Ric\geq0$, although it carries left-invariant metrics, whose Ricci curvatures have both signs (Example~\ref{ex milnor frames}(3)).
+\end{example}
+
 \begin{hrem*}
-    Bonnet (1855) proved the diameter bound for surfaces with curvature bounded below, and Myers (1941) replaced sectional by Ricci curvature. Hadamard (1898) studied surfaces of negative curvature, and \'E.~Cartan (1928) proved the general theorem in his work on symmetric spaces, together with a fixed point theorem for groups of isometries. Weyl's theorem (1925) was proved algebraically; the proof above is from Milnor's \emph{Morse Theory}.
+    Bonnet (1855) proved the diameter bound for surfaces with curvature bounded below, and Myers (1941) replaced sectional by Ricci curvature. Hadamard (1898) studied surfaces of negative curvature, and \'E.~Cartan (1928) proved the general theorem in his work on symmetric spaces, together with a fixed point theorem for groups of isometries. Weyl's theorem (1925) was proved algebraically; the proof above is from Milnor's \emph{Morse Theory}. Synge proved his theorem in 1936 with the second variation formula. Volume comparison is due to G\"unther (1960) and Bishop (1963), and its relative form to Gromov, who made it the basis of his compactness theorems for Riemannian manifolds. Milnor (1968) related curvature to the growth of $\pi_1$, and asked which groups have polynomial growth; Gromov (1981) answered that they are exactly the groups with a nilpotent subgroup of finite index.
 \end{hrem*}
 
 
@@ -2029,7 +2160,7 @@ Both conditions are conformally invariant: the Weyl tensor is (Proposition~\ref{
 
 \section{Geometry of submanifolds}\label{sec: geometry of submanifolds}
 
-A submanifold $S$ of a Riemannian manifold $M$ inherits a metric (Proposition~\ref{prop pullback metric}), and its intrinsic geometry differs from that of $M$ by the way $S$ bends inside $M$. For surfaces in $\bbE^3$ this was the theme of \Chap~\ref{chap curves and surfaces}: the second fundamental form measures the bending, and the Theorema Egregium~\ref{thm egregium} expresses the intrinsic Gauss curvature through it. Here we do the same for $S\emb M$ in general, in a few lines, since the Levi-Civita connection does all the work. Three applications follow: totally geodesic submanifolds; a second proof of Riemann's interpretation of sectional curvature; and focal points, the caustics of submanifolds, which generalize conjugate points.
+A submanifold $S$ of a Riemannian manifold $M$ inherits a metric (Proposition~\ref{prop pullback metric}), and its intrinsic geometry differs from that of $M$ by the way $S$ bends inside $M$. For surfaces in $\bbE^3$ this was the theme of \Chap~\ref{chap curves and surfaces}: the second fundamental form measures the bending, and the Theorema Egregium~\ref{thm egregium} expresses the intrinsic Gauss curvature through it. Here we do the same for $S\emb M$ in general, in a few lines, since the Levi-Civita connection does all the work. The normal parts of the curvature give the Codazzi and Ricci equations, and the three equations together solve the equivalence problem for submanifolds of space forms. Applications follow: totally geodesic and minimal submanifolds; a second proof of Riemann's interpretation of sectional curvature; and focal points, the caustics of submanifolds, which generalize conjugate points.
 
 Throughout, $S\emb M$ is an embedded submanifold of dimension $k$ with the induced metric, $\nabla$ and $\wb\nabla$ are the Levi-Civita connections of $S$ and $M$, and $\restr{\T M}{S}=\T S\oplus\rmN S$ (Corollary~\ref{cor normal bundle}), with projections $X\mapsto X^\top$ and $X\mapsto X^\perp$. Vector fields on $S$ are extended arbitrarily to $M$ when we differentiate them with $\wb\nabla$; the results do not depend on the extensions, since $\wb\nabla_XY$ at a point of $S$ only depends on $Y$ along a curve tangent to $X$.
 
@@ -2070,6 +2201,83 @@ For a surface in $\bbE^3$, $\wb\sfR=0$ and the Gauss equation is the Theorema Eg
     recovering the curvature of bi-invariant metrics without any Lie theory: positive curvature of the group is the bending of $G$ inside the flat space of matrices.
 \end{example}
 
+The Gauss equation is the tangential part of the curvature of $M$ along $S$. The normal parts give two more equations, which involve the way normal vectors turn along $S$. For a normal field $N$ along $S$, split
+\[\wb\nabla_XN=-W_NX+\nabla^\perp_XN,\]
+the \emph{Weingarten formula}; the tangential part is the Weingarten equation above, and $\nabla^\perp_XN=(\wb\nabla_XN)^\perp$ is a metric connection on the normal bundle $\rmN S$, the \emph{normal connection}, with curvature $\sfR^\perp$. For a hypersurface with a unit normal field $N$, $\langle\nabla^\perp N,N\rangle=\frac12\dd\lVert N\rVert^2=0$, so $\nabla^\perp N=0$: the normal connection only matters in codimension $\geq2$.
+
+Together, the Gauss and Weingarten formulas say that along $S$, the connection $\wb\nabla$ on $\restr{\T M}{S}=\T S\oplus\rmN S$ is
+\begin{equation}\label{eq submanifold connection}
+    D_X(Y+N)=\left(\nabla_XY-W_NX\right)+\left(\sfII(X,Y)+\nabla^\perp_XN\right).
+\end{equation}
+The covariant derivative of $\sfII$, a section of $\Sym^2\T^\ast S\otimes\rmN S$, is $(\nabla_X\sfII)(Y,Z)=\nabla^\perp_X\left(\sfII(Y,Z)\right)-\sfII(\nabla_XY,Z)-\sfII(Y,\nabla_XZ)$. The space forms $\bbS^n$, $\bbE^n$, $\bbH^n$ of curvature $\epsilon=1,0,-1$ have $\wb\sfR=\epsilon R_0$ with $R_0(X,Y)Z=\langle Y,Z\rangle X-\langle X,Z\rangle Y$ (Proposition~\ref{prop curvature of models}).
+
+\begin{prop}[Gauss, Codazzi and Ricci equations {{\cite[Ch.~VII, \S~4]{KN2}}}]\label{prop gauss codazzi ricci}
+    Let $D$ be a connection on $\T S\oplus E$ of the form \eqref{eq submanifold connection}, built from a Riemannian manifold $S$ with Levi-Civita connection $\nabla$, a vector bundle $E$ with a metric connection $\nabla^\perp$, a symmetric $\sfII\in\Gamma(\Sym^2\T^\ast S\otimes E)$ and $\langle W_NX,Y\rangle=\langle\sfII(X,Y),N\rangle$. Then $D$ is metric, and its curvature equals $\epsilon R_0$, i.e., $\sfR^D(X,Y)Z=\epsilon R_0(X,Y)Z$ and $\sfR^D(X,Y)N=0$ for $X,Y,Z\in\T S$ and $N\in E$, iff
+    \begin{align*}
+        \langle\sfR(X,Y)Z,W\rangle&=\epsilon\langle R_0(X,Y)Z,W\rangle+\langle\sfII(Y,Z),\sfII(X,W)\rangle-\langle\sfII(X,Z),\sfII(Y,W)\rangle,\\
+        (\nabla_X\sfII)(Y,Z)&=(\nabla_Y\sfII)(X,Z),\\
+        \langle\sfR^\perp(X,Y)N,N'\rangle&=\langle[W_N,W_{N'}]X,Y\rangle,
+    \end{align*}
+    the \emph{Gauss}, \emph{Codazzi} and \emph{Ricci equations}.
+    In particular, these three equations hold for every submanifold of a space form, with $E=\rmN S$.
+\end{prop}
+\begin{proof}
+    $D$ is metric since $\nabla$ and $\nabla^\perp$ are and the mixed terms $-W_NX$ and $\sfII(X,Y)$ are adjoint to each other. The computation in the proof of Theorem~\ref{thm gauss equation} used only \eqref{eq submanifold connection}, and it gives the tangential part $\sfR(X,Y)Z-W_{\sfII(Y,Z)}X+W_{\sfII(X,Z)}Y$ of $\sfR^D(X,Y)Z$. Its normal part comes from the terms $\sfII(X,\nabla_YZ)+\nabla^\perp_X\sfII(Y,Z)$ of $D_XD_YZ$; antisymmetrizing and subtracting $\sfII([X,Y],Z)$ gives $(\nabla_X\sfII)(Y,Z)-(\nabla_Y\sfII)(X,Z)$, since $\nabla$ is torsion-free. Similarly, the normal part of $D_XD_YN$ is $-\sfII(X,W_NY)+\nabla^\perp_X\nabla^\perp_YN$, so the normal part of $\sfR^D(X,Y)N$ is $\sfR^\perp(X,Y)N-\sfII(X,W_NY)+\sfII(Y,W_NX)$, and pairing with $N'$ gives $\langle\sfR^\perp(X,Y)N,N'\rangle-\langle[W_N,W_{N'}]X,Y\rangle$. The tangential part of $\sfR^D(X,Y)N$ is determined by the normal part of $\sfR^D(X,Y)Z$, since $\sfR^D(X,Y)$ is skew-adjoint. Comparing with $\epsilon R_0$, which maps $\T S$ to $\T S$ and kills $E$, gives the three equations. For $S\subset M$, $D=\wb\nabla$ along $S$, and its curvature is the restriction of $\wb\sfR$ (the computation of $\sfR^D$ only differentiates along $S$).
+\end{proof}
+
+\begin{example}[Matrix groups as submanifolds, continued]\label{ex so_n normal connection}
+    For $\SO_n\subset\Mat_n(\bbR)$ as in Example~\ref{ex so_n submanifold}, the normal space at $g$ is $g\Sym_n(\bbR)$, so a symmetric $N$ defines a left-invariant normal field $gN$. At $e$, the derivative of $\rme^{tA}N$ is $AN$, whose symmetric part is $\frac12[A,N]$, so $\nabla^\perp_AN=\frac12[A,N]$ on left-invariant fields, and as for bi-invariant metrics, $\sfR^\perp(A,B)N=\frac14[A,[B,N]]-\frac14[B,[A,N]]-\frac12[[A,B],N]=-\frac14[[A,B],N]$. On the other side, $\langle W_NA,B\rangle=\tr\left(\frac12(AB+BA)N\right)$ gives $W_NA=-\frac12(NA+AN)$, and a short computation gives $[W_N,W_{N'}]A=\frac14[[N,N'],A]$. Using $\langle X,Y\rangle=-\tr(XY)$ on skew and $\tr(XY)$ on symmetric matrices, both sides of the Ricci equation equal $-\frac14\tr([A,B][N,N'])$.
+\end{example}
+
+The three equations are also sufficient: they are the integrability conditions for building the submanifold, and the submanifold is then unique up to rigid motions. This answers the equivalence problem for submanifolds of space forms. For curves in $\bbE^n$ this is the Frenet theory of Example~\ref{ex serret-frenet}, and for surfaces in $\bbE^3$ it is Bonnet's Theorem~\ref{thm bonnet fundamental}; the proof is the same, by Cartan's Fundamental Theorem.
+
+\begin{thm}[Fundamental theorem of submanifolds {{\cite[Ch.~VII, Thms.~7.1, 7.2]{KN2}}}]\label{thm fundamental submanifolds}\index{Theorem!fundamental, of submanifolds}
+    Let $(S,\sfg)$ be a simply connected Riemannian $k$-manifold, $E\to S$ a vector bundle of rank $n-k$ with a bundle metric and a metric connection $\nabla^\perp$, and $\sfII\in\Gamma(\Sym^2\T^\ast S\otimes E)$, satisfying the Gauss, Codazzi and Ricci equations for $\epsilon\in\{1,0,-1\}$. Then there are an isometric immersion $f$ of $S$ into the space form $M^n_\epsilon$ of curvature $\epsilon$ and an isometry of vector bundles $\varPhi:E\to\rmN_fS$ that carries $\nabla^\perp$ and $\sfII$ to the normal connection and the second fundamental form of $f$. If $(f',\varPhi')$ is another such pair, then $f'=\varphi\circ f$ and $\varPhi'=\varphi_\ast\circ\varPhi$ for an isometry $\varphi$ of $M^n_\epsilon$.
+\end{thm}
+\begin{proof}
+    The orthonormal frame bundle of $M^n_\epsilon$ is the group $G=\rmE_n$, $\Or_{n+1}$ or $\Or^+_{n,1}$ (Proposition~\ref{prop models frame-homogeneous}), with Lie algebra
+    \[\frakg^\epsilon=\left\{\begin{pmatrix}\omega&\bf{x}\\-\epsilon\bf{x}^\top&0\end{pmatrix}:\omega\in\frakso_n,\ \bf{x}\in\bbR^n\right\}\]
+    and Maurer-Cartan form $\omega^0+\theta^0$ as in the proof of Proposition~\ref{prop curvature of models}: $\theta^0$ is the soldering form and $\omega^0$ the Levi-Civita connection form.
+
+    Since $S$ is simply connected, $\T S$ and $E$ are orientable (their orientation double covers are trivial). Let $P$ be the bundle of frames $u=(e_1,\ldots,e_n)$ of $V=\T S\oplus E$ with $(e_1,\ldots,e_k)$ a positive orthonormal frame of $\T S$ and $(e_{k+1},\ldots,e_n)$ one of $E$, a principal bundle with the connected group $H=\SO_k\times\SO_{n-k}$, so $P$ is connected. On $P$, let $\theta=(\theta^a)$ be the soldering form, $\theta^a(\xi)=\langle\pi_\ast\xi,e_a\rangle$, so that $\theta^a=0$ for $a>k$, let $\omega=(\omega^a{}_b)$, $\frakso_n$-valued, be the connection form of the metric connection $D$ of \eqref{eq submanifold connection}, and put
+    \[\eta=\begin{pmatrix}\omega&\theta\\-\epsilon\theta^\top&0\end{pmatrix}\in\Omega^1(P;\frakg^\epsilon).\]
+    The structure equation $\dd\eta+\eta\wedge\eta=0$ has the blocks $\dd\theta+\omega\wedge\theta=0$ and $\dd\omega+\omega\wedge\omega=\epsilon\,\theta\wedge\theta^\top$; the lower left block is minus $\epsilon$ times the transpose of the upper right one, and the lower right block is $-\epsilon\sum_a\theta^a\wedge\theta^a=0$. The first says that $D$ is torsion-free as a $V$-valued form, $D_XY-D_YX-[X,Y]=\sfII(X,Y)-\sfII(Y,X)=0$, which holds since $\nabla$ is torsion-free and $\sfII$ symmetric. The second says $\sfR^D=\epsilon R_0$, since $\sum_a(\theta^a\wedge\theta^b)(X,Y)e_a=\langle Y,e_b\rangle X-\langle X,e_b\rangle Y$. By Proposition~\ref{prop gauss codazzi ricci}, $\eta$ satisfies the structure equation.
+
+    \emph{Uniqueness.} An immersion $f$ with $\varPhi$ as in the statement maps each $u\in P$ to an orthonormal frame of $M^n_\epsilon$ at $f(\pi(u))$, i.e., defines $F:P\to G$. It pulls back the soldering form $\theta^0$ to $\theta$, since $f$ is isometric, and the Levi-Civita form $\omega^0$ to the form of the connection $\wb\nabla$ along $S$, which is $D$ by \eqref{eq submanifold connection}. So $\delta F=\eta$, and by the uniqueness in Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}, $F'=\varphi F$ for a constant $\varphi\in G$, which acts on $M^n_\epsilon$ as an isometry.
+
+    \emph{Existence.} We show that the monodromy of $\eta$ is trivial. On a fiber $P_x\cong H$, $\theta$ vanishes and $\omega$ is the Maurer-Cartan form of $H$, so the development along a loop in $P_x$ is a loop in $H$ and returns to its starting point. By Theorem~\ref{thm local fibration}, $P\to S$ is a fibration, and the exact sequence $\pi_1(P_x)\to\pi_1(P)\to\pi_1(S)=1$ of Theorem~\ref{thm long exact sequence of serre fibration} shows that loops in a fiber generate $\pi_1(P)$. By Cartan's Fundamental Theorem~\ref{thm 7.14 Sharpe fundamental global}, there is $F:P\to G$ with $\delta F=\eta$. On each fiber, $h\mapsto F(u)^{-1}F(uh)$ has Darboux derivative the Maurer-Cartan form of $H$ and value $e$ at $h=e$, so $F(uh)=F(u)h$. Hence $f(x)=F(u)\cdot o$, $u\in P_x$, is well defined, where $o\in M^n_\epsilon$ is the point fixed by $\Or_n<G$. Since $\theta^0$ pulls back to $\theta$, $f_\ast\pi_\ast\xi=\sum_{a\leq k}\theta^a(\xi)F(u)e_a$, i.e., $f_\ast e_a=F(u)e_a$ for $a\leq k$: $f$ is an isometric immersion, the frames $F(u)$ are adapted to it, and $\varPhi(e_a)=F(u)e_a$, $a>k$, is a well-defined bundle isometry $E\to\rmN_fS$. Since $\omega^0$ pulls back to $\omega$, the connection $\wb\nabla$ along $f$ corresponds to $D$, so by \eqref{eq submanifold connection}, $\varPhi$ carries $\nabla^\perp$ and $\sfII$ to those of $f$.
+\end{proof}
+
+For a hypersurface of a simply connected $S$, $E$ is a trivial line bundle with a unit section $N$, $\nabla^\perp N=0$, the Ricci equation is empty, and the data reduce to the metric and the scalar second fundamental form $h=\langle\sfII,N\rangle$, subject to Gauss and Codazzi; for $k=2$, $n=3$, $\epsilon=0$, this is Bonnet's theorem. For a curve, $k=1$, the Gauss and Codazzi equations are empty, and so is the Ricci equation, since $\sfR^\perp$ is a $2$-form on a $1$-manifold and $W_N$ acts on a line: every $(E,\nabla^\perp,\sfII)$ occurs, and choosing the Frenet frame normalizes these data to the curvatures of Example~\ref{ex serret-frenet}.
+
+\begin{example}[Clifford tori]\label{ex clifford tori}
+    For $r^2+s^2=1$, the torus $T_{r,s}=\left\{(r\rme^{\rmi\varphi},s\rme^{\rmi\psi})\right\}\subset\bbS^3\subset\bbC^2$ is flat, with orthonormal parallel frame $e_1=(\rmi\rme^{\rmi\varphi},0)$, $e_2=(0,\rmi\rme^{\rmi\psi})$, and unit normal $N=(s\rme^{\rmi\varphi},-r\rme^{\rmi\psi})$ in $\bbS^3$. Differentiating $N$ along $e_1$ and $e_2$, i.e., by $\frac1r\partial_\varphi$ and $\frac1s\partial_\psi$, gives $\frac sre_1$ and $-\frac rse_2$, already tangent to the torus, so
+    \[W_N=\diag\left(-\tfrac sr,\tfrac rs\right),\]
+    constant in a parallel frame. The Gauss equation reads $0=1+\det W_N$, and Codazzi holds trivially. Conversely, take $\bbR^2$ with the flat metric and $W=\diag(-\lambda,\lambda^{-1})$, $\lambda>0$, in the standard frame. These data satisfy Gauss and Codazzi for $\epsilon=1$, so by Theorem~\ref{thm fundamental submanifolds}, every isometric immersion of a flat plane into $\bbS^3$ with these principal curvatures and principal directions is, up to an isometry of $\bbS^3$, the covering of the Clifford torus $T_{r,s}$ with $s\slash r=\lambda$.
+\end{example}
+
+In codimension one, the Gauss equation alone often determines the second fundamental form, and then the metric determines the immersion: such hypersurfaces cannot be bent.
+
+\begin{lem}\label{lem gauss determines II}
+    Let $h,\wt h$ be symmetric bilinear forms on a vector space $V$ with $h(x,w)h(y,z)-h(x,z)h(y,w)=\wt h(x,w)\wt h(y,z)-\wt h(x,z)\wt h(y,w)$ for all $x,y,z,w$, and suppose $h$ has rank $\geq3$. Then $\wt h=\pm h$.
+\end{lem}
+\begin{proof}
+    Write $h_x=h(x,\cdot)\in V^\ast$. The hypothesis says $h_x\wedge h_y=\wt h_x\wedge\wt h_y$ in $\bigwedge\nolimits^2V^\ast$ for all $x,y$. A nonzero decomposable $2$-form determines the plane spanned by its factors, so if $h_x\wedge h_y\neq0$, then $\operatorname{span}(\wt h_x,\wt h_y)=\operatorname{span}(h_x,h_y)$. Since the image of $x\mapsto h_x$ has dimension $\geq3$, every $x$ with $h_x\neq0$ admits $y,y'$ with $h_x,h_y,h_{y'}$ independent, and then $\wt h_x\in\operatorname{span}(h_x,h_y)\cap\operatorname{span}(h_x,h_{y'})=\bbR h_x$, say $\wt h_x=\lambda(x)h_x$. The same plane equalities show that every $h_x$ lies in the span of the $\wt h_y$, which therefore has dimension $\geq3$; so if $h_x=0$, then $\wt h_x\wedge\wt h_y=0$ for all $y$ forces $\wt h_x=0$. For $x,y$ with $h_x,h_y$ independent, $h_x\wedge h_y=\lambda(x)\lambda(y)h_x\wedge h_y$, and $\wt h_{x+y}=\lambda(x)h_x+\lambda(y)h_y=\lambda(x+y)(h_x+h_y)$ gives $\lambda(x)=\lambda(y)$. If $h_x,h_y\neq0$ are dependent, compare both with a $z$ such that $h_z$ is independent of them. So $\lambda$ is a constant with $\lambda^2=1$, and $\wt h=\lambda h$.
+\end{proof}
+
+\begin{thm}[Beez-Killing {{\cite[Ch.~VII, Thm.~6.2, Cors.~6.3, 6.5]{KN2}}}]\label{thm beez killing}\index{Theorem!Beez-Killing}
+    Let $S$ be a connected $k$-manifold and $f,\wt f:S\to\bbE^{k+1}$ immersions inducing the same metric. If the second fundamental form of $f$ has rank $\geq3$ at every point, then $\wt f=\varphi\circ f$ for an isometry $\varphi$ of $\bbE^{k+1}$.
+\end{thm}
+\begin{proof}
+    Pass to the universal cover $p:\wh S\to S$: if $\wt f\circ p=\varphi\circ f\circ p$, then $\wt f=\varphi\circ f$. So let $S$ be simply connected, with unit normal fields $N,\wt N$ and scalar second fundamental forms $h,\wt h$. By the Gauss equation with $\epsilon=0$, both satisfy the hypothesis of Lemma~\ref{lem gauss determines II} with the same curvature tensor of $S$, so $\wt h=\pm h$ at every point. The sign is continuous where $h\neq0$, i.e., everywhere, so it is constant; replacing $\wt N$ by $-\wt N$ if necessary, $\wt h=h$. Both normal connections are trivial in the frames $N,\wt N$, so Theorem~\ref{thm fundamental submanifolds} gives $\varphi$.
+\end{proof}
+
+The rank condition cannot be dropped. For surfaces, $k=2$, the rank is at most $2$, and surfaces do bend: the helicoid and the catenoid are isometric but not congruent, and are connected by a family of isometric immersions (Example~\ref{ex helicoid}, Figure~\ref{fig:helicoid}). In higher dimensions, a cylinder $\varSigma\times\bbR^{k-2}$ over a surface has rank $\leq2$ and bends with $\varSigma$.
+
+\begin{rem}
+    For a general ambient manifold there is no comparable answer, since the ambient curvature enters the three equations as an unknown function along $S$. The opposite question, whether a given metric admits isometric immersions at all, is an existence problem for a nonlinear PDE system. For analytic metrics, local isometric embeddings into $\bbE^{k(k+1)\slash2}$ always exist (Janet-Cartan), a classical application of the Cartan-K\"ahler theory of \Chap~\ref{chap: EDSs}.
+\end{rem}
+
 The submanifolds that do not bend at all are the natural ``subspaces'' of a Riemannian manifold.
 
 \begin{defn}[Totally geodesic submanifold]\label{defn totally geodesic}\index{Totally geodesic submanifold}
@@ -2102,6 +2310,48 @@ The submanifolds that do not bend at all are the natural ``subspaces'' of a Riem
         \item The great subspheres $\bbS^n\cap W$, $W\subset\bbR^{n+1}$ a linear subspace, are totally geodesic: they are the fixed sets of the reflections in $W$. The same argument shows that $\RP^k\subset\RP^n$, $\CP^k\subset\CP^n$, and $\RP^n\subset\CP^n$ (the fixed set of complex conjugation, as used in Example~\ref{ex fubini-study geodesics}) are totally geodesic. By Proposition~\ref{prop totally geodesic}, $\RP^n\subset\CP^n$ has $\sec=1$ and $\CP^1\subset\CP^n$ has $\sec=4$, the two extreme curvatures of Example~\ref{ex fubini-study curvature}.
         \item In a Lie group $G$ with a bi-invariant metric, every closed subgroup $K$, with the restricted bi-invariant metric, is totally geodesic: the geodesics of $K$ through $e$ are its one-parameter subgroups, which are geodesics of $G$, and left translations by $K$ are isometries of both. In particular, the closure of a one-parameter subgroup is a closed connected abelian subgroup, so it is a flat (Example~\ref{ex bi-invariant metrics}) totally geodesic submanifold of $G$.
         \item A totally geodesic submanifold is not determined by its tangent space at one point alone: given a subspace $V\subset\T_mM$, the image $\exp_m(V\cap B_\varepsilon(0))$ is totally geodesic only if the curvature preserves $V$ by Proposition~\ref{prop totally geodesic}. In $\CP^n$, a $2$-plane $\varPi$ spanned by $\bf{v}$ and $\bf{w}$ with $0<\lvert\langle\rmi\bf{v},\bf{w}\rangle\rvert<1$ fails this, so $S_\varPi$ is not totally geodesic.
+    \end{enumerate}
+\end{example}
+
+Totally geodesic submanifolds are rare. A much larger class arises from the higher-dimensional analog of the variational characterization of geodesics (Corollary~\ref{cor critical points of energy}): submanifolds that are critical points of volume. The relevant part of $\sfII$ is its trace, the \emph{mean curvature vector}
+\[H=\tr_\sfg\sfII=\sum_{i=1}^k\sfII(e_i,e_i)\]
+for an orthonormal frame $e_i$ of $\T S$ (some authors divide by $k$). For the unit sphere $\bbS^k\subset\bbE^{k+1}$, $H=-k\bf{x}$.
+
+\begin{prop}[First variation of volume {{\cite[Thm.~5.4.1]{Jost}}}]\label{prop first variation volume}
+    Let $f:S\to M$ be an isometric immersion and $F:(-\varepsilon,\varepsilon)\times S\to M$ a variation, $F(0,\cdot)=f$, with $F(s,x)=f(x)$ for $x$ outside a compact set $K$, and variation field $X=\partial_sF(0,\cdot)$. Then, with $\operatorname{vol}_K$ the volume of $K$ for the metric induced by $F_s=F(s,\cdot)$,
+    \[\restr{\frac{\dd}{\dd s}\operatorname{vol}_K(F_s)}{s=0}=-\int_S\langle H,X\rangle\,\lvert\sfv_\sfg\rvert.\]
+    In particular, $H=0$ iff $f$ is a critical point of volume for all such variations.
+\end{prop}
+\begin{proof}
+    Let $e_i$ be a local orthonormal frame of $\T S$. The induced metrics are $\sfg_s(e_i,e_j)=\langle F_\ast e_i,F_\ast e_j\rangle$. Since $\wb\nabla$ is torsion-free, $\wb\nabla_{\partial_s}F_\ast e_i=\wb\nabla_{e_i}F_\ast\partial_s$, as in Lemma~\ref{lem two-parameter maps}, so at $s=0$
+    \[\partial_s\sfg_s(e_i,e_j)=\langle\wb\nabla_{e_i}X,e_j\rangle+\langle e_i,\wb\nabla_{e_j}X\rangle,\]
+    and the volume density $\sqrt{\det\sfg_s(e_i,e_j)}$ has derivative $\frac12\tr\partial_s\sfg_s=\sum_i\langle\wb\nabla_{e_i}X,e_i\rangle$. For the normal part, the Weingarten formula gives $\sum_i\langle\wb\nabla_{e_i}X^\perp,e_i\rangle=-\sum_i\langle W_{X^\perp}e_i,e_i\rangle=-\langle X,H\rangle$, and for the tangential part $\sum_i\langle\wb\nabla_{e_i}X^\top,e_i\rangle=\div_\sfg X^\top$. Integrating, the divergence of the compactly supported $X^\top$ contributes nothing (Gauss's theorem, on the orientable double cover if $S$ is not orientable). For the last claim, take $X=\varphi H$ with a bump function $\varphi\geq0$ (Lemma~\ref{lem variations exist}, applied pointwise along $S$, provides $F$).
+\end{proof}
+
+\begin{defn}[Minimal submanifold]\label{defn minimal submanifold}\index{Minimal submanifold}
+    An immersed submanifold is minimal if its mean curvature vector vanishes.
+\end{defn}
+
+Totally geodesic submanifolds are minimal. The name is historical: minimal submanifolds are critical points of volume, not necessarily minima, just as geodesics need not minimize length. In Euclidean space, minimality is a linear condition on the coordinates.
+
+\begin{prop}[{{\cite[Cor.~5.4.2]{Jost}}}]\label{prop minimal harmonic coordinates}
+    For an isometric immersion $f:S\to\bbE^N$, $\nabla^2_Sf=H$, where $\nabla^2_S$ is the Laplace-Beltrami operator of $S$ applied to each coordinate of $f$. Hence $S$ is minimal iff the coordinates of $f$ are harmonic functions on $S$, and $\bbE^N$ contains no compact minimal submanifolds of positive dimension.
+\end{prop}
+\begin{proof}
+    For a constant vector $\bf{a}\in\bbR^N$, $\grad_S\langle f,\bf{a}\rangle=\bf{a}^\top$, the tangential part of $\bf{a}$. Since $\wb\nabla\bf{a}=0$, $\wb\nabla_{e_i}\bf{a}^\top=-\wb\nabla_{e_i}\bf{a}^\perp$, so $\nabla^2_S\langle f,\bf{a}\rangle=\div_S\bf{a}^\top=\sum_i\langle\wb\nabla_{e_i}\bf{a}^\top,e_i\rangle=-\sum_i\langle\wb\nabla_{e_i}\bf{a}^\perp,e_i\rangle=\langle\bf{a},H\rangle$ by the Weingarten formula. If $S$ is compact and minimal, then for each coordinate $u$, integrating $\div_S(u\grad u)=\lVert\grad u\rVert^2+u\nabla^2_Su=\lVert\grad u\rVert^2$ over $S$ gives $\grad u=0$, so $f$ is locally constant, which is impossible for an immersion of a manifold of positive dimension.
+\end{proof}
+
+\begin{prop}[Takahashi {{\cite{Takahashi}}}]\label{prop takahashi}
+    Let $f:S\to\bbS^{N-1}(r)\subset\bbE^N$ be an isometric immersion of a $k$-manifold into the sphere of radius $r$. Then $f$ is minimal in $\bbS^{N-1}(r)$ iff $\nabla^2_Sf=-\frac{k}{r^2}f$.
+\end{prop}
+\begin{proof}
+    The second fundamental form of $S$ in $\bbE^N$ is the sum of its second fundamental form in the sphere, which is tangent to the sphere, and that of the sphere restricted to $\T S$, which is $-\langle X,Y\rangle f\slash r^2$ (compute as for the unit sphere above). Taking traces, the mean curvature in $\bbE^N$ is $H_{\bbS}-\frac k{r^2}f$, and by Proposition~\ref{prop minimal harmonic coordinates} it equals $\nabla^2_Sf$. The two terms are tangent and normal to the sphere, so $H_\bbS=0$ iff $\nabla^2_Sf=-\frac k{r^2}f$.
+\end{proof}
+
+\begin{example}[Minimal submanifolds of spheres]\label{ex minimal spheres}
+    \begin{enumerate}
+        \item The Clifford torus $T_{r,s}\subset\bbS^3$ of Example~\ref{ex clifford tori} has $\tr W_N=\frac rs-\frac sr$, so it is minimal iff $r=s=\frac1{\sqrt2}$. In Takahashi's terms, the coordinates $r\rme^{\rmi\varphi}$ and $s\rme^{\rmi\psi}$ are eigenfunctions of the flat Laplacian with eigenvalues $-\frac1{r^2}$ and $-\frac1{s^2}$, and both must equal $-2$.
+        \item Let $G<\Or_n$ be a compact group acting irreducibly on $\bbR^n$, with the bi-invariant metric induced from $\Mat_n(\bbR)$ as in Example~\ref{ex so_n submanifold}. Since $\tr(g^\top g)=n$, $G$ lies in the sphere of radius $\sqrt n$. For an orthonormal basis $A_1,\ldots,A_d$ of $\frakg$, the left-invariant fields satisfy $\nabla_{(A_i)_\rmL}(A_i)_\rmL=0$ (Example~\ref{ex bi-invariant metrics}), so $\nabla^2_Gu=\sum_i(A_i)_\rmL(A_i)_\rmL u$, since $\nabla^2u=\div\grad u=\sum_i\left(e_ie_iu-(\nabla_{e_i}e_i)u\right)$ for any orthonormal frame $e_i$. For the inclusion $u(g)=g$, $(A_i)_\rmL u=gA_i$, and $\nabla^2_Gg=gC$ with the \emph{Casimir} $C=\sum_iA_i^2$. Since $\Ad_h$ maps orthonormal bases to orthonormal bases, $hCh^{-1}=C$ for $h\in G$; $C$ is symmetric, so its eigenspaces are $G$-invariant, and by irreducibility $C=-c\rmI_n$. Taking traces, $-cn=\sum_i\tr(A_i^2)=-\sum_i\lVert A_i\rVert^2=-d$. So $\nabla^2_Gg=-\frac dng$, and by Proposition~\ref{prop takahashi} with $r^2=n$ and $k=d$, $G$ is a minimal submanifold of the sphere of radius $\sqrt n$. For example, $\SO_n$ is minimal in this sphere, and the same computation with complex scalars shows it for $\U_n\subset\Mat_n(\bbC)$, where $C=-n\rmI_n$ and $k=n^2$.
     \end{enumerate}
 \end{example}
 
@@ -2363,6 +2613,59 @@ Finally, the classification. A simply connected symmetric space is a product of 
 \end{hrem*}
 
 
+\section{Riemannian holonomy}\label{sec: riemannian holonomy}
+
+Parallel transport around a closed curve need not return a vector to itself. On the round $\bbS^2$, transporting around the boundary of a region rotates tangent vectors by its area (Example~\ref{ex round sphere 2}): around the triangle of Figure~\ref{fig holonomy triangle}, bounded by three quarter great circles, the rotation is $\frac\pi2$. The group of all such rotations measures how far a metric is from flat, and its invariants are exactly the extra parallel structures that the metric carries. The general theory of holonomy groups of connections was developed in \S\ref{sec holonomy}; here we specialize it to the Levi-Civita connection.
+
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1]
+        \input{figures/holonomy_triangle}
+    \end{tikzpicture}
+    \caption{Parallel transport around the geodesic triangle with vertices $m$, $m_1$, $m_2$ (thick), one eighth of the unit sphere. A vector at $m$ tangent to the edge $mm_1$ (single arrow) stays tangent to that edge, then orthogonal to the edge $m_1m_2$ (arrows at $m_1$ and $m_2$), then tangent to the edge $m_2m$, and returns as the vector with the double arrow, rotated by $\frac\pi2$, the area of the triangle.}
+    \label{fig holonomy triangle}
+\end{figure}
+
+For $m\in M$, the \emph{holonomy group} $\Hol_m\subset\Or(\T_mM)$ consists of the parallel transports $\tau_\gamma$ around the piecewise smooth loops $\gamma$ at $m$, and the \emph{restricted holonomy group} $\Hol^0_m$ of those around null-homotopic loops. Choosing an orthonormal frame $u$ at $m$, $\Hol_m=u\Hol_u(\omega)u^{-1}$ for the Levi-Civita connection form $\omega$ on the orthonormal frame bundle, so by Theorem~\ref{thm 1.7.9 RS2}, $\Hol^0_m$ is a connected Lie subgroup of $\SO(\T_mM)$, normal in $\Hol_m$. If two loops are homotopic, then $\gamma_1\bullet\gamma_2^{-1}$ is null-homotopic, so $\tau_{\gamma_1}$ and $\tau_{\gamma_2}$ differ by an element of $\Hol^0_m$: there is a surjection $\pi_1(M,m)\to\Hol_m\slash\Hol^0_m$, and $\Hol_m=\Hol^0_m$ if $M$ is simply connected. Parallel transport along a path from $m$ to $m'$ conjugates $\Hol_m$ to $\Hol_{m'}$, so for connected $M$ we write $\Hol$ and its Lie algebra $\frakhol\subset\frakso(\T_mM)$ when the base point does not matter.
+
+By the holonomy principle (Proposition~\ref{prop 1.7.20 RS2 holonomy principle}), applied to the tensor bundles associated with the orthonormal frame bundle, parallel tensor fields on a connected $M$ correspond to the $\Hol_m$-invariant tensors on $\T_mM$, by evaluation at $m$. For example, $M$ is orientable iff $\Hol\subset\SO_n$: the volume form of an orientation is parallel (it is preserved by the parallel transport of oriented orthonormal frames), and conversely a $\Hol_m$-invariant nonzero $n$-form at $m$ extends to a parallel, hence nowhere vanishing, $n$-form.
+
+The Lie algebra is computed by the Ambrose-Singer Theorem~\ref{thm 1.7.15 RS2 Ambrose-Singer}. Translated from the frame bundle to $\T_mM$, it says that $\frakhol_m$ is spanned by the endomorphisms $\tau_c^{-1}\circ\sfR(x,y)\circ\tau_c$, where $c$ runs over the paths from $m$ to points $m'$ and $x,y\in\T_{m'}M$. If $\nabla\sfR=0$, then parallel transport preserves $\sfR$, and this reduces to
+\[\frakhol_m=\operatorname{span}\{\sfR(x,y):x,y\in\T_mM\}.\]
+
+\begin{example}[Holonomy groups]\label{ex holonomy groups}
+    \begin{enumerate}
+        \item A flat manifold has $\Hol^0=1$, and $\Hol$ is the image of $\pi_1$. For the flat torus $\bbR^n\slash\bbZ^n$, parallel transport is the identity in the coordinates of $\bbR^n$, so $\Hol=1$. For the flat Klein bottle, the quotient of $\bbR^2$ by the group generated by $(x,y)\mapsto(x+1,-y)$ and $(x,y)\mapsto(x,y+1)$, transport around a loop lifting to a path from $(0,0)$ to $(1,0)$ is $\diag(1,-1)$, and $\Hol\cong\bbZ_2$; the Klein bottle is not orientable.
+        \item For $\bbS^n$ and $\bbH^n$, $\sfR(x,y)=\pm(x\langle y,\cdot\rangle-y\langle x,\cdot\rangle)$ (Proposition~\ref{prop curvature of models}) spans $\frakso_n$, and $\nabla\sfR=0$. So $\Hol^0=\SO_n$, and $\Hol=\SO_n$ since these spaces are simply connected for $n\geq2$.
+        \item For a symmetric space $G\slash H$ given by a Riemannian symmetric pair, $\nabla\sfR=0$ and $\sfR(X,Y)=-\ad_{[X,Y]}$ on $\frakm$ (Theorem~\ref{thm symmetric pairs}), so $\frakhol_o$ is the image of $[\frakm,\frakm]\subset\frakh$ in $\frakso(\frakm)$. For $\CP^n$, the brackets $[X_{\bf{v}},X_{\bf{w}}]=\diag(a,B)$ of Example~\ref{ex fubini-study curvature} span $\fraku_1\oplus\fraku_n=\frakh$, which acts on $\frakm=\bbC^n$ by $\bf{u}\mapsto B\bf{u}-a\bf{u}$, i.e., as all of $\fraku_n$. Hence $\Hol(\CP^n)=\U_n$, acting on $\T_o\CP^n=\bbC^n$ in the standard way. Similarly, the holonomy of the Grassmannian $\Gr_k(\bbC^n)$ is the image of $\U_k\times\U_{n-k}$ acting on $\T_o\Gr_k(\bbC^n)=\Hom(\bbC^k,\bbC^{n-k})$ by $X\mapsto BXA^{-1}$.
+        \item For a Lie group with a bi-invariant metric, $\sfR(A,B)=-\frac14\ad_{[A,B]}$ (Example~\ref{ex bi-invariant metrics}), so $\frakhol_e=\ad([\frakg,\frakg])$ acting on $\frakg$. For a torus it is $0$. In general, $\frakg=[\frakg,\frakg]\oplus[\frakg,\frakg]^\perp$, and $[\frakg,\frakg]^\perp$ is central, since $\langle[Y,X],Z\rangle=-\langle X,[Y,Z]\rangle=0$ for $X\perp[\frakg,\frakg]$. So for connected $G$ with finite center, $[\frakg,\frakg]=\frakg$ and $\Hol^0=\Ad(G)$.
+    \end{enumerate}
+\end{example}
+
+Reducible holonomy means that the manifold splits, at least locally.
+
+\begin{prop}[Local de Rham decomposition {{\cite[Prop.~10.21, Thm.~10.38]{Besse}}}]\label{prop local de rham}
+    Suppose $\Hol_m$ preserves a subspace $V_1\subset\T_mM$, $0\neq V_1\neq\T_mM$. Then $V_2=V_1^\perp$ is also preserved, and every point of $M$ has a neighborhood isometric to a Riemannian product $U_1\times U_2$ with $\dim U_i=\dim V_i$.
+\end{prop}
+\begin{proof}
+    $\Hol_m$ consists of orthogonal maps, so it preserves $V_2$. Transporting $V_i$ along paths from $m$ gives subbundles $\mathcal D_i\subset\T M$, well defined since $\Hol_m$ preserves $V_i$, smooth since parallel transport along radial geodesics depends smoothly on the endpoint, and parallel: $\nabla_ZX\in\mathcal D_i$ for every $Z$ and every section $X$ of $\mathcal D_i$ (write $X$ in a frame of $\mathcal D_i$ parallel along curves). For sections $X,Y$ of $\mathcal D_i$, $[X,Y]=\nabla_XY-\nabla_YX\in\mathcal D_i$, so both distributions are involutive. By the Frobenius Theorem~\ref{thm frobenius}, applied to both, there are local coordinates $(x,y)$ with $\mathcal D_1$ spanned by the $\partial_{x^i}$ and $\mathcal D_2$ by the $\partial_{y^a}$, so $\sfg=\sfg_1(x,y)+\sfg_2(x,y)$ is block diagonal. Finally, $\partial_{y^a}\langle\partial_{x^i},\partial_{x^j}\rangle=\langle\nabla_{\partial_{x^i}}\partial_{y^a},\partial_{x^j}\rangle+\langle\partial_{x^i},\nabla_{\partial_{x^j}}\partial_{y^a}\rangle=0$, since coordinate fields commute and $\nabla\partial_{y^a}\in\mathcal D_2\perp\mathcal D_1$. So $\sfg_1$ depends only on $x$, similarly $\sfg_2$ only on $y$, and the metric is a product.
+\end{proof}
+
+Conversely, the holonomy of a product $M_1\times M_2$ is $\Hol(M_1)\times\Hol(M_2)$, since parallel transport is the product of the parallel transports (Exercise~\ref{xca product curvature}). For instance, $\bbS^2\times\bbS^2$ has $\Hol=\SO_2\times\SO_2$, reducible, while $\CP^2$, also an Einstein $4$-manifold of positive curvature, has $\Hol=\U_2$, which acts irreducibly on $\bbC^2=\bbR^4$. We call $M$ \emph{irreducible} if $\Hol_m$ acts irreducibly on $\T_mM$. The global version of the proposition is a theorem of de Rham: a complete simply connected Riemannian manifold is isometric to a product $\bbE^{n_0}\times M_1\times\cdots\times M_k$ of a Euclidean space and irreducible manifolds, uniquely up to order \cite[Thm.~10.43]{Besse}. For symmetric spaces, this is the decomposition mentioned at the end of \S\ref{sec: symmetric spaces}.
+
+Which groups occur as holonomy groups? For symmetric spaces, the holonomy is given by the isotropy representation (Example~\ref{ex holonomy groups}(3)); apart from them, the list is short.
+
+\begin{thm}[Berger {{\cite[Thm.~10.90, Cor.~10.92]{Besse}}}]\label{thm berger}\index{Theorem!Berger}
+    Let $M$ be a simply connected irreducible Riemannian manifold of dimension $n$ that is not locally symmetric. Then $\Hol$ is one of: $\SO_n$; $\U_m$ or $\SU_m$ ($n=2m$); $\Sp_m\cdot\Sp_1$ or $\Sp_m$ ($n=4m$); $\mathrm{G}_2$ ($n=7$); $\mathrm{Spin}_7$ ($n=8$), each acting by its standard representation.
+\end{thm}
+
+We do not prove the theorem, but its meaning is the holonomy principle. $\SO_n$ is the generic case, with no parallel structure beyond the metric and the orientation. $\U_m$ is the stabilizer in $\SO_{2m}$ of an orthogonal complex structure $J_0$, $J_0^2=-\rmI$, so $\Hol\subset\U_m$ iff $M$ has a parallel orthogonal almost complex structure $J$; these are the K\"ahler metrics of \Chap~\ref{ch complex geom}, and $\CP^n$ is an example. $\SU_m$ fixes in addition a complex volume form, $\Sp_m$ fixes three complex structures $I,J,K=IJ$ (hyperk\"ahler metrics), $\Sp_m\cdot\Sp_1$ fixes a $4$-form built from them (quaternion-K\"ahler metrics), and $\mathrm{G}_2$ and $\mathrm{Spin}_7$ are the stabilizers of a $3$-form on $\bbR^7$ and a $4$-form on $\bbR^8$ \cite[Cor.~10.110]{Besse}.
+
+\begin{hrem*}
+    Berger obtained the list in 1955 by an algebraic study of which subalgebras of $\frakso_n$ can be spanned by curvature tensors of the form allowed by the Bianchi identity, and Simons (1962) proved by a geometric argument that a holonomy group not transitive on the unit sphere belongs to a symmetric space. For decades it was unknown whether the two exceptional groups occur at all: Bryant constructed local examples in 1987, and Joyce compact ones in 1996, and compact manifolds with holonomy $\SU_3$, the Calabi-Yau threefolds, became the internal spaces of string theory.
+\end{hrem*}
+
+
 \section{Nonpositive curvature and fixed points}\label{sec: npc fixed points}
 
 A compact group acting linearly, or more generally by affine maps, on $\bbR^n$ has a fixed point: the average of any orbit. This simple observation, combined with the Haar measure, gave the invariant inner products of Proposition~\ref{prop 5.5.6 RS1}. \'E.~Cartan observed that it survives in nonpositive curvature, if the average is defined by a minimum property rather than by a formula, and used it to prove that maximal compact subgroups of semisimple groups are conjugate. The only geometric input is the comparison of Corollary~\ref{cor metric comparison}: in a Hadamard manifold, $\exp_m$ is a diffeomorphism that does not decrease lengths.
@@ -2439,8 +2742,39 @@ Simple connectivity is needed: a compact group of translations of a flat torus h
 
 The fixed point theorem gives a second proof: $\GL_n(\bbR)$ acts on the Hadamard manifold $P_n$ (Example~\ref{ex symmetric spaces}) by the isometries $A\mapsto gAg^\top$, so by Theorem~\ref{thm cartan fixed point}, a compact $K$ fixes some $hh^\top$, and $khh^\top k^\top=hh^\top$ says that $h^{-1}kh\in\Or_n$ for all $k\in K$. Here the fixed point $hh^\top$, an invariant inner product written as a positive definite matrix, is found as the minimum of $J$ rather than as a linear average, as in the second half of Lemma~\ref{lem flat barycenter}. For instance, $\SL_2(\bbR)$ acts on the hyperbolic plane $\bbC^+$ by M\"obius transformations, which are isometries (Example~\ref{ex siegel upper half-space}), so every compact subgroup of $\SL_2(\bbR)$ fixes a point $z_0\in\bbC^+$ and is conjugate into the stabilizer $\SO_2$ of $\rmi$. In particular, the finite-order elements of $\SL_2(\bbR)$ are all conjugate to rotations.
 
+The fixed point theorem also restricts the fundamental group of a manifold of nonpositive curvature, beyond Corollary~\ref{cor cartan-hadamard topology}.
+
+\begin{cor}\label{cor torsion-free pi1}
+    If $M$ is complete with $\sec\leq0$, then $\pi_1(M)$ has no nontrivial elements of finite order.
+\end{cor}
+\begin{proof}
+    The deck group $\pi_1(M)$ acts freely by isometries on the universal cover, a Hadamard manifold. A finite subgroup is compact, so it has a fixed point by Theorem~\ref{thm cartan fixed point}, hence is trivial.
+\end{proof}
+
+For example, $\RP^2\times\bbS^1$ has the infinite fundamental group $\bbZ_2\times\bbZ$, so Corollary~\ref{cor cartan-hadamard topology} does not exclude it, but it carries no metric with $\sec\leq0$. For strictly negative curvature, much more is true: an element of $\pi_1$ translates along a unique geodesic, and this rigidity propagates to the commuting elements.
+
+\begin{lem}\label{lem axes}
+    Let $M$ be compact with $\sec<0$, $\wt M$ its universal cover, and $\beta\neq e$ a deck transformation. Then there is a geodesic $\ell:\bbR\to\wt M$, an \emph{axis} of $\beta$, with $\beta(\ell(t))=\ell(t+L)$ for some $L>0$, and its image is unique.
+\end{lem}
+\begin{proof}
+    \emph{Existence.} The loops $\pi\circ c$, for paths $c$ from a point $\wt x$ to $\beta\wt x$, form a free homotopy class without constant loops, since $\beta$ acts freely. By Lemma~\ref{lem shortest closed geodesic}, it contains a closed geodesic $\gamma$ of period $L>0$; a lift $\wt\gamma$ of it to $\wt M$ is a geodesic with $\wt\gamma(L)=\beta'\wt\gamma(0)$ for a conjugate $\beta'=\alpha\beta\alpha^{-1}$ of $\beta$, and $\ell=\alpha^{-1}\wt\gamma$ satisfies $\ell(L)=\beta\ell(0)$. The curves $t\mapsto\beta\ell(t)$ and $t\mapsto\ell(t+L)$ are lifts of the same geodesic of $M$ with the same initial point, so they coincide.
+
+    \emph{Uniqueness.} Let $\ell_1,\ell_2$ be axes with translation lengths $L_1,L_2$; reparametrize $\ell_2$ with constant speed so that $\beta\ell_i(t)=\ell_i(t+L_1)$ for both. Since $\wt M$ is a Hadamard manifold, $(x,v)\mapsto(x,\exp_xv)$ is a diffeomorphism $\T\wt M\to\wt M\times\wt M$ (it is bijective by Theorem~\ref{thm cartan-hadamard}, and its differential is invertible since there are no conjugate points), so the geodesic $\sigma_t:[0,1]\to\wt M$ from $\ell_1(t)$ to $\ell_2(t)$ depends smoothly on $t$. Its length $f(t)=d(\ell_1(t),\ell_2(t))$ is $L_1$-periodic, since $\beta$ is an isometry, so it attains its maximum at some $t_0$. If $f(t_0)=0$, then $\ell_1=\ell_2$. Otherwise $f>0$ near $t_0$ and is smooth there, with $f''(t_0)\leq0$. Compute $f''(t_0)$ with $\varGamma(t,s)=\sigma_t(s)$, after reparametrizing $\sigma_{t_0}$ by arc length on $[0,f(t_0)]$, and $X=\partial_t\varGamma$ at $t=t_0$. Differentiating $f(t)=\int\lVert\partial_s\varGamma\rVert\dd s$ twice as in the proof of Theorem~\ref{thm second variation}, the term $\langle\nabla_t\partial_t\varGamma,\dot\sigma\rangle$ now only contributes at the endpoints, where it vanishes because the curves $t\mapsto\ell_i(t)$ are geodesics, and
+    \[f''(t_0)=\int_0^{f(t_0)}\left(\lVert(X^\perp)'\rVert^2-\sec(X,\dot\sigma)\lVert X^\perp\rVert^2\right)\dd s,\]
+    where $X^\perp$ is the component of $X$ orthogonal to $\dot\sigma$ (the tangential component drops out since $\lVert\dot\sigma\rVert$ is constant). Since $\sec<0$, $f''(t_0)\leq0$ forces $X^\perp=0$. Then $\dot\ell_1(t_0)=X(0)$ and $\dot\ell_2(t_0)=X(f(t_0))$ are tangent to $\sigma_{t_0}$, and by uniqueness of geodesics, $\ell_1$ and $\ell_2$ parametrize the geodesic line through $\sigma_{t_0}$.
+\end{proof}
+
+\begin{thm}[Preissmann {{\cite[Cor.~9.7.2]{Jost}}}]\label{thm preissmann}\index{Theorem!Preissmann}
+    If $M$ is compact with $\sec<0$, then every abelian subgroup of $\pi_1(M)$ is cyclic.
+\end{thm}
+\begin{proof}
+    Let $A\neq1$ be an abelian group of deck transformations, $\alpha\in A\setminus\{e\}$, and $\ell$ the axis of $\alpha$. For $\beta\in A$, $\beta\ell$ is an axis of $\beta\alpha\beta^{-1}=\alpha$, so $\beta$ maps the image of $\ell$ onto itself, by Lemma~\ref{lem axes}. An isometry of a geodesic line is $t\mapsto\pm t+\tau$; the reflections have a fixed point, which a deck transformation cannot have unless it is $e$. So $\beta(\ell(t))=\ell(t+\tau(\beta))$, and $\beta\mapsto\tau(\beta)$ is an injective homomorphism $A\to\bbR$. Its image is discrete, since a ball contains finitely many points of the orbit of $\ell(0)$ (proof of Theorem~\ref{thm milnor growth}), and a nontrivial discrete subgroup of $\bbR$ is infinite cyclic.
+\end{proof}
+
+So $\bbT^2\times\varSigma$, for any closed manifold $\varSigma$, carries no metric with $\sec<0$, since its fundamental group contains $\bbZ^2$, although it carries metrics with $\sec\leq0$ if $\varSigma$ does. The fundamental group of a compact manifold with $\sec<0$ also grows exponentially (Theorem~\ref{thm milnor growth}).
+
 \begin{hrem*}
-    Cartan proved the fixed point theorem in 1929, to show that all maximal compact subgroups of a semisimple Lie group are conjugate. The barycenter argument with the semi-parallelogram law is the modern form of his proof; it works verbatim in complete metric spaces satisfying the semi-parallelogram law, the CAT(0) spaces, which include trees and buildings.
+    Cartan proved the fixed point theorem in 1929, to show that all maximal compact subgroups of a semisimple Lie group are conjugate. The barycenter argument with the semi-parallelogram law is the modern form of his proof; it works verbatim in complete metric spaces satisfying the semi-parallelogram law, the CAT(0) spaces, which include trees and buildings. Preissmann proved his theorem in 1943, in a thesis written under Hopf.
 \end{hrem*}
 
 
@@ -2489,7 +2823,7 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
     Let $m$ be a nondegenerate critical point of index $\lambda$, $c=f(m)$, and suppose that for some $\varepsilon>0$, $f^{-1}[c-\varepsilon,c+\varepsilon]$ is compact and contains no other critical point. Then, for all sufficiently small $\varepsilon$, $M^{c+\varepsilon}$ has the homotopy type of $M^{c-\varepsilon}$ with a $\lambda$-cell attached.
 \end{thm}
 \begin{proof}
-    Take coordinates as in Lemma~\ref{lem morse}, write $\xi=(x^1)^2+\cdots+(x^\lambda)^2$ and $\eta=(x^{\lambda+1})^2+\cdots+(x^n)^2$, so that $f=c-\xi+\eta$, and choose $\varepsilon$ so small that the chart contains the ball $\xi+\eta\leq2\varepsilon$. The cell is $e^\lambda=\{\xi\leq\varepsilon,\eta=0\}$; its boundary $\{\xi=\varepsilon,\eta=0\}$ lies in $f^{-1}(c-\varepsilon)$ (Figure~\ref{fig morse torus}(b)). We show that $M^{c-\varepsilon}\cup e^\lambda$ is a deformation retract of $M^{c+\varepsilon}$.
+    Take coordinates as in Lemma~\ref{lem morse}, write $\xi=(x^1)^2+\cdots+(x^\lambda)^2$ and $\eta=(x^{\lambda+1})^2+\cdots+(x^n)^2$, so that $f=c-\xi+\eta$, and choose $\varepsilon$ so small that the chart contains the ball $\xi+\eta\leq2\varepsilon$. The cell is $e^\lambda=\{\xi\leq\varepsilon,\eta=0\}$; its boundary $\{\xi=\varepsilon,\eta=0\}$ lies in $f^{-1}(c-\varepsilon)$ (Figure~\ref{fig morse torus}(c)). We show that $M^{c-\varepsilon}\cup e^\lambda$ is a deformation retract of $M^{c+\varepsilon}$.
 
     Let $\mu:\bbR\to\bbR$ be smooth with $\mu(0)>\varepsilon$, $\mu(r)=0$ for $r\geq2\varepsilon$, and $-1<\mu'\leq0$, and let $F=f-\mu(\xi+2\eta)$ in the chart and $F=f$ outside. Then:
     \begin{enumerate}
@@ -2515,11 +2849,22 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
                 \node[right] at (2.0,\y) {$\l$};
             }
             \node at (-2.1,-1.2) {$M^a$};
-            \draw[->] (2.8,-2.1) -- (2.8,2.2) node[above] {$f$};
             \node at (-2.1,2.3) {(a)};
         \end{scope}
-        % (b) local picture near a critical point of index 1 in the plane: f=c-u^2+v^2
-        \begin{scope}[xshift=6.6cm]
+        % (b) the Reeb graph of f, drawn at the same heights: a segment, a loop between the saddles, a segment; q(M^a) for a=0 thick
+        \begin{scope}
+            \draw (3.3,-0.66) .. controls (3.05,-0.6) and (2.95,-0.3) .. (2.95,0) .. controls (2.95,0.3) and (3.05,0.6) .. (3.3,0.66);
+            \draw (3.3,-0.66) .. controls (3.55,-0.6) and (3.65,-0.3) .. (3.65,0) .. controls (3.65,0.3) and (3.55,0.6) .. (3.3,0.66);
+            \draw (3.3,0.66) -- (3.3,1.88);
+            \draw[line width=1.4pt] (3.3,-1.88) -- (3.3,-0.66) .. controls (3.05,-0.6) and (2.95,-0.3) .. (2.95,0);
+            \draw[line width=1.4pt] (3.3,-0.66) .. controls (3.55,-0.6) and (3.65,-0.3) .. (3.65,0);
+            \foreach \y in {-1.88,-0.66,0.66,1.88} \fill (3.3,\y) circle (1.5pt);
+            \node at (3.3,2.3) {$\varGamma_f$};
+            \node at (2.75,2.3) {(b)};
+            \draw[->] (4.2,-2.1) -- (4.2,2.2) node[above] {$f$};
+        \end{scope}
+        % (c) local picture near a critical point of index 1 in the plane: f=c-u^2+v^2
+        \begin{scope}[xshift=7.4cm]
             \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v) -- (2,1.6) -- (2,-1.6) -- cycle;
             \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({-sqrt(\v*\v+0.36)},\v) -- (-2,1.6) -- (-2,-1.6) -- cycle;
             \draw plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v);
@@ -2532,10 +2877,10 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
             \node[below] at (0.3,0) {$e^1$};
             \fill (0,0) circle (1.5pt);
             \node at (1.5,-1.95) {$M^{c-\varepsilon}$};
-            \node at (-2.3,2.1) {(b)};
+            \node at (-2.3,2.1) {(c)};
         \end{scope}
     \end{tikzpicture}
-    \caption{(a) The height function $f$ on a torus standing on its rim has critical points of indices $0,1,1,2$ (hollow ones on the hidden side); the thin curves are level sets of $f$, those through the saddles $m_2,m_3$ being figure eights; the sublevel set $M^a$ (darker) for $f(m_2)<a<f(m_3)$ is a cylinder, i.e., a point with a $1$-cell attached. (b) Near a critical point of index $1$, $f=c-(x^1)^2+(x^2)^2$: $M^{c-\varepsilon}$ is shaded (bounded by the solid hyperbolas), $f=c+\varepsilon$ is dashed, and $M^{c+\varepsilon}$ retracts onto $M^{c-\varepsilon}$ with the cell $e^1$ (thick) attached.}
+    \caption{(a) The height function $f$ on a torus standing on its rim has critical points of indices $0,1,1,2$ (hollow ones on the hidden side); the thin curves are level sets of $f$, those through the saddles $m_2,m_3$ being figure eights; the sublevel set $M^a$ (darker) for $f(m_2)<a<f(m_3)$ is a cylinder, i.e., a point with a $1$-cell attached. (b) The Reeb graph of $f$ (Example~\ref{ex reeb graph}), with the vertices $q(m_1),\ldots,q(m_4)$ at the heights of $m_1,\ldots,m_4$ and the image $q(M^a)$ thick. (c) Near a critical point of index $1$, $f=c-(x^1)^2+(x^2)^2$: $M^{c-\varepsilon}$ is shaded (bounded by the solid hyperbolas), $f=c+\varepsilon$ is dashed, and $M^{c+\varepsilon}$ retracts onto $M^{c-\varepsilon}$ with the cell $e^1$ (thick) attached.}
     \label{fig morse torus}
 \end{figure}
 
@@ -2600,6 +2945,25 @@ Critical points need not be isolated: on a sphere, the geodesics from a point to
         \item (Morse-Bott) If the critical set is a union of submanifolds on whose normal spaces the Hessian is nondegenerate, the same theory works with cells replaced by disk bundles over the critical submanifolds \cite[Def.~8.9.11, Thm.~8.9.12]{RS1}. The function $\Re\tr(g)$ on $\U_n$, i.e., $A=\rmI_n$, is of this kind, with the Grassmannians of $\bbC^n$ as critical manifolds.
     \end{enumerate}
 \end{rem}
+
+The cell structure records how $M^a$ grows; the way level sets split and merge is recorded by a graph.
+
+\begin{example}[Reeb graph]\label{ex reeb graph}
+    Collapsing each connected component of each level set of $f$ to a point gives a quotient space $\varGamma_f$, the \emph{Reeb graph} of $f$, with quotient map $q:M\to\varGamma_f$; since $f$ is constant on the classes, $f=\bar f\circ q$ for a continuous $\bar f:\varGamma_f\to\bbR$. For the height function on the torus of Figure~\ref{fig morse torus}(a), the level $f=c$ is a point for $c=f(m_1),f(m_4)$, a circle for $f(m_1)<c<f(m_2)$ and $f(m_3)<c<f(m_4)$, two circles, one in each side of the ring, for $f(m_2)<c<f(m_3)$, and a figure eight for $c=f(m_2),f(m_3)$. So $\varGamma_f$ is a segment, a circle and a segment (Figure~\ref{fig morse torus}(b)), with vertices $q(m_1),\ldots,q(m_4)$ of valence $1,3,3,1$, and $\bar f$ is the height. The loop of $\varGamma_f$ comes from the torus: the outer circle $\gamma$ on which the torus stands passes through $m_1$ and $m_4$ and through both sides of the ring, so $q\circ\gamma$ runs once around the loop, plus back and forth along the two end segments. Hence $q_\ast:\pi_1(\bbT^2)\to\pi_1(\varGamma_f)\cong\bbZ$ is onto.
+\end{example}
+
+\begin{xca}\label{xca reeb graph}
+    Let $f$ be a Morse function with distinct critical values on a closed connected surface $M$, with $c_\lambda$ critical points of index $\lambda$.
+    \begin{enumerate}
+        \item Show that $\varGamma_f$ is a finite graph with one vertex $q(m)$ for each critical point $m$, of valence $1$ at the extrema and $2$ or $3$ at the saddles. (Over an interval $[a,b]$ of regular values, the flow in the proof of Proposition~\ref{prop isotopy lemma} identifies $f^{-1}[a,b]$ with $f^{-1}(a)\times[a,b]$, a finite union of cylinders over circles. Near a saddle, by Lemma~\ref{lem morse} the critical level is a cross, whose four ends are joined in pairs outside the chart.)
+        \item Show that every loop in $\varGamma_f$ is homotopic to $q\circ\gamma$ for a loop $\gamma$ in $M$, so that $q_\ast:\pi_1(M)\to\pi_1(\varGamma_f)$ is onto.
+        \item If all saddles give vertices of valence $3$, show with Example~\ref{ex universal covers of graphs} that $\pi_1(\varGamma_f)$ is free on $1-\frac12(c_0-c_1+c_2)$ generators. In particular, $\varGamma_f$ is a tree if $c_0-c_1+c_2=2$, as for the height function on $\bbS^2$, and has one loop if $c_0-c_1+c_2=0$, as for the torus.
+    \end{enumerate}
+\end{xca}
+
+\begin{hrem*}
+    Reeb introduced these graphs in 1946, and Kronrod, independently, in 1950 for functions of two variables. Arnold returned to them late in life: with their vertices ordered by value, they classify and count Morse functions on $\bbS^2$ and $\bbT^2$ up to diffeomorphisms of the surface and of $\bbR$ \cite{ArnoldMorse}, a question he related to Hilbert's 16th problem on the arrangement of the ovals of real plane algebraic curves.
+\end{hrem*}
 
 
 \section{Morse theory on path spaces}\label{sec: morse path spaces}
@@ -2777,6 +3141,7 @@ Planned chapter. Main sources: \cite[Ch.~2]{Berline} for the analysis (generaliz
     \item Hodge's theorem: for the Hodge Laplacian on a compact oriented $M$, $\Omega^k=\mathcal H^k\oplus\dd\Omega^{k-1}\oplus\dd^\ast\Omega^{k+1}$ orthogonally, with $\mathcal H^k$ finite-dimensional; every closed form is uniquely harmonic plus exact. Define on the spot the de Rham groups $\rmH^k(M)$ (closed modulo exact forms, a quotient vector space, no homological algebra needed) and conclude $\rmH^k(M)\cong\mathcal H^k$, finite-dimensional, and $\rmH^k(M)\cong\rmH^{n-k}(M)$ via $\star$. Proof of the decomposition from the spectral theorem: $\alpha=\alpha_0+\Delta G\alpha=\alpha_0+\dd(\dd^\ast G\alpha)+\dd^\ast(\dd G\alpha)$.
     \item Consequences, now topological: Bochner gives $\rmH^1(M)=0$ for $\Ric>0$, and $T^n$ carries no metric with $\Ric>0$; $\rmH^k(\bbS^n)=0$ for $0<k<n$; harmonic forms are invariant under the identity component of $\Isom(M,\sfg)$: for the flow $\varphi_t$ of a Killing field $X$ and harmonic $\alpha$, $\frac{\dd}{\dd t}\varphi_t^\ast\alpha=\varphi_t^\ast\Lie_X\alpha=\dd\left(\varphi_t^\ast\iota_X\alpha\right)$ by Cartan's formula, so $\varphi_t^\ast\alpha-\alpha$ is exact and harmonic, hence zero. For a compact group with a bi-invariant metric, left and right translations are isometries, so harmonic forms are bi-invariant; conversely bi-invariant forms are closed (inversion acts on them by $(-1)^k$ and commutes with $\dd$) and coclosed ($\star$ preserves bi-invariance), hence harmonic. So $\rmH^k(G)$ is the space of bi-invariant $k$-forms; e.g., $\rmH^3(\SU_2)$ is spanned by the Cartan $3$-form $\langle A,[B,C]\rangle$, a multiple of the volume form.
     \item Lichnerowicz's estimate now bounds an actual first eigenvalue, by the discreteness of the spectrum.
+    \item Equality in Lichnerowicz's estimate holds only for the round sphere (Obata's theorem), stated \cite[Rem.~4.46(ii)]{Besse}. An upper bound in the other direction: for $\Ric\geq0$ and diameter $D$, $\lambda_1\leq C(n)\slash D^2$ (Cheng's estimate \cite[(4.6.16)]{Jost}, in the weaker form with some $C(n)$), proved by min-max with test functions of $d(x,m_\pm)$ supported on two disjoint balls of radius $D\slash4$ and Bishop-Gromov (\S\ref{sec: comparison theorems}). Examples: flat tori and spheres, where $\lambda_1D^2$ is computed exactly.
 \end{itemize}
 
 
@@ -2787,6 +3152,7 @@ Planned chapter. Main sources: \cite[Ch.~2]{Berline} for the analysis (generaliz
     \[\Tr\rme^{-tH}\sim(4\pi t)^{-n\slash2}\sum_{i\geq0}t^i\int_M\tr\varPhi_i(x,x)\,\sfv_\sfg\qquad(t\to0)\] \cite[\S~2.6, Thm.~2.30]{Berline}. For the Laplacian on functions, the first two coefficients give the volume and the total scalar curvature: one hears the volume and $\int\mathsf{Sc}$. For surfaces, $\mathsf{Sc}=2K$, and by Gauss-Bonnet (\S\ref{sec: gauss-bonnet}) the constant term of $\Tr\rme^{-t\Delta}$ is $\chi(M)\slash6$: the Euler characteristic is audible.
     \item Weyl's law \cite[Thm.~2.41, Thm.~2.42, Cor.~2.43]{Berline}: the number of eigenvalues below $\lambda$ grows like $\frac{\operatorname{vol}(M)}{(4\pi)^{n\slash2}\Gamma(n\slash2+1)}\lambda^{n\slash2}$, via Karamata's Tauberian theorem (stated, with the short proof in \cite{Berline}).
     \item Examples: flat tori (lattice point counting, the Gauss circle problem as an aside); $\bbS^2$, where the eigenvalues $l(l+1)$ with multiplicity $2l+1$ give $\sum(2l+1)\rme^{-l(l+1)t}=\frac1t+\frac13+O(t)$, matching volume $4\pi$, $\mathsf{Sc}=2$ and $\chi=2$. Figure: the counting function of $\bbS^2$ (a staircase) against the Weyl curve $\lambda$.
+    \item Isospectral manifolds: the spectrum does not determine the metric. For a flat torus $\bbR^n\slash\Lambda$ the eigenvalues are $4\pi^2\lVert\bf{k}\rVert^2$, $\bf{k}$ in the dual lattice, so tori whose dual lattices have the same number of vectors of each length are isospectral; Milnor's $16$-dimensional pair $\bbR^{16}\slash(\mathrm{E}_8\oplus\mathrm{E}_8)$ and $\bbR^{16}\slash\mathrm{D}_{16}^+$ is not isometric \cite{MilnorIsospectral}, \cite[\S~4.6, Perspectives]{Jost}; the equality of the theta series is quoted. Kac's question ``Can one hear the shape of a drum?'' and Sunada's method in a historical note.
 \end{itemize}
 
 
