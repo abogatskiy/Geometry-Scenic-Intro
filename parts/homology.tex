@@ -49,22 +49,22 @@ Recall the notions of products and coproducts from \S\ref{Sec.Products}. We now 
         \fill (3,2) circle (2pt);
         \node[above=2pt] at (3,2) {$L$};
 
-        % Limit cone arrows from L (red)
-        \foreach \v in {v1,v2,v3,v4,v5} { \draw[->, red, thick] (3,2) -- (\v); }
-        \node[red] at (4.8,1.0) {Limit cone};
+        % Limit cone arrows from L (thick black)
+        \foreach \v in {v1,v2,v3,v4,v5} { \draw[->, thick] (3,2) -- (\v); }
+        \node at (4.8,1.0) {Limit cone};
 
         % Cone apex A (upper left)
         \fill (-3,2) circle (2pt);
         \node[above=2pt] at (-3,2) {$A$};
 
-        % Cone arrows from A (blue)
-        \foreach \v in {v1,v2,v3,v4,v5} { \draw[->, blue] (-3,2) -- (\v); }
-        \node[blue] at (-4.5,1.0) {Cone};
+        % Cone arrows from A (thin gray)
+        \foreach \v in {v1,v2,v3,v4,v5} { \draw[->, black!50] (-3,2) -- (\v); }
+        \node[black!60] at (-4.5,1.0) {Cone};
 
         % Universal arrow from A to L
         \draw[->, dashed] (-3,2) -- (3,2) node[midway, above=4pt] {$\exists!\, u$};
     \end{tikzpicture}
-    \caption{Limit of a functor $F:\calJ\to \calC$ as the terminal cone over the diagram $F(\calJ)$.}
+    \caption{Limit of a functor $F:\calJ\to \calC$ as the terminal cone over the diagram $F(\calJ)$: the limit cone from $L$ (thick), another cone from $A$ (thin gray), and the unique morphism $u$ between their apices (dashed).}
     \label{fig:limits}
 \end{figure}
     
@@ -1038,16 +1038,7 @@ Obviously, for compact manifolds $\rmH^{\smbullet }_c=\rmH^{\smbullet }_{\rm dR}
 
 We have already seen that the \gls{mv} sequence combined with the Poincar\'e lemma is a powerful tool that is sufficient to compute cohomologies of nontrivial manifolds like spheres. Now we will show that these two tools are in fact sufficient for arbitrary manifolds, as a long as we choose the right open covering.
 
-\begin{defn}[Good covers]\index{Good cover}
-    An open covering $\calU=\{U_\alpha\}_\alpha$ of an $n$-dimensional smooth manifold $M$ is called a good cover if all nonempty finite intersections $U_{\alpha_1\cdots\alpha_k}=U_{\alpha_1}\cap \cdots\cap U_{\alpha_k}$ are diffeomorphic to $\bbR^n$ (i.e., are contractible).
-\end{defn}
-
-\begin{prop}
-    Every smooth manifold has a good cover.
-\end{prop}
-\begin{proof}
-     We have shown earlier that every manifold admits a Riemannian metric, and every Riemannian manifold can be covered by geodesically convex neighborhoods whose intersections are also geodesically convex (Theorem~\ref{geodesically convex nbhds thm}). Therefore such a cover is a good cover.
-\end{proof}
+Good covers were defined in Definition~\ref{defn good cover}, and every smooth manifold has one by Proposition~\ref{prop good cover}, through the convex balls of a Riemannian metric.
 
 Recall that an open covering $\calV=\{V_\beta\}_\beta$ is a \emph{refinement} of $\calU$ if every $V_\beta$ is contained in some $U_\alpha$, and we write $\calU\leq \calV$.
 

@@ -2881,7 +2881,7 @@ Completeness also gives the metric characterization of compactness, separating i
     If $X$ is compact, it is totally bounded (\S\ref{sec: compactness}), and a Cauchy sequence has a convergent subsequence by Theorem~\ref{thm compact metric}, so it converges itself. Conversely, given a sequence in a totally bounded space, infinitely many of its terms lie in one of finitely many balls of radius $1$, infinitely many of those in one of finitely many balls of radius $\frac12$, and so on. Choosing one term at each stage gives a Cauchy subsequence, which converges by completeness.
 \end{proof}
 
-\begin{rem}[Completion]\index{Completion}
+\begin{rem}[Completion]\label{rem completion}\index{Completion}
     Every metric space $X$ is a dense subspace of a complete metric space $\wh{X}$, unique up to isometry, called its \emph{completion}. Its points are the Cauchy sequences in $X$, where two sequences are identified if their distance tends to zero. This is how $\bbR$ is obtained from $\bbQ$. The completion of $(\bbN,\rho_2)$ is $\bbN\cup\{\infty\}\cong\left\{\frac1n\right\}\cup\{0\}$, and the completion of $C[0,1]$ in the norm $\lVert\cdot\rVert_1$ is the space $L^1[0,1]$ of Lebesgue integrable functions.
 \end{rem}
 
@@ -2908,7 +2908,7 @@ Similarly, the sequence spaces $\ell^p$ and $\ell^\infty$ are Banach spaces (Exe
 
 In finite dimensions every linear subspace is closed. In infinite dimensions this fails: by the Weierstrass approximation theorem, the polynomials form a dense subspace of $C[0,1]$, which is certainly not all of $C[0,1]$.
 
-\begin{defn}[Bounded operators]\index{Operator norm}\index{Bounded operator}
+\begin{defn}[Bounded operators]\label{defn bounded operators}\index{Operator norm}\index{Bounded operator}
     A linear map $A:V\to W$ between normed spaces is \emph{bounded} if its \emph{operator norm}
     \[\lVert A\rVert=\sup_{v\neq0}\frac{\lVert Av\rVert}{\lVert v\rVert}\]
     is finite. The bounded operators form a normed space $\mathcal{L}(V,W)$, and $\lVert AB\rVert\leq\lVert A\rVert\,\lVert B\rVert$.
@@ -3174,7 +3174,7 @@ For manifolds, there is also a much simpler smooth version (Corollary~\ref{cor s
 
 Conversely, a function as in the lemma separates $A$ and $B$ by the open sets $\left\{f<\frac12\right\}$ and $\left\{f>\frac12\right\}$. A closely related result is the following.
 
-\begin{thm}[Tietze extension theorem]\index{Theorem!Tietze extension}
+\begin{thm}[Tietze extension theorem]\label{thm tietze extension}\index{Theorem!Tietze extension}
     If $X$ is normal and $A\subset X$ is closed, then every continuous function $A\to\bbR$ extends to a continuous function $X\to\bbR$.
 \end{thm}
 

@@ -3021,7 +3021,7 @@ Note that the number of slices of $U$ intersected by $N$ may, in fact, be counta
     \]
 \end{example}
 
-\begin{example}
+\begin{example}\label{ex kdv lax pair}
     In many famous examples of Lax pairs, $n=1$ and $L$ is the second-order \emph{Sturm-Liouville operator} (in physics a Schr\"odinger operator)
     \[L=-\partial_x^2+u.\]
     The simplest choice of $A$ is $A=-c\partial_x$ with a constant $c$, which leads to the \emph{1D advection equation}
@@ -3653,7 +3653,7 @@ The final application requires some familiarity with complex analysis. Some basi
 \end{rem}
 
 
-\begin{rem}[Integration of $1$-densities]
+\begin{rem}[Integration of $1$-densities]\label{rem integration densities}
     Integration can also be defined for $1$-densities (a.k.a.~\emph{pseudo-forms}), i.e., sections of the bundle $|\det|(\T M)$, whose transition functions are $|\det\tau_{\alpha\beta}|$ if $\tau_{\alpha\beta}$ are those on $\T M$ (cf.\ Definition~\ref{def tensor densities}). This bundle can also be identified with $(\det \T M)\otimes \calO(\T M)$, where $\det (\T M)=\bigwedge\nolimits^n \T M$ and $\calO(\T M)$ is the orientation bundle thought of as a space that can ``absorb'' factors of $- 1$: $(-\omega)\otimes \mu=\omega\otimes (-\mu)$. This bundle is always a trivial line bundle, so we can always pick a nowhere-vanishing $1$-density as an analog of a volume form. Thus, $M$ doesn't need to be orientable and $1$-densities can be identified with smooth absolutely continuous measures. On orientable manifolds, each top form $\omega\in\Omega^n(M)$ defines a $1$-density $|\omega|$ by 
     \[|\omega|(X_1,\ldots,X_n)=|\omega(X_1,\ldots,X_n)|.\]
     It is an exercise to check that integration of $1$-densities by analogy with forms is well-defined, and that all of the properties carry over with only a potential sign change. Even the Stokes' Theorem holds for pseudo-forms when properly understood, see T.~Frankel's \emph{Geometry of Physics}.
@@ -4140,7 +4140,7 @@ Using these identities, it is easy to obtain explicit formulas for the action of
 \[\Lie_X K=[X,K]\]
 The most important for us special case applies to the bracket of bundle endomorphisms $K,L\in\Omega^1(M;\T M)$.
 
-\begin{lem}[{{\cite[Cor.~8.9]{Kolar}}}]
+\begin{lem}[{{\cite[Cor.~8.9]{Kolar}}}]\label{lem frolicher bracket endomorphisms}
     For $K,L\in\Omega^1(M;\T M)$, the Fr\"olicher-Nijenhuis bracket is 
     \begin{multline}
         [K,L](X,Y)=[KX,LY]-[KY,LX]-\\-L([KX,Y]-[KY,X])-K([LX,Y]-[LY,X])+(LK+KL)[X,Y].

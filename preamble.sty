@@ -28,7 +28,7 @@
 \ytableausetup{smalltableaux}
 \usepackage{wasysym}
 \usepackage{cancel}
-\usepackage{imakeidx}
+\usepackage[noautomatic]{imakeidx} % latexmk runs makeindex (latexmkrc)
 \usepackage{booktabs}
 \usepackage{wrapfig}
 \usepackage{adjustbox}
@@ -396,7 +396,10 @@
     % the box fits on the page, so without it, footnotes that don't fit drag the
     % whole box to the next page, leaving a large gap. With it, they move on
     % their own instead.
-    after pre={\par\penalty\z@\tcb@footnote@use}
+    % The box sits alone in a paragraph line of exactly \linewidth; end that paragraph with the
+    % plain \parfillskip, since parskip's [parfill] (at least 30pt of space after the last line)
+    % would make every box an overfull \hbox (30pt too wide).
+    after pre={\begingroup\parfillskip=\z@\@plus1fil\par\endgroup\penalty\z@\tcb@footnote@use}
   }
 }
 \makeatother
@@ -493,6 +496,7 @@
 \newcommand{\calM}{\mathcal{M}}
 \newcommand{\calO}{\mathcal{O}}
 \newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
 \newcommand{\calR}{\mathcal{R}}
 \newcommand{\calS}{\mathcal{S}}
 \newcommand{\calT}{\mathcal{T}}
@@ -500,6 +504,7 @@
 \newcommand{\calV}{\mathcal{V}}
 \newcommand{\calVo}{\mathcal{V}_{\mathrm{o}}}
 \newcommand{\calVr}{\mathcal{V}_{\mathrm{r}}}
+\newcommand{\calW}{\mathcal{W}}
 \newcommand{\calY}{\mathcal{Y}}
 
 \newcommand{\pzcG}{\mathpzc{G}}
@@ -736,11 +741,11 @@
 \makeatletter
 % #1: math style, #2: inner symbol, #3: scale of the inner symbol,
 % #4: downward shift of the inner symbol as a fraction of its total height
+% (the box is that of the whole arrow, so that limits below do not overlap it)
 \newcommand{\circsum@}[4]{%
   \setbox\z@\hbox{\scalebox{#3}{$\m@th#1#2$}}%
-  \vcenter{\hbox{\ooalign{%
-    $\m@th#1\vcenter{\hbox{\scalebox{1.44}{$\m@th#1\circlearrowright$}}}$\cr
-    \hfil\lower#4\dimexpr\ht\z@+\dp\z@\relax\hbox{$\m@th#1\vcenter{\box\z@}$}\hfil\cr}}}}
+  \setbox\tw@\hbox{$\m@th#1\vcenter{\hbox{\scalebox{1.44}{$\m@th#1\circlearrowright$}}}$}%
+  \hbox{\copy\tw@\kern-\wd\tw@\hbox to\wd\tw@{\hfil\lower#4\dimexpr\ht\z@+\dp\z@\relax\hbox{$\m@th#1\vcenter{\box\z@}$}\hfil}}}
 \newcommand{\cyclic@}[2]{\circsum@{#1}{+}{1}{0}}
 \newcommand{\acyclic@}[2]{\circsum@{#1}{\pm}{.8}{.13}}
 % cyclic sum symbol
@@ -961,7 +966,7 @@
 
 
 
-\usepackage[automake,acronym,toc,section=section,nogroupskip]{glossaries-extra}
+\usepackage[acronym,toc,section=section,nogroupskip]{glossaries-extra} % latexmk runs makeglossaries (latexmkrc)
 \renewcommand{\glsnamefont}[1]{\textbf{#1}}
 \renewcommand*{\glsclearpage}{}
 \makeglossaries

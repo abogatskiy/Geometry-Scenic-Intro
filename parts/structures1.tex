@@ -466,14 +466,14 @@ Since in the effective case the $\theta_\alpha$ let us recover the local section
 % \end{example}
 
 
-\begin{example}
-    Recall the \emph{hyperbolic upper half-plane} $\bbC^+=\SL_2(\bbR)\slash \SO_2$ from Example~\ref{ex siegel upper half-space}. The Uniformization Theorem of Riemann Surfaces states that any closed (compact with no boundary) orientable \emph{simply connected} surface with its conformal/projective/complex structures is isomorphic to one of three: the Riemann sphere $\CP^1$, the plane $\bbC$, or the upper half-plane $\bbC^+$.
+\begin{example}\label{ex uniformization riemann surfaces}
+    Recall the \emph{hyperbolic upper half-plane} $\bbC^+=\SL_2(\bbR)\slash \SO_2$ from Example~\ref{ex siegel upper half-space}. The Uniformization Theorem of Riemann Surfaces states that any \emph{simply connected} Riemann surface, i.e., simply connected surface with a complex (equivalently, oriented conformal) structure, is isomorphic to one of three: the Riemann sphere $\CP^1$, the plane $\bbC$, or the upper half-plane $\bbC^+$. So the universal cover of a closed (compact with no boundary) Riemann surface is one of these three.
 
     In the case of $\CP^1$, it is not the covering space of anything else, so every genus $0$ surface is isomorphic to $\CP^1$. In the case of $\bbC$, every properly discontinuous action is determined by a lattice $\varLambda\subset \bbC$, so the quotient $\bbC\slash\varLambda$ has genus $1$, and thus every Riemann surface of genus $1$ is isomorphic to such a quotient. Finally, any oriented surface $\varSigma_g$ of genus $g>1$ is isomorphic to $\varGamma\bslash \bbC^+$ for some choice of discrete subgroup $\varGamma<\SL_2(\bbR)$. Let $\varGamma_g$ be such a subgroup. Then $\varSigma_g\cong \varGamma_g\bslash \bbC^+$ is a locally Klein geometry.
 \end{example}
 
-\begin{rem}
-    The Uniformization Theorem of Riemann Surfaces itself can be proven by reduction to the Uniformization Theorem of flat Cartan geometries, but the hard part is in fully demonstrating that every Riemann surface carries a \emph{complete} Cartan connection. The standard way of doing this is by constructing a complete Riemannian metric on the surface; these metrics are chosen so as to have constant Gauss curvature, which makes them flat Cartan geometries. One could also approach this by constructing a \emph{holomorphic projective connection} (i.e., a holomorphic Cartan connection of type $(\PSL_2(\bbC),\U_1)$ with model space $\CP_1$) on every Riemann surface, which will be automatically flat because surfaces are $1$-dimensional over complex numbers. The projective connection then needs to be appropriately deformed so that the development map to $\CP^1$ is biholomorphic. All of these approaches and their history can be found in the famous book \cite{Gervais} (Henri Paul de Saint-Gervais is a pen name for a collective of mathematicians, referencing Henri Poincar\'e, Paul Koebe, and the French town where the collective first met).
+\begin{rem}\label{rem uniformization cartan}
+    The Uniformization Theorem of Riemann Surfaces itself can be proven by reduction to the Uniformization Theorem of flat Cartan geometries, but the hard part is in fully demonstrating that every Riemann surface carries a \emph{complete} Cartan connection. The standard way of doing this is by constructing a complete Riemannian metric on the surface; these metrics are chosen so as to have constant Gauss curvature, which makes them flat Cartan geometries. One could also approach this by constructing a \emph{holomorphic projective connection} (i.e., a holomorphic Cartan connection of type $(\PSL_2(\bbC),P)$, with $P$ the upper triangular matrices, and model space $\CP^1$) on every Riemann surface, which will be automatically flat because surfaces are $1$-dimensional over complex numbers. The projective connection then needs to be appropriately deformed so that the development map to $\CP^1$ is biholomorphic. All of these approaches and their history can be found in the famous book \cite{Gervais} (Henri Paul de Saint-Gervais is a pen name for a collective of mathematicians, referencing Henri Poincar\'e, Paul Koebe, and the French town where the collective first met).
 \end{rem}
 
 \begin{example}[Moduli spaces of algebraic curves]
@@ -481,7 +481,7 @@ Since in the effective case the $\theta_\alpha$ let us recover the local section
 \end{example}
 
 
-\begin{example}[Affine elliptic curves]
+\begin{example}[Affine elliptic curves]\label{ex affine elliptic curves}
     Every elliptic curve $E=\bbC\slash\varLambda$ has a complex affine structure, i.e., $G=\bbC^\times\ltimes\bbC$ and $H=\bbC^\times$. The developing map is the identity $\dev^0=\id_\bbC$ and the holonomy homomorphism is 
     \[\hol^0:\varLambda\to G,\quad \lambda\mapsto (1,\lambda).\]
     There are other affine structures on $E$. For every $c\in \bbC^\times$, we can produce an affine structure on $E$ via the developing map $\dev^c:\bbC\to \bbC^\times,$ $z\mapsto \rme^{cz}$, with holonomy morphism 
@@ -490,7 +490,7 @@ Since in the effective case the $\theta_\alpha$ let us recover the local section
 \end{example}
 
 \begin{example}[Projective structures on Riemann surfaces]\index{Projective structure}\label{ex projective structure}
-    A \emph{Riemann surface}\index{Riemann surface}, also called a \emph{complex curve}, is a connected $1$-dimensional complex manifold $\varSigma$, i.e., its atlas consists of $\bbC$-valued maps with complex analytic, or holomorphic, transition maps (in the $1$-dimensional case holomorphic maps are also called conformal, although the equivalence between these terms is nontrivial, cf.\ Remark~\ref{rem holomorphic functions}). Thus, the inverses of the transition maps are also complex analytic, so that the transition maps are \emph{biholomorphic}.\index{Biholomorphism} Now, a \emph{projective structure} $\calP$ on $\varSigma$ is a $(\PSL_2(\bbC),\U_1)$-structure in the sense of Definition\ \ref{def GH-structure}. In particular, the chart maps are \emph{meromorphic} biholomorphisms, i.e., they take values in $\CP^1$ instead of just $\bbC$ (so they are allowed to have simple poles). The pair $(\varSigma,\calP)$ is called a \emph{complex projective surface}.
+    A \emph{Riemann surface}\index{Riemann surface}, also called a \emph{complex curve}, is a connected $1$-dimensional complex manifold $\varSigma$, i.e., its atlas consists of $\bbC$-valued maps with complex analytic, or holomorphic, transition maps (in the $1$-dimensional case holomorphic maps are also called conformal, although the equivalence between these terms is nontrivial, cf.\ Remark~\ref{rem holomorphic functions}). Thus, the inverses of the transition maps are also complex analytic, so that the transition maps are \emph{biholomorphic}.\index{Biholomorphism} Now, a \emph{projective structure} $\calP$ on $\varSigma$ is a $(\PSL_2(\bbC),P)$-structure in the sense of Definition\ \ref{def GH-structure}, where $P$ is the stabilizer of $[1:0]$, the upper triangular matrices, so that $\PSL_2(\bbC)\slash P=\CP^1$. In particular, the chart maps are \emph{meromorphic} biholomorphisms, i.e., they take values in $\CP^1$ instead of just $\bbC$ (so they are allowed to have simple poles). The pair $(\varSigma,\calP)$ is called a \emph{complex projective surface}.
     
     Every Riemann surface admits many non-equivalent projective structures, but the Uniformization Theorem (stating that there is a unique, up to a \gls{flt}, biholomorphism between the universal cover of $\varSigma$ and one of three standard subsets of $\CP^1$) implies the existence of a \emph{canonical projective structure}.
     Moreover, every affine structure induces a projective structure via the obvious inclusion $\bbC\cong \CP^1\setminus \{\infty\}\to \CP^1$. Among the various affine structures on elliptic curves given above, each induces a distinct projective structure, except for pairs $\{c,-c\}$, which are clearly related by a \gls{flt}, $\rme^{-cz}=\frac{1}{\rme^{cz}}$. It turns out that these are all of the projective structures on $E$: we can identify the moduli space of projective structure on any elliptic curve with the space of quadratic differentials $c^2\dd z^{\otimes 2}$, as we will see. For $c\neq 0$, the developing map is $z\mapsto \rme^{cz}\in \CP^1$ and the holonomy homomorphism is 
@@ -7867,7 +7867,7 @@ where $\cdots$ stands for a differential operator of order $k-1$. Thus we see th
 We will identify $C^\infty(M)$ with the set of multiplication operators which form the center of $\PDO^0(E)$. Since $\PDO(E)$ is an associative algebra, it also has a Lie algebra structure with the Lie bracket given by the commutator.
 This allows us to give the following, purely algebraic, inductive definition of differential operators (due to Grothendieck). It is also an extremely useful criterion for showing that a given operator is a differential operator, similar to how Theorem~\ref{thm tensor characterization} characterized tensor fields.
 
-\begin{prop}
+\begin{prop}\label{prop grothendieck differential operators}
     If we let $\PDO^{-1}(E,E')\coloneqq \{0\}$, then for any integer $k\geq 0$,
     \[\PDO^{\leq k}(E,E')=\{D\in\OP(E,E')\mid \ad_f D\in\PDO^{\leq k-1}(E,E')\text{ for all }f\in C^\infty(M)\}.\]
 \end{prop}
@@ -12029,9 +12029,9 @@ The final example is a complex analog of the Galilean principle. It has to do wi
     Now our lifting is unique and its pullback of the Maurer-Cartan form is 
     \[
         \wt{F}^{-1}\dd\wt{F}=\begin{pmatrix}
-            0 & -\frac12 \calS_f(z)\\
+            0 & \frac12 \calS_f(z)\\
             -1 & 0
-        \end{pmatrix}\dd z,
+        \end{pmatrix}\dd z,\label{eq schwarzian frame}
         \]
     where 
     \[\calS_f=\frac{f'''}{f'}-\frac32\left(\frac{f''}{f'}\right)^2=\left(\ln f'\right)''-\frac12\left((\ln f')'\right)^2.\]
@@ -12042,8 +12042,8 @@ The final example is a complex analog of the Galilean principle. It has to do wi
     \end{pmatrix}.\]
     It is an exercise to check that $\frake(z)$ represents the unique \gls{flt} whose $2$-jet at $z$ coincides with that of $f$ (that is, $f(z)$, $f'(z)$, and $f''(z)$ determine this frame). Therefore, $\frake$ is the analog of the Frenet frame for ``complex curves'' in $\CP^1$. The pullback of the Maurer-Cartan form along this frame reads 
     \[\frake^{-1}\dd\frake=\frac12 \calS_f(z)\begin{pmatrix}
-        -z & 1\\
-        -z^2 & z 
+        z & -1\\
+        z^2 & -z 
     \end{pmatrix}\dd z.\]
 \end{example}
 
@@ -12056,7 +12056,7 @@ The final example is a complex analog of the Galilean principle. It has to do wi
     \end{enumerate}
 \end{xca}
 
-\begin{rem}[Schwarzian quadratic differential]
+\begin{rem}[Schwarzian quadratic differential]\label{rem schwarzian quadratic differential}
     The appearance of $(h')^2$ in the composition law \eqref{schwarzian composition} indicates that it may be useful to interpret $\calS_f$ as (the local representative of) a \emph{quadratic differential},\index{Quadratic differential} namely 
     \[\calS(f)(z)\coloneqq \calS_f\cdot \dd z^{\otimes 2},\] 
     where $\dd z^{\otimes 2}=\dd z\otimes \dd z$. The above transformation law takes the form 
@@ -12075,7 +12075,7 @@ The final example is a complex analog of the Galilean principle. It has to do wi
     Once again, this is clearly a globally defined meromorphic quadratic differential on $\varSigma$, and it vanishes iff $f$ is projective, i.e., if $f$ is a local isomorphism of the projective structures.
 \end{rem}
 
-\begin{rem}[Quadratic differentials and projective structures]
+\begin{rem}[Quadratic differentials and projective structures]\label{rem quadratic differentials projective structures}
     Schwarzian derivatives are useful for quantifying the difference between projective structures on a Riemann surface. Let $\varSigma$ be a Riemann surface and let $\calP,\wt\calP$ be two projective structures on it. Also denote by $\rmQ(\varSigma)$ the vector space of quadratic differentials on $\varSigma$ (i.e., sections of the holomorphic line bundle with local frames given by $(\dd z)^2$). Consider the identity map $\id_\varSigma$ and compute its Schwarzian differential w.r.t.\ the two projective structures:
     \[\calS(\id_\varSigma)\in \rmQ(\varSigma).\]
     As we observed above, this differential vanishes iff $\calP$ and $\wt\calP$ are isomorphic. Moreover, since $\id_\varSigma$ is an immersion, each nonzero holomorphic differential determines a unique deformation of the projective structure: the local representatives of $q\in\rmQ(\varSigma)$ give rise to local biholomorphisms $f(z)$ unique up to an \gls{flt}, and they become the chart maps of the new projective structure. Since the Schwarzian derivative is the only projective invariant, the correspondence between quadratic differentials and changes of the projective structure is bijective. Hence, the difference between two projective structures can be identified with a unique quadratic differential. This proves that the set of all projective structures on $\varSigma$ is an affine space modeled on $\rmQ(\varSigma)$.
@@ -13106,7 +13106,7 @@ By taking $\wb\varSigma=\bbR^2$ with the standard flat metric in the last exampl
 Isothermal coordinates do not usually exist on Riemannian manifolds of dimension $3$ and higher.
 Note that isothermal coordinates allow us to construct canonical parametrizations of $\varSigma$ that are \emph{conformally orthonormal}, i.e., the corresponding coordinate vector fields $\partial_x,\partial_y$ are orthonormal only up to an overall scale. This limitation explains why the Fundamental Theorem of Surfaces required a fixed parametrization to guarantee uniqueness of the immersion: there is no natural orthonormal coordinate system on a curved surface. In contrast, immersed curves always have the unique arclength parameter that produces an orthonormal tangent vector, which removes the freedom of reparametrization.
 
-\begin{defn}[Conformal structure]\index{Conformal structure}
+\begin{defn}[Conformal structure]\label{defn conformal structure}\index{Conformal structure}
     Two (pseudo-)Riemannian metrics $\sfg,\wt\sfg$ on a manifold $M$ are called \emph{conformally equivalent} if there exists a smooth function $\lambda\neq 0$ such that $\wt\sfg=\lambda^2 \sfg$. A conformal structure on a manifold $M$ is a conformal equivalence class of metrics $[\sfg]$.
 \end{defn}
 
@@ -13125,7 +13125,7 @@ Thus, $\lambda^2$ and $K$ contain the same local information about the metric (u
 We can also obtain the following useful formula for the mean curvature in isothermal coordinates. Since the mean curvature is not intrinsic, we need to assume a fixed isometric immersion $\bf{x}:\varSigma\to \bbE^3$.
 \begin{prop}\label{prop mean curvature laplace}
     Let $\bf{x}=\bf{x}(x,y)$ be a surface parametrized by isothermal coordinates $(x,y)$ such that the metric is $\lambda^2((\dd x)^2+(\dd y)^2)$. Let $e_3$ be the unit normal vector (Gauss map) of $\varSigma$. Then 
-    \[H e_3=\frac{1}{\lambda^2}\left(\bf{x}_{xx}+\bf{x}_{yy}\right).\]
+    \[2H e_3=\frac{1}{\lambda^2}\left(\bf{x}_{xx}+\bf{x}_{yy}\right).\]
 \end{prop}
 \begin{proof}
     Since $\bf{x}(x,y)$ is isothermal, $\<\bf{x}_x,\bf{x}_x\>=\<\bf{x}_y,\bf{x}_y\>$ and $\<\bf{x}_x,\bf{x}_y\>=0$. By differentiation, 
@@ -13595,13 +13595,11 @@ gives the standard \emph{pseudosphere} when $\lambda^2=1$ and \emph{Dini's surfa
 
 A Riemannian surface $(\varSigma,\sfg)$ is called \emph{(geodesically) complete} if every geodesic $\gamma(t)$ on it can be extended to all $t\in\bbR$. Equivalently, all vector fields of bounded norm are complete. The following theorem of Hilbert states that pseudospherical surfaces in Euclidean space cannot be complete. This was one of the earliest \emph{global} results in differential geometry. 
 
-\begin{thm}[Hilbert (1901)]\index{Theorem!Hilbert}
+\begin{thm}[Hilbert (1901)]\label{thm hilbert pseudospherical}\index{Theorem!Hilbert}
     There is no complete immersed surface of constant negative Gauss curvature in $\bbE^3$.
 \end{thm}
 \begin{proof}
-    Hilbert's original proof is a bit lengthy because first one has to establish that the asymptotic lines of any \emph{complete} immersed surface of constant negative curvature can be extended endlessly. Detailed expositions of this proof can be found in \cite[\S5-11]{doCarmo} and \cite[p.~251]{Spivak3}.  We will instead take an advanced shortcut by using the Uniformization Theorem (widely believed to be true since 1882 but first proved by Poincar\'e only in 1907).
-
-    The Uniformization Theorem (in one of its formulations) states that the universal covering of any complete surface $\varSigma$ of constant negative curvature, say $K\equiv -1$, together with the pullback of the metric from $\varSigma$, is isometric to the hyperbolic plane $\bbC^+$.\footnote{This also shows that any non-compact simply connected surface (without boundary) is diffeomorphic to $\bbR^2$.} Now, if we prove that $\bbC^+$ cannot be isometrically immersed into $\bbE^3$, Hilbert's theorem will follow because the universal covering map $\pi:\bbC^+\to \varSigma$ is a local isometry, and so any isometric immersion  $\bf{x}:\varSigma\to \bbE^3$ would allow us to define an isometric immersion $\bf{x}\circ \pi:\bbC^+\to \bbE^3$ (note that we never required the immersions to be injective), leading to a contradiction.
+    Hilbert's original proof is a bit lengthy because first one has to establish that the asymptotic lines of any \emph{complete} immersed surface of constant negative curvature can be extended endlessly. Detailed expositions of this proof can be found in \cite[\S5-11]{doCarmo} and \cite[p.~251]{Spivak3}.  We will instead take a shortcut through a global fact about complete surfaces of constant negative curvature, which is proved in \Chap~\ref{ch riemannian geom}: the universal covering of a complete surface $\varSigma$ with $K\equiv -1$, together with the pullback of the metric from $\varSigma$, is isometric to the hyperbolic plane $\bbC^+$. This follows from the Cartan-Hadamard Theorem~\ref{thm cartan-hadamard}, which makes the exponential map of the universal cover a global diffeomorphism, and from Proposition~\ref{prop jacobi constant curvature}, which computes the metric in the resulting polar coordinates (see the remark after Corollary~\ref{cor cartan-hadamard topology}). It is the simplest case of the uniformization theorem of Example~\ref{ex uniformization riemann surfaces}, conjectured in 1882 and proved by Poincar\'e and Koebe in 1907.\footnote{By the same theorem, every complete simply connected surface with $K\leq0$ is diffeomorphic to $\bbR^2$.} Now, if we prove that $\bbC^+$ cannot be isometrically immersed into $\bbE^3$, Hilbert's theorem will follow because the universal covering map $\pi:\bbC^+\to \varSigma$ is a local isometry, and so any isometric immersion  $\bf{x}:\varSigma\to \bbE^3$ would allow us to define an isometric immersion $\bf{x}\circ \pi:\bbC^+\to \bbE^3$ (note that we never required the immersions to be injective), leading to a contradiction.
 
     Now let $2u$ be the solution of \gls{sge} $(2u)_{xy}=\sin 2u$ correspoding to $\bf{x}(\bbC^+)$. Here $(x,y)$ are the asymptotic coordinates on $\bf{x}(\bbC^+)$, not to be confused with the Cartesian coordinates on $\bbC^+$. Since $\bf{x}$ is an immersion, this surface must have linearly independent asymptotic directions at each point, and hence 
     \[0<u(x,y)<\frac{\pi}{2},\quad (x,y)\in \bbC^+.\]
@@ -13691,7 +13689,7 @@ Here, the integral is a contour integral of a holomorphic $1$-form, taken from a
 
 Note that, generally, $g$ is allowed to be a meromorphic function on a domain with nontrivial topology ($\gamma$ takes values in $\bbS^2=\CP^1$, and thus can have poles), which allows $\varSigma$ to have nontrivial topology as well. Moreover, it is obvious from the formulas that the Weierstrass parametrization is regular as long as the poles of $g$ coincide with (and are at most half of the order of) the zeros of $f$.
 
-\begin{cor}[Weiestrass-Enneper representation]\index{Weierstrass-Enneper representation}
+\begin{cor}[Weiestrass-Enneper representation]\index{Weierstrass-Enneper representation}\label{cor weierstrass-enneper}
     Each nonplanar minimal surface $\varSigma<\bbE^3$ is determined, up to rigid motions, by its Weierstrass data consisting of a meromorphic function $g:\varSigma\to \CP^1$ and a $1$-form $\theta\in\Omega^1(\varSigma;\bbC)$ that is holomorphic w.r.t.\ the complex structure on $\varSigma$ induced by the metric and orientation. Conversely, every such pair $(g,\theta)$ determines a minimal surface via \eqref{eq Weiestrass-Enneper} as long as the poles of $g$ overlap with zeros of $\theta$ so that $g^2\theta$ is holomorphic.
 \end{cor}
 
@@ -13756,16 +13754,15 @@ where $q=q_1+\i q_2$. Thus, the zeros of $q$ are the umbilic points of the surfa
     To this system we adjoin the form $\tau$ and its conjugate, where $q$ is now given. Our hypothesis about $q$ implies that this enlarged system is Frobenius. Thus, there exists a unique integral $3$-manifold through each point, and any two isometric immersions differ by a rigid motion.
 \end{proof}
 
-\begin{cor}[Hopf]\index{Theorem!Hopf}
+\begin{cor}[Hopf]\index{Theorem!Hopf}\label{cor hopf cmc spheres}
     Any \gls{cmc} immersion of a sphere $\varSigma=\bbS^2$ (with any metric) is a round sphere, i.e., $K\equiv H^2=\const$.
 \end{cor}
 \begin{proof}
-    It suffices to show that the space of holomorphic quadratic differentials on a sphere is trivial.
-    Choose the standard complex structure on the sphere $\CP^1=\bbC\cup \{\infty\}$ given by the complex coordinate $z\in\bbC$. Any \gls{cmc} immersion corresponds to a holomorphic differential $Q=q\dd z^{\otimes 2}$ on $\CP^1$. Then $q$ is a function holomorphic in $\bbC$, and moreover $Q$ needs to be holomrphic at $\infty$, which means that in the local coordinate $w=z^{-1}$, the expression $Q=q(z)w^{-4}\dd w^{\otimes 2}=q(z)z^{4}\dd w^{\otimes 2}$ has to remain regular as $z\to \infty$. Thus $q(z)z^4\to 0$ as $z\to\infty$. But the only holomorphic function in $\bbC$ that has this property is zero, thus $Q=0$ and $K=H^2$.
+    It suffices to show that the Hopf differential $Q$, which is holomorphic by Proposition~\ref{prop 7.4.25 Ivey}, vanishes: then every point is umbilic, so the differential of the unit normal $\bf{n}$ is $\dd\bf{n}=-H\,\dd\bf{x}$ (with the sign convention making $H>0$; $H\neq0$ on a compact surface), and $\dd(\bf{x}+\bf{n}\slash H)=0$, so the surface lies on the sphere of radius $1\slash H$ around the constant point $\bf{x}+\bf{n}\slash H$. For the standard complex structure of $\CP^1=\bbC\cup \{\infty\}$, with coordinate $z\in\bbC$, write $Q=q\dd z^{\otimes 2}$. Then $q$ is holomorphic on $\bbC$, and $Q$ must be holomorphic at $\infty$: in the coordinate $w=z^{-1}$, $Q=q(z)z^{4}\dd w^{\otimes 2}$ has to remain bounded as $z\to \infty$. Thus $q$ is bounded and tends to $0$ at $\infty$, so $q\equiv0$ by Liouville's theorem. For an arbitrary metric on $\bbS^2$, the induced complex structure is not given as the standard one; but on any Riemann surface of genus $0$ the line bundle of quadratic differentials has degree $-4$, so it has no holomorphic sections except $0$ (Proposition~\ref{prop zeros degree} in \Chap~\ref{ch complex geom}).
 \end{proof}
 
 
-\begin{cor}[Bonnet {{\cite[Cor.~7.4.26]{Ivey}}}]
+\begin{cor}[Bonnet {{\cite[Cor.~7.4.26]{Ivey}}}]\label{cor bonnet cmc family}
     Any \gls{cmc} surface has a circle's worth of isometric deformations as a \gls{cmc} surface.
 \end{cor}
 \begin{proof}
@@ -13856,7 +13853,7 @@ Parametric families of integrable extensions are frequently encountered in the s
 \begin{example}\label{ex 7.5.6 Ivey}
     We now describe the integrable extensions of the \gls{kdv} equation 
     \[u_t+u_{xxx}+6uu_x=0\label{eq 7.33 Ivey}\]
-    (it coincides with \eqref{eq kdv}) after flipping the sign of $u$). Let $M=\bbR^5$ with coordinates $(x,t,u,p,r)$. Let 
+    (it coincides with \eqref{eq kdv} after flipping the sign of $u$). Let $M=\bbR^5$ with coordinates $(x,t,u,p,r)$. Let 
     \begin{align}
         \varTheta_1\coloneqq &(\dd u-p\dd x)\wedge\dd t,\\
         \varTheta_2\coloneqq &(\dd p-r\dd x)\wedge\dd t,\\
@@ -13987,7 +13984,7 @@ The B\"acklund transformation for pseudospherical surfaces arises naturally in a
     \end{enumerate}
 \end{defn}
 
-\begin{thm}[B\"acklund]\index{Theorem!B\"acklund}
+\begin{thm}[B\"acklund]\index{Theorem!B\"acklund}\label{thm Backlund}
     If $\ell$ is a pseudospherical line congruence with focal surfaces $\varSigma,\wb{\varSigma}$, then both of them have constant Gauss curvature $K=-\frac{\sin^2\alpha}{r^2}$, where $r,\alpha$ are as above. 
     
     Conversely, given a surface $\varSigma$ with $K=-\frac{\sin^2\alpha}{r^2}$, a point $\bf{x}_0\in\varSigma$ and a unit non-principal tangent vector $e_0\in \T_{\bf{x}_0}\varSigma$, there exists a unique surface $\wb\varSigma$ such that if $\bar{\bf x}_0$ is the point corresponding to $\bf{x}_0$, then $\bar{\bf{x}}-\bf{x}_0=r e_0$ and the angle between the surface normals of $\varSigma$, $\wb\varSigma$ at $\bf{x}_0$, $\bar{\bf x}_0$, respectively, is $\alpha$.
@@ -14055,6 +14052,74 @@ For a much more detailed review of the concept of integrable systems, we direct 
 
 
 
+
+
+\section{Zero-curvature representations}\label{sec: zero curvature}
+
+The integrable equations of the preceding sections share one structure, which explains their B\"acklund transformations and solitons. Each is the flatness of a whole family of connections depending on a \emph{spectral parameter} $\lambda$, and the frames obtained from these connections by Cartan's fundamental theorem depend on $\lambda$ too. Example~\ref{ex UV pairs} introduced zero-curvature conditions and Example~\ref{ex sine-gordon} gave one with a parameter; the parameter is the essential point.
+
+\begin{defn}[Zero-curvature representation]\index{Zero-curvature representation}
+    Let $\frakg$ be a Lie algebra of matrices. A zero-curvature representation of a PDE for a function $u(x,t)$ is a family of $\frakg$-valued functions $U(\lambda),V(\lambda)$ of $u$ and finitely many of its derivatives, depending polynomially on $\lambda$ and $\lambda^{-1}$, such that the \emph{zero-curvature condition}
+    \[\partial_tU(\lambda)-\partial_xV(\lambda)+[U(\lambda),V(\lambda)]=0\]
+    of Example~\ref{ex UV pairs} holds for all $\lambda$ iff $u$ solves the PDE.
+\end{defn}
+
+The zero-curvature condition is the flatness $\dd\eta+\frac12[\eta,\eta]=0$ of the $\frakg$-valued $1$-form $\eta(\lambda)=-U(\lambda)\dd x-V(\lambda)\dd t$, since the solutions of $\bf{y}_x=U\bf{y}$, $\bf{y}_t=V\bf{y}$ are $\bf{y}=F^{-1}\bf{c}$ for $F$ with $F^{-1}\dd F=\eta$. So on a simply connected domain, by Cartan's fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}, a solution $u$ determines frames $F(\lambda)$ with $F(\lambda)^{-1}\dd F(\lambda)=\eta(\lambda)$, unique up to left multiplication by constants. By Example~\ref{ex Lax pairs}, a Lax pair $L_t=[A,L]$ for a scalar operator $L=\partial_x^n+\cdots$ gives a zero-curvature representation, the spectral parameter being the eigenvalue in $L\psi=\lambda\psi$ \cite[\S~3.3.3]{DunajskiIS}.
+
+\begin{example}[KdV {{\cite[\S~3.3]{DunajskiIS}}}]\label{ex kdv zero curvature}
+    For the Lax pair of Example~\ref{ex kdv lax pair}, $L\psi=\lambda\psi$ reads $\psi_{xx}=(u-\lambda)\psi$, and $\psi_t=A\psi=-u_x\psi+(2u+4\lambda)\psi_x$ after eliminating $\psi_{xxx}$. So $\bf{y}=(\psi,\psi_x)$ satisfies $\bf{y}_x=U\bf{y}$, $\bf{y}_t=V\bf{y}$ with the $\fraksl_2$-valued
+    \[U(\lambda)=\begin{pmatrix}0&1\\u-\lambda&0\end{pmatrix},\qquad V(\lambda)=\begin{pmatrix}-u_x&2u+4\lambda\\(2u+4\lambda)(u-\lambda)-u_{xx}&u_x\end{pmatrix},\]
+    and the zero-curvature condition is $\begin{pmatrix}0&0\\u_t-6uu_x+u_{xxx}&0\end{pmatrix}=0$, i.e., the KdV equation \eqref{eq kdv}. The \emph{soliton} $u=-2\kappa^2\operatorname{sech}^2\left(\kappa(x-4\kappa^2t)\right)$ \cite[\S~2.3.1]{DunajskiIS} shows the meaning of the spectral parameter: $L=-\partial_x^2+u$ has the eigenvalue $\lambda=-\kappa^2$ for all $t$, with the eigenfunction $\psi=\operatorname{sech}\left(\kappa(x-4\kappa^2t)\right)$, as a direct computation shows. The isospectrality of Example~\ref{ex Lax pairs} keeps the bound state, and the soliton travels with speed $4\kappa^2$ determined by it.
+\end{example}
+
+The geometric source of a spectral parameter is a symmetry. For pseudospherical surfaces, it is the Lie transformation $(x,y)\mapsto(\lambda x,\lambda^{-1}y)$ of the sine-Gordon equation $u_{xy}=\sin u\cos u$ in asymptotic coordinates (\S\ref{sec: pseudospherical surfaces}).
+
+\begin{prop}[{{\cite{TerngUhlenbeck}}}]\label{prop sine-gordon zero curvature}
+    For $\lambda\neq0$, let
+    \[U(\lambda)=\begin{pmatrix}0&u_x&-\lambda^{-1}\sin u\\-u_x&0&-\lambda^{-1}\cos u\\\lambda^{-1}\sin u&\lambda^{-1}\cos u&0\end{pmatrix},\qquad V(\lambda)=\begin{pmatrix}0&-u_y&-\lambda\sin u\\u_y&0&\lambda\cos u\\\lambda\sin u&-\lambda\cos u&0\end{pmatrix}.\]
+    \begin{enumerate}
+        \item $\eta(\lambda)=U(\lambda)\dd x+V(\lambda)\dd y$ is flat for all $\lambda$ iff $u_{xy}=\sin u\cos u$, and for $\lambda=1$ it is the Darboux derivative of the frame \eqref{eq 7.21 Ivey} of the corresponding pseudospherical surface.
+        \item If $u$ solves the sine-Gordon equation and $F(\lambda)\in\SO_3$ solves $F(\lambda)^{-1}\dd F(\lambda)=\eta(\lambda)$ on a simply connected domain, then
+        \[\bf{x}_\lambda=-\lambda\left((\partial_\lambda F(\lambda))F(\lambda)^{-1}\right)^\vee\]
+        is a pseudospherical surface whose asymptotic coordinates are $(\lambda^{-1}x,\lambda y)$, the surface of the solution $u(\lambda x',\lambda^{-1}y')$ in the coordinates $(x',y')$; here $\vee:\frakso_3\to\bbR^3$ inverts $\bf{a}\mapsto\wh{\bf{a}}$, $\wh{\bf{a}}\bf{v}=\bf{a}\times\bf{v}$ (\emph{Sym's formula}).
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) For $\lambda=1$, $U$ and $V$ are the matrices of \eqref{eq 7.21 Ivey}, whose integrability condition is the sine-Gordon equation. For general $\lambda$, put $x'=\lambda^{-1}x$, $y'=\lambda y$ and $u'(x',y')=u(x,y)$, i.e., $u'(x',y')=u(\lambda x',\lambda^{-1}y')$. Since $u_x\,\dd x=u'_{x'}\dd x'$, $\lambda^{-1}\dd x=\dd x'$ and similarly for $y$, $\eta(\lambda)$ is the form $\eta(1)$ of $u'$ in the coordinates $(x',y')$. So it is flat iff $u'_{x'y'}=\sin u'\cos u'$, i.e., iff $u_{xy}=\sin u\cos u$.
+
+    (2) With $u'$ as in (1), $F(\lambda)$ is the frame of the pseudospherical surface of $u'$ in its asymptotic coordinates $(x',y')$, and by \eqref{eq 7.22 Ivey}, this surface $\bf{x}'$ satisfies
+    \[\dd\bf{x}'=F(\lambda)(\cos u,-\sin u,0)\,\dd x'+F(\lambda)(\cos u,\sin u,0)\,\dd y'.\]
+    On the other hand, differentiating $\eta=F^{-1}\dd F$ in $\lambda$ gives $\dd\left((\partial_\lambda F)F^{-1}\right)=F(\partial_\lambda\eta)F^{-1}$, and $F\wh{\bf{a}}F^{-1}=(F\bf{a})^\wedge$ for $F\in\SO_3$. Here $\lambda\partial_\lambda\eta=-\lambda^{-1}U_1\dd x+\lambda V_1\dd y$, where $U_1$, $V_1$ are the parts of $U(1)$, $V(1)$ containing $\sin u$ and $\cos u$, with $U_1^\vee=(\cos u,-\sin u,0)$ and $V_1^\vee=(-\cos u,-\sin u,0)$. So
+    \[-\lambda\,\dd\left((\partial_\lambda F)F^{-1}\right)^\vee=F(\cos u,-\sin u,0)\,\lambda^{-1}\dd x+F(\cos u,\sin u,0)\,\lambda\,\dd y=\dd\bf{x}',\]
+    and $\bf{x}_\lambda=\bf{x}'$ up to a translation.
+\end{proof}
+
+So the Lie transformations are the spectral parameter, and the surfaces of the whole family are obtained from the frames by differentiating in $\lambda$, without integration. The B\"acklund transformation of Example~\ref{ex 7.5.9 Ivey} is linearized by a zero-curvature representation in the real form $\fraksl_2(\bbR)\cong\frakso_{2,1}$; here the B\"acklund parameter becomes the spectral parameter.
+
+\begin{prop}[{{\cite{TerngUhlenbeck}, \cite[\S~3.3]{DunajskiIS}}}]\label{prop backlund linear}
+    For $\mu\neq0$, let
+    \[A(\mu)=\begin{pmatrix}-\frac\mu2&u_x\\-u_x&\frac\mu2\end{pmatrix},\qquad B(\mu)=\frac1{2\mu}\begin{pmatrix}-\cos2u&\sin2u\\\sin2u&\cos2u\end{pmatrix}.\]
+    \begin{enumerate}
+        \item The zero-curvature condition $\partial_yA-\partial_xB+[A,B]=0$ holds iff $u_{xy}=\sin u\cos u$.
+        \item If $u$ solves the sine-Gordon equation and $\bf{y}=(a,b)$ is a solution of $\bf{y}_x=A(\mu)\bf{y}$, $\bf{y}_y=B(\mu)\bf{y}$ with $b\neq0$, then $\wb u=2\arctan(a\slash b)-u$ satisfies the B\"acklund system
+        \[u_x-\wb u_x=\mu\sin(u+\wb u),\qquad u_y+\wb u_y=\mu^{-1}\sin(u-\wb u)\]
+        of Example~\ref{ex 7.5.9 Ivey}, so it is a new solution.
+        \item For $u=0$, this gives the kinks $\wb u=2\arctan\left(c\,\rme^{-(\mu x+\mu^{-1}y)}\right)$ of \eqref{eq SGE 1-soliton}.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) With $D=\diag(1,-\rmi)$ and $\lambda=\frac\rmi2\mu$, $A(\mu)=D^{-1}U(\lambda)D$ and $B(\mu)=D^{-1}V(\lambda)D$ for the matrices $U,V$ of Example~\ref{ex sine-gordon}, written for the function $2u$ and the variables $(x,y)$. A constant gauge transformation preserves the zero-curvature condition, and by that example it is the sine-Gordon equation $(2u)_{xy}=\sin2u$. (2) Let $\psi=u+\wb u$ and $\tau=\tan\frac\psi2=a\slash b$. Then $\tau_x=\frac{a_xb-ab_x}{b^2}=u_x(1+\tau^2)-\mu\tau$, so $\psi_x=\frac{2\tau_x}{1+\tau^2}=2u_x-\mu\sin\psi$, which is the first B\"acklund equation. Similarly, $\tau_y=\frac1{2\mu}\left(\sin2u\,(1-\tau^2)-2\cos2u\,\tau\right)$, so $\psi_y=\mu^{-1}(\sin2u\cos\psi-\cos2u\sin\psi)=\mu^{-1}\sin(2u-\psi)$, which is the second. By Example~\ref{ex 7.5.9 Ivey}, $\wb u$ solves the sine-Gordon equation. (3) For $u=0$, $A$ and $B$ are diagonal, $\bf{y}=\left(c_1\rme^{-(\mu x+\mu^{-1}y)\slash2},c_2\rme^{(\mu x+\mu^{-1}y)\slash2}\right)$, and $\wb u=2\arctan(a\slash b)$.
+\end{proof}
+
+The B\"acklund parameter is thus a value of the spectral parameter, and the new solution is read off from a solution of the linear problem at that value: this is the simplest instance of the \emph{dressing} of Terng and Uhlenbeck, who write the B\"acklund transformation as a gauge transformation $F(\lambda)\mapsto g(\lambda)F(\lambda)$ of the frames by a factor $g$ rational in $\lambda$, with poles determined by $\mu$ \cite{TerngUhlenbeck}. Iterating gives the multisolitons.
+
+\begin{xca}[Bianchi permutability {{\cite[\S~3.3]{DunajskiIS}}}]
+    Let $u_1=2\arctan\rme^{\lambda_1x+\lambda_1^{-1}y}$ and $u_2=2\arctan\rme^{\lambda_2x+\lambda_2^{-1}y}$ be the kinks obtained from $u=0$ with the B\"acklund parameters $-\lambda_1$, $-\lambda_2$ by Proposition~\ref{prop backlund linear}(3), and let $u_{12}$ be the $2$-soliton \eqref{eq sge 2-soliton}. Verify that $u_{12}$ is obtained from $u_1$ by the B\"acklund transformation with parameter $-\lambda_2$, i.e., $(u_1)_x-(u_{12})_x=-\lambda_2\sin(u_1+u_{12})$ and $(u_1)_y+(u_{12})_y=-\lambda_2^{-1}\sin(u_1-u_{12})$, and, since \eqref{eq sge 2-soliton} is symmetric in $\lambda_1,\lambda_2$, from $u_2$ with parameter $-\lambda_1$. So the $2$-soliton of Figure~\ref{fig:2-soliton} and, for $\lambda_1=\rme^{\rmi t}=-\lambda_2^{-1}$, the breather of Figure~\ref{fig:breather} are obtained from the vacuum by two B\"acklund transformations in either order.
+\end{xca}
+
+\begin{rem}
+    Bonnet's family of surfaces of constant mean curvature (Corollary~\ref{cor bonnet cmc family}) is of the same kind, with $\lambda$ in the unit circle, because the corresponding equation is elliptic; its zero-curvature form and Sym formula are derived in \S\ref{sec: holomorphic data of surfaces}. The inverse scattering method, which linearizes the time evolution of KdV through the scattering data of $L$, and the finite-gap solutions are beyond our scope \cite[\S\S~2.2, 3.4]{DunajskiIS}.
+\end{rem}
 
 
 \section{Gauss-Bonnet and Poincar\'e theorems}\label{sec: gauss-bonnet}
@@ -14146,7 +14211,7 @@ One can prove directly that the quantity $V-E+F$ is independent of the triangula
     \end{enumerate}
 \end{proof}
 
-\begin{xca}
+\begin{xca}\label{xca euler characteristic genus}
     It turns out that $\chi(\varSigma)$ completely classifies closed oriented surface up to homeomorphism. Show that a surface of genus $g$ has $\chi=2-2g$.
 \end{xca}
 
