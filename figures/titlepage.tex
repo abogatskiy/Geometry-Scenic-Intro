@@ -1,0 +1,53 @@
+% Standalone title page.  Two-stage build (see titlepage_build.sh): with \ARTONLY defined, only the
+% artwork is drawn, as vector graphics computed in titlepage.lua (slow to display: ~175k blended fills
+% and a soft mask); titlepage_build.sh rasterises it at 600 dpi to titlepage_art.png, which the title
+% page proper (this file without \ARTONLY, and the book via titlepage_lettering.tex) places under the
+% lettering.
+\documentclass{article}
+\usepackage[a5paper,margin=0pt]{geometry}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\pagestyle{empty}
+\def\TPdir{}
+\input{titlepage_lettering}
+\ifdefined\ARTONLY
+\usetikzlibrary{fadings}
+\directlua{dofile("titlepage.lua"); TP.hopflayers = TP.hopf(); TP.F = TP.flat(3, {17,15,30}, 8, 6.0, 0.5, 3.2, {0.8, 2.8}); TP.tiles = TP.tiling(8.9, 3.2, 7.8); TP.V = TP.veil(TP.ETA_OUT, -1.2, -4.2, 0.92, 16, 320, 160)}
+% soft mask for the near-side fibres: opaque everywhere except an isotropic shadow around the author's
+% name, made of the name stroked in black (text render mode 1) at a series of line widths, each copy
+% translucent, so that the mask falls to about 50% at the letters and recovers smoothly outwards
+\begin{tikzfadingfrompicture}[name=nameshadow]
+  \fill[transparent!0] (-20cm,-20cm) rectangle (20cm,20cm);
+  \foreach \w in {0.8,1.6,...,10.4}{\node[text=transparent!100,text opacity=0.052] at (0,0)
+    {\pdfextension literal{1 Tr \w\space w 0 0 0 RG 1 J 1 j}\TPauthor\pdfextension literal{0 Tr}};}
+\end{tikzfadingfrompicture}
+\fi
+\begin{document}
+\ifdefined\ARTONLY
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[black] (current page.south west) rectangle (current page.north east);
+  \begin{scope}[transform canvas={shift={([yshift=-0.9cm]current page.center)}}]
+    % hyperbolic (2,8,8) tiling, currently disabled
+    % \directlua{TP.emit(TP.tiles)}
+    \directlua{TP.emitveil(TP.V, {0.012, 0.012, 0.02})}
+    \begin{scope}[blend mode=screen]\directlua{TP.emit(TP.F)}\end{scope}
+    \begin{scope}[blend mode=screen]
+      \begin{scope}[fill opacity=0.05]\directlua{TP.emit(TP.hopflayers[1])}\end{scope}
+      \begin{scope}[fill opacity=0.16]\directlua{TP.emit(TP.hopflayers[2])}\end{scope}
+      \begin{scope}[fill opacity=1]\directlua{TP.emit(TP.hopflayers[3])}\end{scope}
+      \begin{scope}
+        % (a scope fading given as a scope option has no effect here; set it from a path)
+        \path[scope fading=nameshadow,fit fading=false,fading transform={shift={(0,-8cm)}}] (-20cm,-20cm) rectangle (20cm,20cm);
+        \begin{scope}[fill opacity=0.05]\directlua{TP.emit(TP.hopflayers[4])}\end{scope}
+        \begin{scope}[fill opacity=0.16]\directlua{TP.emit(TP.hopflayers[5])}\end{scope}
+        \begin{scope}[fill opacity=1]\directlua{TP.emit(TP.hopflayers[6])}\end{scope}
+      \end{scope}
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\else
+\TPtitlepage
+\fi
+\null
+\end{document}

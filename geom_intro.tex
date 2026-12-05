@@ -1,9 +1,18 @@
 \documentclass[english,a5paper]{book}%{scrartcl}
 
 \usepackage{preamble}
+\input{figures/titlepage_lettering}
 
 
 \begin{document}
+
+% cover and its back: front matter, labelled A, B in the PDF; page 1 is the inside title page
+\pagenumbering{Alph}
+\begin{titlepage}
+\TPtitlepage
+\clearpage
+\thispagestyle{empty}\null
+\end{titlepage}
 
 \title{
     {\Large{}Differential Geometry:}\\
@@ -12,6 +21,7 @@
 \author{Alexander Bogatskiy}
 \date{Latest update: \today}
 
+\pagenumbering{arabic}
 \maketitle
 
 \tableofcontents{}

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Build the title page artwork: vector drawing (titlepage.lua, driven by titlepage.tex with \ARTONLY)
+# -> titlepage_art.png at 600 dpi.  The book uses titlepage_art.png and titlepage_lettering.tex
+# directly.  Intermediate files go to a scratch directory; pass "check" to also build the standalone
+# title page there (titlepage.pdf) for viewing.
+set -e
+src="$(cd "$(dirname "$0")" && pwd)"
+tmp="$(mktemp -d)"
+cp "$src/titlepage.lua" "$src/titlepage.tex" "$src/titlepage_lettering.tex" "$tmp/"
+cd "$tmp"
+for i in 1 2; do lualatex -interaction=nonstopmode -jobname=art '\def\ARTONLY{}\input{titlepage}' > /dev/null; done
+pdftoppm -r 600 -png -singlefile art.pdf "$src/titlepage_art"
+if [ "$1" = check ]; then
+  cp "$src/titlepage_art.png" .
+  for i in 1 2; do lualatex -interaction=nonstopmode titlepage.tex > /dev/null; done
+  echo "$tmp/titlepage.pdf"
+fi

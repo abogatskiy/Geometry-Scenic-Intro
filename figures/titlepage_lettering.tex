@@ -1,0 +1,34 @@
+% Title page lettering, shared by the book (geom_intro.tex, which \input's this file in the preamble)
+% and by the standalone build (figures/titlepage.tex).  The artwork is the 600 dpi raster
+% titlepage_art.png made by figures/titlepage_build.sh from the vector drawing in titlepage.lua;
+% \TPdir is the path to it.
+\providecommand{\TPdir}{figures/}
+\newfontfamily\TPfont{EBGaramond}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\definecolor{TPivory}{RGB}{238,228,205}
+\definecolor{TPamber}{RGB}{245,180,90}
+\newcommand{\TPauthor}{\TPfont\addfontfeatures{LetterSpace=8}\scshape Alexander Bogatskiy}
+% G_2 Dynkin diagram: two roots joined by a triple bond, with a soft glow; each bond ends on the circles
+% (radius 0.1 about (+-0.52,0)): x = 0.52 - sqrt(0.1^2 - y^2)
+\newcommand{\TPGtwo}{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \foreach \w/\o in {2.4/0.10,1.2/0.25,0.45/1}{
+      \begin{scope}[opacity=\o,line width=\w pt,TPamber]
+        \foreach \y/\x in {-0.075/0.4539,0/0.42,0.075/0.4539} \draw (-\x,\y) -- (\x,\y);
+        \draw (-0.52,0) circle (0.1); \draw (0.52,0) circle (0.1);
+      \end{scope}}
+    \fill[TPamber] (-0.52,0) circle (0.045); \fill[TPamber] (0.52,0) circle (0.045);
+  \end{tikzpicture}}
+\newcommand{\TPsep}{13.46mm}
+% the full page: artwork with the lettering on top (needs two runs for the page anchors)
+\newcommand{\TPtitlepage}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{\TPdir titlepage_art.png}};
+    % title, G_2 diagram and subtitle as separate tight boxes: the subtitle's top lies \TPsep below the
+    % title's baseline (the descender of y is ignored, as the eye does), and the diagram's centre halfway
+    \node[TPivory,inner sep=0pt,anchor=north] (TPtitle) at ([yshift=-1.4cm]current page.north)
+      {\TPfont\fontsize{30}{34}\selectfont Differential Geometry};
+    \node[inner sep=0pt] at ([yshift=-0.5*\TPsep]TPtitle.base) {\TPGtwo};
+    \node[TPivory,inner sep=0pt,anchor=north] at ([yshift=-\TPsep]TPtitle.base)
+      {\TPfont\addfontfeatures{LetterSpace=12}\large\scshape an introduction by a scenic route};
+    \node[TPivory] at ([yshift=1.6cm]current page.south) {\TPauthor};
+  \end{tikzpicture}}
