@@ -214,6 +214,7 @@
 
 
 \usepackage[activate={true},step=1,tracking=true,spacing=false,factor=1100,stretch=20,shrink=20]{microtype}%text appearance improvements
+\setlength{\emergencystretch}{1.5em}% loosen a paragraph rather than let an unbreakable inline formula run into the margin
 % \usepackage[activate={true},step=1,tracking=true,kerning=true,spacing=false,factor=1100,stretch=20,shrink=20]{microtype}%text appearance improvements
 \UseMicrotypeSet[protrusion]{basictext}
 %\microtypecontext{spacing=nonfrench}
@@ -260,6 +261,12 @@
 \usepackage{enumitem}
 \setlist[itemize]{leftmargin=2em}
 \setlist[enumerate]{leftmargin=2em,topsep=0pt,itemsep=-1ex,partopsep=1ex,parsep=1ex}
+% A top-level list at the very start of a theorem-like environment (or proof) would put its
+% first item on the head line; end the head line first.
+\RequirePackage{etoolbox}
+\newcommand\thm@listbreak{\ifnum\@enumdepth=\z@\ifnum\@itemdepth=\z@\if@inlabel\leavevmode\par\fi\fi\fi}
+\AtBeginEnvironment{enumerate}{\thm@listbreak}
+\AtBeginEnvironment{itemize}{\thm@listbreak}
 
 
 %%%%%%%%%%%%%%%%% THEOREM ENVS %%%%%%%%%%%%%%%%%%%%%%%

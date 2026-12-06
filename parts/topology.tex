@@ -2799,7 +2799,8 @@ Finally, a non-compact space can often be approximated from within by compact se
 \end{proof}
 On manifolds, such exhaustions can even be described as the sublevel sets of a smooth function (Proposition~\ref{prop.exhaustion}).
 
-For an open set $U\subset\bbR^n$, one can simply take $K_n=\left\{\bf{x}\in U\mid\lvert \bf{x}\rvert\leq n,\ \dist(\bf{x},\bbR^n\setminus U)\geq\frac1n\right\}$.
+For an open set $U\subset\bbR^n$, one can simply take
+\[K_n=\left\{\bf{x}\in U\mid\lVert \bf{x}\rVert\leq n,\ \dist(\bf{x},\bbR^n\setminus U)\geq\frac1n\right\}.\]
 
 \begin{rem}
     Compact Hausdorff spaces can be completely recovered from the algebra $C(X)$ of continuous functions on them. The points $x\in X$ correspond to the maximal ideals $\{f\mid f(x)=0\}$. Compactness guarantees that there are no others: if an ideal $I$ is not contained in any of these, then for each $x$ there is $f_x\in I$ with $f_x(x)\neq0$; finitely many of the open sets $\{f_x\neq0\}$ cover $X$, and then $\sum_i\lvert f_{x_i}\rvert^2\in I$ is invertible, so $I=C(X)$. This is the starting point of the duality between compact Hausdorff spaces and commutative $C^\ast$-algebras mentioned in Example~\ref{example Gelfand duality}.

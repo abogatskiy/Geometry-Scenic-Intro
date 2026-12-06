@@ -481,7 +481,7 @@ We can thus give the following definition.
 \end{defn}
 
 
-\begin{prop}
+\begin{prop}\label{prop principal connections exist}
     Every \gls{pfb} admits a principal connection.
 \end{prop}
 \begin{proof}
@@ -4571,7 +4571,7 @@ In the last corollary we answer the question \emph{when is a connected Cartan ge
     Consider holomorphic effective Cartan geometries on $M=\CP^1$. Since $M$ is $1$-dimensional as a complex manifold, the curvature of any complex Cartan geometry on $M$ vanishes, and the geometry is flat. Since $M$ is simply connected, the geometry arises by pullback along a local biholomorphism $M\to G\slash H$ to the model. But since $M$ is compact, so is the covering map. Note that $G\slash H$ is also a $1$-dimensional complex manifold, so an oriented surface. By the classification of oriented surfaces, $G\slash H\cong M=\CP^1$, so the geometry is that of the model. By the classification of complex homogeneous spaces in dimension one, $G=\PSL_2$ (Ben McKay, 2011). In summary, there is a unique holomorphic effective Cartan geometry on $\CP^1$ -- the standard projective one.
 \end{example}
 
-\begin{example}[Hessian manifolds]\index{Hessian manifold}
+\begin{example}[Hessian manifolds]\index{Hessian manifold}\label{ex hessian manifolds}
     Some geometric structures are described by a combination of several Cartan geometries. A \emph{Hessian manifold} is a Riemannian manifold $(M,\sfg)$, whose Levi-Civita connection we'll denote by $\nabla$, with an extra \emph{flat} and torsion-free affine connection $\wb\nabla$ (in other words, a structure of an affine, or $(\Aff_n(\bbR),\GL_n(\bbR))$-, manifold), such that around every point there exist local smooth functions $\varphi:M\supset U\to \bbR$ satisfying
     \[\sfg=\wb{\nabla}\dd\varphi.\]
     In local affine coordinates $\bf{x}$, $\sfg_{ij}=\partial_{x^i}\partial_{x^j}\varphi$, and this formula is clearly invariant under changes of the affine chart. Note that, if $M$ is simply connected, then $\varphi$ may be chosen globally. Metrics that that satisfy this condition are called Hessian. Note that, in dimension $n\geq 3$, the generic metric is not Hessian. In the analytic case this can be established via Cartan's Test, but essentially follows from the fact that metrics locally depend on $n(n+1)/2$ functions of $n$ variables (namely the $\sfg_{ij}$, $i\leq j$), whereas Hessian structures depend only on $n+1$ functions of $n$ variables (namely the $x^i$ and $\varphi$).

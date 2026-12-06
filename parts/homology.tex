@@ -1087,69 +1087,7 @@ Planned content: quote Hodge's theorem from \S\ref{sec: hodge theorem} and resta
 
 \section{Dolbeault cohomology}
 
-Planned addition: for compact Hermitian, and in particular K\"ahler, manifolds, quote the harmonic representatives and the Hodge decomposition from \S\ref{sec: kahler hodge}, and Kodaira-Nakano vanishing from \S\ref{sec: kodaira vanishing}.
-
-Similar to de Rham cohomology, we can define cohomology of complex differential forms.
-
-\begin{defn}[Dolbeault cohomology]\index{Dolbeault cohomology}
-    For $M$ a complex manifold, define the Dolbeault cohomology consisting of $\bar\partial$-closed forms:
-    \[\rmH^{p,q}(M)=\frac{\ker \restr{\bar\partial}{\Omega^{p,q}(M)}}{\restr{\im\bar\partial}{\Omega^{p,q-1}(M)}}.\]
-\end{defn}
-
-There is also an analog of the Poincar\'e lemma for $\bar\partial$, but at first only over one-dimensional complex manifolds.
-
-\begin{lem}[$\bar\partial$-Poincar\'e lemma in one variable]
-    Let $D=\{z\in\bbC\mid |z|<\epsilon\}$ and $U\mathring\subset \bbC$ such that $\wb{D}\subset U$. Let $\omega\in \Omega^{0,1}(U)$. Then $\omega$ is $\bar\partial$-exact:
-    \[\omega=\bar\partial g,\quad g(z)=\frac{1}{2\pi\rmi }\int_{D}\frac{\dd\xi\wedge \omega(\xi)}{\xi-z}.\]
-\end{lem}
-\begin{proof}
-    Let $\omega=f\dd\bar z$ with $f\in C^\infty(U,\bbC)$ and $z_0\in D$. Let $\chi:D\to\bbR$ be a bump with compact support around $z_0$ and inside $D$: $\restr{\chi}{V}=1$ for $z_0\in V\mathring\subset D$. Set
-    \[f_1=\chi\cdot f,\quad f_2=f-\chi\cdot f,\]
-    so that $f=f_1+f_2$. Consider the integrals
-    \[g_i(z)=\frac{1}{2\pi\rmi }\int_{D}\frac{f_i(\xi)\dd\xi\wedge \dd\bar\xi}{\xi-z},\; i=1,2.\]
-    Since $\restr{f_2}{V}=0$, $g_2$ is obviously well defined for $z\in V$. $g_1$ is also well defined because the $1/(z-\xi)$ singularity is summable in two dimensions. Now we compute $\bar\partial g$. Since $1/(z-\xi)$ is holomorphic on the support of $f_2$, we have
-    \[\bar\partial g_2=0.\]
-    On the other hand, $f_1$ has compact support and thus we can treat $1/(\xi-z)$ as a distribution acting on the test function $f_1$. From the general $\bar\partial$-formula (which is nothing but an application of the Stokes-Cartan theorem)
-    \[f(z)=\frac{1}{2\pi\rmi }\oint_{\partial D}\frac{f(\xi)\dd\xi}{\xi-z}+\frac{1}{2\pi\rmi }\int_D\frac{\bar\partial f(\xi)\dd\xi\wedge\dd\bar \xi}{\xi-z},\]
-    we know the distributional identity
-    \[\bar\partial_z \frac{1}{z-\xi}=\pi\delta(z-\xi).\]
-    Thus 
-    \[\bar\partial g_1=-\frac{1}{2 i}\int_D f_1(\xi)\delta(\xi-z)\cdot (-2i)\dd V(\xi)=f_1(z)=f(z).\]
-    $g=g_1+g_2$ is independent of $\chi$ and satisfies the theorem.
-\end{proof}
-
-\begin{thm}[$\bar\partial$-Poincar\'e lemma in several variables                     
-    (Dolbeault-Grothendieck)] Let $D$ be a polydisc $D\subset \bbC^n$ (a polydisc is a direct product of any $n$ open discs in $\bbC$, including $\bbC$ itself). If $\omega\in\Omega^{p,q}(D)$ is $\bar\partial$-closed and $q>0$, then it is $\bar\partial$-exact:
-    \[\omega=\bar\partial\eta,\quad \eta\in\Omega^{p,q-1}(D).\]
-    In other words, $\rmH^{p,q}(D)=0$ for $q>0$.
-\end{thm}
-\begin{proof}
-    For bounded polydiscs this can be reduced to an inductive application of the one-dimensional lemma. In the unbounded case the proof requires some more careful analysis, see, e.g., \cite[Prop.\ 1.3.8 and Cor.\ 1.3.9]{Huybrechts}.
-\end{proof}
-
-The following proposition is obvious based on its de Rham analog.
-
-\begin{prop}
-    If $\dim_\bbC M=n$ and $p+q>2n$, then $\rmH^{p,q}(M)=0$.
-\end{prop}
-
-Notably, it is not true that $\rmH^{0,0}(M)$ simply counts connected components of $M$, since there may be non-constant holomorphic functions on $M$.
-
-Computing Dolbeault cohomology in general requires more sophisticated tools than de Rham cohomology, since there is no analog of the \gls{mv} sequence here (we can't multiply by bump functions and still have $\bar\partial$-closed forms). The most efficient way of studying these groups is through sheaf cohomology.
-
-
-\begin{example}[Dolbeault cohomology of the Riemann sphere]
-    Here we compute the Dolbeault cohomology of the Riemann sphere $\CP^1=\bbS^2$.
-    \begin{enumerate}
-        \item $\rmH^{0,0}(\CP^1)=\bbC$ (the only holomorphic functions on the entire sphere are the constant functions, by the Liouville theorem);
-        \item $\rmH^{0,1}(\CP^1)$ consists of 1-forms $f\dd\bar z$ (all of which are $\bar\partial$-closed for any $f\in C^\infty(\CP^1,\bbC)$) that are not exact, i.e., $f\neq \partial_{\bar z} g$ for any $g\in C^\infty(\CP^1,\bbC)$. Every such $f$ can be identified with a function on $\bbC$ such that the limit of $f \bar z^2$ as $z\to\infty$ exists. By Poincar\'e lemma there exists a $g$ such that $f=\partial_{\bar z} g$ and clearly it follows that $\lim_{z\to\infty}(\bar zg)$ exists, which makes $g$ a well-defined function on the sphere. Therefore $\rmH^{0,1}(\CP^1)=0$;
-        \item $\rmH^{1,0}(\CP^1)$ consists of \emph{holomorphic} 1-forms $f\dd z$, which means that $f$ has to be holomorphic such that $\lim_{z\to\infty}z^2f$ exists. However, the only holomorphic function with such a limit is zero. Therefore $\rmH^{1,0}(\CP^1)=0$;
-        \item $\rmH^{1,1}(\CP^1)$ consists of 2-forms $f\dd z\wedge\dd\bar z$. Such a form is exact iff $\int_{\CP^1}f\dd z\wedge\dd \bar z=0$. This is exactly one linear constraint, which means that $\rmH^{1,1}(\CP^1)=\bbC$.
-    \end{enumerate}
-    With more tools, one can show that $\rmH^{p,q}(\CP^n)$ is in general zero for $p\neq q$ and $\rmH^{p,p}(\CP^n)=\bbC$ for $p=0,\ldots,n$.
-\end{example}
-
-
+Planned content: restate in the language of this \chap\ the Dolbeault groups of \S\ref{sec: complex differential forms}, with the Dolbeault-Grothendieck Proposition~\ref{prop dolbeault grothendieck} as the analog of the Poincar\'e lemma and Example~\ref{ex dolbeault cp1} as the first computation; quote the harmonic representatives and the Hodge decomposition from \S\ref{sec: kahler hodge}, and Kodaira-Nakano vanishing from \S\ref{sec: kodaira vanishing}. Unlike de Rham cohomology, Dolbeault cohomology has no Mayer-Vietoris sequence built from bump functions, since multiplying by a bump function destroys $\wb\partial$-closedness.
 
 
 \clearpage
@@ -3846,7 +3784,7 @@ The result of this exercise will also follow from the following theorem, which i
  It remains to prove that $I_G\slash I_G^2\cong G\slash[G,G]$. This isomorphism is given by the two mutually inverse maps:
  \[\alpha:G\to I_G\slash I_G^2,\quad g\mapsto (g-1)+I_G^2.\]
  We check the homomorphism property:
- \[\alpha(hg)=(hg-1)+I_G^2=(h-1)(g-1)+(h-1)+(g-1)+I_G^2=(h-1)+(g-1)+I_G^2=\alpha(h)+\alpha(g).\label{47024}\]
+ \[\begin{aligned}\alpha(hg)&=(hg-1)+I_G^2=(h-1)(g-1)+(h-1)+(g-1)+I_G^2\\&=(h-1)+(g-1)+I_G^2=\alpha(h)+\alpha(g).\end{aligned}\label{47024}\]
  Since $I_G\slash I_G^2$ is abelian, this also proves that $[G,G]\leq \ker\alpha$, so we can view this as a homomorphism $\alpha:G\slash [G,G]\to I_G\slash I_G^2$. Its inverse can be given by
  \[\beta:I_G\to G\slash [G,G],\quad (g-1)\mapsto g[G,G].\]
  We notice that $\beta(I_G^2)=0$ thus this descends to 

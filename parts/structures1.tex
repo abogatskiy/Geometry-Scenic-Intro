@@ -1652,7 +1652,7 @@ is not of the form \eqref{eq 3.2.5 Kras}. Consequently, maximal integral manifol
     The Cartan distribution $\calC^\infty$ on $\rmJ^\infty E$ is intuitively constructed in the same way as above, and as a result it doesn't involve \emph{any} vertical directions and at every point it is complementary to the vertical subspace. For the same reason, its rank turns out to be simply $n=\dim M$. Finally, since the commutator written above doesn't occur, it also ends up being involutive. Using an argument akin to the Frobenius Theorem, one can then show that all integral manifolds of $\calC^\infty$ are locally the graphs of infinite prolongations of sections of $E$. In other words, integral manifolds of $\calC^\infty$ are locally one-to-one with sections of $E$. This is why the geometric description of differential equations becomes most intuitive after infinitely many prolongations. The trade-off is that the topology of the infinite jet bundle is such that an integral manifold is \emph{not} uniquely determined by a single point ($\infty$-jet) through which it passes. This has to do with the well known fact that a smooth function is not necessarily determined -- even locally -- by its Taylor series at a point, since the series need not be convergent. In the analytic category, however, this issue does not arise.
 \end{rem}
 
-\begin{rem}[Contact structures]
+\begin{rem}[Contact structures]\label{rem contact structures}
     A defining feature of contact forms is that the distribution defined by them is not just not completely integrable, but it is \emph{maximally non-integrable}. Consider a manifold $M$ with a nowhere-vanishing $1$-form $\theta\in\Omega^1(M)$ such that the hyperplane distribution $\ker\theta$ is \emph{non-integrable}. By Proposition~\ref{prop 4.7.6 RS1 pfaffian rank 1}, this is equivalent to the condition $\theta\wedge\dd\theta\neq 0$
     everywhere. If it is violated, so $(\theta\wedge\dd\theta)_m=0$, then we can consider a vector $X\in\ker\theta_m$ and write 
     \[0=i_X(\theta\wedge\dd\theta)=\theta(X)\dd\theta-\theta\wedge i_X\dd\theta=-\theta\wedge i_X\dd\theta,\]
@@ -3152,7 +3152,8 @@ Since \eqref{eq:7.12:OlverEquiv} is required to hold for all functions $f$ and s
 \begin{equation}
    L(x,u,p) = \wb{L}\left(\wb{x},\wb{u},\wb{p}\right)\chi_x. \label{eq:7.13:OlverEquiv}
 \end{equation}
-Thus, two functionals are equivalent under a fiber-preserving transformation iff their Lagrangian forms are equivalent under the prolonged transformation: $(g^{(1)})^\ast\left(\wb{L}\dd\wb{x}\right) = L\dd x$.
+Thus, two functionals are equivalent under a fiber-preserving transformation iff their Lagrangian forms are equivalent under the prolonged transformation:
+\[(g^{(1)})^\ast\left(\wb{L}\dd\wb{x}\right) = L\dd x.\]
 
 Extending this notion of equivalence to point or contact transformations is slightly trickier. Consider a prolonged point transformation
 \begin{equation}
@@ -3619,7 +3620,7 @@ As a consequence of Corollary~\ref{cor 7.41 OlverEquiv} and Cartan's magic formu
 \[0=\Lie_{X^{(1)}}\eta_L=\dd \left[\eta_L\left(X^{(1)}\right)\right]+i_{X^{(1)}}\dd\eta_L.\]
 Equation \eqref{eq:7.47:OlverEquiv} shows that the second term vanishes on solutions to the Euler-Lagrange equation, and hence so does the first term, $\dd\left[\eta_L\left(X^{(1)}\right)\right]$, i.e., $\eta_L\left(X^{(1)}\right)$ is a first integral. Thus, our earlier version of Noether's Theorem relating symmetry groups of variational problems and first integrals of the associated Euler-Lagrange equations has the following formulation.
 
-\begin{prop}[Noether {\cite[Prop.~7.43]{OlverEquiv}}]
+\begin{prop}[Noether {\cite[Prop.~7.43]{OlverEquiv}}]\label{prop noether cartan form}
     If $X$ is an infinitesimal variational symmetry of the variational problem with Lagrangian $L(x,u,p)$ and Cartan form $\eta_L$, then the function $\eta_L(X^{(1)})$ is a first integral of the Euler-Lagrange equation.
 \end{prop}
 
@@ -5829,7 +5830,7 @@ In other words, if $\wb S=g\cdot S$, then the condition $\rmj^k_{z_0} \wb S=\rmj
     leads to a particularly simple first-order moving frame. Introduce the column-vectors 
     \[\bf z=(x^1,x^2,u)^\top ,\quad \bf n=\frac{\bf N}{\lVert \bf N\rVert}=\frac{(-u_1,-u_2,1)^\top }{\sqrt{1+u_1^2+u_2^2}},\]
     which respectively define the point on the surface and the unit normal at that point. Then 
-    \[R=\left(\bf t\mid \hat{\bf t}\mid \bf n\right)^\top ,\quad \text{where } \bf t=\frac{\bf z\times\bf n}{\lVert \bf z\times\bf n\rVert},\quad \hat{\bf t}=\bf n\times\bf t=\frac{\bf z-(\bf z\cdot \bf n)\bf n}{\lVert \bf z\times\bf n\rVert},\label {eq 15.26 OlverCo2}\]
+    \[R=\left(\bf t\mid \hat{\bf t}\mid \bf n\right)^\top ,\quad \text{where } \bf t=\frac{\bf z\times\bf n}{\lVert \bf z\times\bf n\rVert},\quad \hat{\bf t}=\bf n\times\bf t=\frac{\bf z-(\bf z\cdot \bf n)\bf n}{\lVert \bf z\times\bf n\rVert},\label{eq 15.26 OlverCo2}\]
     define distinguished, orthogonally equivariant, unit tangent vectors. The moving frame \eqref{eq 15.26 OlverCo2} applies to surfaces whose unit normal is not parallel to the point $\bf z$. Pulling back the remaining lifted invariants leads to the first-order differential invariants 
     \[\begin{aligned}
         J&=\left(\sigma^{(1)}\right)^\ast y^2=\frac{\lVert\bf z\rVert^2-(\bf z\cdot \bf n)^2}{\lVert \bf z\times\bf n\rVert}=\lVert \bf z\times\bf n\rVert=\sqrt{\lVert \bf z\rVert^2-(\bf z\cdot \bf n)^2},\\
@@ -6707,7 +6708,7 @@ The converse of Corollary~\ref{thm vii.2.2 Sternberg} is true for \emph{some} gr
     Now, it is easy to check that for this $G$, in terms of Remark~\ref{rem p320 Sternberg}, $\im\delta=\ker\tau$, so $\eta$ is an isomorphism. But the vanishing of $\eta\circ c$ is \emph{precisely} the statement of involutivity of the distribution $D$, so by the Frobenius Theorem, $D$ is integrable in this case, and $P$ is locally flat. So for this group $G$, the converse of Corollary~\ref{thm vii.2.2 Sternberg} holds. For example, the horizontal planes $\ker\dd z$ on $\bbR^3$ have vanishing intrinsic torsion, while the contact planes $\ker\left(\dd z-\frac12(x\,\dd y-y\,\dd x)\right)$ do not (Figure~\ref{fig contact lift}).
 \end{example}
 
-\begin{example}[Intrinsic torsion of an almost symplectic structure]
+\begin{example}[Intrinsic torsion of an almost symplectic structure]\label{ex intrinsic torsion almost symplectic}
     Let $P\to M$ be an almost symplectic structure given by an almost symplectic form $\omega\in\Omega^2(M)$ (so $\dim M=n$ is even). We will now show that the first-order structure function on $P$ vanishes iff $\dd\omega=0$. First recall that the soldering form $\theta_p$ on the frame bundle $\Fr(\T M)$ is defined as $p^{-1}\circ \pi_\ast$, where $p\in P\subset \Fr(\T M)$ is treated as a linear isomorphism $p:V\to \T_m M$. Since $P$ is an almost symplectic structure, $p$ is actually an isomorphism of symplectic vector spaces, where $V$ carries a standard symplectic structure, which we denote by $\omega_0$, and $\T_m M$ carries $\omega_m$. Thus, letting $\calH$ be a horizontal space at $p\in P_m$,
     \[c_\calH(u,v)=\dd\theta_p(p(u)^h_p,p(v)^h_p),\quad u,v\in V,\] 
     where $X^h_p$ for any $X\in \T_m M$ denotes the unique horizontal vector in $\calH$ such that $\pi_\ast(X^h_p)=X$. 
@@ -8291,7 +8292,7 @@ This means that we can calculate the retracting space by finding a minimal set o
         \item \emph{Cauchy characteristics are contact (Hamiltonian) flows.} Comparing \eqref{eq 14 Bryant} with \eqref{eq Xf}, we see that, up to sign, the Cauchy characteristic $X$ is the restriction to $M=\{F=0\}$ of the contact vector field $X_F$ with generating function $F$. Indeed, $X_F(F)=F F_u$ vanishes on $M$, so $X_F$ is tangent to $M$. In particular, the characteristic curves do not depend on the choice of a defining function $F$ for $M$ (only their parametrization does).
         \item \emph{The case $F=F(\bf{x},\bf{p})$.} Suppose $u$ does not appear in the equation, which is the case for the eikonal equations considered below. Then we may regard $F$ as a function on $\T^\ast\bbR^n$ with canonical coordinates $(\bf{x},\bf{p})$, and $X_F$ projects to the vector field
         \[X_F=\sum_i\left(-F_{p_i}\frac{\partial}{\partial x^i}+F_{x^i}\frac{\partial}{\partial p_i}\right)\]
-        on $\T^\ast\bbR^n$, which is the Hamiltonian vector field of $F$ w.r.t.\ the canonical symplectic form (with the sign convention $i_{X_F}(\dd x^i\wedge\dd p_i)=\dd F$). The integral curves of $X_F$ lying in $\{F=0\}\subset\T^\ast\bbR^n$ are called \emph{bicharacteristics}, and their projections to $\bbR^n$ are called \emph{rays}. The $u$-component of the Cauchy characteristic is then recovered by the quadrature $\dd u=\sum_i p_i\dd x^i$. A solution $\varphi$ corresponds to the $n$-dimensional submanifold $\graph(\dd\varphi)\subset\{F=0\}$, which is Lagrangian, and the method of characteristics constructs it by flowing out an $(n-1)$-dimensional initial manifold along the bicharacteristics. For example, for $F=\sum_ip_i^2-1$ the bicharacteristics are $(\bf{x}_0+t\bf{p},\bf{p})$ with $\lVert\bf{p}\rVert=1$, and the rays are the straight lines appearing in the theorem below.
+        on $\T^\ast\bbR^n$, which is the Hamiltonian vector field of $F$ w.r.t.\ the canonical symplectic form (with the sign convention $i_{X_F}\sum_i\dd p_i\wedge\dd x^i=\dd F$ used for \eqref{eq Xf}). The integral curves of $X_F$ lying in $\{F=0\}\subset\T^\ast\bbR^n$ are called \emph{bicharacteristics}, and their projections to $\bbR^n$ are called \emph{rays}. The $u$-component of the Cauchy characteristic is then recovered by the quadrature $\dd u=\sum_i p_i\dd x^i$. A solution $\varphi$ corresponds to the $n$-dimensional submanifold $\graph(\dd\varphi)\subset\{F=0\}$, which is Lagrangian, and the method of characteristics constructs it by flowing out an $(n-1)$-dimensional initial manifold along the bicharacteristics. For example, for $F=\sum_ip_i^2-1$ the bicharacteristics are $(\bf{x}_0+t\bf{p},\bf{p})$ with $\lVert\bf{p}\rVert=1$, and the rays are the straight lines appearing in the theorem below.
         \item \emph{Physical interpretation: Hamilton--Jacobi theory.} Let us see how much of Hamilton--Jacobi theory follows from the single requirement that the trajectories of a Hamiltonian system be characteristics of a first-order PDE. Take $\bbR^n=Q\times\bbR_t$ to be extended configuration space with coordinates $(\bf{q},t)$, and write the corresponding fiber coordinates of $\T^\ast\bbR^n$ as $(\bf{p},p_t)$, where $\bf{p}=(p_1,\ldots,p_{n-1})$ are conjugate to $\bf{q}$ and the scalar $p_t$ is conjugate to $t$ (so in this bullet $\bf{p}$ no longer denotes all the fiber coordinates). Given a function $H(\bf{q},\bf{p},t)$, we ask: for which equations $F(\bf{q},t,u,\bf{p},p_t)=0$ do the Cauchy characteristics project to the solutions of Hamilton's equations $\dot{\bf{q}}=H_{\bf{p}}$, $\dot{\bf{p}}=-H_{\bf{q}}$, traversed with $\dot t\neq 0$? By \eqref{eq Xf} (reversing the sign of $X_F$), the characteristics satisfy
         \[\begin{aligned}
             \dot t&=F_{p_t}, & \dot{\bf{q}}&=F_{\bf{p}}, & \dot u&=\bf{p}\cdot F_{\bf{p}}+p_tF_{p_t},\\
@@ -9185,7 +9186,7 @@ At the end of this procedure, assuming torsion vanishes, one can perform Cartan'
 
 
 
-\begin{example}[Lagrangian submanifolds]\index{Largangian submanifold}
+\begin{example}[Lagrangian submanifolds]\index{Lagrangian submanifold}\label{ex lagrangian cartan-kahler}
     We can use the Cartan-K\"ahler Theorem to prove the existence of Lagrangian submanifolds of the complex Euclidean space $\bbC^n\cong \bbR^{2n}=\{\bf{x}+\i \bf{y}\mid \bf{x},\bf{y}\in\bbR^n\}$, whose K\"ahler form is 
     \[\theta= \dd x^1\wedge \dd y^1+\cdots +\dd x^n\wedge \dd y^n.\]
     Let $\calI$ be the \gls{eds} generated by $\theta$ on $\bbR^{2n}$. Writing spans of vectors in angle brackets, 
@@ -10707,6 +10708,20 @@ The full process for describing the integral manifolds of a system is thus summa
     Thus, the equivalence problem for Riemannian metrics has finite type, while the realization problem is of infinite type but involutive. Remark~\ref{rem equivalence as eds} and this example are two complementary applications of the same machinery.
 \end{example}
 
+\begin{example}[Analytic Darboux theorem]\label{ex analytic darboux}
+    Let us apply Remark~\ref{rem equivalence as eds} to two real-analytic symplectic manifolds $(M,\omega)$ and $(\wb M,\wb\omega)$ of dimension $2n$, viewed as $\Sp(V)$-structures, where $V=\bbR^{2n}$ carries the standard symplectic form $\omega_0$, with analytic local symplectic coframes $\bm\theta$, $\bar{\bm\theta}$. Since $\dd\omega=0$ and $\dd\wb\omega=0$, both intrinsic torsions vanish by Example~\ref{ex intrinsic torsion almost symplectic}, so the torsion of the linear Pfaffian system is absorbable at every point of $M\times\wb M\times\Sp(V)$, and no normalization is needed. It remains to show that the tableau $\fraksp(V)$ is involutive.
+
+    For $B\in\fraksp(V)$, the bilinear form $q_B(\bf{u},\bf{v})=\omega_0(B\bf{u},\bf{v})$ is symmetric, since $\omega_0(B\bf{u},\bf{v})=-\omega_0(\bf{u},B\bf{v})=\omega_0(B\bf{v},\bf{u})$, and since $\omega_0$ is nondegenerate, $B\mapsto q_B$ is an isomorphism $\fraksp(V)\cong\bigodot^2V^\ast$. Similarly, for $T\in\fraksp(V)^{(1)}$, i.e., $T:V\to\fraksp(V)$ with $T(\bf{u})\bf{v}=T(\bf{v})\bf{u}$, the trilinear form $t(\bf{u},\bf{v},\bf{w})=\omega_0(T(\bf{u})\bf{v},\bf{w})$ is symmetric in $(\bf{u},\bf{v})$ by the definition of the prolongation and in $(\bf{v},\bf{w})$ because $T(\bf{u})\in\fraksp(V)$, hence totally symmetric; conversely, every symmetric trilinear form defines such a $T$. So
+    \[\fraksp(V)^{(1)}\cong\bigodot\nolimits^3V^\ast,\qquad\dim\fraksp(V)^{(1)}=\binom{2n+2}3,\]
+    and the same argument gives $\fraksp(V)^{(r)}\cong\bigodot^{r+2}V^\ast$ for all $r$.
+
+    For the characters, let $F$ be the flag of any basis $\bf{e}_1,\ldots,\bf{e}_{2n}$ of $V$, and $V_k=\<\bf{e}_1,\ldots,\bf{e}_k\>$. The first $k$ columns $B\bf{e}_1,\ldots,B\bf{e}_k$ of $B$ determine, and are determined by, the covectors $q_B(\bf{e}_j,\cdot)$ for $j\leq k$, i.e., the restriction of $q_B$ to $V_k\times V$. The symmetric forms vanishing on $V_k\times V$ are the symmetric forms on $V\slash V_k$, so
+    \[s'_1(F)+\cdots+s'_k(F)=\binom{2n+1}2-\binom{2n-k+1}2,\qquad s'_k(F)=2n-k+1.\]
+    These numbers do not depend on the flag, so they are the characters $s_k$ of $\fraksp(V)$, and
+    \[s_1+2s_2+\cdots+2ns_{2n}=\sum_{k=1}^{2n}k(2n-k+1)=\binom{2n+2}3=\dim\fraksp(V)^{(1)}.\]
+    So $\fraksp(V)$ is involutive, and the Cartan-K\"ahler Theorem~\ref{thm 6.5.6 Ivey} applies at every point: for all $m\in M$, $\wb m\in\wb M$ and every linear symplectic isomorphism $L:\T_mM\to\T_{\wb m}\wb M$, there is an analytic local diffeomorphism $\varphi$ with $\varphi^\ast\wb\omega=\omega$, $\varphi(m)=\wb m$ and $\dd\varphi_m=L$. Taking $\wb M=(\bbR^{2n},\omega_0)$, every point of an analytic symplectic manifold has coordinates in which $\omega=\omega_0$. Since the last nonzero character is $s_{2n}=1$, the local symplectomorphisms depend on one function of $2n$ variables. The argument is confined to the analytic category, and the smooth Darboux theorem needs a different proof (Theorem~\ref{thm darboux symplectic}).
+\end{example}
+
 \begin{example}[Einstein-Weyl $3$-manifolds {{\cite[Ex.~7]{BryantNotes}}}]\label{ex einstein-weyl}
     Often one is interested in structures whose curvature satisfies additional conditions. Then the curvature function is required to take values in a proper subset of the curvature module, and the computation of Example~\ref{ex generality riemannian} must be redone. A classical instance, analyzed by Cartan in 1943, is that of Einstein-Weyl structures on $3$-manifolds.
 
@@ -10738,7 +10753,7 @@ The full process for describing the integral manifolds of a system is thus summa
     The characters are computed exactly as in Example~\ref{ex generality riemannian}, using the flag $V_p=\<e_1,\ldots,e_p\>$ in $V$ followed by the directions of $\frakco_3$. Since $\bigwedge^2V_1=0$, $c_1=0$. Restricting to $\bigwedge^2V_2$ amounts to taking the coefficients of $\theta^{12}$, which are $(2H_3,-H_2,H_1,H_0)$, so all four functions appear independently and $c_2=4$. Then $c_p=4$ for all $p\geq 2$, and so
     \[s_2=4,\quad s_p=0\text{ for }p\neq 2,\quad s_1+2s_2+\cdots+7s_7=8.\]
     On the other hand, the space of first derivatives of the $H_a$ is modeled on the solutions of the homogeneous linear system obtained from $\dd(\dd\omega^a)=0$. Writing $\dd H_a\equiv H_{a,i}\theta^i\pmod{\omega}$, the coefficients of $\theta^{123}$ give the four independent equations
-    \[H_{1,1}+H_{2,2}+H_{3,3}=0,\quad H_{0,1}+H_{3,2}-H_{2,3}=0,\quad H_{0,2}+H_{1,3}-H_{3,1}=0,\quad H_{0,3}+H_{2,1}-H_{1,2}=0,\]
+    \[\begin{aligned}H_{1,1}+H_{2,2}+H_{3,3}&=0,&\qquad H_{0,1}+H_{3,2}-H_{2,3}&=0,\\H_{0,2}+H_{1,3}-H_{3,1}&=0,&\qquad H_{0,3}+H_{2,1}-H_{1,2}&=0,\end{aligned}\]
     on the $12$ unknowns $H_{a,i}$. Their solution space has dimension $12-4=8=s_1+2s_2+\cdots+7s_7$. Since these four equations are independent, the corresponding inhomogeneous equations are always solvable, so integral elements exist over every point. One checks similarly that the remaining compatibility conditions coming from $\dd(\dd\theta)=0$ hold identically \cite[Ex.~7]{BryantNotes}.
 
     Therefore, the system is involutive. By the Cartan-K\"ahler Theorem, for any prescribed values of $(H_0,\ldots,H_3)$ at a point there is a (real-analytic) Einstein-Weyl structure realizing them, and the general Einstein-Weyl $3$-manifold depends, up to diffeomorphism, on $s_2=4$ functions of $2$ variables, recovering Cartan's result. In contrast with Example~\ref{ex generality riemannian}, the last nonzero character is $s_2$ and not $s_3$. Einstein-Weyl structures are thus determined by Cauchy data on a surface, much like the solutions of a hyperbolic system in three variables.
@@ -11323,7 +11338,7 @@ The following fundamental result essentially states that \emph{if $\calI$ is inv
 What this means is that $\varXi^\bbC_N$ is involutive for all integral manifolds $i:N\to M$ satisfying $\wt{i}_\ast(N)\subset V$.
 
 \begin{rem}[Why involutivity of $\varXi$ matters]\label{rem integrability of characteristics}
-    Recall from Remark~\ref{rem hamiltonian first-order} the canonical Poisson bracket $\{F,G\}=\sum_i\big(F_{x^i}G_{\xi_i}-F_{\xi_i}G_{x^i}\big)$ in canonical coordinates $(x^i,\xi_i)$ on $\T^\ast N$. The eikonal equation $F^\lambda(\bf{x},\partial_{\bf{x}}\varphi)=0$ is a first-order system for a single unknown function, so (at smooth points) its involutivity amounts to the system being in involution, $\{F^\lambda,F^\mu\}\equiv 0$ on $\wt\varSigma^\bbC$, i.e., to $\wt\varSigma^\bbC\subset \T^{\ast,\bbC}N$ being \emph{coisotropic}. With this in mind, the theorem has the following consequences.
+    As in Remark~\ref{rem hamiltonian first-order}, consider the canonical Poisson bracket $\{F,G\}=\sum_i\big(F_{x^i}G_{\xi_i}-F_{\xi_i}G_{x^i}\big)$ in canonical coordinates $(x^i,\xi_i)$ on $\T^\ast N$. The eikonal equation $F^\lambda(\bf{x},\partial_{\bf{x}}\varphi)=0$ is a first-order system for a single unknown function, so (at smooth points) its involutivity amounts to the system being in involution, $\{F^\lambda,F^\mu\}\equiv 0$ on $\wt\varSigma^\bbC$, i.e., to $\wt\varSigma^\bbC\subset \T^{\ast,\bbC}N$ being \emph{coisotropic}. With this in mind, the theorem has the following consequences.
     \begin{itemize}
         \item \emph{Characteristic covectors integrate to characteristic hypersurfaces.} A priori $\varXi_N$ is pointwise algebraic data: at each $x\in N$, the covectors along which the symbol degenerates. What one really wants are characteristic hypersurfaces $\{\varphi=0\}\subset N$ with $[\dd\varphi]\in\varXi_N$, i.e., the hypersurfaces along which the Cauchy problem fails to have unique solutions (wavefronts). These are exactly the solutions of the eikonal equation, which for an arbitrary conical subvariety is overdetermined and may have no solutions at all. Involutivity guarantees, via the Cartan--K\"ahler theorem, that every characteristic covector $\xi_0\in\wt\varXi^\bbC_{N,x_0}$ is $\dd\varphi(x_0)$ for some (complex analytic) solution $\varphi$. Geometrically, the Hamiltonian vector fields of the $F^\lambda$ are tangent to $\wt\varXi^\bbC_N$ and foliate it by \emph{bicharacteristics}, and $\varphi$ is obtained by flowing out initial data along them, exactly as in the classical Hamilton--Jacobi theory of a single first-order equation. This is also the geometric content behind the propagation of singularities of solutions along bicharacteristics. Thus the symbol of an arbitrary involutive (possibly overdetermined) system has the same geometry as that of a single equation of wave type.
         \item \emph{A test for non-involutivity.} Contrapositively, if $\varXi^\bbC_N$ fails to be coisotropic for integral manifolds through $E$, then $E$ is not ordinary, and the system must be prolonged. This is an invariant obstruction that involves only the symbol and a Poisson bracket.
@@ -11583,14 +11598,14 @@ It is also possible that the matrix of $\dd\theta$ has odd rank, in which case t
 
 Another important theorem by Darboux provides a normal form for \emph{closed $2$-forms}. In fact, it is equivalent to the theorem about the normal (block-diagonal) form of an antisymmetric matrix.
 
-\begin{thm}[Darboux]
+\begin{thm}[Darboux]\label{thm darboux closed forms}
     Let $\omega\in\Omega^2(M)$ be closed, $\dd\omega=0$, and let $k$ be the highest integer such that the $k$-the exterior power of $\omega$ is not identically zero:
     \[\omega^{\wedge k}\neq 0,\quad \omega^{\wedge(k+1)}=0.\]
     Then at every point where $\omega^{\wedge k}\neq 0$ there exist local coordinates $\{x^1,\ldots,x^n\}$, $n=\dim M$, such that 
     \[\omega=\dd x^1\wedge \dd x^2+\cdots \dd x^{2k-1}\wedge\dd x^{2k}.\]
 \end{thm}
 
-We will later prove the symplectic case of this theorem, which is just the case of $2k=n$, i.e., when $\omega$ is non-degenerate. By combining the three theorems above, one can further simplify the normal form for $\theta$.
+In the symplectic case, $2k=n$, i.e., when $\omega$ is non-degenerate, Example~\ref{ex analytic darboux} proves the theorem for analytic $\omega$, and Theorem~\ref{thm darboux symplectic} proves it in general. By combining the three theorems above, one can further simplify the normal form for $\theta$.
 
 \begin{thm}[Darboux]\label{thm darboux normal forms}
     Let $\theta\in\Omega^1(M)$ have Pfaff rank $k$ near $m\in M$. Necessarily either $(\dd\theta)^{\wedge(k+1)}$ vanishes at $m$ or it is nonzero near $m$. Then there exist local coordinates $\{w^0,\ldots,w^n\}$ near $m$ such that $\<\theta\>_{\mathrm{diff}}$ is locally generated by 
