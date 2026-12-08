@@ -262,11 +262,14 @@
 \setlist[itemize]{leftmargin=2em}
 \setlist[enumerate]{leftmargin=2em,topsep=0pt,itemsep=-1ex,partopsep=1ex,parsep=1ex}
 % A top-level list at the very start of a theorem-like environment (or proof) would put its
-% first item on the head line; end the head line first.
+% first item on the head line; end the head line first. \@nobreaktrue makes the list start without
+% its vertical space (and keeps it on the page of the head); the negative skip cancels the paragraph skip that remains.
 \RequirePackage{etoolbox}
-\newcommand\thm@listbreak{\ifnum\@enumdepth=\z@\ifnum\@itemdepth=\z@\if@inlabel\leavevmode\par\fi\fi\fi}
+\makeatletter
+\newcommand\thm@listbreak{\ifnum\@enumdepth=\z@\ifnum\@itemdepth=\z@\if@inlabel\leavevmode\par\nobreak\vskip-\parskip\nobreak\@nobreaktrue\fi\fi\fi}
 \AtBeginEnvironment{enumerate}{\thm@listbreak}
 \AtBeginEnvironment{itemize}{\thm@listbreak}
+\makeatother
 
 
 %%%%%%%%%%%%%%%%% THEOREM ENVS %%%%%%%%%%%%%%%%%%%%%%%
@@ -355,14 +358,14 @@
     % Workaround for a hyperref-related bug in tcolorbox's parbox=false option: pass the definition of parskip directly
 
 \AddToHook{env/rem/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
-\AddToHook{env/hrem/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/thm/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/lem/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/cor/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/prop/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/defn/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/example/begin}{\parindent=0pt \parskip=\baselineskip}
-\AddToHook{env/xca/begin}{\parindent=0pt \parskip=\baselineskip}
+\AddToHook{env/hrem/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/thm/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/lem/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/cor/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/prop/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/defn/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/example/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/xca/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
 
 
 
