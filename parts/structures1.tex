@@ -869,16 +869,16 @@ Next, recall that the $r$-jet of a smooth map can be identified, given a particu
 \begin{lem}
     The subgroup $K_r\emb G$ is precisely the set of elements $g\in G$
     such that the $r$-th jet at $[e]$ of the induced action $\wh{\rmL}_g$ on $M=G\slash H$ is the same as that of the identity map:
-    \[K_r=\left\{g\in G: \rmj^k_{[e]}\wh{\rmL}_g=\rmj^k_{[e]}\id_{M}\right\}.\]
+    \[K_r=\left\{g\in G: \rmj^r_{[e]}\wh{\rmL}_g=\rmj^r_{[e]}\id_{M}\right\}.\]
 \end{lem}
 \begin{proof}
     For $r=1$, $K_1=K_{\frakh}$ is the set of elements $h\in H$ such that $\underline{\Ad}_h$ is trivial. But, as established above, $\underline{\Ad}$ is exactly the isotropy representation of the action $\wh{\rmL}$, i.e., $\underline{\Ad}_h$ being trivial is equivalent to the first derivative of $\wh{\rmL}_h$ at $[e]$ being the identity.
 
     Now we prove for $r>1$ by induction. Assume that the statement is known for all $i\leq r-1$. To each $g\in G$ we associate the $r$-th order jet $\rmj^r_{[e]}\wh{\rmL}_g$ (its target is $gH\in M$). This defines a smooth map into the $r$-th jet space:
     \[\varPhi_r\coloneqq \rmj_{[e]}^r\circ \wh{\rmL}_{\smbullet}:\quad  G\to \rmJ^r_{[e]}(M,M).\]
-    By hypothesis, $K_{r-1}$ is exactly the elements of $G$ whose $r$-jets are trivial:
-    \[K_{r-1}=\varPhi_{r-1}^{-1}\left(e_r\right), \quad \text{ where }e_r\coloneqq \rmj^r_{[e]}\id_M.\]
-    Thus, $\varPhi_{r-1}$ descends to an \emph{injective immersion} of the quotient manifold
+    By hypothesis, $K_{r-1}$ is exactly the elements of $G$ whose $(r-1)$-jets are trivial:
+    \[K_{r-1}=\varPhi_{r-1}^{-1}\left(e_{r-1}\right), \quad \text{ where }e_i\coloneqq \rmj^i_{[e]}\id_M.\]
+    Now $\varPhi_{r-1}$ is the orbit map of $e_{r-1}$ for the action of $G$ on $\rmJ^{r-1}_{[e]}(M,M)$ by postcomposition, $g\cdot\rmj^{r-1}_{[e]}f=\rmj^{r-1}_{[e]}(\wh{\rmL}_g\circ f)$, and $K_{r-1}$ is the stabilizer of $e_{r-1}$. Thus, by the Orbit Theorem~\ref{thm 6.2.8 RS1 orbit}, $\varPhi_{r-1}$ descends to an \emph{injective immersion} of the quotient manifold
     \[\varphi_{r-1}:G\slash K_{r-1}\hookrightarrow \rmJ^{r-1}_{[e]}(M,M).\]
     Therefore, we can identify $G\slash K_{r-1}$ with the submanifold $\varphi_{r-1}(G\slash K_{r-1})< \rmJ^{r-1}_{[e]}(M,M)$, and replace the action $\wh{\rmL}_k$, $k\in K_{r-1}$ on $G\slash K_{r-1}$ with the action of $\rmj^{r-1}_{[e]}\wh{\rmL}_k$ on $\rmJ^{r-1}_{[e]}(M,M)$ by pre-composition of jets. This is well-defined because $\wh{\rmL}_k$ preserves the basepoint of $G\slash K_{r-1}$.
     

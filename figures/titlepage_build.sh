@@ -9,7 +9,9 @@ tmp="$(mktemp -d)"
 cp "$src/titlepage.lua" "$src/titlepage.tex" "$src/titlepage_lettering.tex" "$tmp/"
 cd "$tmp"
 for i in 1 2; do lualatex -interaction=nonstopmode -jobname=art '\def\ARTONLY{}\input{titlepage}' > /dev/null; done
-pdftoppm -r 600 -png -singlefile art.pdf "$src/titlepage_art"
+# A5 is 3496.06 x 4960.63 px at 600 dpi: crop to whole pixels, else the rounded-up last column and row
+# are only partly covered by the page and rasterise nearly white
+pdftoppm -r 600 -W 3496 -H 4960 -png -singlefile art.pdf "$src/titlepage_art"
 if [ "$1" = check ]; then
   cp "$src/titlepage_art.png" .
   for i in 1 2; do lualatex -interaction=nonstopmode titlepage.tex > /dev/null; done

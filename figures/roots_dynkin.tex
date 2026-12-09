@@ -1,0 +1,44 @@
+% Dynkin diagrams of the irreducible root systems (Figure fig dynkin); drawn by hand.
+% Dynkin diagrams; node spacing 0.55
+\tikzset{dn/.style={draw,circle,fill=white,inner sep=0pt,minimum size=4.4pt,line width=0.5pt}}
+\begin{scope}
+\node[anchor=east] at (-0.25,0) {$A_r$};
+\draw (0,0) -- (1.1,0); \draw[dotted] (1.1,0) -- (1.65,0); \draw (1.65,0) -- (2.2,0);
+\foreach \x in {0,0.55,1.1,1.65,2.2} \node[dn] at (\x,0) {};
+\node[anchor=east] at (-0.25,-0.75) {$B_r$};
+\draw (0,-0.75) -- (0.55,-0.75); \draw[dotted] (0.55,-0.75) -- (1.1,-0.75); \draw (1.1,-0.75) -- (1.65,-0.75);
+\draw (1.65,-0.72) -- (2.2,-0.72); \draw (1.65,-0.78) -- (2.2,-0.78);
+\draw[line width=0.5pt] (1.87,-0.66) -- (1.98,-0.75) -- (1.87,-0.84);
+\foreach \x in {0,0.55,1.1,1.65,2.2} \node[dn] at (\x,-0.75) {};
+\node[anchor=east] at (-0.25,-1.5) {$C_r$};
+\draw (0,-1.5) -- (0.55,-1.5); \draw[dotted] (0.55,-1.5) -- (1.1,-1.5); \draw (1.1,-1.5) -- (1.65,-1.5);
+\draw (1.65,-1.47) -- (2.2,-1.47); \draw (1.65,-1.53) -- (2.2,-1.53);
+\draw[line width=0.5pt] (1.98,-1.41) -- (1.87,-1.5) -- (1.98,-1.59);
+\foreach \x in {0,0.55,1.1,1.65,2.2} \node[dn] at (\x,-1.5) {};
+\node[anchor=east] at (-0.25,-2.4) {$D_r$};
+\draw (0,-2.4) -- (0.55,-2.4); \draw[dotted] (0.55,-2.4) -- (1.1,-2.4); \draw (1.1,-2.4) -- (1.65,-2.4) -- (2.13,-2.1); \draw (1.65,-2.4) -- (2.13,-2.7);
+\foreach \x in {0,0.55,1.1,1.65} \node[dn] at (\x,-2.4) {};
+\node[dn] at (2.13,-2.1) {}; \node[dn] at (2.13,-2.7) {};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\node[anchor=east] at (-0.25,0) {$E_6$};
+\draw (0,0) -- (2.2,0); \draw (1.1,0) -- (1.1,-0.45);
+\foreach \x in {0,0.55,1.1,1.65,2.2} \node[dn] at (\x,0) {}; \node[dn] at (1.1,-0.45) {};
+\node[anchor=east] at (-0.25,-0.95) {$E_7$};
+\draw (0,-0.95) -- (2.75,-0.95); \draw (1.1,-0.95) -- (1.1,-1.4);
+\foreach \x in {0,0.55,1.1,1.65,2.2,2.75} \node[dn] at (\x,-0.95) {}; \node[dn] at (1.1,-1.4) {};
+\node[anchor=east] at (-0.25,-1.9) {$E_8$};
+\draw (0,-1.9) -- (3.3,-1.9); \draw (1.1,-1.9) -- (1.1,-2.35);
+\foreach \x in {0,0.55,1.1,1.65,2.2,2.75,3.3} \node[dn] at (\x,-1.9) {}; \node[dn] at (1.1,-2.35) {};
+\end{scope}
+\begin{scope}[xshift=9.6cm]
+\node[anchor=east] at (-0.25,0) {$F_4$};
+\draw (0,0) -- (0.55,0); \draw (1.1,0) -- (1.65,0);
+\draw (0.55,0.03) -- (1.1,0.03); \draw (0.55,-0.03) -- (1.1,-0.03);
+\draw[line width=0.5pt] (0.77,0.09) -- (0.88,0) -- (0.77,-0.09);
+\foreach \x in {0,0.55,1.1,1.65} \node[dn] at (\x,0) {};
+\node[anchor=east] at (-0.25,-0.95) {$G_2$};
+\draw (0,-0.95) -- (0.75,-0.95); \draw (0,-0.9) -- (0.75,-0.9); \draw (0,-1.0) -- (0.75,-1.0);
+\draw[line width=0.5pt] (0.3,-0.83) -- (0.43,-0.95) -- (0.3,-1.07);
+\foreach \x in {0,0.75} \node[dn] at (\x,-0.95) {};
+\end{scope}
