@@ -7188,7 +7188,7 @@ The recursion continues indefinitely: there are functionals $H_k$ for all $k$, a
 %
 % \section{Bott periodicity}
 
-Lie groups have been the running examples of this \partt: with an invariant metric, their geodesics, curvature, Jacobi fields, Laplacians and harmonic forms are all computed from the Lie bracket, and their complex and symplectic structures come from the same algebra. This \chap\ turns these examples into theorems about the groups themselves. It applies the Riemannian geometry of \Chap~\ref{ch riemannian geom} and the Cartan geometry of \Chap~\ref{ch: cartan geom} to the structure and topology of Lie groups, using only the elementary Lie algebra theory of \S\S\ref{sec: nilpotent groups}--\ref{sec: semisimple lie groups}, and it shows that the topology of every connected Lie group is that of a compact one. The \chap\ has two halves. The first is about compact groups. A bi-invariant metric makes a compact group a symmetric space (\S\ref{sec: geometry of compact groups}); maximal tori, the flag manifold $G\slash T$ and the roots reduce its structure to a torus with a finite reflection group (\S\S\ref{sec: maximal tori}--\ref{sec: roots topology}), and the same data organize harmonic analysis on the group (\S\S\ref{sec: peter weyl}, \ref{sec: weyl character formula}); Morse theory on the loop space, with indices read off from the roots, gives $\pi_2(G)=0$, computes $\pi_3(G)$ and proves Bott periodicity (\S\S\ref{sec: pi2 of lie groups}, \ref{sec: bott periodicity}). The second half is about all Lie groups. Optimal inner products give Cartan involutions; with Cartan's fixed point theorem and averaging over compact groups they prove that every connected Lie group deformation retracts onto a maximal compact subgroup, unique up to conjugacy (Cartan-Iwasawa-Malcev); this reduces the homotopy theory of all Lie groups to the compact ones of the first half; and $\pi_2(G)=0$ is what Cartan's proof of Lie's third theorem needs. The algebraic structure theory of Lie algebras is developed in \Part~\ref{part Lie Theory}, following \cite{Borcherds}.
+Lie groups have been the running examples of this \partt: with an invariant metric, their geodesics, curvature, Jacobi fields, Laplacians and harmonic forms are all computed from the Lie bracket, and their complex and symplectic structures come from the same algebra. This \chap\ turns these examples into theorems about the groups themselves. It applies the Riemannian geometry of \Chap~\ref{ch riemannian geom} and the Cartan geometry of \Chap~\ref{ch: cartan geom} to the structure and topology of Lie groups, using only the elementary Lie algebra theory of \S\S\ref{sec: nilpotent groups}--\ref{sec: semisimple lie groups}, and it shows that the topology of every connected Lie group is that of a compact one. The \chap\ has two halves. The first is about compact groups. A bi-invariant metric makes a compact group a symmetric space (\S\ref{sec: geometry of compact groups}); maximal tori, the flag manifold $G\slash T$ and the roots reduce its structure to a torus with a finite reflection group (\S\S\ref{sec: maximal tori}--\ref{sec: roots topology}), and the same data organize harmonic analysis on the group (\S\S\ref{sec: peter weyl}, \ref{sec: weyl character formula}); Morse theory on $G\slash T$ gives $\pi_2(G)=0$, and on the loop space, with indices read off from the roots, it computes $\pi_3(G)$ and proves Bott periodicity (\S\S\ref{sec: pi2 of lie groups}, \ref{sec: bott periodicity}). The second half is about all Lie groups. Optimal inner products give Cartan involutions; with Cartan's fixed point theorem and averaging over compact groups they prove that every connected Lie group deformation retracts onto a maximal compact subgroup, unique up to conjugacy (Cartan-Iwasawa-Malcev); this reduces the homotopy theory of all Lie groups to the compact ones of the first half; and $\pi_2(G)=0$ is what Cartan's proof of Lie's third theorem needs. The algebraic structure theory of Lie algebras is developed in \Part~\ref{part Lie Theory}, following \cite{Borcherds}.
 
 
 \section{Geometry of compact Lie groups}\label{sec: geometry of compact groups}
@@ -8927,28 +8927,151 @@ The theorem closes the circle of the historical note after Example~\ref{ex coadj
 \end{rem}
 
 
-\section{Loop spaces and \texorpdfstring{$\pi_2(G)=0$}{pi2(G)=0}}\label{sec: pi2 of lie groups}
+\section{Loop spaces and \texorpdfstring{$\pi_3(G)$}{pi3(G)}}\label{sec: pi2 of lie groups}
 
-Planned content, following \cite[\S~21]{Milnor} (Bott; \url{https://mathoverflow.net/a/8961/22773}):
-\begin{itemize}
-    \item Conjugate points along one-parameter subgroups have even multiplicity and are the singular points of $\exp$ (Example~\ref{ex jacobi bi-invariant}; \cite[Thm.~20.5]{Milnor} applied as in the proof of \cite[Thm.~21.7]{Milnor}; cf.\ \cite[Ch.~VII, Prop.~4.1]{Helgason}).
-    \item For $q$ not conjugate to $e$ along any geodesic (Sard), $\Omega(G;e,q)\simeq\Omega G$ is a $CW$-complex with only even cells (\S\ref{sec: morse path spaces}). In $\Omega G$ itself the closed geodesics are degenerate, as they come in conjugation orbits.
-    \item Theorem (Bott) \cite[Thm.~21.7]{Milnor}: $\pi_1(\Omega G)=0$, so $\pi_2(G)=0$ for every compact connected Lie group $G$ (a different proof, through the regular set, is \cite[Ch.~V, Prop.~7.5]{BrockerTomDieck}).
-    \item Each component of $\Omega G$ has one $0$-cell and no $1$- or $3$-cells \cite[Thms.~A, B]{Bott56}, so $\pi_2(\Omega G)\cong\bbZ^t$ by cellular approximation (compare $\pi_2\left(\bigvee\bbS^2\right)$ with $\pi_2\left(\prod\bbS^2\right)$). Hence $\pi_3(G)\cong\bbZ^t$ is torsion-free.
-    \item $\pi_3(G)\cong\bbZ$ for compact simple $G$ (Bott, \cite[Thm.~B, Thms.~I, II, \S~9]{Bott56}: the Poincar\'e series of $\Omega G$ is $\sum_A t^{2\lambda(A)}$ over the alcoves $A$ in the fundamental chamber, $\lambda(A)$ the number of walls separating $A$ from the fundamental alcove; for the rank-one $\bbS^3$ generating $\pi_3$ see \cite[Ch.~III, \S~10, Prop.~10.1]{BottSamelson}): we may assume $G$ simply connected. Take $q=\exp H$ with $H$ in the fundamental alcove (here $\varLambda=\bbZ\Phi^\vee$). Since $q$ is regular, the velocity of a geodesic from $e$ to $q$ commutes with $q$ and so lies in $\frakt$; the geodesics are $t\mapsto\exp(t(X+H))$, $X\in\bbZ\Phi^\vee$, with index $2\sum_{\alpha>0}\lfloor\lvert\alpha(X+H)\rvert\rfloor$ (\S\ref{sec: pi2 of lie groups}), twice the number of affine walls $\{\alpha=n\}$, $n\neq 0$, crossed by the segment from $0$ to $X+H$. Moving $X+H$ into $C$ by $W$ identifies these geodesics with the alcoves in $C$, and the index with twice the number of walls separating such an alcove from the fundamental one. For irreducible $\Phi$ only one alcove in $C$ has distance $1$, namely the reflection of the fundamental alcove in the wall of the highest root. So there is exactly one geodesic of index $2$, and $\pi_2(\Omega G)\cong\bbZ$. In general, this shows $t$ equals the number of simple factors. This extends Bott's even-cell argument \cite[Thm.~21.7]{Milnor}, which does not compute $\pi_3$; Helgason's diagram \cite[Ch.~VII, \S\S~3, 6]{Helgason} gives the same alcove geometry of conjugate points.
-    \item Periods of the Cartan $3$-form: by Stokes (a homotopy is a map of $\bbS^3\times[0,1]$, smoothed by Whitney approximation), $[f]\mapsto\int_{\bbS^3}f^\ast\omega$ is a homomorphism $\pi_3(G)\to\bbR$. If $G$ is nonabelian, the rank-one subgroups give a homomorphism $\SU_2\to G$ with finite kernel (explicit for classical groups), and $\omega$ pulls back to a nonzero multiple of the volume form, so $\omega$ is not exact, and for simple $G$ the period homomorphism embeds $\pi_3(G)\cong\bbZ$ into $\bbR$ (cf.\ \S\ref{sec: cohomology of Lie groups}).
-\end{itemize}
+The flag manifold $G\slash T$ gave $\pi_1(G)$ and $\pi_2(G)$ (Corollary~\ref{cor pi1 coroots}). For $\pi_3(G)\cong\pi_2(\Omega G)$, Bott ran the Morse theory of \S\ref{sec: morse path spaces} on the loop space of $G$: its cells are read off from the alcoves, and there is a single $2$-cell for simple $G$. On the way, the method proves $\pi_2(G)=0$ once more. Let $G$ be compact and connected, with a bi-invariant metric (Example~\ref{ex bi-invariant metrics}). The geodesics from $e$ are the one-parameter subgroups, and by Corollary~\ref{cor index bi-invariant}, all their indices are even. We follow \cite[\S~21]{Milnor} and \cite[\S\S~8-10]{Bott56}.
+
+\begin{thm}[Bott {{\cite[Thm.~21.7]{Milnor}}}]\label{thm bott even cells}
+    Let $q\in G$ not be conjugate to $e$ along any geodesic. Then $\Omega(G;e,q)$ is weakly homotopy equivalent to a $CW$-complex $K$ with one cell of dimension $2k$ for each geodesic from $e$ to $q$ of index $2k$, and no cells of odd dimension. Each component of $K$ contains exactly one $0$-cell. Hence the elements of $\pi_1(G)$ correspond to the geodesics of index $0$ from $e$ to $q$, and $\pi_2(G)=0$.
+\end{thm}
+\begin{proof}
+    The first claim is Theorem~\ref{thm morse path space}, since all indices are even. By cellular approximation (Theorem~\ref{thm cell approx}), every point of $K$ is joined by a path to a $0$-cell, and a path in $K$ between two $0$-cells is homotopic relative to its endpoints to a path in the $1$-skeleton, which is the discrete $0$-skeleton; so the path is constant, and distinct $0$-cells lie in distinct components. So each component $K_0$ of $K$ is a $CW$-complex with a single $0$-cell and all other cells of dimension $\geq2$, and $\pi_1(K_0)=0$ by Corollary~\ref{cor morse homotopy groups}. By Theorem~\ref{thm path space homotopy equivalence} and the remarks after Theorem~\ref{thm morse path space}, $\pi_0(K)\cong\pi_0(\Omega G)\cong\pi_1(G)$, and $\pi_2(G)\cong\pi_1(\Omega G)\cong\pi_1(K_0)=0$ for the appropriate component $K_0$.
+\end{proof}
+
+By Corollary~\ref{cor conjugate points null}, almost every $q$ will do. The point $q=e$ will not: a nonconstant closed geodesic $\exp(tA)$, $\exp A=e$, has $\Ad_{\exp A}=\id$, so the nonzero eigenvalues of $\ad_A$ lie in $2\pi\rmi\bbZ$, and it is degenerate by Corollary~\ref{cor index bi-invariant}; the conjugates $g\exp(tA)g^{-1}$ form a whole family of closed geodesics through $e$.
+
+For a regular $q$ in a maximal torus, the geodesics and their indices can be listed. Let $T$ be a maximal torus with Lie algebra $\frakt$, lattice $\varLambda$ and roots $\Phi$, and fix the chamber $C$ that defines the positive roots.
+
+\begin{prop}[{{\cite[Props.~8.1, 8.2]{Bott56}}}]\label{prop geodesics regular element}
+    Let $P\in\frakt$ with $\alpha(P)\notin\bbZ$ for all $\alpha\in\Phi$, and $q=\exp P$. The geodesics from $e$ to $q$ are the
+    \[\gamma_{P+H}(t)=\exp(t(P+H)),\quad t\in[0,1],\qquad H\in\varLambda,\]
+    distinct for distinct $H$. They are nondegenerate, and
+    \[\ind(\gamma_{P+H})=2\sum_{\alpha\in\Phi^+}\left\lfloor\lvert\alpha(P+H)\rvert\right\rfloor.\]
+\end{prop}
+\begin{proof}
+    Let $\gamma(t)=\exp(tA)$ with $\exp A=q$. The one-parameter subgroup $\exp(sA)$ commutes with $q$, so it lies in $\rmC_G(q)_0$, which is $T$ by the proof of Lemma~\ref{lem regular set}(3), since $q^\alpha=\rme^{2\pi\rmi\alpha(P)}\neq1$ for all roots $\alpha$. So $A\in\frakt$, and $\exp(A-P)=e$, i.e., $A=P+H$ with $H\in\varLambda$. Conversely, every such $A$ gives a geodesic from $e$ to $q$. The nonzero eigenvalues of $\ad_A$ are the $\pm2\pi\rmi\alpha(A)$, $\alpha\in\Phi^+$ (Remark~\ref{rem affine walls conjugate points}), and $\alpha(A)=\alpha(P)+\alpha(H)\notin\bbZ$, since roots take integer values on $\varLambda$. So no eigenvalue lies in $2\pi\rmi\bbZ\setminus\{0\}$, $\gamma$ is nondegenerate, and $\#\{l\in\bbZ_{>0}:2\pi l<2\pi\lvert\alpha(A)\rvert\}=\lfloor\lvert\alpha(A)\rvert\rfloor$ in Corollary~\ref{cor index bi-invariant}.
+\end{proof}
+
+\begin{example}[Loop spaces of $\SU_2$ and $\SO_3$]\label{ex loop spaces su2 so3}
+    For both groups, $\frakt$ is a line with the positive root $\alpha$, and $\varLambda=\bbZ\alpha^\vee$ for $\SU_2$, while $\varLambda=\bbZ\frac12\alpha^\vee$ for $\SO_3$ (Example~\ref{ex lattices so3 su2}: the root of $\SO_3$ is $\varepsilon$ and $\varepsilon^\vee=4\pi\wh{\bf{e}}_3$, twice the generator of $\varLambda$). Take $P$ with $a=\alpha(P)\in(0,1)$.
+
+    For $\SU_2$ and $H=k\alpha^\vee$, $\alpha(P+H)=a+2k$, and Proposition~\ref{prop geodesics regular element} gives the index $4k$ for $k\geq0$ and $2(2\lvert k\rvert-1)$ for $k<0$. So every even index occurs exactly once, and $\Omega\SU_2\simeq e^0\cup e^2\cup e^4\cup\cdots$, as found for $\Omega\bbS^3$ in Example~\ref{ex loop space sphere}.
+
+    For $\SO_3$ and $H=\frac k2\alpha^\vee$, $\alpha(P+H)=a+k$, with index $2k$ for $k\geq0$ and $2(\lvert k\rvert-1)$ for $k<0$: every even index occurs twice. The two geodesics of index $0$, $k=0$ and $k=-1$, correspond to the two elements of $\pi_1(\SO_3)\cong\bbZ_2$. Indeed, $\gamma_{P+H}$ followed by $\gamma_{P+H'}$ backwards is homotopic in $T$ to the loop $s\mapsto\exp(s(H-H'))$, so by Corollary~\ref{cor pi1 coroots}(3) the geodesics with $k$ of the same parity lie in the same component of $\Omega(\SO_3;e,q)$. Each component again contains one geodesic of each even index, in accordance with the covering $\SU_2\to\SO_3$.
+\end{example}
+
+Now let $G$ be semisimple and simply connected, so that $\varLambda=\bbZ\Phi^\vee$ (Corollary~\ref{cor pi1 coroots}(3)) and the translations by $\varLambda$ lie in $W_{\mathrm{aff}}$. Take $P$ in the fundamental alcove $A_0$ of Theorem~\ref{thm alcoves}. For $H\in\varLambda$, the alcove $H+A_0$ lies in a Weyl chamber, since the walls are affine walls, and by Theorem~\ref{thm weyl group chambers} a unique $w\in W$ maps it into $C$. Let $A_H=w(H+A_0)$, and let $\ell(A_H)$ be the number of affine walls separating $A_H$ from $A_0$.
+
+\begin{thm}[Bott {{\cite[\S~1, Thm.~B, and \S~10, Thms.~I, II]{Bott56}}}]\label{thm pi3 simple}
+    Let $G$ be compact, connected, semisimple and simply connected, $P\in A_0$ and $q=\exp P$.
+    \begin{enumerate}
+        \item $H\mapsto A_H$ is a bijection from $\varLambda$ onto the set of alcoves contained in $C$, and $\ind(\gamma_{P+H})=2\ell(A_H)$. So $\Omega G$ is weakly homotopy equivalent to a $CW$-complex with one cell of dimension $2\ell(A)$ for each alcove $A\subset C$.
+        \item If $\frakg$ is simple, there is exactly one alcove $A\subset C$ with $\ell(A)=1$, the reflection of $A_0$ in the affine wall $\{\wt\alpha=1\}$ of the highest root. Hence $\pi_3(G)\cong\bbZ$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) If $A_H=A_{H'}$, then $w(H+A_0)=w'(H'+A_0)$, so $w\tau_H=w'\tau_{H'}$ by Theorem~\ref{thm alcoves}(1), and comparing linear parts, $w=w'$ and $H=H'$. Every alcove $A\subset C$ is $\gamma A_0$ for some $\gamma\in W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$, and writing $\gamma=w\tau_H$, $A=w(H+A_0)=A_H$. So $H\mapsto A_H$ is bijective.
+
+    Let $X=w(P+H)\in A_H$. As $\alpha$ runs over $\Phi^+$, the roots $\alpha\circ w^{-1}$ run over $\Phi$ with exactly one of each pair $\pm\beta$, $\beta\in\Phi^+$, so by Proposition~\ref{prop geodesics regular element},
+    \[\ind(\gamma_{P+H})=2\sum_{\alpha\in\Phi^+}\left\lfloor\lvert\alpha(P+H)\rvert\right\rfloor=2\sum_{\beta\in\Phi^+}\lfloor\beta(X)\rfloor,\]
+    using $\beta(X)>0$ for $X\in C$. Each affine wall is $\{\beta=n\}$ with $\beta\in\Phi^+$ and $n\in\bbZ$. On the convex set $A_0\subset C$, which has $0$ in its closure and meets no affine wall, $\beta$ takes values in $(0,1)$. So $\{\beta=n\}$ never separates $A_0$ from $A_H\subset C$ if $n\leq0$, and for $n\geq1$ it does iff $\beta(X)>n$. Hence $\ell(A_H)=\sum_{\beta>0}\lfloor\beta(X)\rfloor$. The last claim is Theorem~\ref{thm morse path space}, with Theorem~\ref{thm path space homotopy equivalence} and $\Omega(G;e,q)\simeq\Omega G$.
+
+    (2) By Theorem~\ref{thm alcoves}(4), $A_0=\{X\in C\mid\wt\alpha(X)<1\}$, so the walls of $A_0$ lie among the $\ker\alpha_i$ and $\{\wt\alpha=1\}$. In the notation of Lemma~\ref{lem reflection groups}, applied to the affine walls, $\ell(\gamma A_0)=\ell(\gamma)$. By Lemma~\ref{lem reflection groups}(5), whose freeness assumption holds by Theorem~\ref{thm alcoves}(1), an alcove $A$ with $\ell(A)=1$ is $s_HA_0$ for a wall $H$ of $A_0$. For $H=\ker\alpha_i$, $s_{\alpha_i}A_0\subset s_{\alpha_i}C\neq C$. So $A=s_{\wt\alpha,1}A_0$ is the only candidate. The hyperplane $\{\wt\alpha=1\}$ is indeed a wall of $A_0$, since otherwise $A_0=C$ by Lemma~\ref{lem reflection groups}(1), while alcoves are bounded. By Lemma~\ref{lem reflection groups}(2), $s_{\wt\alpha,1}A_0$ lies on the same side of every $\ker\alpha_i$ as $A_0$, i.e., in $C$, and exactly one affine wall separates it from $A_0$.
+
+    So by (1), $\Omega G$ is weakly homotopy equivalent to a $CW$-complex $K$ with one $0$-cell, one $2$-cell, and all other cells of dimension $\geq4$. Its $3$-skeleton is $e^0\cup e^2=\bbS^2$. By cellular approximation for based maps $\bbS^2\to K$ and their null-homotopies $\bbD^3\to K$ (Theorem~\ref{thm cell approx}), $\pi_2(\bbS^2)\to\pi_2(K)$ is onto and injective, and $\pi_2(\bbS^2)=\pi_2(\CP^1)\cong\bbZ$ (Example~\ref{example Hopf pi3(S2)}). Hence $\pi_3(G)\cong\pi_2(\Omega G)\cong\pi_2(K)\cong\bbZ$.
+\end{proof}
+
+For $\SU_2$, the alcoves in $C$ are the intervals $\{n<\alpha<n+1\}$, $n\geq0$, with $\ell=n$, as in Example~\ref{ex loop spaces su2 so3}. For $\SU_3$, the alcove of index $2$ in Figure~\ref{fig alcoves} is the triangle with vertices $\omega_1$, $\omega_2$, $\omega_1+\omega_2$; here $\omega_1+\omega_2=\wt\alpha^\vee$, the image of $0$. In general, Bott proved with the Morse inequalities that the homology of $\Omega G$ is torsion-free with Poincar\'e series $\sum_{A\subset C}t^{2\ell(A)}$ \cite[\S~1, Thm.~B]{Bott56}; this uses the homology of \Part~\ref{Part Homology}.
+
+\begin{cor}[{{\cite[p.~253]{Bott56}}}]\label{cor pi3 compact}
+    Let $G$ be compact and connected, and let $s$ be the number of simple ideals of $\frakg$. Then $\pi_3(G)\cong\bbZ^s$. In particular, $\pi_3(G)$ is torsion-free, and nonzero if $G$ is not abelian.
+\end{cor}
+\begin{proof}
+    By Theorem~\ref{thm structure compact}(2), the universal covering group of $G$ is $\bbR^k\times\wt S$, and coverings induce isomorphisms on $\pi_3$ (Corollary~\ref{cor homotopy groups of coverings}), so $\pi_3(G)\cong\pi_3(\wt S)$. Let $\fraks=\fraks_1\oplus\cdots\oplus\fraks_s$ be the decomposition into simple ideals (Theorem~\ref{thm structure semisimple}), and $\wt S_i$ the simply connected group with Lie algebra $\fraks_i$, compact by Theorem~\ref{thm structure compact}(2). The product $\wt S_1\times\cdots\times\wt S_s$ is simply connected with Lie algebra $\fraks$, so by Lie II (Theorem~\ref{thm second principle}), applied in both directions, it is isomorphic to $\wt S$. Now $\pi_3$ of a product is the product of the $\pi_3$'s, and $\pi_3(\wt S_i)\cong\bbZ$ by Theorem~\ref{thm pi3 simple}(2).
+\end{proof}
+
+The Cartan $3$-form $\omega$ of Example~\ref{ex cartan 3-form} detects $\pi_3(G)$. As for the $2$-forms on $G\slash T$ in Lemma~\ref{lem periods flag manifold}, we integrate it over spheres.
+
+\begin{prop}\label{prop periods cartan 3-form}
+    Let $G$ be compact and connected, with a bi-invariant metric and Cartan $3$-form $\omega$.
+    \begin{enumerate}
+        \item $[f]\mapsto\int_{\bbS^3}f^\ast\omega$ is a well-defined homomorphism $\mathrm{per}:\pi_3(G)\to\bbR$.
+        \item For $\alpha\in\Phi$, and $\SU_2\cong\bbS^3$ oriented by the basis $\bf{u}_1,\bf{u}_2,\bf{u}_3$ of the proof of Theorem~\ref{thm rank one}, $\mathrm{per}([\varphi_\alpha])=\lVert\alpha^\vee\rVert^2$.
+    \end{enumerate}
+    So $\omega$ is not exact if $G$ is not abelian, and if $\frakg$ is simple, $\mathrm{per}$ maps $\pi_3(G)\cong\bbZ$ injectively onto a subgroup $\bbZp_0$ of $\bbR$ containing all $\lVert\alpha^\vee\rVert^2$.
+\end{prop}
+\begin{proof}
+    (1) Since $\omega$ is closed, this is the proof of Lemma~\ref{lem periods flag manifold}(3), with $\bbS^3$ in place of $\bbS^2$ and based maps and homotopies.
+
+    (2) Since $\varphi=\varphi_\alpha$ is a homomorphism, $\varphi\circ\rmL_h=\rmL_{\varphi(h)}\circ\varphi$, so $\varphi^\ast\omega$ is left-invariant, and it is determined by its value at $e$. In the proof of Theorem~\ref{thm rank one}(2), $\varphi_\ast\bf{u}_j=\frac2cE_j$ with $E_1,E_2,E_3$ orthonormal, $[E_2,E_3]=cE_1$ and $c=2\pi\lVert\alpha\rVert$, so
+    \[(\varphi^\ast\omega)(\bf{u}_1,\bf{u}_2,\bf{u}_3)=\frac8{c^3}\langle E_1,[E_2,E_3]\rangle=\frac8{c^2}.\]
+    The $\bf{u}_j$ are orthonormal for the inner product of Example~\ref{ex bi-invariant metrics}, for which $\SU_2$ is the unit sphere, and $[\bf{u}_2,\bf{u}_3]=2\bf{u}_1$, so the Cartan $3$-form $\omega_{\SU_2}$ of this metric has $\omega_{\SU_2}(\bf{u}_1,\bf{u}_2,\bf{u}_3)=2$. Hence $\varphi^\ast\omega=\frac4{c^2}\omega_{\SU_2}$, and by Example~\ref{ex cartan 3-form},
+    \[\mathrm{per}([\varphi_\alpha])=\frac4{c^2}\cdot4\pi^2=\frac4{\lVert\alpha\rVert^2}=\lVert\alpha^\vee\rVert^2,\]
+    since $\alpha^\vee=2H_\alpha\slash\lVert\alpha\rVert^2$ has length $2\slash\lVert\alpha\rVert$.
+
+    If $\omega=\dd\eta$, all periods vanish by Stokes, since $\partial\bbS^3=\emptyset$; but $G$ has roots if it is not abelian. For simple $\frakg$, $\pi_3(G)\cong\bbZ$ by Corollary~\ref{cor pi3 compact}, and a nonzero homomorphism $\bbZ\to\bbR$ is injective.
+\end{proof}
+
+So the squared lengths of the coroots are integer multiples of the period $p_0$ of a generator of $\pi_3(G)$: their ratios $1$, $2$, $3$ (Lemma~\ref{lem root angles}) are integers, as they must be. For $\SU_2$ with the metric of Example~\ref{ex bi-invariant metrics}, we may take $\varphi_\alpha=\id$, and $\lVert\alpha^\vee\rVert^2=4\pi^2$, in agreement with Example~\ref{ex cartan 3-form}. Since $\omega$ is closed but not exact, it represents a nonzero class in the cohomology of $G$, the class spanning $\rmH^3(\SU_2)$ in Example~\ref{ex cohomology compact groups}.
 
 
 \section{Bott periodicity}\label{sec: bott periodicity}
 
-Planned content, following \cite[\S\S~22-24]{Milnor}:
-\begin{itemize}
-    \item The minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ in $\SU_{2m}$ form $\Gr_m(\bbC^{2m})$, a totally geodesic Lie triple system, and every other geodesic has index $\geq 2m+2$ \cite[Lems.~23.1, 23.2]{Milnor}.
-    \item Bott's lemma (\S\ref{sec: morse path spaces}) and $\pi_q(\calO_k)\cong\pi_{q+1}(\Gr_k(\bbK^\infty))$, together with the stable range of Proposition~\ref{prop 10.9.6 Shastri} and $\pi_i(\SU_n)\cong\pi_i(\U_n)$ for $i\geq 2$, give $\pi_i(\U)\cong\pi_{i+2}(\U)$ for $i\geq 1$ \cite[Thms.~23.3, 23.5]{Milnor}.
-    \item Real periodicity $\pi_i(\Or)\cong\pi_{i+8}(\Or)$ via the chain of spaces of anticommuting complex structures, using explicit matrices \cite[Lems.~24.1-24.6, Thms.~24.5, 24.7]{Milnor}; the Clifford-module input is \cite[Lem.~24.8]{Milnor} (Bott-Shapiro).
-    \item The table of stable homotopy groups of $\Or$, $\U$, $\Sp$, and the relation to \S\ref{sec: K-theory}: in the limit, the maps $\Gr_m(\bbC^{2m})\to\Omega\SU_{2m}$ give a weak equivalence from $\Gr_\infty(\bbC^\infty)\coloneqq\bigcup_m\Gr_m(\bbC^{2m})$ to $\Omega\SU$, which, given the classification of vector bundles by Grassmannians, proves the periodicity $\wt\rmK(\bbS^2\wedge M)\cong\wt\rmK(M)$ behind the Fundamental Product Theorem left unproved there (identifying the periodicity map with multiplication by $H-1$ takes an extra argument).
-\end{itemize}
+On $\bbS^{n+1}$, the minimal geodesics between antipodal points form a sphere $\bbS^n$, every other geodesic has index $\geq2n$, and Bott's Theorem~\ref{thm bott lemma} gave the suspension isomorphisms of Corollary~\ref{cor freudenthal morse}. In $\SU_{2m}$, the role of the antipodal point is played by $-\rmI_{2m}$, and the minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ form a Grassmannian. We follow \cite[\S~23]{Milnor} and use the bi-invariant metric $\langle A,B\rangle=-\tr(AB)$ on $\fraksu_{2m}$ (Example~\ref{ex bi-invariant metrics}), whose geodesics through $\rmI_{2m}$ are the $t\mapsto\rme^{tA}$.
+
+A geodesic from $\rmI_{2m}$ to $-\rmI_{2m}$ is $\rme^{tA}$ with $\rme^A=-\rmI_{2m}$. The skew-Hermitian $A$ is unitarily diagonalizable, and conjugation by $g\in\SU_{2m}$ is an isometry fixing $\pm\rmI_{2m}$, so we may assume
+\[A=\pi\rmi\diag(k_1,\ldots,k_{2m}),\qquad k_j\text{ odd},\qquad k_1+\cdots+k_{2m}=0.\]
+Its energy is $\frac12\lVert A\rVert^2=\frac{\pi^2}2\sum_jk_j^2\geq m\pi^2$, with equality iff all $k_j=\pm1$, that is, iff $m$ of the $k_j$ equal $1$ and $m$ equal $-1$. Then $J=A\slash\pi$ satisfies $J^2=-\rmI_{2m}$, and conversely every $J\in\fraksu_{2m}$ with $J^2=-\rmI_{2m}$ has the eigenvalues $\pm\rmi$, with multiplicity $m$ each since $\tr J=0$, and $\rme^{\pi J}=\cos\pi\,\rmI_{2m}+\sin\pi\,J=-\rmI_{2m}$. Such a $J$ is a complex structure on $\bbC^{2m}$ commuting with $\rmi$, determined by its $m$-dimensional $\rmi$-eigenspace $V$: $J=\rmi(2P_V-\rmI_{2m})$, with $P_V$ the orthogonal projection onto $V$. Let
+\[N_m=\left\{J\in\fraksu_{2m}\,\middle\vert\,J^2=-\rmI_{2m}\right\},\]
+the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop adjoint orbits}(1), it is an embedded submanifold of $\fraksu_{2m}$, diffeomorphic to $\SU_{2m}\slash\rmS(\U_m\times\U_m)$, and $J\mapsto\ker(J-\rmi)$ identifies it $\SU_{2m}$-equivariantly with $\Gr_m(\bbC^{2m})=\U_{2m}\slash(\U_m\times\U_m)$.
+
+\begin{thm}[Bott {{\cite[Lems.~23.1, 23.2, Thm.~23.3]{Milnor}}}]\label{thm bott unitary}
+    \begin{enumerate}
+        \item The minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ in $\SU_{2m}$ are the $t\mapsto\rme^{\pi tJ}$, $J\in N_m$, and every other geodesic from $\rmI_{2m}$ to $-\rmI_{2m}$ has index $\geq2m+2$.
+        \item $\pi_i(\Gr_m(\bbC^{2m}))\cong\pi_{i+1}(\SU_{2m})$ for $i\leq2m$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) The first claim was shown above. For $A$ as above, $\ad_A$ vanishes on the diagonal matrices and has the eigenvalues $\pm\pi\rmi(k_j-k_l)$ on the plane of $\fraksu_{2m}$ spanned by $E_{jl}-E_{lj}$ and $\rmi(E_{jl}+E_{lj})$, $j<l$. The differences $k_j-k_l$ are even, so by Corollary~\ref{cor index bi-invariant},
+    \[\ind\left(\rme^{tA}\right)=2\sum_{k_j>k_l}\left(\frac{k_j-k_l}2-1\right)=\sum_{k_j>k_l}(k_j-k_l-2),\]
+    the sum over the pairs $\{j,l\}$ with $k_j>k_l$, each term being $\geq0$. The formula is unchanged by $k\mapsto-k$. If the geodesic is not minimal, some $\lvert k_j\rvert\geq3$. If at least $m+1$ of the $k_j$ are negative, say, then the at most $m-1$ positive ones add up to at least $m+1$, so one of them, $k_a$, is $\geq3$, and the pairs of $a$ with the negative $k_l$ contribute at least $(m+1)(3+1-2)=2m+2$. Otherwise $m$ of the $k_j$ are positive and $m$ negative, and since both groups have the same sum of absolute values, there are $k_a\geq3$ and $k_b\leq-3$. The pairs of $a$ with the negative $k_l$ contribute at least $(m-1)(3+1-2)+(3+3-2)=2m+2$.
+
+    (2) Apply Theorem~\ref{thm bott lemma} with $N=N_m$, $\varGamma(J,t)=\rme^{\pi tJ}$, $t_\ast=\frac12$ and $\lambda_0=2m+2$. The map $J\mapsto\varGamma(J,t)$ is a bijection onto the minimal geodesics by (1), and $\varGamma\left(J,\frac12\right)=\cos\frac\pi2\rmI_{2m}+\sin\frac\pi2J=J$, so $J\mapsto\varGamma\left(J,\frac12\right)$ is the inclusion of the submanifold $N_m$ of the space of matrices, an immersion. So $\pi_i(N_m)\cong\pi_{i+1}(\SU_{2m})$ for $i\leq\lambda_0-2=2m$.
+\end{proof}
+
+So the midpoints of the minimal geodesics form the Grassmannian, as the equator does for spheres. To compare the two sides, we use the stable range. By Proposition~\ref{prop 10.9.6 Shastri}, the inclusion $\U_k\to\U_{k+1}$ induces isomorphisms on $\pi_q$ for $q<2k$, so $\pi_q(\U_k)$ does not depend on $k>q\slash2$. We call it $\pi_q(\U)$, the \emph{stable homotopy group}\index{Stable homotopy group}. Since $\U_k\to\SU_k\times\U_1$, $g\mapsto(\diag(\det g^{-1},1,\ldots,1)g,\det g)$, is a diffeomorphism, $\pi_q(\SU_k)\cong\pi_q(\U_k)$ for $q\geq2$.
+
+\begin{thm}[Bott periodicity {{\cite[Lem.~23.4, Thm.~23.5]{Milnor}}}]\label{thm bott periodicity unitary}\index{Bott periodicity}
+    $\pi_{q}(\U)\cong\pi_{q+2}(\U)$ for $q\geq0$. Hence $\pi_q(\U)=0$ for even $q$ and $\pi_q(\U)\cong\bbZ$ for odd $q$.
+\end{thm}
+\begin{proof}
+    In the exact sequence of the fibration $\U_m\to\U_{2m}\to\St_m(\bbC^{2m})$ (Theorem~\ref{thm long exact sequence of serre fibration}), the map $\pi_q(\U_m)\to\pi_q(\U_{2m})$ is onto for $q\leq2m$ and injective for $q<2m$, by Proposition~\ref{prop 10.9.6 Shastri}, so $\pi_q(\St_m(\bbC^{2m}))=0$ for $q\leq2m$. By Proposition~\ref{prop 10.9.5 Shastri}, $\pi_i(\Gr_m(\bbC^{2m}))\cong\pi_{i-1}(\U_m)$ for $1\leq i\leq2m$. With Theorem~\ref{thm bott unitary}(2), for $1\leq i\leq2m$,
+    \[\pi_{i-1}(\U)\cong\pi_{i-1}(\U_m)\cong\pi_i(\Gr_m(\bbC^{2m}))\cong\pi_{i+1}(\SU_{2m})\cong\pi_{i+1}(\U_{2m})\cong\pi_{i+1}(\U),\]
+    where the first and last isomorphisms hold since $i-1<2m$ and $i+1<4m$. Since $m$ is arbitrary, $\pi_q(\U)\cong\pi_{q+2}(\U)$ for all $q\geq0$. Finally, $\pi_0(\U)=\pi_0(\U_1)=0$ and $\pi_1(\U)=\pi_1(\U_1)\cong\bbZ$, since $\U_1$ is a circle.
+\end{proof}
+
+As a check, $\pi_2(\U)=0$ and $\pi_3(\U)\cong\pi_3(\SU_2)\cong\bbZ$, as found in \S\ref{sec: pi2 of lie groups}.
+
+\begin{rem}[Real periodicity]\label{rem real bott periodicity}
+    For the orthogonal groups, the minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ in $\Or_{2m}$ are the $\rme^{\pi tJ}$ with $J$ an orthogonal complex structure on $\bbR^{2m}$, and the others have index $\geq2m-2$ \cite[Lems.~24.1, 24.2]{Milnor}, so $\pi_i(\Or_{2m}\slash\U_m)\cong\pi_{i+1}(\Or_{2m})$ for $i\leq2m-4$. Iterating, with the spaces of complex structures anticommuting with given ones, Bott obtained eight steps
+    \[\Or\to\Or\slash\U\to\U\slash\Sp\to\Gr(\bbH)\to\Sp\to\Sp\slash\U\to\U\slash\Or\to\Gr(\bbR)\to\Or,\]
+    each space being, in the limit, homotopy equivalent to the loop space of the previous one. The stable groups $\pi_q(\Or)$, $q=0,1,\ldots,7$, are
+    \[\bbZ_2,\ \bbZ_2,\ 0,\ \bbZ,\ 0,\ 0,\ 0,\ \bbZ,\]
+    and repeat with period $8$, while $\pi_q(\Sp)\cong\pi_{q+4}(\Or)$. A proof, using Clifford modules, is in \cite[\S~24, Thms.~24.5, 24.7]{Milnor}.
+\end{rem}
+
+Bott periodicity computes the stable vector bundles on spheres, which by the clutching construction are classified by homotopy groups of the general linear groups. Recall the reduced group $\wt{\rmK}(M)$ of \S\ref{sec: K-theory}: the classes of complex vector bundles $E$ on $M$ under $E\sim E'$ iff $E\oplus\varepsilon^k\cong E'\oplus\varepsilon^l$ for some $k$, $l$, with the Whitney sum.
+
+\begin{prop}\label{prop K spheres}
+    For $n\geq1$, $\wt{\rmK}(\bbS^n)\cong\pi_{n-1}(\U)$. Hence $\wt{\rmK}(\bbS^{n+2})\cong\wt{\rmK}(\bbS^n)$, and $\wt{\rmK}(\bbS^n)$ is $\bbZ$ for even $n$ and $0$ for odd $n$.
+\end{prop}
+\begin{proof}
+    By Corollary~\ref{cor polar decomposition}, $\GL_k(\bbC)$ deformation retracts onto $\U_k$, and it is connected (Proposition~\ref{prop components of GLn}). So by Corollary~\ref{cor classification bundles spheres}, the clutching function gives a bijection from the isomorphism classes of rank $k$ bundles on $\bbS^n$ to $\pi_{n-1}(\U_k)$. The clutching function of $E\oplus\varepsilon^1$ is $\diag(\theta,1)$ if that of $E$ is $\theta$, so adding trivial bundles corresponds to the inclusions $\U_k\to\U_{k+1}$. Since $\bbS^n$ is connected, $E\oplus\varepsilon^k\cong E'\oplus\varepsilon^l$ forces equal ranks, so the classes in $\wt{\rmK}(\bbS^n)$ correspond to the elements of $\pi_{n-1}(\U_k)$ for any $k>(n-1)\slash2$, i.e., to $\pi_{n-1}(\U)$.
+
+    This bijection is additive. The clutching function of $E\oplus E'$, of ranks $k$ and $k'$, is $\diag(\theta,\theta')=\diag(\theta,\rmI_{k'})\cdot\diag(\rmI_k,\theta')$, and conjugating by a path in the connected group $\U_{k+k'}$ from $\rmI_{k+k'}$ to the block permutation exchanging the two blocks deforms $\diag(\rmI_k,\theta')$ into $\diag(\theta',\rmI_k)$ through based maps. For maps $f,g:(\bbS^{n-1},s_0)\to(\U_N,\rmI_N)$, the pointwise product represents $[f]+[g]$: viewing $\bbS^{n-1}$ as $[0,1]^{n-1}\slash\partial[0,1]^{n-1}$, deform $f$ to $f'$, constant $\rmI_N$ for $s_1\geq\frac12$, and $g$ to $g'$, constant for $s_1\leq\frac12$; then $f'g'$ is the concatenation of $f'$ and $g'$ that defines the sum. The rest is Theorem~\ref{thm bott periodicity unitary}.
+\end{proof}
+
+For $n=2$, $\wt{\rmK}(\bbS^2)\cong\pi_1(\U_1)\cong\bbZ$ is generated by the class of the tautological line bundle $H$ on $\CP^1$ of \S\ref{sec: K-theory}, whose clutching function $z\mapsto z$ generates $\pi_1(\U_1)$.
 
 
 \section{Optimal inner products and Cartan involutions}\label{sec: cartan involutions}
