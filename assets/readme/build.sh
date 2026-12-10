@@ -2,7 +2,7 @@
 # Regenerate the README images in assets/readme from the book's sources:
 #   banner.jpg  -- banner.tex: the title page artwork and lettering, cropped to 2:1;
 #   *.png       -- gallery tiles: the figures listed in FIGS below, extracted from parts/*.tex (by the
-#                  line of their \input{figures/...}), compiled with preamble.sty, cropped and centred
+#                  line of their \input{figures/...}), compiled with tex/preamble.sty, cropped and centred
 #                  on white 900x600 tiles (white, so that the black line art stays visible in dark mode).
 # Needs lualatex, pdfcrop, pdftoppm, sips (macOS) and python3 with Pillow.
 set -e
@@ -24,7 +24,7 @@ python3 - "$root" "$tmp" $FIGS <<'PY'
 import re, sys
 root, tmp, figs = sys.argv[1], sys.argv[2], sys.argv[3:]
 out = open(f'{tmp}/gallery.tex', 'w')
-out.write('\\documentclass[english,a5paper]{book}\n\\usepackage{preamble}\n\\pagestyle{empty}\n\\begin{document}\n')
+out.write('\\documentclass[english,a5paper]{book}\n\\usepackage{tex/preamble}\n\\pagestyle{empty}\n\\begin{document}\n')
 for fig in figs:
     name, part, line = fig.split(':')
     s = open(f'{root}/parts/{part}.tex').read()

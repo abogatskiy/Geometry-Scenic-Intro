@@ -97,7 +97,7 @@
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]
 \DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}
 \SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}
-% \usepackage{pzccal}
+% \usepackage{tex/pzccal}
 \DeclareFontFamily{OT1}{pzc}{}
 \DeclareFontShape{OT1}{pzc}{m}{it}{<-> s * [1.10] pzcmi7t}{}
 \DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
@@ -962,7 +962,7 @@
 
 } % end of AtBeginDocument{...}
 
-\usepackage[backend=biber, bibstyle=custom-numeric-comp2,citestyle=numeric, sorting=nyt, backref=false, sortcites=true, giveninits=true, language=english, maxbibnames=6, isbn=false, url=false, doi=false, eprint=false]{biblatex}
+\usepackage[backend=biber, bibstyle=tex/custom-numeric-comp2,citestyle=numeric, sorting=nyt, backref=false, sortcites=true, giveninits=true, language=english, maxbibnames=6, isbn=false, url=false, doi=false, eprint=false]{biblatex}
 \renewcommand*{\mkbibnamefamily}[1]{\textsc{#1}}
 
 \addbibresource{bib.bib}

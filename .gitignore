@@ -1,27 +1,15 @@
-*.bbl
-*.acn
-*.aux
-*.fdb_latexmk
-*.fls
-*.glo
-*.idx
-*.ilg
-*.ind
-*.ist
-*.log
-*.out
-*.acr
-*.alg
-*.bcf
-*.glg
-*.gls
-*.upa
+# Book build: latexmk puts the auxiliary files in build/ (latexmkrc); the PDF and SyncTeX file stay here
+build/
+geom_intro.pdf
 *.synctex.gz
 *.synctex(busy)
-*.toc
-*.DS_Store
-.vscode
-*-SAVE-ERROR
-*.blg
-*.xml
-geom_intro.pdf
+
+# standalone builds outside latexmk's build/ (e.g. compiling a file in figures/ directly)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+
+# editor and OS
+.vscode/
+.DS_Store
