@@ -6,7 +6,8 @@
 
 \begin{document}
 
-% cover and its back: front matter, labelled A, B in the PDF; page 1 is the inside title page
+% cover and its back, labelled A, B in the PDF; the front matter is numbered i, ii, ... from the inside
+% title page, and the main text 1, 2, ... from Part I
 \pagenumbering{Alph}
 \begin{titlepage}
 \TPtitlepage
@@ -21,27 +22,24 @@
 \author{Alexander Bogatskiy}
 \date{Latest update: \today}
 
-\pagenumbering{arabic}
+\frontmatter
 \maketitle
 
 \tableofcontents{}
 
-\clearpage
-\printglossary[type=\acronymtype,title=Abbreviations,style=long,nonumberlist] % nonumberlist
-
-\clearpage
-\section*{Preface}
-\addcontentsline{toc}{section}{Preface}
-\markboth{Preface}{Preface}
+\chapter{Preface}
 \input{parts/introduction}
 
-\clearpage
-\section*{Chapter guide}
-\addcontentsline{toc}{section}{Chapter guide}
-\markboth{Chapter guide}{Chapter guide}
+\chapter{Chapter guide}
 \input{parts/guide}
 
+\chapter{Notation}
+\input{parts/notation}
 
+\printglossary[type=\acronymtype,title=Abbreviations,style=long,nonumberlist] % nonumberlist
+
+
+\mainmatter
 \part{Basic Geometric Objects}
 \include{parts/topology}
 
@@ -88,7 +86,7 @@
 
 
 
-\clearpage
+\backmatter
 \phantomsection
 % \include{parts/bib.tex}
 

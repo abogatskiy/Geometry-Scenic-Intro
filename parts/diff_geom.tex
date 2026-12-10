@@ -556,7 +556,7 @@ We've seen that bundles are, in categorical terms, pushouts (i.e., quotients of 
     If $S< M$ is a submanifold via an immersion $i:S\to M$ and $E\overset{\pi}{\to}M$ is a smooth \gls{fb}, then we can define the restricted bundle $\restr{E}{S}\coloneqq i^\ast E$. It is a smooth \gls{fb} by the last proposition.
 \end{defn}
 
-\begin{defn}[Spaces of sections]\index{Section of a fiber bundle}
+\begin{defn}[Spaces of sections]\index{Section of a fiber bundle}\label{defn spaces of sections}
     A smooth section of a smooth \gls{fb} $E\overset{\pi}{\to}M$ is a smooth map $\sigma:M\to E$ such that $\pi\circ \sigma=\id_M$. The space of all sections, with the compact-open topology, is denoted $\Gamma^\infty_M(E)$. If $U\subset M$ is an open subset, or more generally an immersed submanifold, then a \emph{local section} over $U$ is a section of the restricted bundle $\restr{E}{U}$, and the space of all local sections over $U$ is denoted $\Gamma^\infty_U(E)=\Gamma^\infty(\restr{E}{U})$.
 \end{defn}
 \begin{rem}
@@ -1051,7 +1051,7 @@ The following is an exercise.
 
 
 
-\begin{example}[Tautological bundles of Grassmannians]\index{Grassmannian (space)}\index{Tautological bundle}
+\begin{example}[Tautological bundles of Grassmannians]\label{ex grassmannians}\index{Grassmannian (space)}\index{Tautological bundle}
     Let $V$ be a topological vector space and define its \emph{Grassmannian} $\Gr_k(V)$ as the topological space whose points are the $k$-dimensional vector subspaces of $V$. It can be constructed as the quotient of the subset of the direct product $V^{\times k}$ consisting of $k$-tuples of linearly independent elements of $V$ (i.e., $k$-frames in $V$) by the action of $\GL_k$ on it, as we will see in \S\ref{sec: flag manifolds}.
     
     In the case $k=1$ we get the projective space of $V$. When $V=\bbK^n$ for some field $\bbK$, we have the homeomorphisms $\KP^{n-1}\cong \Gr_1(\bbK^n)$.
@@ -1231,7 +1231,7 @@ The following follows straightforwardly from the properties of push-forwards fro
 \end{itemize}
 
 
-\begin{defn}[Cotangent bundle]\index{Cotangent bundle}
+\begin{defn}[Cotangent bundle]\index{Cotangent bundle}\label{defn cotangent bundle}
     Using the Hom-functor defined in Proposition~\ref{functors VB}, we define the cotangent bundle of a manifold $M$ by 
     \[\T^\ast M=\Hom(\T M,M\times\bbR),\]
     where $\pr_1:M\times\bbR\to M$ is the trivial product bundle. The fiber $\T^\ast_m M$ of the cotangent bundle can be naturally identified with the dual of the corresponding fiber $\T_mM$. If $\tau_{\alpha\beta}$ are the transition functions on $\T M$, then the transition functions on $\T^\ast M$ are the inverse transposes, $\tau_{\alpha\beta}^{-\top}$. Elements of the cotangent bundle are called \emph{cotangent vectors}, or simply \emph{covectors} on $M$.
@@ -1338,7 +1338,7 @@ We also have the extra isomorphisms
 \]
 In other words, a tensor of type $(r,s)$ is a multilinear map that takes in $s$ vectors and outputs $r$ ``vectors'' (more precisely, linear combinations of tensor products of $r$ vectors). Alternatively, it takes in $r$ covectors and outputs $s$ covectors.
 
-\begin{defn}[Tensor functors]
+\begin{defn}[Tensor functors]\label{defn tensor functors}
     We define the (partial) functors $\bbT^r_s:\mathsf{FinVect_\bbR }\to\mathsf{FinVect}_\bbR $ by their action on linear maps $f:V\to W$. Namely, for a tensor $t\in \bbT^r_s(V)$, we define $(\bbT^r_sf)(t)\in \bbT^r_s(W)$ by
     \[
     (\bbT^r_sf)(t)(\alpha^1,\ldots,\alpha^r;v_1,\ldots,v_s)=t(f^\ast\alpha^1,\ldots,f^\ast\alpha^r;f^{-1}v_1,\ldots,f^{-1}v_s),
@@ -1391,7 +1391,7 @@ where we use the Einstein summation convention and $\bullet$ denotes unnamed fre
 
 Now we can use the procedure in Definition \ref{functors VB} to extend the tensor functors to bundles.
 
-\begin{defn}[Tensor bundles]\index{Tensor!bundles}\index{Tensor!fields}
+\begin{defn}[Tensor bundles]\label{defn tensor bundles}\index{Tensor!bundles}\index{Tensor!fields}
     Given a vector bundle $E\overset{\pi}{\to}M$, we define its tensor powers $\bbT^r_s (E)$ by applying the $\bbT^r_s$ functor fiberwise. In particular, a \gls{vb} atlas on $\bbT^r_s E$ can be generated as $(\chi_\alpha)^r_s$ from a \gls{vb} atlas of local trivializations $\chi_\alpha$ on $E$.
     We have the \gls{vb} isomorphisms
     \[
@@ -1465,7 +1465,7 @@ Now we can use the procedure in Definition \ref{functors VB} to extend the tenso
     For any scalar function $f\in C^\infty(M)$, its differential $\dd f$ defined in Def.\ \eqref{def of Lie derivative} can be viewed as a functional from smooth vector fields to smooth functions because $\dd f(X)=\dd f\circ X\in C^\infty(M)$ for any $X\in\fX(M)$ and it is $C^\infty(M)$-linear as a functional because $\dd f(g\cdot X)=g\cdot \dd f(X)$ for all $g\in C^\infty(M)$. Therefore, $\dd f\in \fX^\ast(M)$ by the above Theorem.
 \end{example}
 
-\begin{defn}[Push-forward, Pullback]\index{Push-forward}\index{Pullback (of a tensor)}
+\begin{defn}[Push-forward, Pullback]\index{Push-forward}\index{Pullback (of a tensor)}\label{defn pushforward pullback tensors}
     Let $f\in C^\infty(M,N)$ be a \emph{diffeomorphism} and $t\in \Gamma^r_s(M)$. Then we extend the push-forward to all tensors by
     \[
     f_\ast t\coloneqq (\bbT^r_sf)\circ t\circ f^{-1}=(\bbT^r_s f_\ast)\circ t\circ f^{-1}.\label{eq pushforward formula}
@@ -1973,7 +1973,7 @@ From this definition, we have the basic properties:
     \item If $F_t$ is the flow of $X$, then \[F_{t\ast}X=X,\] i.e., $F_{t\ast}(X(m))=X(F_t(m))$. Moreover, $X$ is the only vector field that satisfies this property for all $(m,t)$ from an open neighborhood of $M\times\{0\}$ in $M\times\bbR $.
 \end{enumerate}
 
-\begin{defn}[Flow]\index{Flow of a vector field}
+\begin{defn}[Flow]\index{Flow of a vector field}\label{defn flow}
 The (maximal) flow of $X\in\fX(M)$ is a map $\Fl^X:\mathcal{D}\to M$ defined on the (automatically open) set $\mathcal{D}\subset M\times \bbR $ that is maximal among all sets such that $(m,t)\in \mathcal{D}$ iff there is an integral curve $\gamma_m$ of $X$ such that $\gamma_m(0)=m$ and $\Fl^X(m,t)=\gamma_m(t)$ for all $t\in\mathcal{D}\cap (\{m\}\times\bbR )$. $\mathcal{D}$ is called the \emph{flow domain}\index{Flow domain} of $X$. We also denote $\mathcal{D}_m=\mathcal{D}\cap (\{m\}\times\bbR )$, $\mathcal{D}_t=\mathcal{D}\cap (M\times\{t\})$, and $\Fl^X_m:\calD_p\to M$ is given by $\Fl^X_m(t)=\Fl^X(m,t)=\gamma_m(t)$.
 \end{defn}
 
@@ -2278,7 +2278,7 @@ If $X\in\fX(M)$ and $X(p)\neq 0$, then there exists a local chart $(U,\varphi)$ 
 Recall that Lie derivatives of functions satisfy $\Lie_{F_\ast X}F_\ast f=F_\ast\Lie_X f$ for diffeomorphisms $F$. Also, Lie derivatives are local: for any open set $U\subset M$,
 \[\Lie_{\restr{X}{U}}\left(\restr{f}{U}\right)=\restr{\left(\Lie_X f\right)}{U}.\]
 
-\begin{defn}[Derivations]\index{Derivation}
+\begin{defn}[Derivations]\index{Derivation}\label{defn derivations}
     If $A$ is an algebra over a field $\bbK$, then a derivation on $A$ is a $K$-linear map $D:A\to A$ that satisfies the Leibniz rule
     \[D(a\cdot b)=D(a)\cdot b+a\cdot D(b),\;\; a,b\in A.\]
     Is is easy to check that the vector space of all derivations on $A$, denoted by $\mathrm{Der}(A)$, is a Lie algebra under the commutator $[D_1,D_2]=D_1\circ D_2-D_2\circ D_1$.
@@ -2336,7 +2336,7 @@ The space of all $\bbR $-linear derivations on the algebra $C^\infty(M)$ is isom
 
 This proposition allows us to define the commutator of vector fields.
 
-\begin{defn}[Lie derivative/bracket of vector fields]\index{Lie derivative!of a vector field}\index{Commutator of vector fields!see {Lie derivative}}
+\begin{defn}[Lie derivative/bracket of vector fields]\index{Lie derivative!of a vector field}\index{Commutator of vector fields!see {Lie derivative}}\label{defn lie bracket vector fields}
     If $X,Y\in\fX(M)$, then the Lie derivative of $Y$ along $X$ is denoted by 
     \[\Lie_X Y\equiv [X,Y]\] and is defined as the unique vector field such that
     \[\Lie_{[X,Y]}=[\Lie_X,\Lie_Y].\]
@@ -3061,7 +3061,7 @@ While symmetric algebras (or even commutative rings), and in particular symmetri
     Both $\bigwedge\nolimits^k$ and $\bigodot\nolimits^k$ are covariant functors $\mathsf{FinVect}_\bbK\to\mathsf{FinVect}_\bbK$ that act on morphisms by restriction: \[\bigwedge\nolimits^k f=\restr{f^{\otimes k}}{\bigwedge\nolimits^k V},\quad \bigodot\nolimits^k f=\restr{f^{\otimes k}}{\bigodot\nolimits^k V}.\]
 \end{defn}
 
-If $V$ has Cartesian coordinates $x^1,\ldots,x^n$, then a basis of $V$ is formed by $\{\partial_{x^i}\}$. The dual basis of $V^\ast$ is conventionally denoted by $\{\dd x^i\}$, so that
+If $V$ has Cartesian coordinates $x^1,\ldots,x^n$, then a basis of $V$ is formed by $\{\partial_{x^i}\}$. The dual basis of $V^\ast$ is conventionally denoted by $\{\dd x^i\}$, so that\label{notation coordinate covectors}
 \[
     \dd x^i\left(\partial_{x^j}\right)=\delta^i_j.
 \]
@@ -3182,7 +3182,7 @@ For a \gls{vb} $E$, the space $\bigoplus_{p\geq 0}\Gamma^\infty\left(\bigwedge\n
 
 We now move from arbitrary vector bundles to manifolds by applying the exterior power functor to the cotangent bundle.
 
-\begin{defn}[Differential forms]\index{Differential form}
+\begin{defn}[Differential forms]\label{defn differential forms}\index{Differential form}
     Differential forms of degree $p$ on a smooth manifold $M$ are sections of $\bigwedge\nolimits^p (\T^\ast M)$. The exterior algebra of differential forms is denoted
     \[\Omega^p(M)\coloneqq \Gamma^\infty\left(\bigwedge\nolimits^p(\T^\ast M)\right),\quad 0\leq 0\leq\dim M.\]
     For $p<0$ and $p>\dim M$ we set $\Omega^p(M)=\{0\}$.
@@ -3237,7 +3237,7 @@ We now extend $\dd$ to differential forms of all degrees.
     This formula is easily seen to be coordinate-invariant, and therefore, defines a true differential operator on the algebra of differential forms. All four properties immediately follow (exercise; only property 3 is nontrivial). This proves the existence and uniqueness.
 \end{proof}
 
-\begin{defn}[Exterior derivative]\index{Exterior derivative}
+\begin{defn}[Exterior derivative]\index{Exterior derivative}\label{defn exterior derivative}
     The differential operator whose existence and uniqueness is established in Theorem~\ref{exterior d existence} is called the exterior derivative of differential forms and is denoted just $\dd:\Omega^p(M)\to\Omega^{p+1}(M)$.
 
     A differential form $\omega\in\Omega^p(M)$ is called \emph{closed} if $\dd\omega=0$ and \emph{exact} if $\omega=\dd\eta$ for some $\eta\in\Omega^{p-1}(M)$. \index{Closed form}\index{Exact form}
@@ -3279,7 +3279,7 @@ The following proposition shows that $\dd$ is natural w.r.t.\ smooth maps. This 
     $\Omega:\mathsf{Man}^\infty \to\mathsf{Alg}$ is a functor, and in fact it is a functor into the category of graded-commutative differential algebras.\footnote{A graded-commutative algebra is an algebra that can be decomposed as a direct sum of vector spaces, $A=\bigoplus_{p\geq 0}A_p $, such that the product acts as $\wedge:A_p\times A_q\to A_{p+q}$ and $\omega\wedge\eta=(-1)^{\deg\omega\cdot\deg\eta}\eta\wedge\omega$. It is also called differential if there is a distinguished graded $\wedge$-derivation $\dd:A_p\to A_{p+1}$ such that $\dd\circ \dd=0$.}
 \end{cor}
 
-\begin{defn}[Interior product]\index{Interior product (differential forms)}
+\begin{defn}[Interior product]\label{defn interior product forms}\index{Interior product (differential forms)}
     Let $\omega\in\Omega^{p+1}(M), p\geq 0,$ and $X\in\fX(M)$. The interior product with $X$ is the operator $i_X:\Omega^{p+1}(M)\to \Omega^p(M)$ defined by 
     \[(i_X \omega)(X_1,\ldots,X_p)=\omega(X,X_1,\ldots,X_p).\]
     We also put $\restr{i_X}{\Omega^0(M)}=0$.
@@ -3431,7 +3431,7 @@ Note that any \emph{linear isomorphism} $f:V\to V'$ induces a map $\mathcal{O}(f
 
 Since $\GL^+_n(\bbR)$ can be deformation retracted onto $\SL_n(\bbR)$, each orientable vector bundle $E$ admits an atlas in which transition functions are unimodular. A choice of such a reduction is equivalent to picking a nowhere vanishing section $\sfv$ of the dual determinant line bundle $\det E^\ast$. Values $\sfv_m$ of this section can be naturally paired with frames $\{e_i\}_{i=1}^k$ on fibers of $E$ to give a nonzero number $\sfv_m(e_1,\ldots,e_k)$. This induces a notion of a signed volume on each fiber, and in particular an orientation: the frame $\{e_i\}_{i=1}^k$ is positively oriented iff $\sfv_m(e_1,\ldots,e_k)>0$.
 
-\begin{defn}[Volume form]\index{Volume form}
+\begin{defn}[Volume form]\index{Volume form}\label{defn volume form}
     A volume form on a real \gls{vb} $E\overset{\pi}{\to} M$ is a nowhere vanishing section $\sfv$ of the line bundle $\det E^\ast$. 
 
     Applying this to the tangent bundle, a volume form on an $n$-dimensional manifold $M$ is a nowhere vanishing differential form of the top degree $\sfv\in \Omega^n(M)$. Given an orientation on $M$, $\sfv$ is called \emph{positive} if for any positively oriented local frame $\{e_i\}$ one has $\sfv(e_1,\ldots,e_n)>0$.
@@ -3667,7 +3667,7 @@ The final application requires some familiarity with complex analysis. Some basi
 
 Here we define differential forms that take values in a vector space, and more generally in a vector bundle. These objects will be fundamental in the study of Lie groups, and later, connections.
 
-\begin{defn}[Vector-valued and twisted differential forms]\index{Twisted differential forms}
+\begin{defn}[Vector-valued and twisted differential forms]\index{Twisted differential forms}\label{defn vector-valued forms}
     let $E\overset\pi\to M$ be a \gls{vb} (in particular it can be a trivial bundle $M\times V$ with a vector space $V$). $E$-valued differential forms of degree $p$ are defined as sections of $\bigwedge\nolimits^p\T M\otimes E$:
     \[\Omega^p(M;E)\coloneqq \Gamma^\infty\left(\bigwedge\nolimits^p \T M\otimes E\right).\]
      If $E$ is a line bundle, then we also say that the exterior bundle has been \emph{twisted} by $E$, and its sections are called \emph{twisted differential forms}.
@@ -3739,7 +3739,7 @@ For a distribution $\Delta\subset \T^\ast M$, let $\Omega^1_\Delta(M)$ denote th
     A Pfaffian system on $M$ is a distribution $\Delta\subset \T^\ast M$ such that for every $\beta\in\Delta_m$ there exists $\alpha\in\Omega^1_\Delta(M)$ such that $\alpha_m=\beta$.
 \end{defn}
 
-\begin{defn}[Annihilator]\index{Annihilator}
+\begin{defn}[Annihilator]\index{Annihilator}\label{defn annihilator}
     Given a vector space $V$, the annihilator of a subspace $W<V$ is the subspace $W^0<V^\ast$ defined as
     \[W^0=\{\alpha\in V^\ast: \restr{\alpha}{W}=0 \}.\]
     Let $E\overset{\pi}{\to}M$ be a \gls{vb} and $F\subset E$ a subbundle. Then

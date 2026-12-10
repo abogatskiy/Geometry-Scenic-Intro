@@ -1,0 +1,273 @@
+% Notation list for the front matter (geom_intro.tex, after the Chapter guide). Page numbers point to the
+% definitions; keep the entries to symbols used across several chapters, and to conventions that differ
+% between sources. Groups follow the order of the book.
+% Tables are longtables, flush left, so that they break across pages; the group keeps the settings local.
+\begingroup
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+The symbols below are used throughout the book; the page numbers point to their definitions.
+
+\section*{Sets, categories and spaces}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\bbK$ & the field $\bbR$ or $\bbC$ & \\
+    $\bbZ_n$ & the cyclic group $\bbZ\slash n\bbZ$ & \\
+    $\ob(\mathcal{C})$, $\Hom_{\mathcal{C}}(X,Y)$, $\End(A)$ & objects, morphisms and endomorphisms in a category $\mathcal{C}$ & \pageref{defn categories}\\
+    $H\leq G$, $H<G$; $H\trianglelefteqslant G$, $H\sub G$ & subgroup; normal subgroup & \pageref{notation subgroups}\\
+    $\Mat_n(R)$ & $n\times n$ matrices over a ring $R$ & \pageref{ex matrix rings}\\
+    $\Hom(V,W)$, $\Lin(V,W)$ & linear maps & \pageref{defn vector spaces}\\
+    $\wb A$, $\Int A$ & closure and interior of a subset $A$ & \pageref{sec: topological spaces}\\
+    $\rho$ & metric of an abstract metric space & \pageref{sec: metric spaces}\\
+    $B_r(x)$, $\wb{B}_r(x)$ & open and closed balls of radius $r$; the closed ball $\{\rho(x,y)\leq r\}$ need not be the closure of $B_r(x)$ & \pageref{sec: metric spaces}\\
+    $\lVert v\rVert$, $\lvert a\rvert$ & norm of a vector, absolute value of a scalar & \\
+    $\bbS^n$, $\bbD^n$ & unit sphere and closed unit disk & \pageref{example sphere metrics}\\
+    $\bbT^n$ & torus $(\bbS^1)^n$ & \pageref{example products}\\
+    $\mathcal{L}(V,W)$ & bounded operators between normed spaces, with the operator norm & \pageref{defn bounded operators}\\
+    $C(X,Y)$ & continuous maps, with the compact-open topology & \pageref{defn compact-open}\\
+    $\pi_0(X)$ & set of path components & \pageref{notation path components}\\
+    $[X,Y]$ & homotopy classes of maps $X\to Y$ & \pageref{notation homotopy classes}\\
+    $A^\top$, $\rmI_n$ & transpose of a matrix, identity matrix & \\
+    $\tr$, $\diag$, $\rank$, $\im$, $\coker$, $\codim$, $\supp$, $\pr$ & trace, diagonal matrix, rank, image, cokernel, codimension, support, projection & \\
+    $\GL_n(\bbK)$, $\Or_n$, $\U_n$, $\Sp_n$, \ldots & the classical groups & \pageref{sec: classical groups}\\
+    $\bbH$ & quaternions & \pageref{example su2 and so3}\\
+    $\RP^n$, $\CP^n$ & real and complex projective spaces & \pageref{example projective spaces}\\
+    $\bbP V$ & projectivization of a vector space & \pageref{notation projectivization}\\
+    $\Gr_k(V)$ & Grassmannian of $k$-dimensional subspaces of $V$ & \pageref{ex grassmannians}\\
+    $\calO(k)$ & holomorphic line bundles on $\CP^n$ & \pageref{ex holomorphic bundle O(k)}\\
+    $\bbE^n$ & Euclidean space & \pageref{ex basic klein geometries}\\
+    $\mathring{\sfg}$ & round metric on $\bbS^n$ & \pageref{ex induced metrics}\\
+    $\bbR^{p,q}$ & $\bbR^{p+q}$ with an inner product of signature $(p,q)$ & \pageref{notation pq space}\\
+\end{longtable}
+
+\section*{Homotopy and coverings}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $f\sim g$ & homotopic maps; homotopies $F:[0,1]\times X\to Y$ put time first, $f_t=F(t,\cdot)$ & \pageref{sec.homotopy}\\
+    $X\simeq Y$ & homotopy equivalent spaces & \pageref{sec.homotopy}\\
+    $[\gamma_1]\circ[\gamma_2]$ & product of loops: first $\gamma_1$, then $\gamma_2$ & \pageref{defn fundamental group}\\
+    $\deg\gamma$, $\deg f$ & degree of a loop in $\bbS^1$, of a map of spheres & \pageref{defn degree circle}\\
+    $SX$, $\Sigma X$ & suspension and reduced suspension & \pageref{defn suspension}\\
+    $\Omega X$ & loop space & \pageref{defn loop space}\\
+    $\wt M$ & universal cover & \pageref{thm universal cover}\\
+    $X\slash G$, $G\bslash X$ & orbit space of an action (of a left action) & \pageref{notation orbit space}\\
+    $\pi_n(X,x_0)$ & homotopy groups & \pageref{defn homotopy groups}\\
+    $Z_f$ & mapping cylinder $\left((X\times[0,1])\sqcup Y\right)\slash\left((x,0)\sim f(x)\right)$ of $f:X\to Y$ & \pageref{example deformation retracts}\\
+    $\rmK(G,1)$ & Eilenberg-MacLane space & \pageref{def: K(G,1)}\\
+    $\bf{B}G$ & classifying space, the universal cover of $\rmK(G,1)$ & \pageref{defn classifying space}\\
+\end{longtable}
+
+\section*{Manifolds, bundles and forms}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $M^n$ & a manifold of dimension $n$ & \pageref{defn topological manifold}\\
+    $(U,\bf{x})$, $U_{\alpha\beta}$ & chart with coordinate functions $x^i$; overlap $U_\alpha\cap U_\beta$ & \pageref{defn charts}\\
+    $\partial M$, $\mathring M$ & boundary and interior of a manifold with boundary & \pageref{defn manifolds with boundary}\\
+    $C^\infty(M,N)$, $C^\infty(M)$ & smooth maps, smooth functions & \pageref{defn smooth maps}\\
+    $S<M$ & immersed submanifold & \pageref{defn submanifolds}\\
+    $S\embweak M$ & weakly embedded (initial) submanifold & \pageref{defn submanifolds}\\
+    $S\emb M$ & embedded submanifold & \pageref{defn submanifolds}\\
+    $S\embprop M$ & properly embedded submanifold & \pageref{defn submanifolds}\\
+    $\T_mM$, $\T M$ & tangent space and tangent bundle & \pageref{sec tangent bundle}\\
+    $f_\ast$ & differential (pushforward) of a smooth map $f$ & \pageref{defn differential}\\
+    $\Gamma(E)$, $\Gamma_U(E)$ & smooth sections of a bundle $E$, over an open set $U$ & \pageref{defn spaces of sections}\\
+    $f^\ast E$ & pullback bundle & \pageref{Pullback bundle}\\
+    $\T^\ast M$ & cotangent bundle & \pageref{defn cotangent bundle}\\
+    $\partial_{x^i}$, $\dd x^i$ & coordinate vector fields and their dual $1$-forms & \pageref{notation coordinate covectors}\\
+    $[f]_m$, $\rmj^k_mf$, $\rmJ^k(E)$ & germ, $k$-jet, jet bundle & \pageref{def jet bundles}\\
+    $\bbT^r_s$ & tensor functor of type $(r,s)$ & \pageref{defn tensor functors}\\
+    $\fX(M)$, $\Gamma^r_s(M)$ & vector fields, tensor fields of type $(r,s)$ & \pageref{defn tensor bundles}\\
+    $f^\ast$ & pullback of covariant tensor fields and forms & \pageref{defn pushforward pullback tensors}\\
+    $\Fl^X_t$ & flow of a vector field $X$ & \pageref{defn flow}\\
+    $\Der(A)$ & Lie algebra of derivations of an algebra & \pageref{defn derivations}\\
+    $[X,Y]$ & Lie bracket of vector fields, $\Lie_XY$ & \pageref{defn lie bracket vector fields}\\
+    $\Omega^k(M)$ & differential $k$-forms & \pageref{defn differential forms}\\
+    $\dd$ & exterior derivative & \pageref{defn exterior derivative}\\
+    $i_X$, $\Lie_X$ & interior product and Lie derivative & \pageref{defn interior product forms}\\
+    $\sfv$, $\div_\sfv X$ & volume form; divergence, $\Lie_X\sfv=(\div_\sfv X)\sfv$ & \pageref{defn volume form}\\
+    $\Omega^k(M;V)$, $\Omega^k(M;E)$ & forms with values in a vector space, in a vector bundle & \pageref{defn vector-valued forms}\\
+    $\Ann(W)$ & annihilator of a subspace or subbundle & \pageref{defn annihilator}\\
+    $\Diff(M)$ & diffeomorphism group & \pageref{sec: Diff groups}\\
+    $\Aut(D)$, $\aut(D)$ & symmetries and infinitesimal symmetries of a distribution & \pageref{defn symmetry distribution}\\
+\end{longtable}
+
+\section*{Lie groups and their actions}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\rmL_g$, $\rmR_g$, $\Adg_g$ & left and right translations; conjugation $h\mapsto ghg^{-1}$ & \pageref{defn translations conjugation}\\
+    $H<G$ & Lie subgroup (immersed) & \pageref{defn lie subgroup}\\
+    $H\emb G$ & closed subgroup, an embedded Lie subgroup by the Closed Subgroup Theorem & \pageref{thm closed subgroup}\\
+    $H\embsub G$ & closed normal subgroup & \pageref{thm closed subgroup}\\
+    $G_0$ & identity component & \pageref{defn identity component}\\
+    $\rmZ_G(H)$, $\rmN_G(H)$ & centralizer and normalizer & \pageref{defn normalizer}\\
+    $\Spin_n$ & universal covering group of $\SO_n$, $n\geq3$ & \pageref{defn spin groups}\\
+    $\bbA G$ & affine extension $G\ltimes\bbK^n$ of a matrix group $G$ & \pageref{defn affine extension}\\
+    $\Aff_n(\bbR)$, $\SE_n$ & affine and Euclidean motion groups & \pageref{ex affine and euclidean groups}\\
+    $\PGL(V)$, $\PSL_n$ & projective groups & \pageref{ex Lie group representations}\\
+    $\CO_n$ & conformal orthogonal group $\Or_n\times\bbR_+$ & \pageref{defn conformal sphere}\\
+    $\Heis_3$ & Heisenberg group & \pageref{example Heisenberg group}\\
+    $N\rtimes H$ & semidirect product & \pageref{defn semidirect product}\\
+    $G'$ & commutator subgroup $[G,G]$ & \pageref{defn nilpotent solvable group}\\
+    $\Ad$, $\ad$ & adjoint representations of $G$ and $\frakg$ & \pageref{defn adjoint representation}\\
+    $\frakg=\Lief G$ & Lie algebra of $G$, with $[A,B]=\ad_AB$; likewise $\frakh$, $\frakk$ for $H$, $K$ & \pageref{defn lie algebra of lie group}\\
+    $\frakh<\frakg$, $\frakn\sub\frakg$ & Lie subalgebra, ideal & \pageref{defn lie algebra}\\
+    $\frakgl(V)$, $\frakso_n$, $\fraksu_n$, \ldots & Lie algebras of the classical groups & \pageref{ex gl_n}\\
+    $\frakz(\frakg)$ & center of a Lie algebra & \pageref{defn center lie algebra}\\
+    $\fraknil(\frakg)$ & nilradical & \pageref{defn nilradical}\\
+    $\rmR(G)$, $\frakrad(\frakg)$ & radical of a Lie group, of a Lie algebra & \pageref{defn radical group}\\
+    $A_\rmL$; $\fX(G)^G$ & left-invariant vector field with value $A\in\frakg$ at $e$; the space of all of them & \pageref{notation invariant vector fields}\\
+    $\Omega^{\smbullet}(G)^G$ & left-invariant differential forms & \pageref{defn invariant forms}\\
+    $\sfv_G$ & left-invariant volume form & \pageref{cor haar volume form}\\
+    $\Ad^\ast$, $\ad^\ast$ & coadjoint representations & \pageref{defn coadjoint representation}\\
+    $\sfK$ & Killing form & \pageref{rem killing form}\\
+    $\theta_G$ & left Maurer-Cartan form & \pageref{defn maurer-cartan form}\\
+    $\delta f$ & logarithmic (Darboux) derivative $f^\ast\theta_G$ of $f:M\to G$ & \pageref{defn logarithmic derivative}\\
+    $\ad_{\theta_G}$ & the form $\delta\Ad=\ad\circ\theta_G$ & \pageref{notation ad theta}\\
+    $\hol_\omega$, $\varGamma$ & monodromy representation of a $\frakg$-valued form, period group & \pageref{defn monodromy representation}\\
+    $\eta^{-1}(v)$ & constant vector field of a parallelism $\eta$ & \pageref{def constant vector field}\\
+    $\exp A$, $\rme^A$; $\ln$ & exponential map $\frakg\to G$; its local inverse & \pageref{defn exponential map lie group}\\
+    $\rmP(M,x_0)$ & paths starting at $x_0$ & \pageref{defn path space}\\
+    $G\overset{\Phi}{\acts}M$; $\Phi_g$, $\Phi_m$ & action of $G$ on $M$; its partial maps & \pageref{defn group action}\\
+    $G_m$ & stabilizer of a point $m$ & \pageref{defn stabilizer}\\
+    $A_\ast$ & fundamental vector field of an action; $[A_\ast,B_\ast]=-[A,B]_\ast$ for a left action & \pageref{def killing vector field action}\\
+    $M_{[H]}$ & points of orbit type $[H]$ & \pageref{defn orbit type}\\
+    $G\slash H$, $[e]$ & homogeneous space and its base point & \pageref{sec: homogeneous spaces}\\
+    $\St_k(\bbK^n)$ & Stiefel manifold of orthonormal $k$-frames & \pageref{def stiefel manifolds}\\
+    $\mathrm{Flag}_K(V)$ & flag manifold, $K=(k_1,\ldots,k_{r-1})$ the dimensions & \pageref{sec: flag manifolds}\\
+\end{longtable}
+
+\section*{Principal and associated bundles}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\PFB$, $\FB$, $\VB$ & categories of principal, fiber and vector bundles & \pageref{def pfb 3}\\
+    $P<P'$, $P\emb P'$ & principal subbundles & \pageref{rem 1.1.8 RS2}\\
+    $P\times^GF$, $P^{[\sigma]}$ & bundle associated to a principal $G$-bundle $P$ & \pageref{sec: assoc bundles}\\
+    $\Ad(P)$ & adjoint bundle $P\times^G\frakg$ & \pageref{ex associated bundles}\\
+    $\Fr(E)$ & frame bundle of a vector bundle $E$ & \pageref{defn frame bundle}\\
+    $\Fr_{\Or_{k,l}}(E,\sfh)$ & orthonormal frames of a fiber metric & \pageref{ex 1.6.6 RS2}\\
+    $\Fr^+_{\Or_{k,l}}(\T M)$, $\Fr_{\CO_n}M$ & oriented orthonormal frames, conformal frames & \pageref{ex pseudo-riemannian structure}\\
+    $\Gau(P)$, $\gau(P)$ & gauge group $\Aut_M(P)$, its Lie algebra & \pageref{defn gauge group}\\
+    $\sigma^0_n$ & defining representation of $\GL_n(\bbR)$ on $\bbR^n$ & \pageref{notation defining representation}\\
+\end{longtable}
+
+\section*{Klein geometry}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $(G,H)$ & Klein geometry, with space $G\slash H$ & \pageref{defn klein geometry}\\
+    $\underline{\Ad}$ & isotropy representation $H\to\GL(\frakg\slash\frakh)$ & \pageref{def isotropy rep}\\
+    $\FB_{(G,H)}$, $\VB_{(G,H)}$ & homogeneous fiber and vector bundles & \pageref{defn homogeneous bundle}\\
+    $\Ind^G_H(V)$, $\Res^G_H(V)$ & induced and restricted representations & \pageref{defn induced representation}\\
+\end{longtable}
+
+\section*{Differential equations}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $X^{(l)}$ & prolongation of a vector field to $\rmJ^{r+l}E$ & \pageref{notation prolonged vector fields}\\
+    $D_i$ & total derivative & \pageref{defn total derivative}\\
+    $(\bf{x},\bf{u}^{(r)})$, $u^\alpha_J$ & coordinates on the jet bundle $\rmJ^r$ & \pageref{notation jet coordinates}\\
+    $\calC$, $\Contact$ & Cartan distribution and the contact system & \pageref{def cartan distribution}\\
+    $\sfE(L)$ & Euler-Lagrange expression of a Lagrangian & \pageref{def euler operator}\\
+    $\calV^p(\calI)$ & $p$-dimensional integral elements of an exterior differential system & \pageref{def integral element}\\
+    $\cha(\calI)$ & Cauchy characteristic vector fields & \pageref{defn cauchy characteristics}\\
+\end{longtable}
+
+\section*{Connections}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\calV E$ & vertical bundle $\ker\pi_\ast$ & \pageref{defn vertical bundle}\\
+    $\calH E$; $\ver X$, $\hor X$; $\calV$ & horizontal bundle of a connection; vertical and horizontal parts of $X$; the vertical projection as a $1$-form & \pageref{defn general connection projection}\\
+    $\Hol_m$, $\Hol^0_m$ & holonomy and restricted holonomy groups & \pageref{defn holonomy group}\\
+    $\Mon_m$ & monodromy group of a flat connection & \pageref{defn monodromy flat}\\
+    $\Omega^k_{\hor}(P;V)^\sigma$ & horizontal $V$-valued $k$-forms of type $\sigma$ & \pageref{defn horizontal forms}\\
+    $\omega$ & principal connection form: $\omega(A_\ast)=A$, $\Phi_g^\ast\omega=\Ad_g^{-1}\circ\omega$ & \pageref{defn principal connection}\\
+    $\calA(P)$ & space of principal connection forms & \pageref{defn principal connection}\\
+    $\tra^\omega$ & parallel transport & \pageref{notation parallel transport}\\
+    $\Omega^\omega$ & curvature form, $\Omega^\omega=\dd\omega+\frac12[\omega,\omega]$ & \pageref{eq 1.4.9 RS2 structural}\\
+    $\frakhol_p(\omega)$ & holonomy algebra & \pageref{defn holonomy algebra}\\
+    $\rmD^\omega$ & covariant exterior derivative, $(\rmD^\omega\alpha)(X_0,\ldots)=\dd\alpha(\hor X_0,\ldots)$ & \pageref{defn covariant exterior derivative}\\
+    $\nabla^\omega$, $\nabla_X$ & covariant derivative on an associated vector bundle & \pageref{defn covariant derivative}\\
+    $\sfR^\nabla$ & curvature endomorphism form in $\Omega^2(M;\End E)$ & \pageref{def curvature endomorphism}\\
+    $\Gamma_f(E)$ & sections of $E$ along a map $f$ & \pageref{defn section along map}\\
+    $\theta$ & soldering form & \pageref{defn soldering form frame bundle}\\
+    $\Theta$ & torsion form $\rmD^\omega\theta$ & \pageref{defn torsion form}\\
+    $\sfR$, $\sfT$ & curvature and torsion tensors; $\sfR(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ & \pageref{defn curvature torsion tensors}\\
+    $\scrR$, $\scrT$ & curvature and torsion functions on $\Fr(\T M)$: $\Omega=\frac12\scrR\circ\theta\wedge\theta$, $\Theta=\frac12\scrT\circ\theta\wedge\theta$ & \pageref{eq def affine curvature, torsion functions}\\
+    $\rmC(M,[\sfg])$ & conformal group & \pageref{ex conformal structure}\\
+\end{longtable}
+
+\section*{Cartan geometry}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $(P\to M,\eta)$ & Cartan geometry with Cartan connection $\eta\in\Omega^1(P;\frakg)$ & \pageref{def cartan geometry I}\\
+    $\Omega$ & curvature, $\Omega(X,Y)=\dd\eta(X,Y)+[\eta(X),\eta(Y)]$ & \pageref{defn cartan curvature}\\
+    $\scrK$ & curvature function $P\to\bigwedge\nolimits^2(\frakg\slash\frakh)^\ast\otimes\frakg$, $\Omega=\frac12\scrK\circ\eta\wedge\eta$ & \pageref{defn cartan curvature}\\
+    $\Car_{(G,H)}$ & category of Cartan geometries of type $(G,H)$ & \pageref{def category of cartan geom}\\
+    $\calS(P)$ & Cartan's space, the bundle of model spaces & \pageref{defn cartan space}\\
+    $\dev_\gamma$ & development of a path $\gamma$ & \pageref{def development of paths}\\
+    $\Aut(P,\eta)$, $\aut(P,\eta)$ & automorphisms and infinitesimal automorphisms & \pageref{defn cartan automorphisms}\\
+\end{longtable}
+
+\section*{Riemannian geometry}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\langle e,e'\rangle_\sfh$ & fiber metric on a vector bundle & \pageref{defn bundle metric}\\
+    $\sfg$, $\langle\cdot,\cdot\rangle$ & Riemannian metric & \pageref{defn riemannian manifold}\\
+    $\Isom(M,\sfg)$ & isometry group & \pageref{defn isometry}\\
+    $d$, $d_\sfg$ & Riemannian distance & \pageref{defn riemannian distance}\\
+    $X^\flat$, $\alpha^\sharp$ & musical isomorphisms $\T M\leftrightarrow\T^\ast M$ & \pageref{defn musical isomorphisms}\\
+    $\sfv_\sfg$ & Riemannian volume form & \pageref{thm riemannian volume form}\\
+    $\exp_m$ & exponential map at $m$ & \pageref{defn exponential map}\\
+    $\Ric$, $\mathsf{Sc}$ & Ricci and scalar curvature; $\Ric(X,Y)=\tr(Z\mapsto\sfR(Z,X)Y)$ & \pageref{defn ricci scalar}\\
+    $\sec(X,Y)$ & sectional curvature $\langle\sfR(X,Y)Y,X\rangle\slash\left(\lVert X\rVert^2\lVert Y\rVert^2-\langle X,Y\rangle^2\right)$ & \pageref{defn sectional curvature}\\
+    $\sec\leq k$ & curvature bound at every point and plane & \pageref{notation curvature bounds}\\
+    $\mathsf{W}$ & Weyl tensor & \pageref{defn weyl tensor}\\
+    $\nabla_s$, $\nabla_t$ & covariant derivatives along a two-parameter map & \pageref{notation covariant derivative variations}\\
+    $\sfII$, $W_N$ & second fundamental form, Weingarten map & \pageref{defn second fundamental form}\\
+    $\rmN S$, $\nabla^\perp$, $\sfR^\perp$ & normal bundle, normal connection and its curvature & \pageref{defn normal connection}\\
+    $H$ & mean curvature vector $\tr_\sfg\sfII$ & \pageref{defn mean curvature vector}\\
+    $\star$ & Hodge star & \pageref{defn hodge star}\\
+    $\mathcal{R}$ & curvature operator on $\bigwedge\nolimits^2\T_mM$ & \pageref{defn curvature operator}\\
+    $\dd^\ast$ & codifferential & \pageref{defn codifferential}\\
+    $\Delta$, $\calH^k(M)$ & Hodge Laplacian $\dd\dd^\ast+\dd^\ast\dd$ (nonnegative), harmonic $k$-forms & \pageref{defn hodge laplacian}\\
+    $\nabla^\ast\nabla$ & rough Laplacian & \pageref{defn rough laplacian}\\
+    $L^2(M,E)$ & square-integrable sections & \pageref{notation L2 sections}\\
+    $\rmH^k(M)$, $b_k(M)$ & de Rham group (closed modulo exact forms), Betti number & \pageref{defn de rham group}\\
+\end{longtable}
+
+\section*{Complex and symplectic geometry}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $\GL(V,\sfJ)$, $V_\sfJ$ & complex-linear group of a complex structure; $V$ as a complex vector space & \pageref{ex linear G-structures}\\
+    $\sfJ$ & (almost) complex structure & \pageref{defn almost complex structure}\\
+    $\T^{1,0}M$, $\T^{0,1}M$ & holomorphic and antiholomorphic tangent bundles & \pageref{defn holomorphic tangent bundle}\\
+    $\Omega^{p,q}(M)$, $\Omega^{p,q}(M;E)$ & forms of type $(p,q)$, with values in $E$ & \pageref{defn forms of type pq}\\
+    $\partial$, $\wb\partial$ & Dolbeault operators, $\dd=\partial+\wb\partial$ & \pageref{defn dolbeault operators}\\
+    $K_M$ & canonical bundle $\bigwedge\nolimits^{n,0}\T^\ast M$ & \pageref{defn canonical bundle}\\
+    $\omega$, $\sfh$ & fundamental form $\sfg(\sfJ\cdot,\cdot)$ of a Hermitian metric, Hermitian form $\sfg-\rmi\omega$ & \pageref{defn hermitian metric}\\
+    $c_1(L)$ & first Chern class, represented by $\frac{\rmi}{2\pi}F$ & \pageref{defn first chern class}\\
+    $L$, $\varLambda$ & Lefschetz operator $\omega\wedge\cdot$ and its adjoint & \pageref{defn lefschetz operator}\\
+    $\Omega^2_\pm$ & self-dual and anti-self-dual $2$-forms & \pageref{ex self-dual equations}\\
+    $(M,\omega)$ & symplectic manifold & \pageref{defn symplectic manifold}\\
+    $X_H$ & Hamiltonian vector field, $i_{X_H}\omega=\dd H$ & \pageref{defn hamiltonian vector field}\\
+    $\{f,g\}$ & Poisson bracket & \pageref{defn poisson manifold}\\
+    $\alpha\equiv\beta\pmod\theta$ & $\alpha-\beta=\theta\wedge\gamma$ for some form $\gamma$ & \pageref{notation congruence mod forms}\\
+    $\mu$, $\mu_A$ & momentum map $M\to\frakg^\ast$, $i_{A_\ast}\omega=\dd\mu_A$ & \pageref{defn momentum map}\\
+    $M_\xi$ & reduced space $\mu^{-1}(\xi)\slash G_\xi$ & \pageref{defn reduced space}\\
+\end{longtable}
+
+\section*{Compact Lie groups}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $L^2(G)$ & square-integrable functions for the normalized Haar measure & \pageref{notation L2 group}\\
+    $T$, $\frakt$ & maximal torus and its Lie algebra & \pageref{defn maximal torus}\\
+    $\varLambda$, $\varLambda^\ast$ & the lattice $\ker\left(\exp|_\frakt\right)$ and its dual lattice in $\frakt^\ast$ & \pageref{lem characters torus}\\
+    $t^\mu$ & character $\rme^{2\pi\rmi\mu(H)}$ of $T$, $t=\exp H$, $\mu\in\varLambda^\ast$ & \pageref{lem characters torus}\\
+    $W$ & Weyl group $\rmN_G(T)\slash T$ & \pageref{defn weyl group}\\
+    $\Phi$, $\frakg_\alpha$ & roots and root spaces & \pageref{defn roots}\\
+    $\alpha^\vee$, $s_\alpha$; $\Phi^\vee$ & coroot and reflection in the wall $\ker\alpha$; the set of coroots & \pageref{defn coroot}\\
+    $\Phi^+$, $\Delta$, $s_i$ & positive roots, simple roots, simple reflections & \pageref{defn simple roots}\\
+    $\rho$ & Weyl vector $\frac12\sum_{\alpha\in\Phi^+}\alpha$ & \pageref{defn dominant weights}\\
+    $V_\lambda$, $\chi_\lambda$ & irreducible representation of highest weight $\lambda$, its character & \pageref{thm weyl character formula}\\
+    $\calO_X$, $\omega_X$; $\calO_\mu$ & adjoint orbit with its Kirillov-Kostant-Souriau form; the orbit of $H_\mu$ & \pageref{notation kks orbits}\\
+    $L_\lambda$ & homogeneous line bundle $G\times^T\bbC_\lambda$ on $G\slash T$ & \pageref{eq homogeneous line bundles}\\
+\end{longtable}
+
+\section*{Homology}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.3cm}r@{}}
+    $Z_n$, $B_n$, $\rmH_n$ & cycles, boundaries and homology of a chain complex & \pageref{defn homology of complexes}\\
+    $f\sim g$ & chain homotopic chain maps & \pageref{defn chain homotopy}\\
+    $\Delta^n$, $C_n(X)$ & standard simplex, singular chains & \pageref{defn singular simplices}\\
+    $\rmH_n(X)$ & singular homology & \pageref{defn singular homology}\\
+    $\wt{\rmH}_n(X)$ & reduced homology & \pageref{defn reduced homology}\\
+    $\rmH^{\mathrm{CW}}_n(X)$ & cellular homology & \pageref{defn cellular homology}\\
+    $\rmH_n(\bm{C},G)$, $\rmH^n(\bm{C},G)$ & (co)homology with coefficients & \pageref{defn homology with coefficients}\\
+    $\Tor$, $\Ext$ & derived functors of $\otimes$ and $\Hom$ & \pageref{defn left tor}\\
+    $\Der(G,A)$ & crossed homomorphisms & \pageref{defn crossed homomorphism}\\
+\end{longtable}
+\endgroup

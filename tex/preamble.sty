@@ -221,6 +221,7 @@
 \DisableLigatures[N]{encoding=*, family =*}
 \SetTracking{encoding=*, shape=sc}{0} %reduce spacing in small caps
 
+\usepackage{longtable} % tables that break across pages (Notation chapter)
 \usepackage{titlesec} %change title spacing for sections
 \titlespacing*{\section}
 {0pt}{0.7\baselineskip}{0.3\baselineskip}
@@ -976,7 +977,7 @@
 
 
 
-\usepackage[acronym,toc,section=section,nogroupskip]{glossaries-extra} % latexmk runs makeglossaries (latexmkrc)
+\usepackage[acronym,toc,section=chapter,nogroupskip]{glossaries-extra} % latexmk runs makeglossaries (latexmkrc)
 \renewcommand{\glsnamefont}[1]{\textbf{#1}}
 \renewcommand*{\glsclearpage}{}
 \makeglossaries

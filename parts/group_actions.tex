@@ -25,7 +25,7 @@
 
 \chapter{Lie Theory II: Geometric Structure}\label{chap: Lie theory ii}
 
-\section{Invariant vector fields}
+\section{Invariant vector fields}\label{sec: invariant vector fields}
 
 In this \sect\ we show that the tangent bundle of any Lie group is trivial and has two natural sets of global frames, i.e., \emph{absolute parallelisms}. This makes Lie groups a natural geometric generalization of, say, Euclidean spaces, on which all tangent vectors can be compared to each other via parallel transport to the origin.
 
@@ -42,7 +42,7 @@ Recall that a left-invariant vector field $X\in\fX(G)^G$ on a Lie group $G$ is d
 \[A_\rmL(g)\coloneqq (\rmL_g)_\ast A,\quad A_\rmR(g)\coloneqq (\rmR_g)_\ast A,\]
 (and we will often use Latin capital letters to denote Lie algebra elements).
 
-\paragraph{Construction III} Recall that we denote by $\fX(G)^G$ the space of left-invariant vector fields on $G$. As we will now show, the Lie derivative endows this space with a structure of a Lie algebra that is isomorphic to our earlier constructions of $\Lief G$.
+\paragraph{Construction III} Recall that we denote by $\fX(G)^G$ the space of left-invariant vector fields on $G$.\label{notation invariant vector fields} As we will now show, the Lie derivative endows this space with a structure of a Lie algebra that is isomorphic to our earlier constructions of $\Lief G$.
 
 \begin{lem}\label{lem 471841}
     If $X\in\fX(G)^G$, then the flow $\Fl^X:G\times \bbR \to G$ is left-invariant, i.e.
@@ -127,7 +127,7 @@ The following is an elementary form of the celebrated Maurer-Cartan equation whi
 
 \section{Invariant differential forms}\label{subsec: invariant diff forms}
 
-\begin{defn}[Coadjoint representation]
+\begin{defn}[Coadjoint representation]\label{defn coadjoint representation}
     The duals of the adjoint representations of $G$ and $\frakg$ are called the coadjoint representations of $G$ and $\frakg$ and are denoted by $\Ad^\ast$ and $\ad^\ast$, respectively. By definition,
     \[(\Ad^\ast_g \xi)(B)=\xi\left(\Ad_g^{-1}B\right),\quad  g\in G,\;B\in\frakg,\;\xi\in\frakg^\ast,\]
     and 
@@ -135,7 +135,7 @@ The following is an elementary form of the celebrated Maurer-Cartan equation whi
 \end{defn}
 
 
-\begin{defn}[Invariant differential form]
+\begin{defn}[Invariant differential form]\label{defn invariant forms}
     A differential form $\xi$ on a Lie group $G$ is called left-invariant if $\rmL_g^\ast\xi =\xi $ for all $g\in G$, and right-invariant if $\rmR_g^\ast\xi=\xi$.
 
     The set of left-invariant differential forms on $G$ is denoted by $\Omega^{\smbullet }(G)^G$. Written pointwise, for $1$-forms, the defining condition reads $\xi_{gh}\circ (\rmL_g)_{\ast h}=\xi_g$ for all $g,h\in G$ or, equivalently,
@@ -181,7 +181,7 @@ We will thus identify left-invariant differential $r$-forms with elements of $\b
 
 Proposition~\ref{prop 5.5.2 RS1} implies, in particular, that the space of left-invariant $n$-forms (where $n=\dim G$) is one-dimensional and is spanned by $\alpha^1\wedge\ldots\wedge\alpha^n$ for any basis $\{\alpha^i\}$ in $\frakg^\ast$. By left-invariance, every nonzero element of this space is a volume form.
 
-\begin{cor}
+\begin{cor}\label{cor haar volume form}
     On every Lie group there exists a left-invariant volume form $\sfv_G$.\footnote{Invariant volume forms on Lie groups are also sometimes denoted by $\dd g$, but we will avoid this notation due to its likely confusion with the identity tensor on $\T G$.} This form is unique up to multiplication by a nonzero scalar. 
 \end{cor}
 
@@ -278,7 +278,7 @@ There holds the following analog of Proposition~\ref{prop 5.5.2 RS1}.
 
 According to Proposition~\ref{prop 5.5.10 RS1}, left-invariant $\frakg$-valued 1-forms can be identified with linear endomorphisms of $\frakg$. One canonical endomorphism, the identity, gives rise to a very important $1$-form.
 
-\begin{defn}[Maurer-Cartan form]
+\begin{defn}[Maurer-Cartan form]\label{defn maurer-cartan form}
     The unique left-invariant $\frakg$-valued 1-form on $G$ that restricts to $\id_\frakg$ on $\T_e G$ is called the (left) Maurer-Cartan form of $G$, denoted by $\theta_G$.
 \end{defn}
 
@@ -472,7 +472,7 @@ In this \sect\ we study how Lie group structures arise from local data. These re
 
 The Maurer-Cartan form provides the infinitesimal information about the group structure while the Maurer-Cartan equation gives the only local obstruction to its integrability. The explicit local formulation is contained in the following theorem, which is a consequence of the Frobenius Theorem.
 
-\begin{defn}[Logarithmic derivative of group-valued functions]\index{Logarithmic derivative}
+\begin{defn}[Logarithmic derivative of group-valued functions]\index{Logarithmic derivative}\label{defn logarithmic derivative}
     Let $G$ be a Lie group and $M$ a smooth manifold. For a smooth map $f:M\to G$, its (left) logarithmic derivative $\delta f:\T M\to \frakg$, also called the \emph{Darboux derivative},\index{Darboux derivative|see {Logarithmic derivative}} is defined by
     \[\delta f=f^\ast\theta_G=\theta_G\circ f_\ast=\rmL_{f\ast}^{-1}\circ f_\ast,\]
     where $\theta_G$ is the Maurer-Cartan form of $G$ and $\rmL_{f\ast}^{-1}$ stands for the action of $\rmL_{f(m)\ast}^{-1}$ on $\T_{f(m)}G$.
@@ -526,7 +526,7 @@ The local theorem immediately implies its own global version in the case when $M
     where $\varPhi\circ \rmL_{f(m)}=\rmL_{\varPhi\circ f(m)}\circ \varPhi$ because $\varPhi$ is a homomorphism.
 \end{proof}
 
-In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic derivative $\delta \Ad=(\Ad)_{\ast e}\circ \delta\id_G=\ad\circ\theta_G$, which we denote by $\ad_{\theta_G}$. The following corollary follows.
+In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic derivative $\delta \Ad=(\Ad)_{\ast e}\circ \delta\id_G=\ad\circ\theta_G$, which we denote by $\ad_{\theta_G}$.\label{notation ad theta} The following corollary follows.
 
 \begin{cor}[{{\cite[Cor.~5.3]{Sharpe}}}]\label{cor 5.3 Sharpe}
     Let $G$ be a Lie group with Lie algebra. Then $\Ad:G\to \GL(\frakg)$ is the unique map $f:G\to \GL(\frakg)$ satisfying
@@ -561,7 +561,7 @@ In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic
 
 Thus, each such $1$-form produces a well-defined map from the fundamental group $\pi_1(M,x_0)$ to $G$ by $\hol([\gamma])=\wt{\gamma}(1)$. We immediately observe that the concatenation of loops in $M$ produces products of corresponding group elements in $G$: $\hol(\gamma_1\bullet \gamma_2)=(\wt{\gamma}_1\bullet\wt{\gamma}_2)(1)=\hol(\gamma_1)\wt{\gamma}_2(1)=\hol(\gamma_1)\hol(\gamma_2)$. Thus this is a homomorphism.
 
-\begin{defn}[Monodromy representation]\index{Monodromy representation}
+\begin{defn}[Monodromy representation]\index{Monodromy representation}\label{defn monodromy representation}
     If $\omega\in\Omega^1(M;\frakg)$ satisfies the structure equation, then its developments along closed loops starting at $x_0\in M$ determine a homomorphism $\hol_\omega:\pi_1(M,x_0)\to G$, called the monodromy representation of $\omega$. The image of $\hol_\omega$ denoted by $\varGamma\subset G$ is called the \emph{period group}, or the \emph{monodromy group}. Assuming $M$ is path-connected, different choices of $x_0$ lead to conjugate monodromy groups.
 \end{defn}
 
@@ -952,7 +952,7 @@ The following is a well-known fact of linear algebra.
 \section{Exponential map}
 
 
-\begin{defn}[Exponential map]\index{Exponential map}
+\begin{defn}[Exponential map]\index{Exponential map}\label{defn exponential map lie group}
     Given a Lie group $G$ with Lie algebra $\frakg=\Lief G$, the exponential map $\exp:\frakg\to G$ assigns to each $A\in \frakg$ the group element
     \[\exp A=\gamma_A(1),\]
     where $\gamma_A$ is the \gls{ops} generated by $A$. As a consequence, the \gls{ops} generated by $A$ can be written as \[\gamma_A(t)=\gamma_{tA}(1)=\exp tA=\rme^{tA}.\]
@@ -2753,7 +2753,7 @@ We begin by recalling a few definitions related to actions of Lie groups on mani
 \end{rem}
 
 
-\begin{defn}[Properties of Lie group actions]\index{Lie group action}
+\begin{defn}[Properties of Lie group actions]\index{Lie group action}\label{defn orbit space lie action}
     Let $(M,G,\Phi)$ be a manifold $M$ with a smooth action $\Phi$ of a Lie group $G$, i.e., a \emph{$G$-manifold}. 
     \begin{enumerate}
         \item Two points $m_1,m_2\in M$ are called conjugate under $\Phi$ if $m_2=\Phi_g(m_1)$ for some $g\in G$. Conjugacy is an equivalence relation and its equivalence classes are called \emph{orbits}\index{Orbit} of $G$ under $\Phi$. The set of equivalence classes, equipped with the quotient topology, is called the \emph{orbit space} of $(M,G,\Phi)$ and is denoted by $M\slash G$ (sometimes left and right actions are distinguished so that a quotient by a left action is denoted $G\bslash M$ and by a right action $M\slash G$).\index{Orbit space}
@@ -2807,7 +2807,7 @@ We observe
 That is, the stabilizers of any two points lying on the same orbit are conjugate.
 
 
-\begin{defn}[Orbit type]\index{Orbit type}
+\begin{defn}[Orbit type]\index{Orbit type}\label{defn orbit type}
     Let $(M,G,\Phi)$ be a Lie group action. The type of an orbit $\scrO$ is defined to be the conjugacy class of subgroups of $G$ given by $\{G_m:m\in \scrO\}$. The set of conjugacy classes of subgroups of $G$ which appear as types of orbits under $\Phi$ is called the set of orbit types of $(M,G,\Phi)$. For a given orbit type $[H]$, the subset of $M$ of orbit type $[H]$ will be denoted by $M_{[H]}$.
 \end{defn}
 
@@ -3563,7 +3563,7 @@ The idea of getting a transitive action on $\RP^n$ (resp.~$\bbS^n)$ by viewing i
 
 Our next example is certainly the best studied example of a parabolic geometry, namely conformal structures. Consider $\bbR^{n+2}$ endowed with an inner product $\<\cdot,\cdot\>$ of signature $(n+1,1)$, and the \emph{light cone} $C$ of nonzero null vectors, i.e., $C=\{v\in\bbR^{n+2}:v\neq 0,\<v,v\>=0\}$. Taking the standard inner product of this signature, $C$ consists of all nonzero solutions of the equation $x_{n+2}^2=x_1^2+\cdots +x_{n+1}^2$. In particular, any element of $C$ has nonzero last coordinate. Consider the space of lines in $C$, i.e., $C\slash \sim$ where $x\sim y$ iff $x=\lambda y$ for some $\lambda \in \bbR^\times$. Viewing $\bbS^n$ as the unit sphere in the subspace $\bbR^{n+1}\subset \bbR^{n+2}$, the map $x\mapsto (x,1)$ includes $\bbS^n$ into $C$ and thus induces a smooth map to the quotient space $C\slash \sim$. Conversely, for $v=(v_1,\ldots,v_{n+2})\in C$ we get $v_{n+2}\neq 0$ and $\frac{1}{v_{n+2}}(v_1,\ldots,v_{n+1})$ lies in $\bbS^n\subset \bbR^{n+1}$. This defines a smooth map $C\to \bbS^n$ which factors to an inverse $C\slash \sim\to \bbS^n$ of the map $\bbS^n\to C\slash \sim$ above. Hence we may view $\bbS^n$ as the space of null lines in $(\bbR^{n+2},\<\cdot,\cdot\>)$. This immediately suggests another way to make $\bbS^n$ into a homogeneous space.
 
-\begin{defn}[Conformal sphere]
+\begin{defn}[Conformal sphere]\label{defn conformal sphere}
     Consider the standard action of $\Or_{n+1,1}$ on $\bbR^{n+2}$, which leaves the null cone $C$ invariant. Since it acts linearly, it factors to a smooth action on $\bbS^n\cong C\slash \sim$. In fact the action on $C$ is transitive and thus we get a diffeomorphism
     \[\bbS^n\cong \Or_{n+1,1}\slash P,\]
     where $P$ is the stabilizer subgroup of some point of $\bbS^n$. The subgroup $P$ is usually called the Poincar\'e conformal group. For now we just note that $P$ is parabolic and is the semidirect product of the conformal orthogonal group $\CO_n=\Or_n\times\bbR_+$ with an $n$-dimensional vector group.
@@ -3596,7 +3596,7 @@ In this section we study the basic structure of nilpotent (and, to much lesser e
 
 How far a group is from being commutative is measured by its commutators $[g,h]=ghg^{-1}h^{-1}$, and iterating commutators leads to two classical classes of ``almost abelian'' groups.
 
-\begin{defn}[Nilpotent, solvable group]\index{Nilpotent!Lie group}\index{Solvable!Lie group}
+\begin{defn}[Nilpotent, solvable group]\index{Nilpotent!Lie group}\index{Solvable!Lie group}\label{defn nilpotent solvable group}
     For a group $G$, its \emph{(lower) central series} is defined as
     \[C^1(G)\coloneqq G,\quad C^{m+1}(G)\coloneqq [G,C^m(G)].\]
     In particular, $C^2(G)=[G,G]$ is the \emph{commutator subgroup}, often denoted $G'$. A group $G$ is called nilpotent if $C^{r+1}(G)=\{e\}$ for some $r\in\bbZ_{\geq 0}$. Each $C^m(G)$ is a normal subgroup of $G$ such that $C^{m+1}(G)\subset C^m(G)$.
@@ -3792,7 +3792,7 @@ In particular, every representation of a finite-dimensional Lie algebra can be m
 
 The main consequence of the above lemma is that in every finite-dimensional Lie algebra $\frakg$, there is a largest nilpotent ideal. In fact, if $\frakn\sub\frakg$ is a nilpotent ideal of maximal dimension and $\frakm\sub\frakg$ any other nilpotent ideal, then the nilpotency of $\frakn+\frakm$ implies that $\frakm\subset\frakn$. Therefore, the ideal $\frakn$ contains all other nilpotent ideals, and hence is unique.
 
-\begin{defn}[Nilradical]\index{Nilradical}
+\begin{defn}[Nilradical]\index{Nilradical}\label{defn nilradical}
     The nilradical of a finite-dimensional Lie algebra is the unique maximal nilpotent ideal, denoted by $\fraknil(\frakg)$.
 \end{defn}
 
@@ -4154,7 +4154,7 @@ Every connected Lie group contains a largest ``solvable part''. If $N_1,N_2$ are
 
 Its infinitesimal counterpart exists for the same reason.
 
-\begin{defn}[Radical]\index{Radical}
+\begin{defn}[Radical]\index{Radical}\label{defn radical lie algebra}
     Proposition~\ref{prop 5.4.3 HN}(iii) shows that in every finite-dimensional Lie algebra $\frakg$, there is a unique maximal solvable ideal (the sum of all solvable ideals). This ideal is called the radical of $\frakg$, denoted $\frakrad(\frakg)$.
 \end{defn}
 
@@ -4651,7 +4651,7 @@ The following is an exercise.
 
 Recall that all categories $\FB^\sigma$ for different \emph{faithful} $G$-actions $\sigma$ are equivalent to each other. Therefore, the category $\PFB^G=\FB^{\rmL^G}$ (where $\rmL^G$ stands for the action $G\overset{\rmL}{\acts}G$) is equivalent to any of the categories $\FB^\sigma$ of such $G$-bundles. The functor providing this equivalence is $C_{\sigma,\rmL^G}:\PFB^G\to \FB^\sigma$. Its pseudoinverse, $C_{\rmL^G,\sigma}$, also plays a prominent role in the theory of bundles and has a special name.
 
-\begin{defn}[Frame bundle]\index{Frame bundle}
+\begin{defn}[Frame bundle]\label{defn frame bundle}\index{Frame bundle}
     If $(E\overset{\pi}{\to}M,G\overset{\sigma}{\acts}F,\calG)$ is a $G$-bundle (cf.\ Definition~\ref{def G-bundle}), then the principal $G$-bundle 
     \[\Fr(E,\calG)=\Fr_G(E)\coloneqq C_{\rmL^G, \sigma}(E),\] 
     determined up to isomorphism by the maximal cocycle of $E$, is called the $G$-frame bundle of $E$.
@@ -5018,7 +5018,7 @@ We have thus managed to describe all morphisms between completely arbitrary \gls
 
 Let us now return to morphisms of principal bundles. Vertical automorphisms of a principal bundle play a particularly big role in applications such as physics and have a special name.
 
-\begin{defn}[Gauge transformations]\index{Gauge transformation}\index{Gauge group}
+\begin{defn}[Gauge transformations]\index{Gauge transformation}\index{Gauge group}\label{defn gauge group}
     Let $P\overset{\pi}{\to}M$ be a principal $G$-bundle. Its group of automorphisms in the category $\PFB^G_M$, i.e., vertical bundle automorphisms, is denoted 
     \[\Gau(P)\coloneqq \Aut_M(P),\]
     and is called its group of \emph{active local gauge transformations}, or simply the \emph{gauge group}. By Proposition~\ref{prop 1.2.6 RS2} and Corollary~\ref{cor 1.2.7 RS2}, there are natural bijections \[\Gau(P)\cong \Gamma^\infty(P\times^G_MP)\cong \Hom_{\Adg(G)}(P,G)\cong \Gamma^\infty\left(\Adg(P)\right),\]

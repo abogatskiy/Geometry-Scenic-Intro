@@ -7,7 +7,7 @@
 The language of category theory is extremely useful throughout all modern mathematics, but historically it came out of developments in algebraic topology and geometry. Here we try to give a short but intuitive introduction that is focused on ``unlearning'' certain bad habits from traditional mathematics and pushing the reader towards this higher-level way of thinking, which will come in very handy for us later in geometry and group theory. For a more comprehensive introduction for beginners see for example \cite{Leinster, Perrone}.
 
 
-\begin{defn}[Categories]
+\begin{defn}[Categories]\label{defn categories}
     A category\index{Category} $\mathcal{C}$ consists of
     \begin{enumerate}
     \item A class $\ob(\mathcal{C})$ of \emph{objects};
@@ -317,7 +317,7 @@ multiplication and an identity element.} with the morphisms being group homomorp
     functor acts on homomorphisms by restricting them to their action
     on the commutant subgroup, i.e., for $f:G\rightarrow H$, $F(f)=\restr f{[G,G]}$.
 
-    Commutant subgroups are also normal subgroups\footnote{$H$ is a normal subgroup of $G$ if $ghg^{-1}\in H~\forall~g\in G,h\in H$. We denote this interchangeably by $H \trianglelefteqslant G$ or $H \sub G$. General subgroups are denoted interchangeably by $H\leq G$ or $H<G$.\index{$<$}}
+    Commutant subgroups are also normal subgroups\footnote{$H$ is a normal subgroup of $G$ if $ghg^{-1}\in H~\forall~g\in G,h\in H$. We denote this interchangeably by $H \trianglelefteqslant G$ or $H \sub G$. General subgroups are denoted interchangeably by $H\leq G$ or $H<G$.\index{$<$}\label{notation subgroups}}
     and one can verify that the quotient\footnote{The quotient group $G/H$ is the group of cosets $gH$
     with multiplication inherited from the original group.} $G/[G,G]$ is an abelian group, called the \emph{abelianization}
     of $G$. Hence, one can define the abelianization functor
@@ -411,7 +411,7 @@ We can define three categories of rings:
     simply applies $f$ to every coefficient of the polynomial.
 \end{example}
 %
-\begin{example}
+\begin{example}\label{ex matrix rings}
     Just as we can define square matrices of real numbers, we can also
     define square matrices with coefficients taken from a commutative
     ring $R$, the set of matrices being denoted by $\Mat_n(R)$,
@@ -521,7 +521,7 @@ $\bullet$.
 \end{example}
 Vector spaces are nothing but a special case of ring modules, where
 the ring is replaced by a field.
-\begin{defn}[Vector spaces]\index{Vector space}
+\begin{defn}[Vector spaces]\index{Vector space}\label{defn vector spaces}
     A vector space $V$ over a field $\bbK$ is simply a $\bbK$-module, i.e.
     an abelian group with a multiplicative action of the field $\bbK$. Morphisms
     between vector spaces are therefore $\bbK$-module morphisms (a.k.a.
@@ -2452,7 +2452,7 @@ In practice, the most convenient way to show that something is connected is to c
     A \emph{path} in $X$ from $x$ to $y$ is a continuous map $\gamma:[0,1]\to X$ with $\gamma(0)=x$ and $\gamma(1)=y$. The space $X$ is \emph{path-connected} if any two of its points can be joined by a path.
 \end{defn}
 
-Being joined by a path is an equivalence relation: paths can be reversed, $t\mapsto\gamma(1-t)$, and concatenated, by running through the first path at double speed and then through the second one. The equivalence classes are called \emph{path components}, and their set is denoted
+Being joined by a path is an equivalence relation: paths can be reversed, $t\mapsto\gamma(1-t)$, and concatenated, by running through the first path at double speed and then through the second one. The equivalence classes are called \emph{path components}, and their set is denoted\label{notation path components}
 \[\pi_0(X)=\{\text{path components of }X\}.\]
 A continuous map $f:X\to Y$ sends paths to paths, so it induces a map $\pi_0(f):\pi_0(X)\to\pi_0(Y)$, and $\pi_0:\mathsf{Top}\to\mathsf{Set}$ is a functor. In particular, homeomorphic spaces have the same number of path components. This is our first, rather primitive, ``algebraic'' invariant.\index{$\pi_0$}
 
@@ -3216,7 +3216,7 @@ Homeomorphism is a very rigid relation, and topological invariants that can actu
     Reflexivity and symmetry are clear ($F(1-t,x)$ reverses a homotopy). For transitivity, run the two homotopies one after the other at double speed. The result is continuous because its restrictions to the closed sets $\left[0,\frac12\right]\times X$ and $\left[\frac12,1\right]\times X$ are continuous and agree on their intersection, so the preimage of a closed set is a union of two closed sets. For composition, use $(t,x)\mapsto G(t,F(t,x))$.
 \end{proof}
 
-The set of homotopy classes of maps $X\to Y$ is denoted $[X,Y]$. By the proposition, homotopy classes can be composed, which gives the \emph{homotopy category} $\mathsf{hTop}$\index{Category!homotopy} whose objects are spaces and whose morphisms are homotopy classes of maps.
+The set of homotopy classes of maps $X\to Y$ is denoted $[X,Y]$.\label{notation homotopy classes} By the proposition, homotopy classes can be composed, which gives the \emph{homotopy category} $\mathsf{hTop}$\index{Category!homotopy} whose objects are spaces and whose morphisms are homotopy classes of maps.
 
 \begin{example}\label{example homotopies}
     \begin{enumerate}
@@ -3370,7 +3370,7 @@ The invariant $\pi_0$ counts the pieces of a space by asking which points can be
     Let $X$ be a path-connected topological space, pick a ``base point'' $x_0\in X$, and consider the set of all \emph{loops}\index{Homotopy!pointed} in $X$ based at $x_0$, i.e., paths $\gamma\in C([0,1], X)$ such that $\gamma(0)=\gamma(1)=x_0$. A pointed homotopy between two such loops is a homotopy $F\in C([0,1]\times[0,1],X)$ such that $F(\cdot,0)=F(\cdot,1)=x_0$. Pointed homotopy is an equivalence relation on the set of based loops.
 \end{defn}
 
-\begin{defn}[Fundamental/Poincar\'e group]\index{Fundamental group}
+\begin{defn}[Fundamental/Poincar\'e group]\label{defn fundamental group}\index{Fundamental group}
     The fundamental group $\pi_1(X,x_0)$ of a path-connected space $X$ with a base point $x_0$ is defined as the set $\{ [\gamma]\}$ of pointed homotopy classes of based loops with the inversion operation given by $[\gamma(t)]^{-1}=[\gamma(1-t)]$ and the multiplication operation 
     \[
     [\gamma_1(t)]\circ [\gamma_2(t)]=\left[ \begin{cases} \gamma_1(2t), & t\in[0,1/2], \\ \gamma_2(2t-1), & t\in(1/2,1] \end{cases}\right].
@@ -3722,7 +3722,7 @@ The following is a straightforward consequence of the Seifert-van~Kampen Theorem
 
 We close this \sect\ with a more conceptual look at the fundamental group, which will be essential for the higher homotopy groups of \Chap~\ref{ch homotopy theory}. As we saw, $\pi_1(X)=[\bbS^1,X]_\bullet$ is a set of homotopy classes of pointed maps. There are two natural ways to produce groups of this kind: by ``doubling'' the source of the maps, or by ``looping'' their target.
 
-\begin{defn}[Suspension]\index{Suspension}
+\begin{defn}[Suspension]\index{Suspension}\label{defn suspension}
     The suspension of a topological space $X$ is defined as the quotient space $SX=(X\times [0,1])/(X\times \{0\},X\times\{1\})$ (i.e., a cylinder over $X$ where each of the two faces is then collapsed into a point -- best visualized as a double cone over $X$). If $X$ is a pointed space with basepoint $x_0$, then the \emph{reduced suspension}\index{Suspension!reduced} is defined as $\Sigma X=(X\times [0,1])/(X\times \{0\}\cup X\times\{1\}\cup\{x_0\}\times [0,1])$, and the new basepoint is the image of $(x_0,0)$ in the quotient. Equivalently, $\Sigma X=X\wedge \bbS^1=X\times \bbS^1/(X\vee \bbS^1)$.
 \end{defn}
 
@@ -3846,7 +3846,7 @@ Since an open ball is homeomorphic to $\bbR^n$ (Example~\ref{example homeomorphi
 
 Being locally Euclidean is far from enough to make a space well-behaved. The line with two origins (Example~\ref{example two origins}, Figure~\ref{fig two origins}) is locally homeomorphic to $\bbR$, but a sequence can converge to two different points in it. At the other extreme, the disjoint union of uncountably many lines $\bigsqcup_{a\in\bbR}\bbR$ is locally Euclidean and Hausdorff, but it is ``too large'': it has uncountably many components, it cannot be embedded in any $\bbR^N$ (whose subspaces are all separable), and we will see that Sard's theorem fails for it. Both pathologies are ruled out by the axioms of \S\ref{Separation Axioms} and \S\ref{sec: topological spaces}.
 
-\begin{defn}[Topological manifold]\index{Manifold!topological}
+\begin{defn}[Topological manifold]\index{Manifold!topological}\label{defn topological manifold}
     A \emph{topological manifold of dimension $n$} is a second countable Hausdorff space that is locally Euclidean of dimension $n$. We write $M^n$ when we want to indicate the dimension.
 \end{defn}
 
@@ -3854,7 +3854,7 @@ Being locally Euclidean is far from enough to make a space well-behaved. The lin
     There are also connected examples of Hausdorff locally Euclidean spaces that are not second countable. The most famous one is the \emph{long line}\index{Long line}. To construct it, one glues uncountably many (more precisely, $\omega_1$) half-open intervals $[0,1)$ end to end, removes the initial point, and glues two copies of the resulting \emph{long ray} at their initial ends. It is ``too long'' to be covered by countably many charts.
 \end{rem*}
 
-\begin{defn}[Charts]\index{Chart}
+\begin{defn}[Charts]\index{Chart}\label{defn charts}
     Let $M$ be an $n$-dimensional topological manifold. A \emph{chart} on $M$ is a pair $(U,\varphi)$, where $U\subset M$ is open and $\varphi:U\to\wh U=\varphi(U)$ is a homeomorphism onto an open subset $\wh U\subset\bbR^n$. The values $\bf{x}=\varphi(m)\in\bbR^n$ are the \emph{coordinates}\index{Coordinates} of the point $m\in U$, and the components $x^i=\varphi^i(m)$ of the chart map are the \emph{coordinate functions}. Hence, sometimes we write $(U,\bf{x})$ for the chart. The chart is a \emph{coordinate ball}\index{Coordinate ball} if $\wh U$ is a ball $B_r(\bf{x}_0)$, and a \emph{regular coordinate ball}\index{Coordinate ball!regular} if, in addition, $\varphi$ extends to a chart $\varphi':U'\to B_{r'}(\bf{x}_0)$ with $r'>r$.
 \end{defn}
 The closure of a regular coordinate ball $U$ is the compact set $\varphi'^{-1}\left(\wb B_r(\bf{x}_0)\right)$: this set is compact, hence closed in the Hausdorff space $M$, and it is contained in the closure of $U$. Thus regular coordinate balls are \emph{precompact}\index{Precompact set}, i.e., have compact closures.
@@ -3944,7 +3944,7 @@ Not every space that looks like a ``nice surface'' is a manifold. The cut point 
 
 Many spaces of interest, like the closed ball or the closed interval, have a boundary. They are modeled on the closed upper half-space $\wb\bbR^n_+=\{\bf{x}\in\bbR^n\mid x^n\geq0\}$.\index{$\wb\bbR_+^n$}
 
-\begin{defn}[Manifolds with boundary]\index{Manifold!with boundary}
+\begin{defn}[Manifolds with boundary]\index{Manifold!with boundary}\label{defn manifolds with boundary}
     A \emph{topological $n$-manifold with boundary} is a second countable Hausdorff space $M$ in which every point has a neighborhood homeomorphic to a (relatively) open subset of $\wb\bbR^n_+$. A point is a \emph{boundary point}\index{Boundary of a manifold} if some such homeomorphism maps it to the hyperplane $\partial\wb\bbR^n_+=\{x^n=0\}$, and an \emph{interior point}\index{Interior of a manifold} if it has a neighborhood homeomorphic to an open subset of $\bbR^n$. We write $\partial M$ for the set of boundary points and $\mathring M$ for the set of interior points.
 \end{defn}
 A point cannot be both: this is the \emph{invariance of the boundary}\index{Invariance of the boundary}, $\partial M\cap\mathring M=\varnothing$. For topological manifolds, this is again a consequence of homology theory \cite[Thm.~1.37]{Lee}. For smooth manifolds, which are all we will need, it follows from the inverse function theorem, see Proposition~\ref{prop smooth invariance of boundary}. A topological manifold in the original sense is thus the same as a manifold with empty boundary. Unless we say otherwise, ``manifold'' means a manifold without boundary.
@@ -4052,7 +4052,7 @@ What does it mean for a function $f:\bbS^2\to\bbR$ to be differentiable? The nat
 \begin{defn}[Atlas]\index{Atlas!Topological}
     An \emph{atlas} on a topological manifold $M$ is a collection of charts $\mathcal{A}=\{(U_\alpha,\varphi_\alpha)\}$ such that $\bigcup_\alpha U_\alpha=M$.
 \end{defn}
-Throughout the book, for an atlas as above we write $U_{\alpha\beta}=U_\alpha\cap U_\beta$, $U_{\alpha\beta\gamma}=U_\alpha\cap U_\beta\cap U_\gamma$, and so on.
+Throughout the book, for an atlas as above we write $U_{\alpha\beta}=U_\alpha\cap U_\beta$, $U_{\alpha\beta\gamma}=U_\alpha\cap U_\beta\cap U_\gamma$, and so on.\label{notation chart overlaps}
 
 \begin{defn}[Smooth atlas]\index{Atlas!Smooth}\index{Transition maps}
     The \emph{transition maps} of an atlas are the homeomorphisms
@@ -4117,7 +4117,7 @@ Compatibility of smooth atlases is an equivalence relation. Only transitivity ne
 
 From now on, ``manifold'' means ``smooth manifold'', unless we say otherwise. The smooth structure allows us to define smooth maps chart by chart.
 
-\begin{defn}[Smooth maps]\index{Smooth map}
+\begin{defn}[Smooth maps]\index{Smooth map}\label{defn smooth maps}
     Let $M$ and $N$ be smooth manifolds. A continuous map $f:M\to N$ is \emph{smooth} if for every pair of smooth charts $(U,\varphi)$ on $M$ and $(V,\psi)$ on $N$, the \emph{local representative}\index{Local representative}
     \[\wh f=\psi\circ f\circ\varphi^{-1}:\varphi\big(U\cap f^{-1}(V)\big)\to\psi(V)\]
     is smooth. The set of smooth maps is denoted by $C^\infty(M,N)$, and $C^\infty(M)=C^\infty(M,\bbR)$ is the algebra of \emph{smooth functions}\index{Smooth function} on $M$. Smooth manifolds and smooth maps form the category $\mathsf{Man}^\infty$.
@@ -4573,7 +4573,7 @@ where $\left(\varphi_{\beta\alpha}\right)_{\ast\varphi_\alpha(m)}$ is the Jacobi
 \[\wh X^{\beta,i}_m=\left[\left(\varphi_{\beta\alpha}\right)_{\ast\varphi_\alpha(m)}\right]^i_j\wh X^{\alpha,j}_m.\label{eq 1.4.9 RS1}\]
 (In a fixed coordinate system, we will usually omit the chart label $\alpha$.) Conversely, any collection of vectors $\wh X^\alpha\in\bbR^n$ that satisfies \eqref{eq 1.4.9 RS1} defines a unique tangent vector.
 
-\begin{defn}[Differential]\index{Push-forward}\index{Differential}
+\begin{defn}[Differential]\label{defn differential}\index{Push-forward}\index{Differential}
     Let $F\in C^\infty(M,N)$ and $m\in M$. The \emph{differential} (or \emph{push-forward}, or \emph{derivative}) of $F$ at $m$ is the map $F_{\ast m}:\T_mM\to\T_{F(m)}N$ defined by
     \[F_{\ast m}([\gamma]_m)=[F\circ\gamma]_{F(m)},\quad\text{or equivalently}\quad F_{\ast m}(X)[f]=X[f\circ F]\quad\text{for }f\in C^\infty(N).\]
 \end{defn}
@@ -4894,7 +4894,7 @@ Recall that $f$ is an embedding iff it is injective and $X$ carries the initial 
 \section{Submanifolds}\label{sec submanifolds}
 Immersions and embeddings give rise to the notions of immersed and embedded submanifolds.
 
-\begin{defn}[Submanifolds]\index{Submanifold!Immersed}\index{Submanifold!Embedded}\index{Submanifold!Weakly embedded}\index{Submanifold!Initial}\index{Submanifold!Properly embedded}\index{Submanifold}
+\begin{defn}[Submanifolds]\index{Submanifold!Immersed}\index{Submanifold!Embedded}\index{Submanifold!Weakly embedded}\index{Submanifold!Initial}\index{Submanifold!Properly embedded}\index{Submanifold}\label{defn submanifolds}
     Let $S$ and $M$ be smooth manifolds and $i:S\to M$ a smooth map. The pair $(S,i)$ is called
     \begin{enumerate}
         \item an \emph{immersed submanifold} if $i$ is an injective immersion. We write $S<M$;\index{$<$}
@@ -5321,7 +5321,7 @@ All of these properties of covering maps w.r.t.\ homotopies allow us to pass ins
 
 As a consequence of Corollary~\ref{cor 3.9 Bredon} we now know several spaces having nontrivial fundamental groups: the circle, the Klein bottle, and the projective plane. Let us start with the circle.
 
-\begin{defn}[Degree on a circle]\index{Degree}
+\begin{defn}[Degree on a circle]\index{Degree}\label{defn degree circle}
     Consider the covering space of $\bbS^1$ defined by the exponential map $p:\bbR \to \bbS^1$, $p(t)=\rme^{2\pi\rmi t}$. Let $\gamma :I\to \bbS^1$ be a loop based at $1\in \bbS^1$. Let $\wt\gamma :I\to \bbR $ be a lifting of $\gamma$ such that $\wt\gamma(0)=0$. Then $\wt\gamma(1)=n\in p^{-1}(\{1\})=\bbZ$. By Corollary~\ref{cor 3.5 Bredon}, $n$ depends only on the homotopy class $[\gamma]\in\pi_1(\bbS^1)$. This integer $n$ is called the degree of $\gamma$ and we write $n=\mathrm{deg}(\gamma)$ (cf.\ the elementary definition given in \S\ref{sec: fundamental group}).
 \end{defn}
 \begin{thm}[Fundamental group of the circle]\label{pi_1 of the circle thm}
@@ -5544,7 +5544,7 @@ In the category of non-pointed covering spaces, the universal cover is not an in
 
 \section{Deck transformations}
 
-\begin{defn}[Group action]
+\begin{defn}[Group action]\label{defn group action}
     An (right/left) action of a group $G$ on a set (or a space, a manifold) $X$ is a map $\Phi: G\times X\to X$, with its partial maps denoted by $\Phi_g=\Phi (g,\_):X\to X$ and $\Phi_x=\Phi(\_,x):G\to X$, such that $\Phi_e=\mathrm{id}_X$ and one of the following:\footnote{Since group actions are so ubiquitous in this book, we usually denote them by the upright $\Phi$ to distinguish from other usages of $\varPhi$.}
     \begin{align}
         \text{left action}:&& \Phi_g\circ \Phi_h&=\Phi_{gh},\\
@@ -5557,7 +5557,7 @@ In the topological and smooth categories one usually considers continuous or smo
 \begin{defn}[$G$-equivariant maps]\index{Equivariant maps}\index{$G$-Set}
     The category of sets (spaces, manifolds) carrying a (left) action of $G$ is called $G\mathsf{-Set}$. Morphisms in this category are maps $f:X\to Y$ such that for all $g\in G$, $f(g\cdot x)=g\cdot f(x)$. These maps are called $G$-equivariant. Similarly, $G\mathsf{-Set}_\bullet$ consists of pointed sets with equivariant maps that respect basepoints. 
 \end{defn}
-\begin{defn}[Stabilizer]\index{Stabilizer}
+\begin{defn}[Stabilizer]\index{Stabilizer}\label{defn stabilizer}
     Given a group $G$ acting on a set $X$, and a point $x\in X$, the stabilizer of $x$ is defined as the subgroup $G_x=\{g\in G\mid \Phi(g,x)=x\}$.
 \end{defn}
 \begin{defn}[Transitive action]
@@ -5634,7 +5634,7 @@ For any covering space $E\overset{\pi}\to M$,
 \end{enumerate}
 \end{thm}
 
-\begin{defn}[Normalizer]\index{Normalizer of a subgroup}
+\begin{defn}[Normalizer]\index{Normalizer of a subgroup}\label{defn normalizer}
 For a subset (not necessarily a subgroup) $H\subset G$ of a group $G$, its normalizer is 
 \[\rmN_G(H)=\{n\in G\mid nH=Hn\}.\]
 A subgroup $H$ is normal in $G$ iff $\rmN_G(H)=G$. Otherwise, $\rmN_G(H)$ is the largest subgroup of $G$ such that $H$ is a normal subgroup of $\rmN_G(H)$.
@@ -5769,7 +5769,7 @@ The correspondence is given by $E\leftrightarrow \pi_\ast(\pi_1(E,p_0))=G_{p_0}$
 
 Now we restate the classification theorem as it was described in Example~\ref{covering category thm}. We consider all, not only connected, coverings. 
 
-Given an action of a group $G$ on a space $X$, the space $X$ decomposes into a disjoint union of orbits of $G$. Let us assume a discrete topology on $G$, in which case a continuous/smooth action is simply one for which the maps $\Phi_g:X\to X$ are continuous/smooth for all $g$. The set of all orbits is denoted by $X\slash G$ and, if imbued with the quotient topology descended from $X$, is called the \emph{orbit space}. Note that the canonical projection $p:X\to X\slash G$ that takes a point to its orbit is open because for an open $U\subset X$, $p^{-1}(p(U))=\bigcup_g (g\cdot U)$, which is a union of open sets.
+Given an action of a group $G$ on a space $X$, the space $X$ decomposes into a disjoint union of orbits of $G$. Let us assume a discrete topology on $G$, in which case a continuous/smooth action is simply one for which the maps $\Phi_g:X\to X$ are continuous/smooth for all $g$. The set of all orbits is denoted by $X\slash G$ and, if imbued with the quotient topology descended from $X$, is called the \emph{orbit space}.\label{notation orbit space} Note that the canonical projection $p:X\to X\slash G$ that takes a point to its orbit is open because for an open $U\subset X$, $p^{-1}(p(U))=\bigcup_g (g\cdot U)$, which is a union of open sets.
 
 Every covering map of $M$ gives rise to an action of $G=\pi_1(M,x_0)$ on the fiber $F=F_{x_0}$. Under this action $F$ decomposes into a disjoint union of orbits $F_j$, each of them associated with a conjugacy class of stabilizer subgroups $H_j<G$. This determines a functor from the category $\mathsf{Cov}_M$ of coverings of $M$ to the category $G\mathsf{-Set}$ of sets with a left action of $G=\pi_1(M,x_0)$. (The action by path lifting is naturally a right action, so we turn it into a left one by setting $g\cdot p\coloneqq p\cdot g^{-1}$; this does not change the stabilizers.) If $F$ is a $G$-set with a transitive action of $G$, then the stabilizers of any two of its points are conjugate subgroups of $G$. Choosing $p_0\in F$ and denoting $H=G_{p_0}$, we have that $F$ is isomorphic to the set of cosets $G\slash H$, also called a \emph{homogeneous set}. From such a $G$-set $F$ we can easily reconstruct a connected covering space by taking the universal covering space $\wt{M}$, forming the quotient $\wt{M}\slash H$ by the action of $H$ (by deck transformations), and letting $\pi:\wt{M}\slash H\to M$ be the map induced by the covering map $\wt{M}\to M$. If $F$ is not homogeneous, then it is a disjoint union of homogeneous sets (orbits), and the corresponding covering space is a disjoint union of the corresponding connected ones. This provides a functor in the opposite direction. It is easy to check that these two functors are each other's quasi-inverses. We thus have the second version of the theorem.
 
@@ -6256,7 +6256,7 @@ We can now use the theory of covering spaces to prove a very important basic the
 
 \section{Homotopy groups}
 
-\begin{defn}[Homotopy groups]\index{Homotopy groups}
+\begin{defn}[Homotopy groups]\label{defn homotopy groups}\index{Homotopy groups}
 Pick the base points $\bullet\in \bbS^n$ and $x_0\in X$. The set of homotopy classes of maps $\gamma:\bbS^n\to X$ such that $\gamma(\bullet)=x_0$ forms the $n$-th homotopy group $\pi_n(X,x_0)=[\bbS^n;X]_\bullet$. For two such maps, define their product by first mapping $\bbS^n$ onto the wedge sum $\bbS^n\lor \bbS^n$ via contracting an arbitrarily chosen equator (which is homeomorphic to $\bbS^{n-1}$) into one point, then apply $\gamma_1$ and $\gamma_2$ to the two hemispheres respectively, making the equator point the base point for them.
 
 For $n=0$, $\pi_0(X)$ is defined as the set of path-connected components of $X$ (which is also the set of homotopy classes of pointed maps $\bbS^0\to X$) but does not have a natural group structure.
@@ -7645,7 +7645,7 @@ We will show that any twice differentiable Lie group has a unique compatible rea
 \end{prop}
 
 
-\begin{defn}[Group translation and adjoint operators]\index{Translation operator}\index{Adjoint operator}
+\begin{defn}[Group translation and adjoint operators]\index{Translation operator}\index{Adjoint operator}\label{defn translations conjugation}
     The left and right translation operators on a group $G$ are defined by
     \[\rmL_g(h)=gh,\quad \rmR_g(h)=hg,\quad \text{for}\; g,h\in G.\]
     The group adjoint, or \emph{conjugation}, operator corresponding to an element $g\in G$ is the map
@@ -7862,7 +7862,7 @@ First recall the following fundamental theorem that classifies all finitely gene
 \end{rem}
 
 
-\begin{defn}[Centralizer]\index{Centralizer (in groups)}
+\begin{defn}[Centralizer]\index{Centralizer (in groups)}\label{defn centralizer}
     Let $G$ be a group and $S\subset G$ a subset. The centralizer of $S$ is the subgroup
     \[\rmC_G(S)=\{g\in G\mid gsg^{-1}=s \text{ for all }s\in S\}.\]
     The center of $G$ is defined as $\rmZ(G)\coloneqq \rmC_G(G)$. If all elements of $S$ commute with each other, then $\rmC_G(S)$ is the largest subgroup of $G$ whose center contains $S$.
@@ -7906,7 +7906,7 @@ This gives us yet another way of proving that $\pi_1(G)$ is always abelian.
 
 \section{Lie subgroups}
 
-\begin{defn}[Lie subgroup]
+\begin{defn}[Lie subgroup]\label{defn lie subgroup}
     A Lie subgroup $H$ of a Lie group $G$ is an immersed submanifold such that the induced group structure turns it into a Lie group. In particular, the inclusion map $i:H\hookrightarrow G$ is a smooth immersion and a Lie group homomorphism.
 \end{defn}
 
@@ -7931,7 +7931,7 @@ The following is a simple exercise.
     Let $G$ be a Lie group and let $G_0$ be the connected component of the identity $e\in G$. Then $G_0$ is a normal subgroup of $G$, and is the only connected open subgroup. Every connected component of $G$ is diffeomorphic to $G_0$.
 \end{prop}
 
-\begin{defn}[Identity component]
+\begin{defn}[Identity component]\label{defn identity component}
     The identity component of a Lie group $G$ is the connected component $G_0$ of the identity $e\in G$.
 \end{defn}
 
@@ -8096,7 +8096,7 @@ Since we already know that $\GL_n(\bbK)$ is a smooth manifold, we can use the Le
 
 As we have just discovered, the universal covering group of $\SO_3$ is $\SU_2\cong\Sp_1$. It is also called the spin group $\Spin_3$. However, not every universal covering group of a classical group is a classical group itself. The higher-dimensional spin groups, for instance, are not isomorphic to classical groups except for a few ``accidental isomorphisms''.
 
-\begin{defn}[Pin and Spin groups]\index{Spin groups}\index{Pin groups}
+\begin{defn}[Pin and Spin groups]\index{Spin groups}\index{Pin groups}\label{defn spin groups}
     For $n\geq 3$, the universal covering group of  $\Or_n$ is called $\Pin_n$, and that of $\SO_n$ is called $\Spin_n$.
 \end{defn}
 
@@ -8234,7 +8234,7 @@ This result can be used to easily compute the homology groups of $\SO_n$, as is 
 
 \section{Lie group actions I} \label{sec: Lie group actions}
 
-\begin{defn}[Lie group action]\index{Lie group action}
+\begin{defn}[Lie group action]\index{Lie group action}\label{defn lie group action}
     Given a Lie group $G$ and a smooth manifold $M$, a Lie group action of $G$ on $M$ is a smooth map $\Phi:G\times M\to M$ such that, denoting $\Phi_g=\Phi(g,\_):M\to M$, it holds that \[\Phi_e=\id_M,\] and either
     \[\text{(left action) }\quad \Phi_{gh}=\Phi_g\circ \Phi_h\quad \text{ for all } g,h\in G, \]
     or
@@ -8338,7 +8338,7 @@ The notions of orbits, stabilizers, transitive actions and free actions transfer
 
 \section{Semidirect products I}\label{sec: semidirect products i}
 
-\begin{defn}[Semidirect product]\index{Semidirect product}
+\begin{defn}[Semidirect product]\index{Semidirect product}\label{defn semidirect product}
     A smooth left action $\Phi:H\times N\to N$ of a Lie group $H$ on another Lie group $N$ is called an action by automorphisms if the maps $\Phi_h:N\to N$ are group automorphisms for all $h\in H$. 
 
     Given such an action, the semidirect product of $H$ and $N$ is, denoted $N\rtimes_\Phi H$ as a manifold, the Cartesian product $N\times H$, endowed with the multiplication
@@ -8385,7 +8385,7 @@ This kind of a semiproduct is called \emph{internal}, but this theorem essential
 
 An important class of matrix Lie groups closely related to classical groups are affine groups, extending the definition of the Euclidean group above.
 
-\begin{defn}[Affine extension]\index{Affine extension}
+\begin{defn}[Affine extension]\index{Affine extension}\label{defn affine extension}
     Let $G\emb \GL_n(\bbK)$, where $\bbK=\bbR$ or $\bbC$, be a matrix Lie group. The \emph{affine extension} of $G$ is the semidirect product 
     \[\bbA G\coloneqq G\ltimes \bbK^n,\]
     where the canonical action of $G$ on $\bbK^n$ is implied. (In more abstract terms, $G$ is a Lie group with a faithful linear representation.) The resulting normal subgroup $\bbK^n$ is called the \emph{group of translations}. $\bbA G$ is isomorphic to the subgroup of $\GL_{n+1}(\bbK)$ consisting of matrices of the block form
@@ -8396,7 +8396,7 @@ An important class of matrix Lie groups closely related to classical groups are 
     where $\bf{0}_n^\top $ is a row of $n$ zeros. From here, it is easy to see that the correspondence $G\mapsto \bbA G$ is a functor.
 \end{defn}
 
-\begin{example}
+\begin{example}\label{ex affine and euclidean groups}
     \begin{enumerate}
         \item $\Aff_n(\bbK)\coloneqq \bbA \GL_n(\bbK)=\GL_n(\bbK)\ltimes\bbK^n$ is the \emph{affine group}.\index{Group!Affine}
         \item $\bbA \SL_n(\bbR)=\SL_n(\bbR)\ltimes \bbR^n$ is the \emph{equi-affine group}.\index{Group!Equi-affine}
@@ -8462,12 +8462,12 @@ Note that one can also define infinite-dimensional representations even of finit
 
 Every Lie group has a canonical representation on its own tangent space at the identity.
 
-\begin{defn}[Adjoint representation]\index{Adjoint representation}
+\begin{defn}[Adjoint representation]\label{defn adjoint representation}\index{Adjoint representation}
     The derivative of the adjoint action at the identity, $\T_e\Adg_g:\T_e G\to \T_e G$, is a linear representation of $G$ called its adjoint representation. We use the same symbol without boldface to denote it:
     \[\Ad_g X=(\Adg_g)_{\ast e}(X).\]
 \end{defn}
 
-Note that any abelian Lie group has a trivial adjoint representation ($\Ad_g=0$ for all $g\in G$). The converse is not necessarily true unless $G$ is connected.
+Note that any abelian Lie group has a trivial adjoint representation ($\Ad_g=\id_\frakg$ for all $g\in G$). The converse is not necessarily true unless $G$ is connected.
 
 \begin{example}[Adjoint representation of matrix groups]
     Let $G\subset \GL(V)$ be a matrix group. Then $\T_e G\cong \Mat(V)$ and we can explicitly compute the adjoint representation. Since $\GL(V)$ is open in $\Mat(V)$, we can define a straight path $\gamma(t)=A+tX$ for any $A\in \GL(V)$ and $X\in \Mat(V)$. In particular, let $h(t)=\rmI+tX$. Then for any $A\in \GL(V)$, using formula \eqref{eq differential in local coordinates} for the action of a differential of a smooth map,
@@ -8618,7 +8618,7 @@ Note that in local coordinates the antisymmetric form that we derived in the fir
 \[b(\varphi_{\ast e} A,\varphi_{\ast e} B)=\varphi_{\ast e}(\ad_A B).\]
 The antisymmetry and the Jacobi identity for $\ad_A B$ follow from those for $b(A,B)$. We can now give the definition of an \emph{abstract Lie algebra}, i.e., one whose structure is defined intrinsically and not necessarily derived from any Lie group.
 
-\begin{defn}[Lie algebra]\index{Lie algebra}
+\begin{defn}[Lie algebra]\index{Lie algebra}\label{defn lie algebra}
     A Lie algebra is a pair $(\frakg,[\cdot,\cdot])$ where $\frakg$ is a finite-dimensional vector field over the field $\bbK$ and $[\cdot,\cdot]:\frakg\times\frakg\to\frakg$ is a map called a Lie bracket that satisfies the following properties for all $A,B,C\in \frakg$:
     \begin{enumerate}
         \item bilinearity: for all $a,b\in \bbK$,
@@ -8671,7 +8671,7 @@ Historically, most Lie algebras were ``discovered'' as not just the Lie algebras
 
 Knowing from Construction I that $\ad_A B$ satisfies the properties of a Lie bracket, we can finally define the Lie algebra corresponding to a Lie group.
 
-\begin{defn}[Lie algebra of a Lie group]
+\begin{defn}[Lie algebra of a Lie group]\label{defn lie algebra of lie group}
     Given a Lie group $G$, its Lie algebra is $\frakg=\T_e  G$ with the Lie bracket $[A,B]=\ad_A B$. 
     
     The Jacobi identity can be alternatively written as
@@ -8694,7 +8694,7 @@ Knowing from Construction I that $\ad_A B$ satisfies the properties of a Lie bra
 \end{proof}
 
 
-\begin{example}[$\mathfrak{gl}_n(R)$]
+\begin{example}[$\mathfrak{gl}_n(R)$]\label{ex gl_n}
     The so called \emph{general linear Lie algebra} constructed in Lemma \ref{lem gl(V)} is denoted $\mathfrak{gl}(V)=\End(V)^{(-)}$ (recall that $R\mapsto R^{(-)}$ is the forgetful functor that turns a ring into its associated Lie ring by defining the Lie bracket as the commutator). In fact it can be defined over all associative rings. Usually we use the standard basis consisting of the \emph{standard matrix units} $e_{ij},i\leq j$, each of which has a $1$ in position $ij$ and $0$ everywhere else. Since $e_{jh}e_{ik}=\delta_{jh}e_{ik}$, the commutator reads
     \[[e_{ij},e_{hk}]=\delta_{jh}e_{ij}-\delta_{ki}e_{hj}.\]
 
@@ -8885,7 +8885,7 @@ The obvious question is now: Does the converse hold? The answer turns out to be 
 
 
 
-\begin{defn}[Ideal]\index{Ideal}
+\begin{defn}[Ideal]\index{Ideal}\label{defn ideal}
     An ideal of a Lie algebra $\frakg$ is a linear subspace $\frakn<\frakg$ such that
     \[[\frakg,\frakn]\subset \frakn.\]
     In other words, $\frakn$ must be stable under all inner derivations of $\frakg$. Note that an ideal is automatically a Lie subalgebra, but for ideals we use the special notation $\frakn\sub \frakg$.\index{$\sub$}
@@ -8913,7 +8913,7 @@ Since ideals are also well-defined in all rings, algebras and groups, we will us
     \end{enumerate}
 \end{xca}
 
-\begin{defn}[Center of a Lie algebra]\index{Center!of a Lie algebra}
+\begin{defn}[Center of a Lie algebra]\index{Center!of a Lie algebra}\label{defn center lie algebra}
     The center of a Lie algebra $\frakg$ is the set
     \[\frakz(\frakg)=\{A\in\frakg\mid [A,\frakg]=\{0\}\}.\]
     It is automatically a Lie subalgebra of $\frakg$ by virtue of being the kernel of the Lie algebra homomorphism $\ad:\frakg\to \frakgl(\frakg)$.

@@ -11,7 +11,7 @@ We approach the global question in three ways. The first follows geodesics (\S\S
 
 The Euclidean length of a smooth curve $\bf{c}:[a,b]\to\bbR^n$ is $\int_a^b\lVert\dot{\bf{c}}(t)\rVert\dd t$, and everything else in Euclidean geometry (angles, areas, distances, straight lines) can be recovered from the inner product used to measure the velocity $\dot{\bf{c}}$. On a surface $\varSigma\subset\bbR^3$, the same recipe uses only the restriction of the Euclidean inner product to the tangent planes, i.e., the first fundamental form (Definition~\ref{def first fundamental form}), and the Theorema Egregium (Theorem~\ref{thm egregium}) showed that much of the geometry of $\varSigma$ depends on nothing else. Riemann's idea was to take this as the definition: a geometry on a manifold is a smoothly varying inner product on its tangent spaces, with no ambient space at all. We start with inner products on arbitrary vector bundles, since this costs nothing extra and will be used repeatedly.
 
-\begin{defn}[Riemannian metric on a \gls{vb}]\index{Metric!on a bundle}
+\begin{defn}[Riemannian metric on a \gls{vb}]\index{Metric!on a bundle}\label{defn bundle metric}
     Let $E\overset\pi\to M$ be a real \gls{vb}. A (Riemannian) bundle metric on $E$ is a covariant tensor field $\sfh\in\Gamma^\infty(\T^0_2 E)$ such that
     \begin{enumerate}
         \item $\sfh$ is symmetric, i.e., $\sfh\in\Gamma^\infty\left(\bigodot\nolimits^2 E^\ast\right)$;
@@ -58,13 +58,13 @@ Given a bundle metric on $E$, all tensor bundles $E^r_s$ inherit natural bundle 
 
 Now we specialize to the tangent bundle.
 
-\begin{defn}[Riemannian manifold]\index{Riemannian manifold}
+\begin{defn}[Riemannian manifold]\label{defn riemannian manifold}\index{Riemannian manifold}
     A Riemannian manifold is a pair $(M,\sfg)$, where $M$ is a smooth manifold and $\sfg\in\Gamma^0_2(M)$ is a metric on the tangent bundle $\T M$, called a \emph{Riemannian metric}. We write $\langle X,Y\rangle=\sfg(X,Y)$ and $\lVert X\rVert=\sqrt{\sfg(X,X)}$ when $\sfg$ is understood. In local coordinates, $\sfg=\sfg_{ij}\dd x^i\otimes \dd x^j$ with $\sfg_{ij}=\sfg(\partial_i,\partial_j)$.
 \end{defn}
 
 By Theorem~\ref{prop 4.4.2 RS1}, every manifold admits Riemannian metrics, in fact a convex cone of them. Two other descriptions of the same structure have already appeared in this book. By Example~\ref{ex pseudo-riemannian structure}, a Riemannian metric is the same thing as an $\Or_n$-structure on $M$, namely the bundle $\Fr_{\Or_n}(\T M)$ of orthonormal frames. By Example~\ref{ex Riemannian cartan geom}, the orthonormal frame bundle together with the Levi-Civita connection is a Cartan geometry modeled on Euclidean space $\rmE_n\slash\Or_n$, so Riemannian geometry is Euclidean geometry ``bent'' by curvature. We will keep the definitions of this chapter classical and use these two pictures to import theorems already proved for $G$-structures and Cartan geometries; whenever both pictures define the same notion, we prove that the two definitions agree.
 
-\begin{defn}[Isometry]\index{Isometry}
+\begin{defn}[Isometry]\label{defn isometry}\index{Isometry}
     A smooth map between two Riemannian manifolds $f:(M,\sfg)\to(M',\sfg')$ is called an isometry if it is a diffeomorphism and $f^\ast \sfg'=\sfg$, i.e., $\langle f_\ast X,f_\ast Y\rangle_{\sfg'}=\langle X,Y\rangle_\sfg$. It is a \emph{local isometry} if every point has a neighborhood restricted to which $f$ is an isometry onto an open subset of $M'$. The isometries of $(M,\sfg)$ form a group $\Isom(M,\sfg)$.\index{Isometry group}
 \end{defn}
 
@@ -228,7 +228,7 @@ Writing $\eta=\omega+\theta$, the Cartan curvature splits into the torsion $\dd\
 
 The metric measures speeds, hence lengths of curves, hence distances between points. By a \emph{curve} we mean a piecewise smooth map $\gamma:[a,b]\to M$, i.e., a continuous map that is smooth on each segment $[t_{i-1},t_i]$ of some partition $a=t_0<\cdots<t_k=b$.
 
-\begin{defn}[Distances induced by a Riemannian metric]\index{Riemannian distance}
+\begin{defn}[Distances induced by a Riemannian metric]\label{defn riemannian distance}\index{Riemannian distance}
     For any curve $\gamma:[a,b]\to M$ define the \emph{length} of $\gamma$ w.r.t.\ a metric $\sfg$ as
     \[\rmL_\sfg[\gamma]\coloneqq \int_a^b \sqrt{\sfg(\dot\gamma(t),\dot\gamma(t))}\dd t \equiv \int_a^b \lVert\dot\gamma(t)\rVert \dd t.\]
     Moreover, for $M$ connected, we define the distance between two points $m,m'\in M$ as
@@ -317,7 +317,7 @@ Conformal metrics measure the same angles, and the length of a curve transforms 
 
 A Riemannian metric identifies vectors with covectors.
 
-\begin{defn}[Musical isomorphisms]\index{Musical isomorphisms}
+\begin{defn}[Musical isomorphisms]\index{Musical isomorphisms}\label{defn musical isomorphisms}
     Recall that a Riemannian metric $\sfg\in\Gamma^0_2(M)$ can be viewed as an isomorphism $\flat\coloneqq \sfg\in\Hom(\T M,\T^\ast M)$. Similarly, $\sharp\coloneqq \sfg^{-1}\in\Gamma_0^2(M)$ is an isomorphism $\sfg^{-1}\in\Hom(\T^\ast M,\T M)$. We write
     \[\alpha^\sharp=\sfg^{-1}(\alpha),\quad X^\flat=\sfg(X),\quad \alpha\in \T^\ast M,\;X\in \T M.\]
     In local coordinates,
@@ -338,7 +338,7 @@ A Riemannian metric identifies vectors with covectors.
 
 A Riemannian metric on an orientable manifold naturally induces a volume form. In the language of $G$-structures, an orientation and a metric reduce the frame bundle to $\SO_n$, and since $\SO_n<\SL_n(\bbR)$, this induces an $\SL_n(\bbR)$-structure, i.e., a volume form (Examples~\ref{ex pseudo-riemannian structure} and~\ref{ex volume form structure}). Concretely:
 
-\begin{thm}[{{\cite[Prop.~15.29]{Lee}}}]
+\begin{thm}[{{\cite[Prop.~15.29]{Lee}}}]\label{thm riemannian volume form}
     Let $(M^n,\sfg)$ be an oriented Riemannian manifold. Then there exists a unique volume form $\sfv_\sfg\in\Omega^n(M)$ such that for any positively oriented local orthonormal frame $\{e_i\}_{i=1}^n$ on $M$, one has $\sfv_\sfg(e_1,\ldots,e_n)=1$.
 \end{thm}
 \begin{proof}
@@ -1043,7 +1043,7 @@ For example, on the round sphere $\bbS^n$ every $S_\varPi$ is a piece of a great
 
 For a surface, $S_\varPi$ is a neighborhood of $m$ and $\sec(\T_mM)=K(m)$. For a unit vector $X=e_1$ completed to an orthonormal basis, $\Ric(X,X)=\sum_{k\geq 2}\sec(X,e_k)$, and $\mathsf{Sc}=\sum_{j\neq k}\sec(e_j,e_k)$: Ricci and scalar curvatures are averages of sectional curvatures.
 
-Curvature bounds are pointwise inequalities, required at every point and in every direction. We write $\sec\leq k$ if $\sec(\varPi)\leq k$ for every $2$-plane $\varPi\subset\T_mM$ at every point $m$, and similarly $\sec\geq k$, $\sec<0$. For the Ricci tensor, $\Ric\geq c\,\sfg$ means $\Ric(X,X)\geq c\lVert X\rVert^2$ for every tangent vector $X$, so that $\Ric\geq0$ means that the quadratic form $\Ric_m$ is positive semidefinite at every point $m$; and $\Ric>0$ \emph{at} $m$ means that $\Ric_m$ is positive definite, $\Ric(X,X)>0$ for every nonzero $X\in\T_mM$. The inequalities $\Ric\leq c\,\sfg$, $\Ric\leq0$ and $\Ric<0$ at $m$ are defined in the same way. By the formula above, $\sec\geq k$ implies $\Ric\geq(n-1)k\,\sfg$.
+Curvature bounds are pointwise inequalities, required at every point and in every direction. We write $\sec\leq k$ if $\sec(\varPi)\leq k$ for every $2$-plane $\varPi\subset\T_mM$ at every point $m$, and similarly $\sec\geq k$, $\sec<0$.\label{notation curvature bounds} For the Ricci tensor, $\Ric\geq c\,\sfg$ means $\Ric(X,X)\geq c\lVert X\rVert^2$ for every tangent vector $X$, so that $\Ric\geq0$ means that the quadratic form $\Ric_m$ is positive semidefinite at every point $m$; and $\Ric>0$ \emph{at} $m$ means that $\Ric_m$ is positive definite, $\Ric(X,X)>0$ for every nonzero $X\in\T_mM$. The inequalities $\Ric\leq c\,\sfg$, $\Ric\leq0$ and $\Ric<0$ at $m$ are defined in the same way. By the formula above, $\sec\geq k$ implies $\Ric\geq(n-1)k\,\sfg$.
 
 Sectional curvatures look like a small part of $\sfR$, but they determine it.
 
@@ -1348,7 +1348,7 @@ In dimension $2$, every metric is locally conformally flat: this is the existenc
 
 Curvature was defined infinitesimally, through second covariant derivatives. To see what it does to the global geometry, we study how it acts on families of geodesics. On the round sphere, the geodesics leaving the north pole spread apart and then reconverge at the south pole (Figure~\ref{fig hopf-rinow failures}, right). In $\bbE^n$ they spread linearly forever, and in $\bbH^n$ exponentially. The rate of spreading is governed by a linear ODE along each geodesic, the Jacobi equation, whose coefficients are sectional curvatures.
 
-We use the covariant derivative along a map from \Chap~\ref{ch: connections}. For a smooth map $\varGamma:(-\varepsilon,\varepsilon)\times[a,b]\to M$, $(s,t)\mapsto\varGamma(s,t)$, and a vector field $Z$ along $\varGamma$ (a section of $\T M$ along $\varGamma$), we write $\nabla_sZ=\nabla^\varGamma_{\partial_s}Z$ and $\nabla_tZ=\nabla^\varGamma_{\partial_t}Z$ \eqref{eq 1.5.16 RS2}. The velocities $\partial_s\varGamma=\varGamma_\ast\partial_s$ and $\partial_t\varGamma=\varGamma_\ast\partial_t$ are such vector fields. For a vector field $J$ along a curve $\gamma$, we abbreviate $J'=\nabla_{\dot\gamma}J$.
+We use the covariant derivative along a map from \Chap~\ref{ch: connections}. For a smooth map $\varGamma:(-\varepsilon,\varepsilon)\times[a,b]\to M$, $(s,t)\mapsto\varGamma(s,t)$, and a vector field $Z$ along $\varGamma$ (a section of $\T M$ along $\varGamma$), we write $\nabla_sZ=\nabla^\varGamma_{\partial_s}Z$ and $\nabla_tZ=\nabla^\varGamma_{\partial_t}Z$ \eqref{eq 1.5.16 RS2}.\label{notation covariant derivative variations} The velocities $\partial_s\varGamma=\varGamma_\ast\partial_s$ and $\partial_t\varGamma=\varGamma_\ast\partial_t$ are such vector fields. For a vector field $J$ along a curve $\gamma$, we abbreviate $J'=\nabla_{\dot\gamma}J$.
 
 \begin{lem}[{{\cite[Lems.~6.3, 10.1]{LieRiem}}}]\label{lem two-parameter maps}
     For every smooth map $\varGamma(s,t)$ and every vector field $Z$ along $\varGamma$,
@@ -3579,7 +3579,7 @@ So $\lvert\Lambda\rvert^\sigma\otimes\lvert\Lambda\rvert^{\sigma'}=\lvert\Lambda
 
 Let $E$ be a vector bundle with a bundle metric over a compact manifold $M$. For sections $s_1,s_2$ of $E\otimes\lvert\Lambda\rvert^{1\slash2}$, the bundle metric and the product of half-densities give a $1$-density $\langle s_1,s_2\rangle$, and
 \[(s_1,s_2)=\int_M\langle s_1,s_2\rangle\]
-is an inner product on continuous sections which needs no measure on $M$. The Hilbert space $L^2\left(M,E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$ is the completion (Remark~\ref{rem completion}) of $\Gamma^0\left(E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$ in the norm $\lVert s\rVert_{L^2}=(s,s)^{1\slash2}$; the inner product extends by continuity. On a Riemannian manifold, $s\mapsto s\lvert\sfv_\sfg\rvert^{1\slash2}$ identifies $\Gamma^0(E)$ with $\Gamma^0\left(E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$, and the inner product $\int_M\langle s_1,s_2\rangle\lvert\sfv_\sfg\rvert$ of \S\ref{sec: laplace type operators} with $(\cdot,\cdot)$; we write $L^2(M,E)$ for the completion in both pictures, and $\lVert s(m)\rVert$ for the norm of $s(m)\slash\lvert\sfv_\sfg\rvert^{1\slash2}(m)$.
+is an inner product on continuous sections which needs no measure on $M$. The Hilbert space $L^2\left(M,E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$ is the completion (Remark~\ref{rem completion}) of $\Gamma^0\left(E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$ in the norm $\lVert s\rVert_{L^2}=(s,s)^{1\slash2}$; the inner product extends by continuity. On a Riemannian manifold, $s\mapsto s\lvert\sfv_\sfg\rvert^{1\slash2}$ identifies $\Gamma^0(E)$ with $\Gamma^0\left(E\otimes\lvert\Lambda\rvert^{1\slash2}\right)$, and the inner product $\int_M\langle s_1,s_2\rangle\lvert\sfv_\sfg\rvert$ of \S\ref{sec: laplace type operators} with $(\cdot,\cdot)$; we write $L^2(M,E)$ for the completion in both pictures, and $\lVert s(m)\rVert$ for the norm of $s(m)\slash\lvert\sfv_\sfg\rvert^{1\slash2}(m)$.\label{notation L2 sections}
 
 \begin{defn}[Self-adjoint and compact operators]\label{defn compact operator}\index{Compact operator}\index{Self-adjoint operator}
     A bounded operator $A$ on a Hilbert space $\calH$ is self-adjoint if $(Av,w)=(v,Aw)$ for all $v,w\in\calH$, and compact if every bounded sequence $(v_k)$ has a subsequence for which $(Av_k)$ converges.
@@ -4497,14 +4497,14 @@ Linear-algebra constructions (duals, tensor products, exterior powers) of holomo
 
 A complex manifold has a complex structure on each tangent space. When is a field of complex structures induced by holomorphic charts? Pointwise, it is a $\GL_n(\bbC)$-structure, and the question is its integrability in the sense of \Chap~\ref{ch equivalence problems}.
 
-\begin{defn}[Almost complex structure]\index{Almost complex manifold}
+\begin{defn}[Almost complex structure]\index{Almost complex manifold}\label{defn almost complex structure}
     An almost complex structure on a manifold $M$ is a complex structure $\sfJ$ on the vector bundle $\T M$, i.e., a section $\sfJ\in\Gamma^\infty(\End\T M)$ with $\sfJ^2=-\id$. It is \emph{integrable} if $M$ has a structure of a complex manifold that induces $\sfJ$ as in Example~\ref{ex basic holomorphic bundles}(1), i.e., if near every point there are holomorphic charts $z^j=x^j+\rmi y^j$ in which
     \[\sfJ\partial_{x^j}=\partial_{y^j},\qquad\sfJ\partial_{y^j}=-\partial_{x^j}.\]
 \end{defn}
 
 Equivalently, a complex manifold structure inducing $\sfJ$ is an atlas of charts whose differentials are $\bbC$-linear for $\sfJ$: two such charts differ by a map with $\bbC$-linear differential, which is holomorphic. The complexified tangent bundle $\T_\bbC M=\T M\otimes_\bbR\bbC$ (the tensor product with the trivial bundle $M\times\bbC$) splits fiberwise as in Proposition~\ref{prop V10 V01}.
 
-\begin{defn}[Holomorphic and antiholomorphic tangent bundles]\index{Holomorphic tangent bundle}
+\begin{defn}[Holomorphic and antiholomorphic tangent bundles]\index{Holomorphic tangent bundle}\label{defn holomorphic tangent bundle}
     For an almost complex manifold $(M,\sfJ)$, extend $\sfJ$ $\bbC$-linearly to $\T_\bbC M$, and let
     \[\T^{1,0}M\coloneqq\ker(\sfJ-\rmi),\qquad\T^{0,1}M\coloneqq\ker(\sfJ+\rmi)=\wb{\T^{1,0}M}.\]
 \end{defn}
@@ -4615,7 +4615,7 @@ On an almost complex manifold, the complexified cotangent bundle splits as in \S
 \[\T^\ast_\bbC M=\T^\ast_{1,0}M\oplus\T^\ast_{0,1}M,\qquad\T^\ast_{1,0}M=\{\alpha-\rmi\,\alpha\circ\sfJ\mid\alpha\in\T^\ast M\},\quad\T^\ast_{0,1}M=\wb{\T^\ast_{1,0}M},\]
 where $\T^\ast_{1,0}M$ is the annihilator of $\T^{0,1}M$; in holomorphic coordinates, $\T^\ast_{1,0}M$ is spanned by the $\dd z^j$ and $\T^\ast_{0,1}M$ by the $\dd\wb z^j$, the dual bases of $\partial_{z^j}$ and $\partial_{\wb z^j}$.
 
-\begin{defn}[Forms of type $(p,q)$]\index{Form of type $(p,q)$}
+\begin{defn}[Forms of type $(p,q)$]\index{Form of type $(p,q)$}\label{defn forms of type pq}
     The bundles $\bigwedge\nolimits^{p,q}\T^\ast M=\bigwedge\nolimits^p\T^\ast_{1,0}M\wedge\bigwedge\nolimits^q\T^\ast_{0,1}M$ give the decomposition $\bigwedge\nolimits^k\T^\ast_\bbC M=\bigoplus_{p+q=k}\bigwedge\nolimits^{p,q}\T^\ast M$. Their sections are the \emph{forms of type $(p,q)$}, $\Omega^{p,q}(M)$. In holomorphic coordinates,
     \[\alpha=\sum_{\lvert I\rvert=p,\lvert J\rvert=q}\alpha_{I\wb J}\,\dd z^I\wedge\dd\wb z^J,\qquad\dd z^I=\dd z^{i_1}\wedge\cdots\wedge\dd z^{i_p},\]
     over multi-indices $i_1<\cdots<i_p$, $j_1<\cdots<j_q$, with $\alpha_{I\wb J}\in C^\infty(U,\bbC)$. For a complex vector bundle $E$, $\Omega^{p,q}(M;E)$ denotes the $E$-valued forms of type $(p,q)$.
@@ -4630,7 +4630,7 @@ The exterior derivative, extended $\bbC$-linearly, does not respect types in gen
     Locally, $\Omega^{\smbullet,\smbullet}$ is generated by functions, the $\vartheta^i$ and the $\wb\vartheta^i$; for functions the inclusion is trivial, and $\dd\wb\vartheta^i=\wb{\dd\vartheta^i}$. So by the Leibniz rule the inclusion holds iff $\dd\vartheta^i$ has no $(0,2)$-part, i.e., iff $T=0$, which is integrability by Theorem~\ref{thm Newlander-Nirenberg}.
 \end{proof}
 
-\begin{defn}[Dolbeault operators]\index{Dolbeault operators}
+\begin{defn}[Dolbeault operators]\index{Dolbeault operators}\label{defn dolbeault operators}
     On a complex manifold, the Dolbeault operators $\partial:\Omega^{p,q}(M)\to\Omega^{p+1,q}(M)$ and $\wb\partial:\Omega^{p,q}(M)\to\Omega^{p,q+1}(M)$ are the components of $\dd=\partial+\wb\partial$. In holomorphic coordinates,
     \[\partial\alpha=\sum_{k,I,J}\partial_{z^k}\alpha_{I\wb J}\,\dd z^k\wedge\dd z^I\wedge\dd\wb z^J,\qquad\wb\partial\alpha=\sum_{k,I,J}\partial_{\wb z^k}\alpha_{I\wb J}\,\dd\wb z^k\wedge\dd z^I\wedge\dd\wb z^J.\]
 \end{defn}
@@ -4648,7 +4648,7 @@ For a real function $\varphi$, the form $\rmi\partial\wb\partial\varphi$ is real
     A form $\alpha\in\Omega^{p,0}(M)$ is called holomorphic if $\wb\partial\alpha=0$, i.e., if all of its components $\alpha_I$ are holomorphic functions. (For elements of $\Omega^{p,q}(M)$ this property is called ``$\wb\partial$-closed''.)
 \end{defn}
 
-\begin{defn}[Canonical line bundle]\index{Canonical bundle}
+\begin{defn}[Canonical line bundle]\index{Canonical bundle}\label{defn canonical bundle}
     The canonical bundle of a complex manifold $M$ of dimension $n$ is $K_M\coloneqq\bigwedge\nolimits^{n,0}\T^\ast M$, the determinant bundle of the holomorphic cotangent bundle $\T^\ast_{1,0}M$; it is a holomorphic line bundle. The dual bundle $K^\ast_M\cong\bigwedge\nolimits^n\T^{1,0}M$ is called the anticanonical bundle (note that $K^\ast_M$ is not $\bigwedge\nolimits^{0,n}\T^\ast M$).
 \end{defn}
 
@@ -4713,7 +4713,7 @@ On a compact complex manifold the global question remains. On the Riemann sphere
 
 On a complex manifold, a Riemannian metric should be compatible with $\sfJ$, and on a holomorphic vector bundle, a connection should be compatible with both a fiber metric and the holomorphic structure. The second requirement singles out one connection, as the torsion-free condition singled out the Levi-Civita connection in \S\ref{sec: riemannian connections}.
 
-\begin{defn}[Hermitian metric]\index{Hermitian metric}
+\begin{defn}[Hermitian metric]\index{Hermitian metric}\label{defn hermitian metric}
     A Hermitian metric on a complex manifold $(M,\sfJ)$ is a Riemannian metric $\sfg$ with $\sfg(\sfJ\cdot,\sfJ\cdot)=\sfg$. Its \emph{fundamental form} is the real $(1,1)$-form $\omega=\sfg(\sfJ\cdot,\cdot)$, and $\sfh=\sfg-\rmi\omega$ is a Hermitian form on each $(\T_mM,\sfJ)$.
 \end{defn}
 
@@ -4869,7 +4869,7 @@ The integrality in Proposition~\ref{prop first chern class}(4) says that $c_1(L)
 
 On a Hermitian manifold, the complex and the Riemannian structures need not interact: the Levi-Civita connection need not preserve $\sfJ$. They do interact if the fundamental form is closed, and then everything simplifies.
 
-\begin{defn}[K\"ahler metric]\index{K\"ahler manifold}
+\begin{defn}[K\"ahler metric]\index{K\"ahler manifold}\label{defn kahler metric}
     A Hermitian metric is K\"ahler if its fundamental form is closed, $\dd\omega=0$; then $\omega$ is the \emph{K\"ahler form}, and the complex manifold with this metric is a K\"ahler manifold.
 \end{defn}
 
@@ -6316,7 +6316,7 @@ We turn to field theories. A scalar field $u(x^1,\ldots,x^n)$ with a first-order
     A Legendrian submanifold of a contact manifold $(M,\theta)$ of dimension $2n+1$ is an immersion $f:N\to M$ of an $n$-dimensional manifold with $f^\ast\theta=0$. A \emph{Lagrangian}\index{Lagrangian!on a contact manifold} on $(M,\theta)$ is an $n$-form $\varLambda$, with the functional $\calF_\varLambda(N)=\int_Nf^\ast\varLambda$ on compact Legendrian submanifolds.
 \end{defn}
 
-A Legendrian submanifold also satisfies $f^\ast\dd\theta=0$, so it is an integral manifold of the exterior differential system $\calI$ generated by $\theta$ and $\dd\theta$, the \emph{contact ideal} (\Chap~\ref{chap: EDSs}). Its tangent spaces lie in $\ker\theta$ and are isotropic for $\dd\theta$, which is nondegenerate on $\ker\theta$, so $n$ is the largest possible dimension. In $\rmJ^1$, a Legendrian submanifold on which $\dd\bf{x}\neq0$ is locally a $1$-jet graph, since $\theta=0$ forces $p_i=\partial u\slash\partial x^i$. Adding to $\varLambda$ a form in $\calI$ does not change $\calF_\varLambda$, and adding an exact form $\dd\phi$ changes it by $\int_{\partial N}f^\ast\phi$, which is constant along variations with fixed boundary. We write $\alpha\equiv\beta\pmod\theta$ if $\alpha-\beta=\theta\wedge\gamma$ for some form $\gamma$; at each point, the forms modulo $\theta$ are the forms on $\ker\theta$, on which $\dd\theta$ is a symplectic form.
+A Legendrian submanifold also satisfies $f^\ast\dd\theta=0$, so it is an integral manifold of the exterior differential system $\calI$ generated by $\theta$ and $\dd\theta$, the \emph{contact ideal} (\Chap~\ref{chap: EDSs}). Its tangent spaces lie in $\ker\theta$ and are isotropic for $\dd\theta$, which is nondegenerate on $\ker\theta$, so $n$ is the largest possible dimension. In $\rmJ^1$, a Legendrian submanifold on which $\dd\bf{x}\neq0$ is locally a $1$-jet graph, since $\theta=0$ forces $p_i=\partial u\slash\partial x^i$. Adding to $\varLambda$ a form in $\calI$ does not change $\calF_\varLambda$, and adding an exact form $\dd\phi$ changes it by $\int_{\partial N}f^\ast\phi$, which is constant along variations with fixed boundary. We write $\alpha\equiv\beta\pmod\theta$ if $\alpha-\beta=\theta\wedge\gamma$ for some form $\gamma$; at each point, the forms modulo $\theta$ are the forms on $\ker\theta$, on which $\dd\theta$ is a symplectic form.\label{notation congruence mod forms}
 
 \begin{lem}[{{\cite[Prop.~1.1]{BGG}}}]\label{lem contact forms algebra}
     Let $(M,\theta)$ be a contact manifold of dimension $2n+1$.
@@ -7555,7 +7555,7 @@ A function on $G$ is a \emph{class function}\index{Class function} if it is cons
 
 On the circle $\bbR\slash2\pi\bbZ$, the functions $\rme^{\rmi kx}$ are at the same time the characters of the group, the eigenfunctions of the Laplacian, and an orthonormal basis of $L^2$. On a noncommutative compact group, the characters are too few to span $L^2$, and their role is taken over by the matrix elements. Theorem~\ref{thm peter weyl} showed that matrix elements are dense; in this \sect\ we organize them by irreducible representations, following \cite[Chs.~2, 4]{Bump}, and compute everything for $\SU_2$, where the matrix elements turn out to be the spherical harmonics.
 
-Throughout, $G$ is a compact Lie group with the normalized Haar measure $\dd g$, which is bi-invariant (Remark~\ref{rem biinvariant measures}); for a bi-invariant metric it is the Riemannian measure divided by $\operatorname{vol}(G)$. We write $L^2(G)$ for the complex-valued square-integrable functions, with $(f_1,f_2)=\int_Gf_1\wb{f_2}\,\dd g$. Representations are finite-dimensional and complex. A representation $\rho:\varGamma\to\GL(V)$ of any group $\varGamma$ is \emph{irreducible} if $V\neq0$ and the only $\rho(\varGamma)$-invariant subspaces are $0$ and $V$. The fundamental fact of representation theory is the following lemma, and it uses no structure on $\varGamma$ at all: everything below about matrix elements and characters is deduced from it by averaging over $G$.
+Throughout, $G$ is a compact Lie group with the normalized Haar measure $\dd g$, which is bi-invariant (Remark~\ref{rem biinvariant measures}); for a bi-invariant metric it is the Riemannian measure divided by $\operatorname{vol}(G)$. We write $L^2(G)$ for the complex-valued square-integrable functions, with $(f_1,f_2)=\int_Gf_1\wb{f_2}\,\dd g$.\label{notation L2 group} Representations are finite-dimensional and complex. A representation $\rho:\varGamma\to\GL(V)$ of any group $\varGamma$ is \emph{irreducible} if $V\neq0$ and the only $\rho(\varGamma)$-invariant subspaces are $0$ and $V$. The fundamental fact of representation theory is the following lemma, and it uses no structure on $\varGamma$ at all: everything below about matrix elements and characters is deduced from it by averaging over $G$.
 
 \begin{lem}[Schur {{\cite[Thm.~2.2]{Bump}}}]\label{lem schur}
     Let $\rho:\varGamma\to\GL(V)$ and $\sigma:\varGamma\to\GL(W)$ be irreducible representations of a group $\varGamma$, and $B:V\to W$ linear with $B\rho(\gamma)=\sigma(\gamma)B$ for all $\gamma\in\varGamma$.
@@ -8007,7 +8007,7 @@ Fibering $G$ over $G\slash T$ turns the simple connectivity of $G\slash T$ into 
 \end{rem}
 
 Finally, line bundles. The bundles $\calO(l)$ on $\CP^1=\SU_2\slash T$ are homogeneous: $\SU_2$ acts on $\calO(-1)\subset\CP^1\times\bbC^2$. In general, by Lemma~\ref{lem characters torus}, each $\lambda\in\varLambda^\ast$ gives the homogeneous line bundle
-\[L_\lambda=G\times^T\bbC_\lambda\to G\slash T,\]
+\[L_\lambda=G\times^T\bbC_\lambda\to G\slash T,\label{eq homogeneous line bundles}\]
 where $T$ acts on $\bbC_\lambda=\bbC$ by $t\mapsto t^\lambda$ (\S\ref{sec: homogeneous bundles}); its sections are the functions $s$ on $G$ with $s(gt)=t^{-\lambda}s(g)$ (Proposition~\ref{prop 1.2.12 RS2}), and $G$ acts on them by left translations. The standard Hermitian product of $\bbC$ is $T$-invariant, so it is a Hermitian metric on $L_\lambda$. Let $X_\lambda\in\frakt$ with $\langle X_\lambda,H\rangle=2\pi\lambda(H)$ for $H\in\frakt$. The complement $\frakm$ gives $L_\lambda$ a canonical connection: the pair $(G,T)$ is reductive, $\frakg=\frakt\oplus\frakm$ with $\Ad(T)\frakm=\frakm$, so $G\to G\slash T$ carries the $G$-invariant principal connection with horizontal spaces $\rmL_{g\ast}\frakm$ (Example~\ref{ex 1.3.19 RS2}), which induces a Hermitian connection $\nabla$ on $L_\lambda$.
 
 The tangent bundle itself is a sum of such bundles. By Proposition~\ref{prop 4.5.1 Sharpe} and Lemma~\ref{lem torus planes}, it splits into $G$-homogeneous plane bundles,
@@ -8730,7 +8730,7 @@ In physics, a character is a partition function. If a quantum system with the st
     against $\frac{r^2b}3$ classically. The quantum constant $\frac l2\left(\frac l2+1\right)=\frac{l(l+2)}4$ is a quarter of the Casimir value $l(l+2)$ of Proposition~\ref{prop su2 matrix coefficients harmonic}, the eigenvalue of the squared total angular momentum on $V_l$; classically, the squared length of a point of the orbit is $r^2$.
 \end{example}
 
-In Example~\ref{ex spin partition function}, the quantum spin $\frac l2$ was compared with the classical spin of radius $r=\frac l2+\frac12$, and the two partition functions differed only by a universal factor. Duistermaat-Heckman localization makes this exact for every compact connected group: up to a universal factor, the alternating sum $a_{\lambda+\rho}$ is the Fourier transform of the coadjoint orbit through $\lambda+\rho$. As in \S\ref{sec: G/T}, we identify $\frakg^\ast$ with $\frakg$ by the inner product, so that the coadjoint orbits are the adjoint orbits $\calO_X$ with the Kirillov-Kostant-Souriau forms $\omega_X$, and for $\mu\in\frakt^\ast$ we write $\calO_\mu=\calO_{H_\mu}$. For a strictly dominant $\mu$, $\calO_\mu\cong G\slash T$ has dimension $2N$, its tangent space at $H_\mu$ being the sum $\frakm$ of the $N$ planes $P_\alpha$, and $\beta=\omega^N\slash N!$ is its Liouville form. The Weyl denominator splits off the linearization of each factor:
+In Example~\ref{ex spin partition function}, the quantum spin $\frac l2$ was compared with the classical spin of radius $r=\frac l2+\frac12$, and the two partition functions differed only by a universal factor. Duistermaat-Heckman localization makes this exact for every compact connected group: up to a universal factor, the alternating sum $a_{\lambda+\rho}$ is the Fourier transform of the coadjoint orbit through $\lambda+\rho$. As in \S\ref{sec: G/T}, we identify $\frakg^\ast$ with $\frakg$ by the inner product, so that the coadjoint orbits are the adjoint orbits $\calO_X$ with the Kirillov-Kostant-Souriau forms $\omega_X$, and for $\mu\in\frakt^\ast$ we write $\calO_\mu=\calO_{H_\mu}$.\label{notation kks orbits} For a strictly dominant $\mu$, $\calO_\mu\cong G\slash T$ has dimension $2N$, its tangent space at $H_\mu$ being the sum $\frakm$ of the $N$ planes $P_\alpha$, and $\beta=\omega^N\slash N!$ is its Liouville form. The Weyl denominator splits off the linearization of each factor:
 \[\varDelta(H)=(2\pi\rmi)^N\prod_{\alpha>0}\alpha(H)\cdot j^{1\slash2}(H),\qquad j^{1\slash2}(H)=\prod_{\alpha>0}\frac{\sin(\pi\alpha(H))}{\pi\alpha(H)}.\]
 The function $j^{1\slash2}$ is $W$-invariant, since $W$ permutes the roots and each factor is even in $\alpha$, so it extends to a continuous $\Ad$-invariant function on $\frakg$ (Corollary~\ref{cor class functions}). On $P_\alpha\otimes\bbC$, $\ad_H$ has the eigenvalues $\pm2\pi\rmi\alpha(H)$, and $\frac{\sinh(\pi\rmi x)}{\pi\rmi x}=\frac{\sin(\pi x)}{\pi x}$, so $j^{1\slash2}$ is a square root of
 \[j(A)=\det\left(\frac{\sinh(\ad_A\slash2)}{\ad_A\slash2}\right)=\det\left(\frac{\rmI-\rme^{-\ad_A}}{\ad_A}\right),\]
@@ -9642,7 +9642,7 @@ The finite dimension of $\frakg$ entered the proof only through $\pi_2(H)=0$, an
 \end{rem}
 
 \begin{rem}[Loop groups]\label{rem loop group extensions}
-    For a compact simply connected simple Lie group $K$, the group $\varOmega K$ of smooth loops based at $e$, with the pointwise product, is an infinite-dimensional Lie group with $\pi_1(\varOmega K)=\pi_2(K)=0$ and $\pi_2(\varOmega K)=\pi_3(K)\cong\bbZ$ (Corollary~\ref{cor homotopy lie groups}). For an $\Ad$-invariant inner product on $\frakk$, the form $c(A,B)=\int_0^1\left\langle A(s),B'(s)\right\rangle\dd s$ is a $2$-cocycle on the Lie algebra of $\varOmega K$, the loops in $\frakk$, and the central extension by $c$ is a version of the affine Kac-Moody algebra. The spherical periods of the left-invariant form $\alpha$ with $\alpha_e=-c$ form a cyclic group $\varPi=\lambda\bbZ$, since $\pi_2(\varOmega K)\cong\bbZ$, and $\lambda\neq0$, as Duistermaat and Kolk compute for $K=\SU_2$ \cite[Rem.~1.14.5]{DK}. The construction of Proposition~\ref{prop path bundle}, with this $\varPi$, gives the central extension of the loop group by the circle $\bbR\slash\varPi$, constructed in this way by Pressley and Segal \cite[\S~2.5, after Prop.~2.5.12, and \S~6.4]{Brylinski}. On $\varOmega K\times\varOmega K$, the cocycle $c(A_1,B_1)+\mu\,c(A_2,B_2)$ with irrational $\mu$ has the dense group $\lambda(\bbZ+\mu\bbZ)$ of spherical periods, and van Est and Korthagen showed that its central extension integrates to no Banach Lie group \cite[Rem.~1.14.5]{DK}.
+    For a compact simply connected simple Lie group $K$, the group $\Omega K$ of smooth loops based at $e$, with the pointwise product, is an infinite-dimensional Lie group with $\pi_1(\Omega K)=\pi_2(K)=0$ and $\pi_2(\Omega K)=\pi_3(K)\cong\bbZ$ (Corollary~\ref{cor homotopy lie groups}). For an $\Ad$-invariant inner product on $\frakk$, the form $c(A,B)=\int_0^1\left\langle A(s),B'(s)\right\rangle\dd s$ is a $2$-cocycle on the Lie algebra of $\Omega K$, the loops in $\frakk$, and the central extension by $c$ is a version of the affine Kac-Moody algebra. The spherical periods of the left-invariant form $\alpha$ with $\alpha_e=-c$ form a cyclic group $\varPi=\lambda\bbZ$, since $\pi_2(\Omega K)\cong\bbZ$, and $\lambda\neq0$, as Duistermaat and Kolk compute for $K=\SU_2$ \cite[Rem.~1.14.5]{DK}. The construction of Proposition~\ref{prop path bundle}, with this $\varPi$, gives the central extension of the loop group by the circle $\bbR\slash\varPi$, constructed in this way by Pressley and Segal \cite[\S~2.5, after Prop.~2.5.12, and \S~6.4]{Brylinski}. On $\Omega K\times\Omega K$, the cocycle $c(A_1,B_1)+\mu\,c(A_2,B_2)$ with irrational $\mu$ has the dense group $\lambda(\bbZ+\mu\bbZ)$ of spherical periods, and van Est and Korthagen showed that its central extension integrates to no Banach Lie group \cite[Rem.~1.14.5]{DK}.
 \end{rem}
 
 
