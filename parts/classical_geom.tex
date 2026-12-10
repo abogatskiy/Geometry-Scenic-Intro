@@ -4950,7 +4950,13 @@ By Example~\ref{ex fubini-study curvature}, $\Ric=2(n+1)\sfg$ for Fubini-Study, 
 
 On a compact K\"ahler manifold, the Hodge Laplacian of \S\ref{sec: hodge theorem} preserves the types of forms. So the harmonic forms, and with them the de Rham groups, split into types, which gives topological restrictions on K\"ahler manifolds. The analysis is that of \S\ref{sec: hodge theorem}; what is new is linear algebra and the K\"ahler identities.
 
-Let $(V,\sfg,\sfJ)$ be a Hermitian vector space of complex dimension $n$, with fundamental form $\omega$, and give $\bigwedge\nolimits^{\smbullet} V^\ast$ the inner product of $\sfg$. The \emph{Lefschetz operator}\index{Lefschetz operator} $L\alpha=\omega\wedge\alpha$ has degree $2$, its adjoint $\varLambda=L^\ast$ has degree $-2$, and the \emph{counting operator} is $H=(k-n)$ on $\bigwedge\nolimits^kV^\ast$. All three extend $\bbC$-linearly to $\bigwedge\nolimits^{\smbullet} V^\ast_\bbC$, where $L$ and $\varLambda$ have the bidegrees $(1,1)$ and $(-1,-1)$, since $\omega$ is of type $(1,1)$ and the decomposition into types is orthogonal (\S\ref{sec: complex linear algebra}).
+The new linear algebra comes from multiplying forms by the fundamental form, and from the adjoint of this multiplication.
+
+\begin{defn}[Lefschetz operator]\label{defn lefschetz operator}\index{Lefschetz operator}
+    Let $(V,\sfg,\sfJ)$ be a Hermitian vector space of complex dimension $n$, with fundamental form $\omega$, and give $\bigwedge\nolimits^{\smbullet} V^\ast$ the inner product of $\sfg$. The Lefschetz operator is $L\alpha=\omega\wedge\alpha$, of degree $2$. Its adjoint $\varLambda=L^\ast$, of degree $-2$, is the \emph{dual Lefschetz operator}\index{Lefschetz operator!dual}, and the \emph{counting operator} $H$ is multiplication by $k-n$ on $\bigwedge\nolimits^kV^\ast$.
+\end{defn}
+
+All three extend $\bbC$-linearly to $\bigwedge\nolimits^{\smbullet} V^\ast_\bbC$, where $L$ and $\varLambda$ have the bidegrees $(1,1)$ and $(-1,-1)$, since $\omega$ is of type $(1,1)$ and the decomposition into types is orthogonal (\S\ref{sec: complex linear algebra}).
 
 \begin{prop}[{{\cite[Lem.~1.2.23, Prop.~1.2.26, Cor.~1.2.28]{Huybrechts}}}]\label{prop lefschetz relations}
     $\varLambda=\star^{-1}L\star$, and
@@ -4988,10 +4994,9 @@ To apply \S\ref{sec: hodge theorem}, we need a generalized Laplacian whose conne
 \end{lem}
 \begin{proof}
     By the proof of Proposition~\ref{prop generalized laplacian connection}, $\nabla_{\grad f}=\frac12\left(\Delta f-[H,f]\right)$ for real functions $f$. Since $H$ is symmetric, $[H,f]$ is antisymmetric, so for sections $s,t$,
-    \begin{multline*}
-        (\nabla_{\grad f}s,t)+(s,\nabla_{\grad f}t)=\int_M\Delta f\,\langle s,t\rangle\lvert\sfv_\sfg\rvert\\
-        =\int_M(\grad f)\langle s,t\rangle\lvert\sfv_\sfg\rvert,
-    \end{multline*}
+    \[
+        (\nabla_{\grad f}s,t)+(s,\nabla_{\grad f}t)=\int_M\Delta f\,\langle s,t\rangle\lvert\sfv_\sfg\rvert=\int_M(\grad f)\langle s,t\rangle\lvert\sfv_\sfg\rvert,
+    \]
     by $\Delta f=-\div_\sfg\grad f$ and by the divergence theorem. So $B(s,t)=(\grad f)\langle s,t\rangle-\langle\nabla_{\grad f}s,t\rangle-\langle s,\nabla_{\grad f}t\rangle$ integrates to zero; it is $C^\infty(M)$-sesquilinear, as the Leibniz rule shows, so replacing $t$ by $ht$ for arbitrary functions $h$ gives $B=0$. Gradients span every tangent space, so $\nabla$ is metric. Then $\nabla^\ast\nabla$ is symmetric (Proposition~\ref{prop rough laplacian}), hence so is the operator of order zero $F$.
 \end{proof}
 
@@ -8005,9 +8010,9 @@ Finally, line bundles. The bundles $\calO(l)$ on $\CP^1=\SU_2\slash T$ are homog
 \[L_\lambda=G\times^T\bbC_\lambda\to G\slash T,\]
 where $T$ acts on $\bbC_\lambda=\bbC$ by $t\mapsto t^\lambda$ (\S\ref{sec: homogeneous bundles}); its sections are the functions $s$ on $G$ with $s(gt)=t^{-\lambda}s(g)$ (Proposition~\ref{prop 1.2.12 RS2}), and $G$ acts on them by left translations. The standard Hermitian product of $\bbC$ is $T$-invariant, so it is a Hermitian metric on $L_\lambda$. Let $X_\lambda\in\frakt$ with $\langle X_\lambda,H\rangle=2\pi\lambda(H)$ for $H\in\frakt$. The complement $\frakm$ gives $L_\lambda$ a canonical connection: the pair $(G,T)$ is reductive, $\frakg=\frakt\oplus\frakm$ with $\Ad(T)\frakm=\frakm$, so $G\to G\slash T$ carries the $G$-invariant principal connection with horizontal spaces $\rmL_{g\ast}\frakm$ (Example~\ref{ex 1.3.19 RS2}), which induces a Hermitian connection $\nabla$ on $L_\lambda$.
 
-The tangent bundle itself is a sum of such bundles. By Proposition~\ref{prop 4.5.1 Sharpe} and Lemma~\ref{lem torus planes},
-\[\T(G\slash T)\cong G\times^T\frakm=\bigoplus_kG\times^TP_k\]
-splits into $G$-homogeneous plane bundles. For regular $X$, replace each $\alpha_k$ by $-\alpha_k$ if necessary (and $R_k$ by $-R_k$) so that $\alpha_k(X)>0$. Then $\sfJ=R_k$ on $P_k$, and $\Ad_{\exp H}=\rme^{2\pi\alpha_k(H)\sfJ}$ on $P_k$, so $(P_k,\sfJ)\cong\bbC_{\alpha_k}$ as representations of $T$, and
+The tangent bundle itself is a sum of such bundles. By Proposition~\ref{prop 4.5.1 Sharpe} and Lemma~\ref{lem torus planes}, it splits into $G$-homogeneous plane bundles,
+\[\T(G\slash T)\cong G\times^T\frakm=\bigoplus_kG\times^TP_k.\]
+For regular $X$, replace each $\alpha_k$ by $-\alpha_k$ if necessary (and $R_k$ by $-R_k$) so that $\alpha_k(X)>0$. Then $\sfJ=R_k$ on $P_k$, and $\Ad_{\exp H}=\rme^{2\pi\alpha_k(H)\sfJ}$ on $P_k$, so $(P_k,\sfJ)\cong\bbC_{\alpha_k}$ as representations of $T$, and
 \[(\T(G\slash T),\sfJ_X)\cong\bigoplus_kL_{\alpha_k}.\]
 Moving $X$ across a hyperplane $\alpha_k=0$ replaces $L_{\alpha_k}$ by its dual $L_{-\alpha_k}$.
 
@@ -8938,7 +8943,7 @@ The flag manifold $G\slash T$ gave $\pi_1(G)$ and $\pi_2(G)$ (Corollary~\ref{cor
     The first claim is Theorem~\ref{thm morse path space}, since all indices are even. By cellular approximation (Theorem~\ref{thm cell approx}), every point of $K$ is joined by a path to a $0$-cell, and a path in $K$ between two $0$-cells is homotopic relative to its endpoints to a path in the $1$-skeleton, which is the discrete $0$-skeleton; so the path is constant, and distinct $0$-cells lie in distinct components. So each component $K_0$ of $K$ is a $CW$-complex with a single $0$-cell and all other cells of dimension $\geq2$, and $\pi_1(K_0)=0$ by Corollary~\ref{cor morse homotopy groups}. By Theorem~\ref{thm path space homotopy equivalence} and the remarks after Theorem~\ref{thm morse path space}, $\pi_0(K)\cong\pi_0(\Omega G)\cong\pi_1(G)$, and $\pi_2(G)\cong\pi_1(\Omega G)\cong\pi_1(K_0)=0$ for the appropriate component $K_0$.
 \end{proof}
 
-By Corollary~\ref{cor conjugate points null}, almost every $q$ will do. The point $q=e$ will not: a nonconstant closed geodesic $\exp(tA)$, $\exp A=e$, has $\Ad_{\exp A}=\id$, so the nonzero eigenvalues of $\ad_A$ lie in $2\pi\rmi\bbZ$, and it is degenerate by Corollary~\ref{cor index bi-invariant}; the conjugates $g\exp(tA)g^{-1}$ form a whole family of closed geodesics through $e$.
+By Corollary~\ref{cor conjugate points null}, almost every $q$ will do. The point $q=e$ will not, if $G$ is not abelian: a closed geodesic $\exp(tA)$, $\exp A=e$, with $\ad_A\neq0$ has $\Ad_{\exp A}=\id$, so the nonzero eigenvalues of $\ad_A$ lie in $2\pi\rmi\bbZ$, and it is degenerate by Corollary~\ref{cor index bi-invariant}; the conjugates $g\exp(tA)g^{-1}$ form a whole family of closed geodesics through $e$.
 
 For a regular $q$ in a maximal torus, the geodesics and their indices can be listed. Let $T$ be a maximal torus with Lie algebra $\frakt$, lattice $\varLambda$ and roots $\Phi$, and fix the chamber $C$ that defines the positive roots.
 
@@ -8974,14 +8979,14 @@ Now let $G$ be semisimple and simply connected, so that $\varLambda=\bbZ\Phi^\ve
 
     Let $X=w(P+H)\in A_H$. As $\alpha$ runs over $\Phi^+$, the roots $\alpha\circ w^{-1}$ run over $\Phi$ with exactly one of each pair $\pm\beta$, $\beta\in\Phi^+$, so by Proposition~\ref{prop geodesics regular element},
     \[\ind(\gamma_{P+H})=2\sum_{\alpha\in\Phi^+}\left\lfloor\lvert\alpha(P+H)\rvert\right\rfloor=2\sum_{\beta\in\Phi^+}\lfloor\beta(X)\rfloor,\]
-    using $\beta(X)>0$ for $X\in C$. Each affine wall is $\{\beta=n\}$ with $\beta\in\Phi^+$ and $n\in\bbZ$. On the convex set $A_0\subset C$, which has $0$ in its closure and meets no affine wall, $\beta$ takes values in $(0,1)$. So $\{\beta=n\}$ never separates $A_0$ from $A_H\subset C$ if $n\leq0$, and for $n\geq1$ it does iff $\beta(X)>n$. Hence $\ell(A_H)=\sum_{\beta>0}\lfloor\beta(X)\rfloor$. The last claim is Theorem~\ref{thm morse path space}, with Theorem~\ref{thm path space homotopy equivalence} and $\Omega(G;e,q)\simeq\Omega G$.
+    using $\beta(X)>0$ for $X\in C$. Each affine wall is $\{\beta=n\}$ with $\beta\in\Phi^+$ and $n\in\bbZ$. On the convex set $A_0\subset C$, which has $0$ in its closure and meets no affine wall, $\beta$ takes values in $(0,1)$. So $\{\beta=n\}$ never separates $A_0$ from $A_H\subset C$ if $n\leq0$, and for $n\geq1$ it does iff $\beta(X)>n$. Hence $\ell(A_H)=\sum_{\beta>0}\lfloor\beta(X)\rfloor$, and the last claim is Theorem~\ref{thm bott even cells}.
 
     (2) By Theorem~\ref{thm alcoves}(4), $A_0=\{X\in C\mid\wt\alpha(X)<1\}$, so the walls of $A_0$ lie among the $\ker\alpha_i$ and $\{\wt\alpha=1\}$. In the notation of Lemma~\ref{lem reflection groups}, applied to the affine walls, $\ell(\gamma A_0)=\ell(\gamma)$. By Lemma~\ref{lem reflection groups}(5), whose freeness assumption holds by Theorem~\ref{thm alcoves}(1), an alcove $A$ with $\ell(A)=1$ is $s_HA_0$ for a wall $H$ of $A_0$. For $H=\ker\alpha_i$, $s_{\alpha_i}A_0\subset s_{\alpha_i}C\neq C$. So $A=s_{\wt\alpha,1}A_0$ is the only candidate. The hyperplane $\{\wt\alpha=1\}$ is indeed a wall of $A_0$, since otherwise $A_0=C$ by Lemma~\ref{lem reflection groups}(1), while alcoves are bounded. By Lemma~\ref{lem reflection groups}(2), $s_{\wt\alpha,1}A_0$ lies on the same side of every $\ker\alpha_i$ as $A_0$, i.e., in $C$, and exactly one affine wall separates it from $A_0$.
 
     So by (1), $\Omega G$ is weakly homotopy equivalent to a $CW$-complex $K$ with one $0$-cell, one $2$-cell, and all other cells of dimension $\geq4$. Its $3$-skeleton is $e^0\cup e^2=\bbS^2$. By cellular approximation for based maps $\bbS^2\to K$ and their null-homotopies $\bbD^3\to K$ (Theorem~\ref{thm cell approx}), $\pi_2(\bbS^2)\to\pi_2(K)$ is onto and injective, and $\pi_2(\bbS^2)=\pi_2(\CP^1)\cong\bbZ$ (Example~\ref{example Hopf pi3(S2)}). Hence $\pi_3(G)\cong\pi_2(\Omega G)\cong\pi_2(K)\cong\bbZ$.
 \end{proof}
 
-For $\SU_2$, the alcoves in $C$ are the intervals $\{n<\alpha<n+1\}$, $n\geq0$, with $\ell=n$, as in Example~\ref{ex loop spaces su2 so3}. For $\SU_3$, the alcove of index $2$ in Figure~\ref{fig alcoves} is the triangle with vertices $\omega_1$, $\omega_2$, $\omega_1+\omega_2$; here $\omega_1+\omega_2=\wt\alpha^\vee$, the image of $0$. In general, Bott proved with the Morse inequalities that the homology of $\Omega G$ is torsion-free with Poincar\'e series $\sum_{A\subset C}t^{2\ell(A)}$ \cite[\S~1, Thm.~B]{Bott56}; this uses the homology of \Part~\ref{Part Homology}.
+For $\SU_2$, the alcoves in $C$ are the intervals $\{n<\alpha<n+1\}$, $n\geq0$, with $\ell=n$, as in Example~\ref{ex loop spaces su2 so3}. For $\SU_3$, the alcove with $\ell=1$, which gives the $2$-cell, in Figure~\ref{fig alcoves} is the triangle with vertices $\omega_1$, $\omega_2$, $\omega_1+\omega_2$; here $\omega_1+\omega_2=\wt\alpha^\vee$, the image of $0$. In general, Bott proved with the Morse inequalities that the homology of $\Omega G$ is torsion-free with Poincar\'e series $\sum_{A\subset C}t^{2\ell(A)}$ \cite[\S~1, Thm.~B]{Bott56}; this uses the homology of \Part~\ref{Part Homology}.
 
 \begin{cor}[{{\cite[p.~253]{Bott56}}}]\label{cor pi3 compact}
     Let $G$ be compact and connected, and let $s$ be the number of simple ideals of $\frakg$. Then $\pi_3(G)\cong\bbZ^s$. In particular, $\pi_3(G)$ is torsion-free, and nonzero if $G$ is not abelian.
@@ -8998,7 +9003,7 @@ The Cartan $3$-form $\omega$ of Example~\ref{ex cartan 3-form} detects $\pi_3(G)
         \item $[f]\mapsto\int_{\bbS^3}f^\ast\omega$ is a well-defined homomorphism $\mathrm{per}:\pi_3(G)\to\bbR$.
         \item For $\alpha\in\Phi$, and $\SU_2\cong\bbS^3$ oriented by the basis $\bf{u}_1,\bf{u}_2,\bf{u}_3$ of the proof of Theorem~\ref{thm rank one}, $\mathrm{per}([\varphi_\alpha])=\lVert\alpha^\vee\rVert^2$.
     \end{enumerate}
-    So $\omega$ is not exact if $G$ is not abelian, and if $\frakg$ is simple, $\mathrm{per}$ maps $\pi_3(G)\cong\bbZ$ injectively onto a subgroup $\bbZp_0$ of $\bbR$ containing all $\lVert\alpha^\vee\rVert^2$.
+    So $\omega$ is not exact if $G$ is not abelian, and if $\frakg$ is simple, $\mathrm{per}$ maps $\pi_3(G)\cong\bbZ$ injectively onto a subgroup $\bbZ p_0$ of $\bbR$ containing all $\lVert\alpha^\vee\rVert^2$.
 \end{prop}
 \begin{proof}
     (1) Since $\omega$ is closed, this is the proof of Lemma~\ref{lem periods flag manifold}(3), with $\bbS^3$ in place of $\bbS^2$ and based maps and homotopies.
@@ -9023,7 +9028,44 @@ A geodesic from $\rmI_{2m}$ to $-\rmI_{2m}$ is $\rme^{tA}$ with $\rme^A=-\rmI_{2
 \[A=\pi\rmi\diag(k_1,\ldots,k_{2m}),\qquad k_j\text{ odd},\qquad k_1+\cdots+k_{2m}=0.\]
 Its energy is $\frac12\lVert A\rVert^2=\frac{\pi^2}2\sum_jk_j^2\geq m\pi^2$, with equality iff all $k_j=\pm1$, that is, iff $m$ of the $k_j$ equal $1$ and $m$ equal $-1$. Then $J=A\slash\pi$ satisfies $J^2=-\rmI_{2m}$, and conversely every $J\in\fraksu_{2m}$ with $J^2=-\rmI_{2m}$ has the eigenvalues $\pm\rmi$, with multiplicity $m$ each since $\tr J=0$, and $\rme^{\pi J}=\cos\pi\,\rmI_{2m}+\sin\pi\,J=-\rmI_{2m}$. Such a $J$ is a complex structure on $\bbC^{2m}$ commuting with $\rmi$, determined by its $m$-dimensional $\rmi$-eigenspace $V$: $J=\rmi(2P_V-\rmI_{2m})$, with $P_V$ the orthogonal projection onto $V$. Let
 \[N_m=\left\{J\in\fraksu_{2m}\,\middle\vert\,J^2=-\rmI_{2m}\right\},\]
-the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop adjoint orbits}(1), it is an embedded submanifold of $\fraksu_{2m}$, diffeomorphic to $\SU_{2m}\slash\rmS(\U_m\times\U_m)$, and $J\mapsto\ker(J-\rmi)$ identifies it $\SU_{2m}$-equivariantly with $\Gr_m(\bbC^{2m})=\U_{2m}\slash(\U_m\times\U_m)$.
+the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop adjoint orbits}(1), it is an embedded submanifold of $\fraksu_{2m}$, diffeomorphic to $\SU_{2m}\slash\rmS(\U_m\times\U_m)$, and $J\mapsto\ker(J-\rmi)$ identifies it $\SU_{2m}$-equivariantly with $\Gr_m(\bbC^{2m})=\U_{2m}\slash(\U_m\times\U_m)$. For $m=1$, $\SU_2$ is the $3$-sphere of unit quaternions, and $N_1$ is its equatorial $2$-sphere of purely imaginary unit quaternions (Figure~\ref{fig bott su2}).
+
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \begin{scope}
+            \clip (0,0) circle (2);
+            \shade[inner color=white,outer color=gray!40] (-0.8,0.8) circle (3.2);
+        \end{scope}
+        \draw (0,0) circle (2);
+        \draw[thick] plot[smooth] coordinates {(2.00,0.00) (2.00,0.00)};
+        \draw[thick,dashed] plot[smooth] coordinates {(2.00,0.00) (1.97,0.11) (1.88,0.21) (1.73,0.31) (1.53,0.40) (1.29,0.47) (1.00,0.54) (0.68,0.58) (0.35,0.61) (0.00,0.62) (-0.35,0.61) (-0.68,0.58) (-1.00,0.54) (-1.29,0.47) (-1.53,0.40) (-1.73,0.31) (-1.88,0.21) (-1.97,0.11) (-2.00,0.00) (-2.00,0.00)};
+        \draw[thick] plot[smooth] coordinates {(-2.00,0.00) (-1.97,-0.11) (-1.88,-0.21) (-1.73,-0.31) (-1.53,-0.40) (-1.29,-0.47) (-1.00,-0.54) (-0.68,-0.58) (-0.35,-0.61) (-0.00,-0.62) (0.35,-0.61) (0.68,-0.58) (1.00,-0.54) (1.29,-0.47) (1.53,-0.40) (1.73,-0.31) (1.88,-0.21) (1.97,-0.11) (2.00,-0.00)};
+        \draw[] plot[smooth] coordinates {(-0.00,1.90) (-0.37,1.82) (-0.72,1.68) (-1.04,1.46) (-1.33,1.20) (-1.56,0.88) (-1.74,0.53) (-1.84,0.16) (-1.88,-0.21) (-1.84,-0.58) (-1.74,-0.92) (-1.56,-1.23) (-1.33,-1.49) (-1.29,-1.52)};
+        \draw[densely dotted] plot[smooth] coordinates {(-1.29,-1.52) (-1.04,-1.70) (-0.72,-1.84) (-0.37,-1.91) (-0.00,-1.90)};
+        \draw[] plot[smooth] coordinates {(-0.00,1.90) (-0.20,1.76) (-0.38,1.55) (-0.56,1.28) (-0.71,0.97) (-0.83,0.61) (-0.92,0.23) (-0.98,-0.15) (-1.00,-0.54) (-0.98,-0.90) (-0.92,-1.22) (-0.83,-1.50) (-0.71,-1.72) (-0.56,-1.88) (-0.38,-1.96) (-0.35,-1.97)};
+        \draw[densely dotted] plot[smooth] coordinates {(-0.35,-1.97) (-0.20,-1.97) (-0.00,-1.90)};
+        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.10,1.75) (0.20,1.53) (0.29,1.25) (0.37,0.92) (0.43,0.56) (0.48,0.18) (0.51,-0.21) (0.52,-0.60) (0.51,-0.96) (0.48,-1.28) (0.43,-1.55) (0.37,-1.77) (0.29,-1.91) (0.20,-1.99) (0.17,-1.99)};
+        \draw[densely dotted] plot[smooth] coordinates {(0.17,-1.99) (0.10,-1.98) (0.00,-1.90)};
+        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.34,1.81) (0.66,1.64) (0.96,1.41) (1.22,1.13) (1.44,0.80) (1.60,0.44) (1.70,0.07) (1.73,-0.31) (1.70,-0.67) (1.60,-1.01) (1.44,-1.31) (1.22,-1.56) (0.96,-1.75) (0.94,-1.76)};
+        \draw[densely dotted] plot[smooth] coordinates {(0.94,-1.76) (0.66,-1.88) (0.34,-1.93) (0.00,-1.90)};
+        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.37,1.91) (0.72,1.84) (1.04,1.70) (1.29,1.52)};
+        \draw[densely dotted] plot[smooth] coordinates {(1.29,1.52) (1.33,1.49) (1.56,1.23) (1.74,0.92) (1.84,0.58) (1.88,0.21) (1.84,-0.16) (1.74,-0.53) (1.56,-0.88) (1.33,-1.20) (1.04,-1.46) (0.72,-1.68) (0.37,-1.82) (0.00,-1.90)};
+        \fill (-1.88,-0.21) circle (1.6pt);
+        \fill (-1.00,-0.54) circle (1.6pt);
+        \fill (0.52,-0.60) circle (1.6pt);
+        \fill (1.73,-0.31) circle (1.6pt);
+        \draw[fill=white] (1.88,0.21) circle (1.6pt);
+        \fill (0,1.90) circle (1.6pt);
+        \draw[fill=white] (0,-1.90) circle (1.6pt);
+        \node[above] at (0,1.95) {$\rmI_2$};
+        \node[below] at (0,-1.95) {$-\rmI_2$};
+        \node[right] at (2.0,-0.3) {$N_1\cong\CP^1$};
+        \node[above right] at (0.5,-0.6) {$J$};
+    \end{tikzpicture}
+    \caption{The case $m=1$, one dimension down: in $\SU_2\cong\bbS^3$, the minimal geodesics $\rme^{\pi tJ}$ from $\rmI_2$ to $-\rmI_2$ are half great circles (solid on the visible side, dotted behind), and their midpoints $J$ (dots) fill the equatorial sphere $N_1\cong\CP^1$ (thick; dashed behind).}
+    \label{fig bott su2}
+\end{figure}
 
 \begin{thm}[Bott {{\cite[Lems.~23.1, 23.2, Thm.~23.3]{Milnor}}}]\label{thm bott unitary}
     \begin{enumerate}
@@ -9039,7 +9081,7 @@ the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop a
     (2) Apply Theorem~\ref{thm bott lemma} with $N=N_m$, $\varGamma(J,t)=\rme^{\pi tJ}$, $t_\ast=\frac12$ and $\lambda_0=2m+2$. The map $J\mapsto\varGamma(J,t)$ is a bijection onto the minimal geodesics by (1), and $\varGamma\left(J,\frac12\right)=\cos\frac\pi2\rmI_{2m}+\sin\frac\pi2J=J$, so $J\mapsto\varGamma\left(J,\frac12\right)$ is the inclusion of the submanifold $N_m$ of the space of matrices, an immersion. So $\pi_i(N_m)\cong\pi_{i+1}(\SU_{2m})$ for $i\leq\lambda_0-2=2m$.
 \end{proof}
 
-So the midpoints of the minimal geodesics form the Grassmannian, as the equator does for spheres. To compare the two sides, we use the stable range. By Proposition~\ref{prop 10.9.6 Shastri}, the inclusion $\U_k\to\U_{k+1}$ induces isomorphisms on $\pi_q$ for $q<2k$, so $\pi_q(\U_k)$ does not depend on $k>q\slash2$. We call it $\pi_q(\U)$, the \emph{stable homotopy group}\index{Stable homotopy group}. Since $\U_k\to\SU_k\times\U_1$, $g\mapsto(\diag(\det g^{-1},1,\ldots,1)g,\det g)$, is a diffeomorphism, $\pi_q(\SU_k)\cong\pi_q(\U_k)$ for $q\geq2$.
+So the midpoints of the minimal geodesics form the Grassmannian, as the equator does for spheres. To compare the two sides, we use the stable range. By Proposition~\ref{prop 10.9.6 Shastri}, the inclusion $\U_k\to\U_{k+1}$ induces isomorphisms on $\pi_q$ for $q<2k$, so $\pi_q(\U_k)$ does not depend on $k>q\slash2$. We denote this \emph{stable} group by $\pi_q(\U)$\index{Stable range}. Since $\U_k\to\SU_k\times\U_1$, $g\mapsto(\diag(\det g^{-1},1,\ldots,1)g,\det g)$, is a diffeomorphism, $\pi_q(\SU_k)\cong\pi_q(\U_k)$ for $q\geq2$.
 
 \begin{thm}[Bott periodicity {{\cite[Lem.~23.4, Thm.~23.5]{Milnor}}}]\label{thm bott periodicity unitary}\index{Bott periodicity}
     $\pi_{q}(\U)\cong\pi_{q+2}(\U)$ for $q\geq0$. Hence $\pi_q(\U)=0$ for even $q$ and $\pi_q(\U)\cong\bbZ$ for odd $q$.
@@ -9055,7 +9097,7 @@ As a check, $\pi_2(\U)=0$ and $\pi_3(\U)\cong\pi_3(\SU_2)\cong\bbZ$, as found in
 \begin{rem}[Real periodicity]\label{rem real bott periodicity}
     For the orthogonal groups, the minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ in $\Or_{2m}$ are the $\rme^{\pi tJ}$ with $J$ an orthogonal complex structure on $\bbR^{2m}$, and the others have index $\geq2m-2$ \cite[Lems.~24.1, 24.2]{Milnor}, so $\pi_i(\Or_{2m}\slash\U_m)\cong\pi_{i+1}(\Or_{2m})$ for $i\leq2m-4$. Iterating, with the spaces of complex structures anticommuting with given ones, Bott obtained eight steps
     \[\Or\to\Or\slash\U\to\U\slash\Sp\to\Gr(\bbH)\to\Sp\to\Sp\slash\U\to\U\slash\Or\to\Gr(\bbR)\to\Or,\]
-    each space being, in the limit, homotopy equivalent to the loop space of the previous one. The stable groups $\pi_q(\Or)$, $q=0,1,\ldots,7$, are
+    where $\Gr(\bbK)$ is the union of the Grassmannians $\Gr_k(\bbK^{2m})$ over all $k$, each space being, in the limit $m\to\infty$, homotopy equivalent to the loop space of the previous one. The stable groups $\pi_q(\Or)$, $q=0,1,\ldots,7$, are
     \[\bbZ_2,\ \bbZ_2,\ 0,\ \bbZ,\ 0,\ 0,\ 0,\ \bbZ,\]
     and repeat with period $8$, while $\pi_q(\Sp)\cong\pi_{q+4}(\Or)$. A proof, using Clifford modules, is in \cite[\S~24, Thms.~24.5, 24.7]{Milnor}.
 \end{rem}
@@ -9066,7 +9108,7 @@ Bott periodicity computes the stable vector bundles on spheres, which by the clu
     For $n\geq1$, $\wt{\rmK}(\bbS^n)\cong\pi_{n-1}(\U)$. Hence $\wt{\rmK}(\bbS^{n+2})\cong\wt{\rmK}(\bbS^n)$, and $\wt{\rmK}(\bbS^n)$ is $\bbZ$ for even $n$ and $0$ for odd $n$.
 \end{prop}
 \begin{proof}
-    By Corollary~\ref{cor polar decomposition}, $\GL_k(\bbC)$ deformation retracts onto $\U_k$, and it is connected (Proposition~\ref{prop components of GLn}). So by Corollary~\ref{cor classification bundles spheres}, the clutching function gives a bijection from the isomorphism classes of rank $k$ bundles on $\bbS^n$ to $\pi_{n-1}(\U_k)$. The clutching function of $E\oplus\varepsilon^1$ is $\diag(\theta,1)$ if that of $E$ is $\theta$, so adding trivial bundles corresponds to the inclusions $\U_k\to\U_{k+1}$. Since $\bbS^n$ is connected, $E\oplus\varepsilon^k\cong E'\oplus\varepsilon^l$ forces equal ranks, so the classes in $\wt{\rmK}(\bbS^n)$ correspond to the elements of $\pi_{n-1}(\U_k)$ for any $k>(n-1)\slash2$, i.e., to $\pi_{n-1}(\U)$.
+    By Corollary~\ref{cor polar decomposition}, $\GL_k(\bbC)$ deformation retracts onto $\U_k$, and it is connected (Proposition~\ref{prop components of GLn}). So by Corollary~\ref{cor classification bundles spheres}, the clutching function gives a bijection from the isomorphism classes of rank $k$ bundles on $\bbS^n$ to $\pi_{n-1}(\U_k)$. The clutching function of $E\oplus\varepsilon^1$ is $\diag(\theta,1)$ if that of $E$ is $\theta$, so adding trivial bundles corresponds to the inclusions $\U_k\to\U_{k+1}$. Since $\bbS^n$ is connected, bundles on it have a rank, and bundles $E$, $E'$ of ranks $k\leq k'$ define the same class iff $E\oplus\varepsilon^{k'-k+j}\cong E'\oplus\varepsilon^j$ for some $j\geq0$. For $k>(n-1)\slash2$, the inclusions $\U_k\to\U_{k+1}\to\cdots$ are isomorphisms on $\pi_{n-1}$, so this holds iff $E\oplus\varepsilon^{k'-k}\cong E'$, and every class contains bundles of every rank $k>(n-1)\slash2$. So the classes in $\wt{\rmK}(\bbS^n)$ correspond to the elements of $\pi_{n-1}(\U_k)$ for any $k>(n-1)\slash2$, i.e., to $\pi_{n-1}(\U)$.
 
     This bijection is additive. The clutching function of $E\oplus E'$, of ranks $k$ and $k'$, is $\diag(\theta,\theta')=\diag(\theta,\rmI_{k'})\cdot\diag(\rmI_k,\theta')$, and conjugating by a path in the connected group $\U_{k+k'}$ from $\rmI_{k+k'}$ to the block permutation exchanging the two blocks deforms $\diag(\rmI_k,\theta')$ into $\diag(\theta',\rmI_k)$ through based maps. For maps $f,g:(\bbS^{n-1},s_0)\to(\U_N,\rmI_N)$, the pointwise product represents $[f]+[g]$: viewing $\bbS^{n-1}$ as $[0,1]^{n-1}\slash\partial[0,1]^{n-1}$, deform $f$ to $f'$, constant $\rmI_N$ for $s_1\geq\frac12$, and $g$ to $g'$, constant for $s_1\leq\frac12$; then $f'g'$ is the concatenation of $f'$ and $g'$ that defines the sum. The rest is Theorem~\ref{thm bott periodicity unitary}.
 \end{proof}
@@ -9076,55 +9118,532 @@ For $n=2$, $\wt{\rmK}(\bbS^2)\cong\pi_1(\U_1)\cong\bbZ$ is generated by the clas
 
 \section{Optimal inner products and Cartan involutions}\label{sec: cartan involutions}
 
-Planned content: define a Cartan involution of a real semisimple $\frakg$ (an involutive automorphism $\theta$ with $-\sfK(X,\theta X)>0$ for $X\neq 0$) and a compact real form of a complex semisimple Lie algebra (a real form, Definition~\ref{defn real form}, with negative definite Killing form). A geometric construction of Cartan involutions, equivalently of compact real forms, in the spirit of Kempf-Ness and Richardson-Slodowy (for the classification route, see \cite[Thm.~7.2.1.8]{Borcherds}). No textbook takes the minimization route. Its source is the theory of minimal vectors of Kempf-Ness for real reductive groups \cite[\S\S~3, 4]{RichardsonSlodowy}, applied to $\SL^\pm(\frakg)$ acting on brackets; for Lie brackets specifically see \cite{Lauret}, whose Thm.~4.3 and Cor.~6.2 state that the minimum is attained on the orbit iff the bracket is semisimple, and that the $\SL$-orbit is closed iff it is semisimple (but its proof uses a compact real form, which is what we are constructing, so we argue via rigidity instead). The other close sources are \cite[\S\S~13.1, 13.2]{HN} for the Cartan-decomposition facts and the fixed-point style conjugacy argument, \cite[Thm.~24.1]{ChevalleyEilenberg} and \cite[\S~7.5]{HN} for the deformation complex, and \cite[Ch.~III, \S\S~6, 7]{Helgason} for the classical route (existence via a Weyl basis, \cite[Ch.~III, Thm.~6.3]{Helgason}; conjugacy, \cite[Ch.~III, Thms.~7.1, 7.2]{Helgason}). For classical groups, $\theta(X)=-X^\top$ comes from the standard inner product, for which $\Ad(G)$ is closed under transposition; in general one looks for the best inner product on $\frakg$.
-\begin{itemize}
-    \item Brackets $\mu\in\bigwedge\nolimits^2\frakg^\ast\otimes\frakg$ with the action $(g\cdot\mu)(X,Y)=g\mu(g^{-1}X,g^{-1}Y)$. An inner product $h$ is \emph{optimal} if it minimizes $h\mapsto\lVert\mu\rVert_h^2$ over the Hadamard manifold of inner products of fixed volume (\S\ref{sec: npc fixed points}); equivalently, one minimizes $g\mapsto\lVert g\cdot\mu\rVert^2$ over $\SL^\pm(\frakg)$.
-    \item Convexity: for $S$ symmetric with orthonormal eigenbasis $\bf{e}_i$, eigenvalues $s_i$, and structure constants $c^k_{ij}$ of $\mu$ in this basis, $\lVert\rme^{tS}\cdot\mu\rVert^2=\sum_{i,j,k}(c^k_{ij})^2\rme^{2t(s_k-s_i-s_j)}$ is a sum of exponentials, hence convex along geodesics \cite[Lems.~3.1, 3.2]{RichardsonSlodowy}.
-    \item The invariant $D(\mu)=\det\sfK_\mu$ satisfies $D(g\cdot\mu)=(\det g)^{-2}D(\mu)$. Hence the closure of $\SL^\pm(\frakg)\cdot\mu$ avoids $0$ and consists of semisimple brackets, and by compactness the norm attains its minimum on the closure, at some $\nu$. Since the closure is invariant, $\nu$ also minimizes the norm on its own orbit $\SL^\pm(\frakg)\cdot\nu$.
-    \item The deformation complex of a Lie bracket $\mu$ on $\frakg$ (defined on the spot, in the style of the Spencer complexes of \S\ref{sec: spencer cohomology}): cochains $C^q=\bigwedge\nolimits^q\frakg^\ast\otimes\frakg$, $q\leq 3$, with the Chevalley-Eilenberg differential $d$ of the adjoint representation (formula given), the interior product $\iota_X$, and the action $\Lie_X$ of $\frakg$ on cochains, related by the Cartan formula $\Lie_X=d\iota_X+\iota_Xd$ \cite[(23.6), (23.8)]{ChevalleyEilenberg}, \cite[\S~7.5, Lem.~7.5.9]{HN}; $Z^q$ and $B^q$ are the kernel and image. Interpretation: $Z^1=\Der(\frakg)$ and $B^1=\ad(\frakg)$; $Z^2$ is the kernel of the linearized Jacobi identity at $\mu$, and $B^2$ is the tangent space to the orbit $\GL(\frakg)\cdot\mu$.
-    \item Whitehead's lemmas: for semisimple $\mu$, $Z^1=B^1$ and $Z^2=B^2$ \cite[Thm.~24.1]{ChevalleyEilenberg}, cf.\ \cite[\S~4.4]{Borcherds}. Proof: let $\bf{y}_i$, $\bf{z}_i$ be bases of $\frakg$ dual with respect to $\sfK$, and $\varGamma=\sum_i\ad_{\bf{y}_i}\ad_{\bf{z}_i}$ the Casimir operator of the adjoint representation. It commutes with $\ad(\frakg)$ and has trace $\sum_i\sfK(\bf{y}_i,\bf{z}_i)=\dim\frakg$. After complexification it preserves each simple ideal of $\frakg_\bbC$, where it is the Casimir operator of that ideal (the Killing form restricts to the ideal's own), hence a scalar by Schur's lemma, equal to $1$ by the trace; so $\varGamma=\id$. For a cocycle $f\in Z^q$, $q=1,2$, the cochain $h=\sum_i\ad_{\bf{y}_i}\circ\iota_{\bf{z}_i}f$ satisfies $dh=\varGamma f=f$ (up to the normalization of $d$): a half-page computation from the Cartan formula and the invariance of $\sfK$. For $q=1$ this says $\Der(\frakg)=\ad(\frakg)$, equivalently $\Aut(\frakg)_0=\Ad(G)$ for connected $G$ \cite[Ch.~II, Prop.~6.4]{Helgason}; for $q=2$ it is the rigidity used below. (The same formula, with $\ad$ replaced by any representation $\rho$ with nondegenerate trace form, gives $H^q(\frakg,V)=0$ for nontrivial irreducible $V$; the general case is in \Part~\ref{part Lie Theory}.)
-    \item At a minimizer, $\Aut$ is closed under transposition: for $g=k\rme^S\in\Aut(\frakg,\nu)$ (polar decomposition), the convex function $t\mapsto\lVert\rme^{tS}\cdot\nu\rVert^2$ is minimal at $0$ and takes the same value at $1$, hence is constant, so $\rme^{tS}\in\Aut(\frakg,\nu)$; this is the statement $G_v=K_v\exp(\frakp_v)$ for a minimal vector $v$ \cite[Thm.~4.3]{RichardsonSlodowy} (note that $\det g=\pm 1$ since $g$ preserves $\sfK_\nu$, so $\tr S=0$). For transpose-closed groups this gives the polar decomposition $\Aut(\frakg)=K\exp(\frakp)$ \cite[Prop.~4.3.3, Prop.~13.1.5]{HN}.
-    \item The Cartan involution: $\ad(\frakg)$ is closed under transposition, and $\theta(X)=-\ad^{-1}(\ad_X^\top)$ is an involutive automorphism with $-\sfK(X,\theta X)=\tr(\ad_X\ad_X^\top)>0$. Two optimal inner products are joined by a geodesic along which the norm is constant (the minimal vectors in one orbit form one $K$-orbit, \cite[Thm.~4.3]{RichardsonSlodowy}), so they differ by an element of $\exp(\ad(\frakg)\cap\Sym)\subset\Ad(G)$. Conversely, for any Cartan involution $\theta$ the inner product $h=-\sfK(\cdot,\theta\cdot)$ is optimal after rescaling: by invariance of $\sfK$, the derivative of $t\mapsto\lVert\rme^{tS}\cdot\mu\rVert_h^2$ at $t=0$ equals $-2\tr S$, which vanishes for traceless $S$, and a critical point of a convex function is a minimum. So Cartan involutions are unique up to conjugacy (\cite[Cor.~13.2.13]{HN}; HN's proof, \cite[Thm.~13.2.11]{HN}, also finds a fixed point of a compact group, in the cone of positive definite automorphisms), and the optimal inner products form a single $\Ad(G)$-orbit, a closed convex, hence Hadamard, submanifold.
-    \item Rigidity: since $Z^2=B^2$ at $\nu$, the orbit $\GL(\frakg)\cdot\nu$ is a neighborhood of $\nu$ among Lie brackets (slice and inverse function theorem) \cite[Thm.~7.1, \S~9]{NijenhuisRichardson}; the slice argument needs only $Z^2=B^2$: write a nearby bracket as $g\cdot(\nu+s)$ with $s$ in a complement of $B^2$, then $\dd s=O(\lvert s\rvert^2)$ and injectivity of $\dd$ on the complement force $s=0$. (Lauret's alternative \cite[Ex.~6.1]{Lauret} uses the finiteness of semisimple Lie algebras of a given dimension, i.e.\ the classification.) This neighborhood meets $\SL^\pm(\frakg)\cdot\mu$, so $\mu\cong\nu$ and $\mu$ inherits the Cartan involution and the optimal inner products of $\nu$.
-\end{itemize}
+For the classical groups, the standard inner product does something special: for $\GL_n(\bbR)$, $\SL_n(\bbR)$, $\Or_{p,q}$ or $\Sp_{2n}(\bbR)$, the group is closed under transposition, and $\theta(A)=-A^\top$ is an automorphism of its Lie algebra with fixed points the Lie algebra of the compact subgroup $G\cap\Or_n$. For $\GL_n(\bbR)$, this is the polar decomposition of Corollary~\ref{cor polar decomposition}. For $\frakg=\fraksl_n(\bbR)$,
+\[-\sfK(A,\theta A)=2n\tr\left(AA^\top\right)>0\qquad(A\neq0).\]
+For an abstract semisimple Lie algebra, no inner product is given, and we look for the best one. We follow the theory of minimal vectors of Kempf-Ness and Richardson-Slodowy \cite[\S\S~3, 4]{RichardsonSlodowy}, applied to Lie brackets as in \cite{Lauret}.
+
+\begin{defn}[Cartan involution, compact real form]\label{defn cartan involution}\index{Cartan involution}\index{Compact real form}
+    A Cartan involution of a real semisimple Lie algebra $\frakg$ is an automorphism $\theta$ with $\theta^2=\id$ and $-\sfK(A,\theta A)>0$ for all $A\neq0$. A \emph{compact real form} of a complex semisimple Lie algebra $\frakg$ is a real subalgebra $\fraku$ with $\frakg=\fraku\oplus\rmi\fraku$ whose Killing form is negative definite.
+\end{defn}
+
+A compact real form is a real form in the sense of Definition~\ref{defn real form}, since $\fraku\otimes\bbC\to\frakg$, $A\otimes z\mapsto zA$, is an isomorphism. Its conjugation $\theta(A+\rmi B)=A-\rmi B$, $A,B\in\fraku$, is a conjugate-linear involutive automorphism of $\frakg$. For example, $\fraksu_n$ is a compact real form of $\fraksl_n(\bbC)$ with conjugation $\theta(A)=-A^\ast$.
+
+Let $\bbK=\bbR$ or $\bbC$, and let $\frakg$ be a $\bbK$-vector space of dimension $n$ with an inner product $h$, Hermitian if $\bbK=\bbC$ (linear in the first argument). A bracket on $\frakg$ is an alternating bilinear map $\mu:\frakg\times\frakg\to\frakg$, a \emph{Lie bracket} if it satisfies the Jacobi identity. The group $\GL(\frakg)$ acts on brackets by
+\[(g\cdot\mu)(A,B)=g\,\mu\left(g^{-1}A,g^{-1}B\right),\]
+so that $g:(\frakg,\mu)\to(\frakg,g\cdot\mu)$ is an isomorphism, and the stabilizer of $\mu$ is $\Aut(\frakg,\mu)$. In an $h$-orthonormal basis $\bf{e}_1,\ldots,\bf{e}_n$, with $\mu(\bf{e}_i,\bf{e}_j)=\sum_kc^k_{ij}\bf{e}_k$, let
+\[\lVert\mu\rVert^2=\sum_{i,j,k}\left\lvert c^k_{ij}\right\rvert^2=\sum_{i,j}\left\lVert\mu(\bf{e}_i,\bf{e}_j)\right\rVert^2,\]
+which does not depend on the basis. The unitary group $\U(h)$ of $h$ (the orthogonal group if $\bbK=\bbR$) preserves it. Let $G_1=\{g\in\GL(\frakg)\mid\lvert\det g\rvert=1\}$. The inner product $h_g=h(g\cdot,g\cdot)$ has the orthonormal basis $g^{-1}\bf{e}_i$, so $\lVert\mu\rVert_{h_g}=\lVert g\cdot\mu\rVert_h$: minimizing $\lVert g\cdot\mu\rVert$ over $g\in G_1$ is minimizing the norm of the fixed bracket $\mu$ over the inner products of fixed volume.
+
+\begin{defn}[Optimal inner product]\label{defn optimal inner product}\index{Optimal inner product}
+    An inner product $h$ is optimal for a bracket $\mu$ if $\lVert\mu\rVert_h\leq\lVert g\cdot\mu\rVert_h$ for all $g\in G_1$.
+\end{defn}
+
+The inner products of volume $1$ form the symmetric space $\SL_n(\bbR)\slash\SO_n$ (or $\SL_n(\bbC)\slash\SU_n$) of \S\ref{sec: npc fixed points}, whose geodesics through $h$ are the curves $t\mapsto h_{\rme^{tS}}$ with $S$ self-adjoint and traceless, and along them the norm is convex.
+
+\begin{lem}[{{\cite[Lems.~3.1, 3.2]{RichardsonSlodowy}}}]\label{lem bracket norm convex}
+    Let $S$ be $h$-self-adjoint, with an orthonormal eigenbasis $\bf{e}_i$ and eigenvalues $s_i$, and let $c^k_{ij}$ be the structure constants of $\mu$ in this basis. Then
+    \[\left\lVert\rme^{tS}\cdot\mu\right\rVert^2=\sum_{i,j,k}\left\lvert c^k_{ij}\right\rvert^2\rme^{2t(s_k-s_i-s_j)}.\]
+    So $f(t)=\left\lVert\rme^{tS}\cdot\mu\right\rVert^2$ is convex, and if $f$ is constant on an interval, then $S\in\Der(\frakg,\mu)$ and $\rme^{tS}\in\Aut(\frakg,\mu)$ for all $t$.
+\end{lem}
+\begin{proof}
+    $\left(\rme^{tS}\cdot\mu\right)(\bf{e}_i,\bf{e}_j)=\rme^{tS}\mu\left(\rme^{-ts_i}\bf{e}_i,\rme^{-ts_j}\bf{e}_j\right)=\sum_kc^k_{ij}\rme^{t(s_k-s_i-s_j)}\bf{e}_k$, which gives the formula. A sum of exponentials with nonnegative coefficients is convex, and it is constant on an interval iff $s_k=s_i+s_j$ whenever $c^k_{ij}\neq0$, i.e., iff $\rme^{tS}\cdot\mu=\mu$ for all $t$.
+\end{proof}
+
+\begin{prop}[{{\cite[Thm.~4.3]{RichardsonSlodowy}}}]\label{prop optimal automorphisms}
+    Let $h$ be optimal for $\mu$.
+    \begin{enumerate}
+        \item If $g\in G_1$ and $\lVert g\cdot\mu\rVert=\lVert\mu\rVert$, then $g=k\rme^S$ with $k\in\U(h)$ and $S\in\Der(\frakg,\mu)$ self-adjoint and traceless.
+        \item $\Aut(\frakg,\mu)$ and $\Der(\frakg,\mu)$ are closed under the adjoint $g\mapsto g^\ast$ with respect to $h$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) By the polar decomposition (Corollary~\ref{cor polar decomposition}), $g=k\rme^S$ with $k$ unitary and $S$ self-adjoint, and $\lvert\det g\rvert=1$ gives $\tr S=0$, so $\rme^{tS}\in G_1$. The convex function $f(t)=\left\lVert\rme^{tS}\cdot\mu\right\rVert^2$ of Lemma~\ref{lem bracket norm convex} satisfies $f\geq f(0)$ by optimality, and $f(1)=\left\lVert k^{-1}g\cdot\mu\right\rVert^2=f(0)$. So $f$ is constant on $[0,1]$, and $S\in\Der(\frakg,\mu)$.
+
+    (2) Let $g\in\Aut(\frakg,\mu)$, $\mu\neq0$, and $c=\lvert\det g\rvert^{1\slash n}$. Since $(c\rmI)\cdot\mu=c^{-1}\mu$, the elements $c^{-1}g$ and $cg^{-1}$ of $G_1$ map $\mu$ to $c\mu$ and $c^{-1}\mu$, so optimality gives $c\geq1$ and $c^{-1}\geq1$, i.e., $g\in G_1$. By (1), $g=k\rme^S$ with $\rme^S\in\Aut(\frakg,\mu)$, hence $k\in\Aut(\frakg,\mu)$, and $g^\ast=\rme^Sk^{-1}\in\Aut(\frakg,\mu)$. For $D\in\Der(\frakg,\mu)$, $\left(\rme^{tD}\right)^\ast=\rme^{tD^\ast}\in\Aut(\frakg,\mu)$ for all $t$, so $D^\ast\in\Der(\frakg,\mu)$.
+\end{proof}
+
+To use this, we need $\Der(\frakg)=\ad(\frakg)$ for semisimple $\frakg$, and a way to produce optimal inner products. Both come from the deformation theory of Lie brackets.
+
+\begin{defn}[Deformation complex]\label{defn deformation complex}\index{Deformation complex}
+    Let $\frakg$ be a Lie algebra. The deformation complex of $\frakg$ consists of the spaces $C^q$ of alternating $q$-linear maps $f:\frakg^q\to\frakg$, with $C^0=\frakg$, and the differential $d:C^q\to C^{q+1}$,
+    \begin{multline*}
+        (df)(A_0,\ldots,A_q)=\sum_i(-1)^i\left[A_i,f(\ldots,\wh A_i,\ldots)\right]\\
+        +\sum_{i<j}(-1)^{i+j}f\left([A_i,A_j],\ldots,\wh A_i,\ldots,\wh A_j,\ldots\right).
+    \end{multline*}
+    It satisfies $d^2=0$; the \emph{cocycles} $Z^q=\ker d$ contain the \emph{coboundaries} $B^q=dC^{q-1}$.
+\end{defn}
+
+This is the Chevalley-Eilenberg complex of the adjoint representation. With scalar-valued $f$ and the brackets $[A_i,\cdot]$ replaced by $0$, it is the complex of the cohomology $\rmH^1(\frakg)$, $\rmH^2(\frakg)$ of \S\ref{sec: momentum maps}, with $d=\delta$ in degree $1$ and $dc=0$ the $2$-cocycle condition. The same formulas define the de Rham differential of left-invariant forms with values in $\frakg$ (compare the Spencer complexes of \S\ref{sec: spencer cohomology}). In low degrees, $dC(A)=[A,C]$ for $C\in C^0$, and
+\[(df)(A,B)=[A,f(B)]-[B,f(A)]-f([A,B])\qquad(f\in C^1),\]
+so $Z^1=\Der(\frakg)$ and $B^1=\ad(\frakg)$. In degree $2$, if $\mu$ is the bracket of $\frakg$ and $s\in C^2$, the Jacobi expression $J(\mu')(A,B,C)=\sum_{\mathrm{cyc}}\mu'(\mu'(A,B),C)$ of $\mu'=\mu+s$ is
+\[J(\mu+s)=-ds+J(s),\]
+since $J(\mu)=0$ and the terms linear in $s$ are $\sum_{\mathrm{cyc}}\left([s(A,B),C]+s([A,B],C)\right)=-(ds)(A,B,C)$. So $Z^2$ is the space of infinitesimal deformations of the bracket. For $D\in C^1=\frakgl(\frakg)$, $\frac{\dd}{\dd t}\big\vert_{t=0}\rme^{tD}\cdot\mu=D\mu(\cdot,\cdot)-\mu(D\cdot,\cdot)-\mu(\cdot,D\cdot)=-dD$, so $B^2$ is the tangent space of the orbit $\GL(\frakg)\cdot\mu$: the trivial deformations.
+
+\begin{xca}[{{\cite[Lem.~7.5.9]{HN}}}]\label{xca deformation complex}
+    For $f\in C^q$ and $A\in\frakg$, let $(\iota_Af)(A_2,\ldots,A_q)=f(A,A_2,\ldots,A_q)$ and
+    \[(A\cdot f)(A_1,\ldots,A_q)=[A,f(A_1,\ldots,A_q)]-\sum_jf(\ldots,[A,A_j],\ldots).\]
+    Show that $d^2=0$ and that $A\cdot f=d\iota_Af+\iota_Adf$ (the Cartan formula).
+\end{xca}
+
+Let $\frakg$ be semisimple, and let $\bf{y}_1,\ldots,\bf{y}_n$ and $\bf{z}_1,\ldots,\bf{z}_n$ be bases dual with respect to the Killing form, $\sfK(\bf{y}_i,\bf{z}_j)=\delta_{ij}$ (Theorem~\ref{thm cartan criteria}(ii)). Every $C\in\frakg$ is $C=\sum_i\sfK(\bf{y}_i,C)\bf{z}_i$, and the invariance of $\sfK$ gives
+\[\sum_i[A,\bf{y}_i]\otimes\bf{z}_i=-\sum_i\bf{y}_i\otimes[A,\bf{z}_i]\qquad(A\in\frakg),\]
+by expanding $[A,\bf{y}_i]=\sum_k\sfK([A,\bf{y}_i],\bf{z}_k)\bf{y}_k=-\sum_k\sfK(\bf{y}_i,[A,\bf{z}_k])\bf{y}_k$. The \emph{Casimir operator}\index{Casimir operator} is $\varGamma=\sum_i\ad_{\bf{y}_i}\ad_{\bf{z}_i}\in\frakgl(\frakg)$; it does not depend on the dual bases, since $\sum_i\bf{y}_i\otimes\bf{z}_i\in\frakg\otimes\frakg$ corresponds to $\sfK^{-1}$. For compact $\frakg$ and an orthonormal basis $A_1,\ldots,A_n$ for $-\sfK$, $\bf{y}_i=A_i$, $\bf{z}_i=-A_i$, and $\varGamma=-\sum_i\ad_{A_i}^2$ is the operator of Example~\ref{ex laplacian examples}(2) for the adjoint representation, with trace $\dim\frakg$ as in Example~\ref{ex volume casimir}(3).
+
+\begin{lem}\label{lem casimir adjoint}
+    For semisimple $\frakg$, $\varGamma=\id$.
+\end{lem}
+\begin{proof}
+    By the identity above, $[\ad_A,\varGamma]=\sum_i\left(\ad_{[A,\bf{y}_i]}\ad_{\bf{z}_i}+\ad_{\bf{y}_i}\ad_{[A,\bf{z}_i]}\right)=0$, and $\tr\varGamma=\sum_i\sfK(\bf{y}_i,\bf{z}_i)=\dim\frakg$. Extend $\varGamma$ complex-linearly to $\frakg^\bbC$, which is semisimple since its Killing form is the complex-bilinear extension of $\sfK$; by Theorem~\ref{thm structure semisimple}, $\frakg^\bbC=\fraks_1\oplus\cdots\oplus\fraks_k$ with $\sfK$-orthogonal simple ideals. Choosing the dual bases adapted to this decomposition, and since $\ad_A$ kills $\fraks_j$ for $A\in\fraks_i$, $i\neq j$, $\varGamma$ preserves each $\fraks_j$, where it is the Casimir operator of $\fraks_j$ for the restriction of $\sfK$, which is the Killing form of $\fraks_j$. It commutes with $\ad(\fraks_j)$, so its eigenspaces in $\fraks_j$ are ideals, and since $\fraks_j$ is simple, $\varGamma$ is a scalar on $\fraks_j$, equal to $1$ by the trace.
+\end{proof}
+
+\begin{thm}[Whitehead {{\cite[Thm.~24.1]{ChevalleyEilenberg}}}]\label{thm whitehead lemmas}
+    If $\frakg$ is semisimple, then $Z^q=B^q$ for all $q\geq1$. In particular, $\Der(\frakg)=\ad(\frakg)$, and the identity component of $\Aut(\frakg)$ is the adjoint group $\Ad(\frakg)$.
+\end{thm}
+\begin{proof}
+    With $\iota_A$ and $A\cdot f$ as in Exercise~\ref{xca deformation complex}, let $Pf=\sum_i\ad_{\bf{y}_i}\circ\iota_{\bf{z}_i}f\in C^{q-1}$. We claim
+    \[dPf+Pdf=\varGamma\circ f.\]
+    First, for $g\in C^{q-1}$ and $Y\in\frakg$, $d(\ad_Y\circ g)-\ad_Y\circ dg$ evaluated at $(A_0,\ldots,A_{q-1})$ is $\sum_j(-1)^j\ad_{[A_j,Y]}g(\ldots,\wh A_j,\ldots)$, since $[\ad_{A_j},\ad_Y]=\ad_{[A_j,Y]}$. With $g=\iota_{\bf{z}_i}f$, summing over $i$ and using the identity for the dual bases,
+    \[dPf=\sum_i\ad_{\bf{y}_i}\circ d\iota_{\bf{z}_i}f+\sum_{i,j}(-1)^j\ad_{\bf{y}_i}f\left([\bf{z}_i,A_j],A_0,\ldots,\wh A_j,\ldots\right).\]
+    Moving $[\bf{z}_i,A_j]$ to the $j$-th slot cancels the sign $(-1)^j$, so the last sum is $\sum_{i,j}\ad_{\bf{y}_i}f(\ldots,[\bf{z}_i,A_j],\ldots)$. On the other hand, by the Cartan formula,
+    \[\sum_i\ad_{\bf{y}_i}\circ\left(d\iota_{\bf{z}_i}f+\iota_{\bf{z}_i}df\right)=\sum_i\ad_{\bf{y}_i}\circ(\bf{z}_i\cdot f)=\varGamma\circ f-\sum_{i,j}\ad_{\bf{y}_i}f(\ldots,[\bf{z}_i,A_j],\ldots).\]
+    Adding up proves the claim. By Lemma~\ref{lem casimir adjoint}, every cocycle is $f=dPf$.
+
+    For $q=1$, $\Der(\frakg)=Z^1=B^1=\ad(\frakg)$. This is the Lie algebra of the closed subgroup $\Aut(\frakg)$ of $\GL(\frakg)$ (Example~\ref{ex adjoint group}), so its identity component is the connected subgroup with Lie algebra $\ad(\frakg)$, which is $\Ad(\frakg)$.
+\end{proof}
+
+For trivial coefficients, the second Whitehead lemma follows directly from $\Der(\frakg)=\ad(\frakg)$, and it removes the obstructions of Proposition~\ref{prop momentum map obstructions}.
+
+\begin{cor}[Whitehead]\label{cor semisimple h1 h2}
+    If $\frakg$ is a real semisimple Lie algebra, then $\rmH^1(\frakg)=\rmH^2(\frakg)=0$. Hence every symplectic action of a connected Lie group with semisimple Lie algebra on a connected symplectic manifold is Hamiltonian and has a unique Poisson momentum map.
+\end{cor}
+\begin{proof}
+    By Theorem~\ref{thm structure semisimple}, $\frakg$ is a sum of simple ideals $\fraks_i$, and $[\fraks_i,\fraks_i]$ is a nonzero ideal of $\fraks_i$, so $[\frakg,\frakg]=\frakg$ and $\rmH^1(\frakg)=0$. Let $c$ be a $2$-cocycle. Since $\sfK$ is nondegenerate, $c(A,B)=\sfK(DA,B)$ for some $D\in\frakgl(\frakg)$. By the invariance of $\sfK$ and since $c$ is alternating, $c([B,C],A)=-\sfK(DA,[B,C])=-\sfK([DA,B],C)$ and $c([C,A],B)=-\sfK(DB,[C,A])=-\sfK([A,DB],C)$, so the cocycle condition reads $\sfK(D[A,B]-[DA,B]-[A,DB],C)=0$ for all $C$, and $D$ is a derivation. By Theorem~\ref{thm whitehead lemmas}, $D=\ad_E$, and $c(A,B)=\sfK(E,[A,B])=\delta f(A,B)$ with $f=-\sfK(E,\cdot)$. The rest is Proposition~\ref{prop momentum map obstructions}(1), (2).
+\end{proof}
+
+\begin{prop}[Rigidity {{\cite[Thm.~7.1, \S~9]{NijenhuisRichardson}}}]\label{prop rigidity}
+    Let $\nu$ be a semisimple Lie bracket on $\frakg$. Then every Lie bracket on $\frakg$ close enough to $\nu$ lies in the orbit $\GL(\frakg)\cdot\nu$.
+\end{prop}
+\begin{proof}
+    Let $W$ be a complement of $B^2$ in $C^2$ (computed for $\nu$), and $\varPhi:\GL(\frakg)\times W\to C^2$, $\varPhi(g,s)=g\cdot(\nu+s)$. Its differential at $(\rmI,0)$ is $(D,s)\mapsto-dD+s$, which is onto $B^2+W=C^2$. So $\varPhi$ is a submersion near $(\rmI,0)$, and by the local form of submersions every $\mu$ near $\nu$ is $g\cdot(\nu+s)$ with $(g,s)$ near $(\rmI,0)$. If $\mu$ is a Lie bracket, so is $\nu+s=g^{-1}\cdot\mu$, and $J(\nu+s)=0$ gives $ds=J(s)$, so $\lVert ds\rVert\leq c\lVert s\rVert^2$. Since $\ker d=Z^2=B^2$ by Theorem~\ref{thm whitehead lemmas}, $d$ is injective on $W$, so $\lVert s\rVert\leq c'\lVert ds\rVert\leq cc'\lVert s\rVert^2$, which forces $s=0$ for small $s$.
+\end{proof}
+
+\begin{thm}[Cartan involutions and compact real forms]\label{thm cartan involutions}
+    Let $\frakg$ be a semisimple Lie algebra over $\bbK$.
+    \begin{enumerate}
+        \item $\frakg$ has an optimal inner product.
+        \item If $h$ is optimal, then $\ad(\frakg)$ is closed under the adjoint, and $\theta$ defined by $\ad_{\theta A}=-\ad_A^\ast$ is a Cartan involution if $\bbK=\bbR$, and the conjugation of the compact real form $\fraku=\{A\mid\theta A=A\}$ if $\bbK=\bbC$.
+        \item Conversely, for every Cartan involution (or the conjugation $\theta$ of a compact real form), $h_\theta(A,B)=-\sfK(A,\theta B)$ is an optimal inner product, and $\theta$ is obtained from it as in (2).
+        \item Any two Cartan involutions (compact real forms) are conjugate by an inner automorphism $\rme^{\ad_A}$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Fix any inner product, and let $\mu$ be the bracket. Let $D(\mu')=\det\sfK_{\mu'}$, computed in a fixed basis, where $\sfK_{\mu'}$ is the Killing form of $\mu'$. Since $g$ is an isomorphism from $(\frakg,\mu')$ to $(\frakg,g\cdot\mu')$, $\sfK_{g\cdot\mu'}=\sfK_{\mu'}\left(g^{-1}\cdot,g^{-1}\cdot\right)$, so $\lvert D(g\cdot\mu')\rvert=\lvert\det g\rvert^{-2}\lvert D(\mu')\rvert$, and $D(c\mu')=c^{2n}D(\mu')$ for $c>0$. The norm attains its minimum on the closure of $G_1\cdot\mu$, since its intersection with $\{\lVert\mu'\rVert\leq\lVert\mu\rVert\}$ is compact, at some $\nu$. The Jacobi identity is a closed condition and $\lvert D(\nu)\rvert=\lvert D(\mu)\rvert\neq0$, so $\nu$ is a semisimple Lie bracket (Theorem~\ref{thm cartan criteria}(ii)). By Proposition~\ref{prop rigidity}, some $g\cdot\mu$, $g\in G_1$, lies in $\GL(\frakg)\cdot\nu$, so $\nu=a\cdot\mu$ with $a\in\GL(\frakg)$. Write $a=cb$ with $c>0$ and $b\in G_1$; then $\nu=c^{-1}(b\cdot\mu)$ and $\lvert D(\nu)\rvert=c^{-2n}\lvert D(\mu)\rvert$, so $c=1$ and $\nu\in G_1\cdot\mu$. So $\nu$ minimizes the norm on its orbit $G_1\cdot\nu=G_1\cdot\mu$, and $h_b$ is optimal for $\mu$, since $\lVert g\cdot\mu\rVert_{h_b}=\lVert bgb^{-1}\cdot\nu\rVert\geq\lVert\nu\rVert=\lVert\mu\rVert_{h_b}$ for $g\in G_1$.
+
+    (2) By Proposition~\ref{prop optimal automorphisms}(2) and Theorem~\ref{thm whitehead lemmas}, $\ad(\frakg)=\Der(\frakg)$ is closed under the adjoint, and $\ad$ is injective since the center, an abelian ideal, vanishes. So $\theta$ is well defined, $\bbR$-linear and involutive, and conjugate-linear if $\bbK=\bbC$. It is an automorphism, since $[S,T]^\ast=[T^\ast,S^\ast]$ gives
+    \[\ad_{\theta[A,B]}=-[\ad_A,\ad_B]^\ast=[\ad_A^\ast,\ad_B^\ast]=[\ad_{\theta A},\ad_{\theta B}]=\ad_{[\theta A,\theta B]}.\]
+    And
+    \[-\sfK(A,\theta A)=\tr\left(\ad_A\ad_A^\ast\right)>0\qquad(A\neq0).\]
+    For $\bbK=\bbR$, $\theta$ is a Cartan involution. For $\bbK=\bbC$, $\theta$ is conjugate-linear, so $\frakg=\fraku\oplus\rmi\fraku$ with $\rmi\fraku$ the $(-1)$-eigenspace, and $\fraku$ is a real subalgebra. For $A\in\fraku$, $\ad_A^\ast=-\ad_A$, and $\ad_A$ preserves $\fraku$, so the Killing form of $\fraku$ is $\sfK(A,A)=\tr(\ad_A^2)=-\tr(\ad_A\ad_A^\ast)<0$ for $A\neq0$.
+
+    (3) Since $\theta$ is an automorphism preserving $\sfK$ up to conjugation, $h_\theta$ is symmetric (Hermitian), positive definite by assumption (for a compact real form, $-\sfK(A+\rmi B,A-\rmi B)=-\sfK(A,A)-\sfK(B,B)$ for $A,B\in\fraku$), and
+    \[h_\theta([A,B],C)=-\sfK([A,B],\theta C)=\sfK(B,[A,\theta C])=\sfK(B,\theta[\theta A,C])=-h_\theta(B,[\theta A,C]),\]
+    i.e., $\ad_A^\ast=-\ad_{\theta A}$; so $\theta$ is recovered as in (2), and $\theta$ is an isometry (conjugate-linear if $\bbK=\bbC$). Let $\bf{e}_i$ be $h_\theta$-orthonormal. Then $\sum_{j,k}\left\lvert c^k_{ij}\right\rvert^2=\tr\left(\ad_{\bf{e}_i}^\ast\ad_{\bf{e}_i}\right)=-\sfK(\theta\bf{e}_i,\bf{e}_i)=1$, and, since the $\theta\bf{e}_j$ are again orthonormal,
+    \[\sum_{i,j}\left\lvert c^k_{ij}\right\rvert^2=\sum_{i,j}\left\lvert h_\theta\left(\bf{e}_j,\ad_{\bf{e}_i}^\ast\bf{e}_k\right)\right\rvert^2=\sum_i\left\lVert[\theta\bf{e}_i,\bf{e}_k]\right\rVert^2=\tr\left(\ad_{\bf{e}_k}^\ast\ad_{\bf{e}_k}\right)=1.\]
+    Let $g=k\rme^S\in G_1$ as in the proof of Proposition~\ref{prop optimal automorphisms}, with $\bf{e}_i$ an eigenbasis of $S$. By Lemma~\ref{lem bracket norm convex}, $f(t)=\left\lVert\rme^{tS}\cdot\mu\right\rVert^2$ is convex, with
+    \[f'(0)=2\sum_{i,j,k}\left\lvert c^k_{ij}\right\rvert^2(s_k-s_i-s_j)=2\left(\sum_ks_k-2\sum_is_i\right)=-2\tr S=0.\]
+    So $\lVert g\cdot\mu\rVert^2=f(1)\geq f(0)=\lVert\mu\rVert^2$, and $h_\theta$ is optimal.
+
+    (4) Let $\theta,\theta'$ be Cartan involutions (conjugations of compact real forms), and $h=h_\theta$, $h'=h_{\theta'}$. Write $h'=c\,h_a$ with $c>0$ and $a=\rme^S$, $S$ self-adjoint for $h$ and traceless; $h_a=c^{-1}h'$ is optimal too. Optimality of $h$ and of $h_a$ gives $\lVert\mu\rVert_h\leq\lVert a\cdot\mu\rVert_h=\lVert\mu\rVert_{h_a}\leq\left\lVert a^{-1}\cdot\mu\right\rVert_{h_a}=\lVert\mu\rVert_h$, so by Proposition~\ref{prop optimal automorphisms}(1), $S\in\Der(\frakg)=\ad(\frakg)$, $S=\ad_A$, and $a\in\Aut(\frakg)$. Since $a$ preserves $\sfK$,
+    \[-c^{-1}\sfK(B,\theta'C)=h(aB,aC)=-\sfK(aB,\theta aC)=-\sfK\left(B,a^{-1}\theta aC\right),\]
+    so $c^{-1}\theta'=a^{-1}\theta a$, and since the two sides square to $c^{-2}\id$ and $\id$, $c=1$. So $\theta'=\rme^{-\ad_A}\theta\,\rme^{\ad_A}$.
+\end{proof}
+
+\begin{example}[Classical groups]\label{ex optimal inner products classical}
+    For $\frakg=\fraksl_n(\bbR)$, $\theta(A)=-A^\top$ is a Cartan involution, and by Theorem~\ref{thm cartan involutions}(3), $h_\theta(A,B)=2n\tr\left(AB^\top\right)$ is optimal: up to scale, the standard inner product is the best one. Likewise $\fraksu_n$ is a compact real form of $\fraksl_n(\bbC)$, with $h_\theta(A,B)=2n\tr(AB^\ast)$, and for $\frakso_{p,q}$, $p+q\geq3$, the restriction of $A\mapsto-A^\top$ is a Cartan involution, with fixed points $\frakso_p\oplus\frakso_q$. For $\frakg=\fraksu_2$ with an inner product in which $\bf{u}_1,\bf{u}_2,\bf{u}_3$ of Theorem~\ref{thm rank one} are orthogonal with lengths $\ell_1,\ell_2,\ell_3$, $[\bf{u}_1,\bf{u}_2]=2\bf{u}_3$ and cyclically give
+    \[\lVert\mu\rVert^2=8\left(\frac{\ell_3^2}{\ell_1^2\ell_2^2}+\frac{\ell_1^2}{\ell_2^2\ell_3^2}+\frac{\ell_2^2}{\ell_3^2\ell_1^2}\right),\]
+    which for fixed $\ell_1\ell_2\ell_3$ is minimal iff $\ell_1=\ell_2=\ell_3$, by the inequality of arithmetic and geometric means applied to $\ell_1^4,\ell_2^4,\ell_3^4$. This agrees with the theorem: on a compact semisimple $\frakg$, $\theta=\id$ is a Cartan involution, and by the proof of (4), the optimal inner products are the multiples of $-\sfK$, since an $\ad_A$ that is both skew-adjoint and self-adjoint vanishes.
+\end{example}
+
+\begin{hrem*}
+    \'E.~Cartan found the compact real forms (1914) case by case, through the classification of simple Lie algebras, and Weyl (1925) constructed them from a Weyl basis, the route of \cite[Ch.~III, Thm.~6.3]{Helgason}; the classical proof of conjugacy is \cite[Ch.~III, Thms.~7.1, 7.2]{Helgason}. Kempf and Ness (1979) characterized closed orbits of reductive groups by vectors of minimal norm, and Richardson and Slodowy (1990) extended this to real groups; Lauret \cite{Lauret} applied it to Lie brackets.
+\end{hrem*}
 
 
 \section{Maximal compact subgroups}\label{sec: maximal compact subgroups}
 
-Planned content (\url{https://mathoverflow.net/a/68184/22773}): a complete proof of the Cartan-Iwasawa-Malcev theorem \cite[Thm.~XV.3.1]{Hochschild}, \cite[Thms.~14.1.3, 14.3.11]{HN} for connected groups, by induction on $\dim G$ along the skeleton of \cite[\S~14.1]{HN} (Hochschild's proof runs the same reduction, \cite[Ch.~XV, \S~3]{Hochschild}); the semisimple step follows \cite[Ch.~VI, \S\S~1, 2]{Helgason}. Every step uses one of three tools already available: averaging over a compact group (the flat fixed point of \S\ref{sec: npc fixed points}, and its degree-two analog below), Cartan's fixed point theorem on a Hadamard manifold, and parallel transport in principal bundles (\S\ref{sec principal connections}). Nothing here uses homotopy groups or Lie's third theorem, which comes after and depends on it.
-\begin{itemize}
-    \item Theorem (Cartan-Iwasawa-Malcev). A Lie group $G$ with finitely many components contains a compact subgroup $C$ such that (i) there is a diffeomorphism $G\cong C\times\bbR^n$ restricting to $c\mapsto(c,0)$ on $C$, so $G$ deformation retracts onto $C$, and $C$ meets every component of $G$; (ii) every compact subgroup of $G$ is conjugate to a subgroup of $C$. Hence $C$ is maximal compact and unique up to conjugacy (formal argument as in \cite[Thm.~14.1.3(i), (iii)]{HN}: a compact $U\supset C$ conjugates into $C$, and a compact subgroup of $C$ with the same dimension and number of components is $C$). The proof is by induction on $\dim G$, with three cases according to the Lie algebra; finitely many components (rather than connectedness) is the hypothesis that the induction preserves, and it is needed for the Mostow corollary below.
-    \item Case 1: $\frakg$ is not semisimple. Let $\fraka$ be the last nonzero term of the derived series of $\frakrad(\frakg)$, an abelian ideal invariant under all automorphisms, hence under $\Ad(G)$ (this is where we need more than Definition~\ref{defn semisimple lie algebra}, since $G$ may be disconnected). The closure $A$ of its analytic subgroup is a closed connected abelian normal subgroup, $A\cong\bbT^k\times\bbR^l$ (Corollary~\ref{cor structure of abelian Lie groups}). If $k>0$, the torus $T=\bbT^k$ is the unique maximal compact subgroup of $A$, hence normal in $G$. Otherwise $V=A$ is a normal vector group \cite[Lem.~14.1.2]{HN}, \cite[Ch.~XV, Lem.~3.6]{Hochschild}. The quotient $Q=G\slash T$ or $G\slash V$ has finitely many components and lower dimension; by induction $Q\cong C_Q\times\bbR^m$.
-    \item Case 1, torus \cite[Ch.~XV, Lem.~3.4]{Hochschild}: $C=q^{-1}(C_Q)$ is compact. A compact $U\subset G$ has $q(U)$ conjugate into $C_Q$, so $U$ is conjugate into $C$. Topology: $q:G\to Q$ is a principal $T$-bundle; choose a principal connection and transport $C$ along the rays $t\mapsto(c,tx)$ of $C_Q\times\bbR^m$. This gives $C\times\bbR^m\cong G$.
-    \item Case 1, vector group: $q:G\to Q$ is a principal $V$-bundle whose fibers are affine spaces, so affine combinations of local sections (partition of unity) give a global section and $G\cong Q\times V$; the same trick is used in \S\ref{sec: global Lie III}. Let $M=q^{-1}(C_Q)$, an extension $V\to M\to C_Q$ of a compact group by a vector group, with $C_Q$ acting on $V$ by conjugation. Define the inhomogeneous group cochains $C^j(C_Q;V)$ (smooth maps $C_Q^j\to V$) and the differential in degrees $\leq 2$ on the spot. (a) Splitting (Iwasawa's lemma; \cite[Ch.~III, Thm.~2.3, Prop.~2.2]{Hochschild}, \cite[Thm.~12.1.13]{HN}, both by averaging a cocycle, but in degree one with cutoff functions; the degree-two version below is shorter): a smooth section $s$ of $M\to C_Q$ has defect $c(x,y)=s(x)s(y)s(xy)^{-1}\in V$, a $2$-cocycle; with normalized Haar measure, $f(x)=\int_{C_Q}c(x,y)\,\dd y$ satisfies $\delta f=c$, so $x\mapsto f(x)^{-1}s(x)$ is a homomorphism, and its image $C$ is a compact complement, $M=V\rtimes C$. (b) Conjugacy: a compact $U\subset M$ acts on $V$ by affine maps whose fixed points $v$ are exactly those with $vUv^{-1}\subset C$; the barycenter of an orbit is one \cite[Lem.~14.1.1]{HN}, \cite[Ch.~XV, Lem.~3.2]{Hochschild} (the flat fixed point theorem, \S\ref{sec: npc fixed points}). Hence $G\cong C_Q\times\bbR^m\times V\cong C\times\bbR^{m+l}$ \cite[Ch.~XV, Lem.~3.5]{Hochschild}, and a compact $U\subset G$ is first conjugated into $M$ (induction for $Q$) and then into $C$. These are the degree-one and degree-two cohomology of a compact group with coefficients in $V$, killed by averaging; compare the Lie algebra version in \S\ref{sec: cartan involutions}, killed by the Casimir operator.
-    \item Case 2: $\frakg$ is semisimple and not compact. By \S\ref{sec: cartan involutions}, $\Aut(\frakg)$ is closed under transposition for an optimal inner product $h$, and so is $\Ad(G)$, a union of finitely many components of $\Aut(\frakg)$ containing $\Aut(\frakg)_0=\Ad(G_0)$; hence the polar decomposition $\Ad(G)=K_{\mathrm{ad}}\exp(\ad\frakp)$, $K_{\mathrm{ad}}=\Ad(G)\cap\Or(h)$ compact, $\frakg=\frakk\oplus\frakp$. Put $\wh K=\Ad^{-1}(K_{\mathrm{ad}})$, a closed subgroup with Lie algebra $\frakk$ containing the (possibly infinite) center. Then $\wh K\times\frakp\to G$, $(k,X)\mapsto k\exp X$, is a diffeomorphism: it covers the polar decomposition downstairs, and $g\exp(-X)$ is the unique lift. Hence $\wh K$ has finitely many components, and $\dim\wh K<\dim G$ because $\frakp\neq 0$, so induction gives $\wh K\cong C\times\bbR^k$ and $G\cong C\times\bbR^{k+\dim\frakp}$. For a compact $U\subset G$, $\Ad(U)$ acts by isometries on the Hadamard manifold $\Ad(G)\slash K_{\mathrm{ad}}$ of optimal inner products; Cartan's fixed point theorem conjugates $U$ into $\wh K$, and induction conjugates it into $C$ \cite[Ch.~VI, Thms.~1.1, 2.2]{Helgason}. Example: for the universal cover of $\SL_2(\bbR)$, $\wh K\cong\bbR$ and $C=\{e\}$, reached through Case 1.
-    \item Case 3: $\frakg$ is compact semisimple; then $G_0$ is compact by Weyl's theorem (Corollary~\ref{cor weyl theorem}), so $G$ is compact and $C=G$.
-    \item The classical groups, explicitly: the polar decomposition of \S\ref{sec: npc fixed points} gives the retraction of $\Or_{p,q}$ onto $\Or_p\times\Or_q$ used in \S\ref{sec: dS and AdS}.
-    \item Corollaries. (a) $\pi_k(G)\cong\pi_k(C)$ for all $k\geq 1$, so the homotopy theory of Lie groups reduces to compact connected groups; with Bott's theorem (\S\ref{sec: pi2 of lie groups}), $\pi_2(G)=0$ and $\pi_3(G)$ is torsion-free for every Lie group. (b) Maximal tori of a connected Lie group are conjugate (they lie in maximal compact subgroups; \S\ref{sec: maximal tori}) \cite[Cor.~14.1.4]{HN}. (c) For semisimple $G$ with finite center, $C=\wh K$ and $G\slash C$ is the symmetric space of noncompact type of \S\ref{sec: symmetric spaces}, with $\frakk\oplus\frakp$ the $\frakh\oplus\frakm$ there.
-    \item Homotopy Mostow theorem. Let $G$ be a Lie group with finitely many components and $H<G$ a closed subgroup with finitely many components. Choose a maximal compact $K_H$ of $H$ and, by conjugacy, a maximal compact $K$ of $G$ containing it; then $K\cap H=K_H$ (it is a compact subgroup of $H$ containing $K_H$), and the inclusion $K\slash K_H\to G\slash H$ is a homotopy equivalence. Proof: $K_H\to H$ and $K\to G$ are homotopy equivalences (Cartan-Iwasawa-Malcev); the five lemma on the long exact sequences of the fibrations $K_H\to K\to K\slash K_H$ and $H\to G\to G\slash H$ (Theorem~\ref{thm long exact sequence of serre fibration}; the $\pi_0$ and $\pi_1$ terms need the usual care, using that $K_H$ and $K$ meet every component of $H$ and $G$) gives a weak homotopy equivalence, and Whitehead's Theorem~\ref{thm whitehead} upgrades it, since manifolds have the homotopy type of $CW$-complexes (\S\ref{sec: morse theory}). The finiteness of $\pi_0(H)$ is necessary: $\bbR\slash\bbZ$ is a circle, while $K=\{0\}$. Remark: Mostow's theorem proper \cite{Mostow} says more, that $G\slash H$ is a vector bundle over $K\slash K_H$; its proof needs Cartan decompositions of $G$ compatible with $H$, and is not given.
-    \item Applications of the homotopy Mostow theorem, each a space of linear-algebraic structures:
-    \begin{itemize}
-        \item Contractible spaces: $G\slash K$ itself, e.g.\ inner products $\GL_n(\bbR)\slash\Or_n$, the Siegel upper half-space $\Sp_{2n}(\bbR)\slash\U_n$ of compatible complex structures (Example~\ref{ex siegel upper half-space}), and hyperbolic space $\SO^+_{1,n}\slash\SO_n$.
-        \item Complex structures and symplectic forms on $\bbR^{2n}$: $\GL_{2n}(\bbR)\slash\GL_n(\bbC)\simeq\Or_{2n}\slash\U_n$ and $\GL_{2n}(\bbR)\slash\Sp_{2n}(\bbR)\simeq\Or_{2n}\slash\U_n$; real structures on $\bbC^n$: $\GL_n(\bbC)\slash\GL_n(\bbR)\simeq\U_n\slash\Or_n$, the Lagrangian Grassmannian; splittings $\bbR^n=V\oplus W$ with $\dim V=k$: $\GL_n(\bbR)\slash(\GL_k\times\GL_{n-k})\simeq\Gr_k(\bbR^n)$.
-        \item Indefinite forms: the positive definite $k$-planes in $\bbR^{p,q}$ form $\Or_{p,q}\slash(\Or_{k}\times\Or_{p-k,q})\simeq\Gr_k(\bbR^p)$; the pseudo-spheres $Y_\pm$ and the null cone $Y_0$ of \S\ref{sec: dS and AdS} are $\simeq\bbS^{p-1}$, $\bbS^{q-1}$, $\bbS^{p-1}\times\bbS^{q-1}$, recovering the explicit computations there; the space of nondegenerate symmetric bilinear forms of signature $(p,q)$ on $\bbR^n$, $\GL_n(\bbR)\slash\Or_{p,q}\simeq\Gr_p(\bbR^n)$ (a form is homotopic to the choice of its positive subspace).
-    \end{itemize}
-    \item Corollary: $\varGamma\bslash G\slash K$ is aspherical for torsion-free discrete $\varGamma<G$.
-    \item (*) Restricted roots (compare \S\ref{sec: roots}): for maximal abelian $\fraka\subset\frakp$, define the split torus $A=\exp\fraka$; the real characters by which it acts on $\frakg$ are the restricted roots. Define maximal flats of $G\slash K$ (maximal totally geodesic flat submanifolds) and its rank, their dimension. The walls of the restricted roots cut Weyl chambers in the maximal flats; rank-one subgroups correspond to rank-one symmetric spaces, with multiplicities and possibly non-reduced systems ($BC_n$). For general $G$, a maximal torus still decomposes $\frakg$, but the reflection structure lives on the reductive part.
-\end{itemize}
+The polar decomposition retracts $\GL_n(\bbR)$ onto $\Or_n$ (Corollary~\ref{cor polar decomposition}), and every compact subgroup of $\GL_n(\bbR)$ is conjugate into $\Or_n$ (Corollary~\ref{cor compact subgroups of GL}): the topology of $\GL_n(\bbR)$ and all its compact subgroups are found in a single compact subgroup. The theorem of Cartan, Iwasawa and Malcev says the same for every Lie group with finitely many components, and so reduces the topology of all Lie groups to the compact groups of the first half of this \chap. We prove it by induction on the dimension, along the reduction of \cite[\S~14.1]{HN} and \cite[Ch.~XV, \S~3]{Hochschild}, with three tools: averaging over a compact group, Cartan's fixed point theorem, and parallel transport in principal bundles. The semisimple step follows \cite[Ch.~VI, \S\S~1, 2]{Helgason}, with the Cartan involutions of \S\ref{sec: cartan involutions}.
+
+We start with groups of matrices to which the polar decomposition restricts.
+
+\begin{defn}[Self-adjoint group]\label{defn self-adjoint group}\index{Self-adjoint group}
+    Let $V$ be a finite-dimensional real or complex inner product space. A closed subgroup $G<\GL(V)$ is self-adjoint if $g^\ast\in G$ for all $g\in G$, and $\rme^{tS}\in G$ for all $t\in\bbR$ whenever $S$ is self-adjoint and $\rme^S\in G$.
+\end{defn}
+
+\begin{prop}[Polar decomposition of self-adjoint groups]\label{prop self-adjoint groups}
+    Let $G<\GL(V)$ be self-adjoint, with Lie algebra $\frakg$, and let $K=G\cap\U(V)$ ($G\cap\Or(V)$ if $V$ is real) and $\frakp=\{S\in\frakg\mid S^\ast=S\}$.
+    \begin{enumerate}
+        \item $K$ is compact, and $(k,S)\mapsto k\rme^S$ is a diffeomorphism $K\times\frakp\to G$. In particular, $G$ deformation retracts onto $K$.
+        \item The orbit $P_G=\{gg^\ast\mid g\in G\}=\{\rme^S\mid S\in\frakp\}$ of $\rmI$ under the action $g\cdot p=gpg^\ast$ on the positive definite self-adjoint operators is a Hadamard manifold, on which $G$ acts by isometries, and every compact subgroup of $G$ is conjugate in $G$ to a subgroup of $K$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) $K$ is closed in the compact group $\U(V)$. Let $g\in G$, with polar decomposition $g=k\rme^S$ (Corollary~\ref{cor polar decomposition}). Then $\rme^{2S}=g^\ast g\in G$, so $\rme^{tS}\in G$ for all $t$, i.e., $S\in\frakp$, and $k=g\rme^{-S}\in K$. Conversely, $k\rme^S\in G$ for $k\in K$ and $S\in\frakp$. So the polar decomposition, a diffeomorphism from $\U(V)$ times the self-adjoint operators onto $\GL(V)$, restricts to a bijection from the closed submanifold $K\times\frakp$ onto $G$, whose inverse is the restriction of a smooth map. The homotopy $(t,k\rme^S)\mapsto k\rme^{(1-t)S}$ is the deformation retraction.
+
+    (2) If $V$ is complex, we regard it as a real vector space with the inner product $\Re\langle\cdot,\cdot\rangle$, which has the same adjoints; then $\U(V)=\Or(V)\cap\GL_\bbC(V)$ and $G\cap\Or(V)=K$. In an orthonormal basis, the positive definite self-adjoint operators form the Hadamard manifold $P_n$ of \S\ref{sec: symmetric spaces}, $n=\dim_\bbR V$, on which $\GL(V)$ acts by the isometries $p\mapsto apa^\ast$ (\S\ref{sec: npc fixed points}), and the geodesics through $\rmI$ are the curves $t\mapsto\rme^{tS}$ with $S$ self-adjoint. For $g=k\rme^S$ as in (1), $gg^\ast=k\rme^{2S}k^{-1}=\rme^{2kSk^{-1}}$ with $kSk^{-1}\in\frakp$, so $P_G=\exp(\frakp)$ is the image of a linear subspace under the diffeomorphism $\exp$ from the self-adjoint operators onto $P_n$; it is a closed embedded submanifold, invariant under $G$. A geodesic of $P_n$ tangent to $P_G$ at $\rmI$ is $t\mapsto\rme^{tS}$ with $S\in\frakp$, which stays in $P_G$, and for $a\in G$ the isometry $p\mapsto apa^\ast$ maps $\rmI$ to $aa^\ast$ and preserves $P_G$, so the same holds at every point: $P_G$ is totally geodesic. By Proposition~\ref{prop totally geodesic}, $P_G$ with the induced metric has $\sec\leq0$. It is complete, since its bounded closed subsets are bounded and closed in $P_n$, hence compact (Theorem~\ref{thm Hopf-Rinow}), and simply connected, being diffeomorphic to $\frakp$. So $P_G$ is a Hadamard manifold on which $G$ acts by isometries. By Theorem~\ref{thm cartan fixed point}, a compact subgroup $U<G$ fixes some $aa^\ast$, $a\in G$. Then $uaa^\ast u^\ast=aa^\ast$, i.e., $\left(a^{-1}ua\right)\left(a^{-1}ua\right)^\ast=\rmI$, for all $u\in U$, so $a^{-1}Ua\subset G\cap\Or(V)=K$.
+\end{proof}
+
+\begin{example}[Classical groups]\label{ex self-adjoint groups}
+    \begin{enumerate}
+        \item $\GL_n(\bbR)$ and $\GL_n(\bbC)$ are self-adjoint, with $K=\Or_n$ and $\U_n$, and so are $\SL_n(\bbR)$ and $\SL_n(\bbC)$, with $K=\SO_n$ and $\SU_n$: for self-adjoint $S$, $\det\rme^S=\rme^{\tr S}=1$ forces $\tr S=0$.
+        \item Intersections of self-adjoint groups are self-adjoint, and so are products on orthogonal sums. If $a$ is orthogonal (unitary), the centralizer of $a$ in a self-adjoint group is self-adjoint: $ga=ag$ implies $g^\ast a^{-1}=a^{-1}g^\ast$, and if $\rme^S$ commutes with $a$, then $a$ preserves the eigenspaces of $\rme^S$, on which $S$ is a scalar, so $S$ commutes with $a$. So $\GL_n(\bbC)<\GL_{2n}(\bbR)$, the centralizer of the multiplication by $\rmi$, has $K=\Or_{2n}\cap\GL_n(\bbC)=\U_n$; $\GL_n(\bbR)<\GL_n(\bbC)$, the centralizer of complex conjugation, has $K=\Or_n$; and $\GL_k(\bbR)\times\GL_{n-k}(\bbR)$ has $K=\Or_k\times\Or_{n-k}$.
+        \item Let $B$ be orthogonal and $G_B=\left\{g\in\GL_n(\bbR)\mid g^\top Bg=B\right\}$. Then $B\in G_B$, so $g^\top=Bg^{-1}B^{-1}\in G_B$ for $g\in G_B$. If $S$ is symmetric and $\rme^S\in G_B$, then $\rme^SB\rme^S=B$ gives $\exp\left(B^{-1}SB\right)=\rme^{-S}$, and since $B^{-1}SB$ is symmetric and $\exp$ is injective on symmetric matrices, $B^{-1}SB=-S$; so $\rme^{tS}B\rme^{tS}=B$ for all $t$. Thus $G_B$ is self-adjoint. For $B=\diag(\rmI_p,-\rmI_q)$, $G_B=\Or_{p,q}$, $K$ consists of the orthogonal matrices commuting with $B$, $K=\Or_p\times\Or_q$, and $\frakp$ of the symmetric matrices $\left(\begin{smallmatrix}0&X\\X^\top&0\end{smallmatrix}\right)$ in $\frako_{p,q}$, so
+        \[\Or_{p,q}\cong\Or_p\times\Or_q\times\bbR^{pq}.\]
+        This is the retraction used in \S\ref{sec: dS and AdS}; for $p,q>0$, $\Or_{p,q}$ has four components. For the matrix $B$ of the standard symplectic form, which is orthogonal with $B^2=-\rmI_{2n}$, $G_B=\Sp_{2n}(\bbR)$, and an orthogonal $k$ lies in $G_B$ iff $k^{-1}Bk=B$, so $K=\U_n$ as in (2); $\Sp_{2n}(\bbR)\slash\U_n$ is the Siegel upper half-space of Example~\ref{ex siegel upper half-space}.
+    \end{enumerate}
+\end{example}
+
+For a general Lie group, there is no inner product to begin with, and the compact subgroup must be characterized intrinsically.
+
+\begin{defn}[Maximal compact subgroup]\label{defn maximal compact subgroup}\index{Maximal compact subgroup}
+    A compact subgroup $C$ of a Lie group $G$ is maximal if no compact subgroup of $G$ contains it properly.
+\end{defn}
+
+The induction divides by a normal subgroup $N$, and the following lemma lifts a product structure from $G\slash N$ to $G$. It is the topological input, and it holds for every closed normal subgroup.
+
+\begin{lem}\label{lem transport rays}
+    Let $N$ be a closed normal subgroup of a Lie group $G$, $q:G\to Q=G\slash N$ the quotient map, $C_Q<Q$ a compact subgroup, and $\varphi:C_Q\times\bbR^m\to Q$ a diffeomorphism with $\varphi(c,0)=c$. Then there is a diffeomorphism $\varPsi:q^{-1}(C_Q)\times\bbR^m\to G$ with $\varPsi(g,0)=g$.
+\end{lem}
+\begin{proof}
+    The quotient map is a principal $N$-bundle (Example~\ref{ex homogeneous principal bundles}); choose a principal connection on it (Proposition~\ref{prop principal connections exist}), and pull it back to the principal $N$-bundle $E=G\times\bbR^m\to Q\times\bbR^m$, $(g,x)\mapsto(q(g),x)$. The vector field $Y$ on $Q\times\bbR^m$ with integral curves $t\mapsto(\varphi(c,y+tx),x)$ has a smooth horizontal lift $Y^h$ on $E$ (\S\ref{sec general connections}), whose integral curves are the horizontal lifts of these curves. They are defined for all $t$, since principal connections are complete (Proposition~\ref{prop principal connections complete}), so the flow $\Fl_t$ of $Y^h$ is defined on $\bbR\times E$ and smooth, and $\Fl_t$ maps the fiber over $(\varphi(c,y),x)$ onto the fiber over $(\varphi(c,y+tx),x)$. Put $\varPsi(g,x)=\pr_G\Fl_1(g,x)$ for $g\in q^{-1}(C_Q)$, i.e., $y=0$. Its inverse maps $g'$ with $q(g')=\varphi(c,x)$ to $\left(\pr_G\Fl_{-1}(g',x),x\right)$, which lies in $q^{-1}(c)\times\bbR^m$, and both maps are smooth. Since $Y=0$ where $x=0$, $\varPsi(g,0)=g$.
+\end{proof}
+
+When $N=V$ is a vector group, the bundle $q^{-1}(C_Q)\to C_Q$ even splits as a group. Recall that the barycenter of an orbit of a compact group acting by affine maps is a fixed point (Lemma~\ref{lem flat barycenter}), and that averaging over a compact group made momentum maps equivariant (Proposition~\ref{prop momentum map obstructions}(3)): there, a cocycle $\sigma(gh)=\sigma(g)+\Ad^\ast_g\sigma(h)$ was a coboundary. Here the same averaging kills a cocycle in two variables.
+
+\begin{lem}[Iwasawa {{\cite[Ch.~III, Thm.~2.3]{Hochschild}, \cite[Thm.~12.1.13, Lem.~14.1.1]{HN}}}]\label{lem iwasawa extensions}
+    Let $H$ be a Lie group with a closed normal subgroup $V\cong\bbR^l$ such that $L=H\slash V$ is compact. Then $H$ has a compact subgroup $C$ such that $(v,c)\mapsto vc$ is a diffeomorphism $V\times C\to H$, and every compact subgroup of $H$ is conjugate to a subgroup of $C$ by an element of $V$.
+\end{lem}
+\begin{proof}
+    Let $q:H\to L$ be the quotient map, and identify $V$ with the vector space $\bbR^l$. Each fiber $q^{-1}(x)=gV$ is an affine space over $V$: for $v_i\in V$ and weights $\lambda_i$ with $\sum_i\lambda_i=1$, the affine combination $g\left(\sum_i\lambda_iv_i\right)$ of the points $gv_i$ does not depend on the choice of $g$ in the fiber, since replacing $g$ by $gw$ replaces each $v_i$ by $v_i-w$. So if $s_i$ are local sections of the principal $V$-bundle $q$ over a finite cover of $L$ and $f_i$ a subordinate partition of unity, then $s=\sum_if_is_i$ is a smooth global section. Conjugation by $s(x)$ is an automorphism of $V$, hence linear, and it does not depend on the choice of $s(x)$ in its coset, since $V$ is abelian; write it $v\mapsto x\cdot v$. The defect of $s$ from being a homomorphism,
+    \[\beta(x,y)=s(x)s(y)s(xy)^{-1}\in V,\]
+    is smooth. Reducing $s(x)s(y)s(z)$ to $s(xyz)$ in the two possible ways gives
+    \[\beta(x,y)\beta(xy,z)s(xyz)=(x\cdot\beta(y,z))\beta(x,yz)s(xyz),\]
+    so in the additive notation of the vector space $V$,
+    \[\beta(x,y)+\beta(xy,z)=x\cdot\beta(y,z)+\beta(x,yz).\]
+    Let $f(x)=\int_L\beta(x,z)\,\dd z\in V$, with the normalized Haar measure; it is smooth. Integrating the identity over $z$, with $\int_L\beta(x,yz)\,\dd z=f(x)$ by invariance, gives $\beta(x,y)=f(x)+x\cdot f(y)-f(xy)$. Then $s'(x)=f(x)^{-1}s(x)$ is a homomorphism:
+    \begin{multline*}
+        s'(x)s'(y)=f(x)^{-1}(x\cdot f(y))^{-1}s(x)s(y)=f(x)^{-1}(x\cdot f(y))^{-1}\beta(x,y)s(xy)=\\
+        =f(xy)^{-1}s(xy)=s'(xy).
+    \end{multline*}
+    Its image $C$ is a compact subgroup mapped by $q$ isomorphically onto $L$, so $V\cap C=\{e\}$ and $VC=H$; the map $(v,c)\mapsto vc$ has the smooth inverse $g\mapsto\left(gs'(q(g))^{-1},s'(q(g))\right)$.
+
+    For the conjugacy, identify $V$ with $H\slash C$ by $v\mapsto vC$. An element $wc$, $w\in V$, $c\in C$, maps $vC$ to $w\left(cvc^{-1}\right)C$, so $H$ acts continuously on $V$ by the affine maps $v\mapsto w+q(c)\cdot v$. By Lemma~\ref{lem flat barycenter}, a compact subgroup $U<H$ fixes some $v\in V$: $uvC=vC$ for all $u\in U$, i.e., $v^{-1}Uv\subset C$.
+\end{proof}
+
+In the language of group cohomology, the lemma says that the first and second cohomology of a compact group with coefficients in a representation vanish, by averaging; for semisimple Lie algebras, the Casimir operator did the same in Theorem~\ref{thm whitehead lemmas}.
+
+\begin{thm}[Cartan, Iwasawa, Malcev {{\cite[Thm.~XV.3.1]{Hochschild}, \cite[Thms.~14.1.3, 14.3.11]{HN}}}]\label{thm cartan iwasawa malcev}\index{Theorem!Cartan-Iwasawa-Malcev}
+    Let $G$ be a Lie group with finitely many components. Then $G$ has a compact subgroup $C$ such that:
+    \begin{enumerate}[label=(\roman*)]
+        \item there is a diffeomorphism $\varPhi:C\times\bbR^n\to G$ with $\varPhi(c,0)=c$; in particular, $G$ deformation retracts onto $C$, and $C$ meets every component of $G$;
+        \item every compact subgroup of $G$ is conjugate to a subgroup of $C$;
+        \item $C$ is a maximal compact subgroup, and the maximal compact subgroups of $G$ are exactly the conjugates of $C$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    First, (ii) implies (iii) for any compact subgroup $C$. A compact Lie group $C$ is not conjugate to a proper subgroup of itself: if $gCg^{-1}\subset C$, then $gC_0g^{-1}$ is a closed connected subgroup of $C_0$ of the same dimension, hence open, so it is $C_0$, and $gCg^{-1}$ is a union of as many components of $C$ as $C$ has, so it is $C$. If $U\supset C$ is compact, then $gUg^{-1}\subset C$ for some $g$ by (ii), so $gCg^{-1}\subset C$, hence $gCg^{-1}=C$ and $U=C$. If $C'$ is maximal compact, then $gC'g^{-1}\subset C$ for some $g$, and equality holds by maximality.
+
+    We prove (i) and (ii) by induction on $\dim G$. If $\dim G=0$, then $G$ is finite and $C=G$. Let $\dim G>0$.
+
+    \emph{Case 1: $\frakg$ is not semisimple.} Let $\fraka$ be the last nonzero term of the derived series of $\frakrad(\frakg)$, an abelian ideal (Proposition~\ref{prop 5.4.3 HN}(iv)). An automorphism of $\frakg$ maps solvable ideals to solvable ideals, so it preserves $\frakrad(\frakg)$, its derived series, and $\fraka$. In particular, $\Ad_g\fraka=\fraka$ for every $g\in G$, also outside $G_0$. So the analytic subgroup $A_0$ with Lie algebra $\fraka$, which is abelian and generated by $\exp(\fraka)$, satisfies $gA_0g^{-1}=A_0$, since $g\exp(X)g^{-1}=\exp(\Ad_gX)$. Its closure $A$ is a nontrivial closed connected abelian normal subgroup, so $A\cong\bbR^l\times\bbT^k$ (Corollary~\ref{cor structure of abelian Lie groups}). A compact subgroup of $A$ projects to a compact subgroup of $\bbR^l$, which is trivial; so $T=\{0\}\times\bbT^k$ is the union of all compact subgroups of $A$. Conjugation by $g\in G$ is an automorphism of $A$ and maps compact subgroups to compact subgroups, so $T$ is a compact normal subgroup of $G$.
+
+    If $k>0$, let $q:G\to Q=G\slash T$, a Lie group (Proposition~\ref{prop quotient group}) with finitely many components and $\dim Q<\dim G$. By induction, $Q$ has a compact subgroup $C_Q$ with (i) and (ii). Then $C=q^{-1}(C_Q)$ is compact, since $q$ is locally trivial with compact fiber $T$, and by Lemma~\ref{lem transport rays}, $C\times\bbR^m\cong G$, which is (i). If $U<G$ is compact, then $q(U)$ is compact, so $q(g)q(U)q(g)^{-1}\subset C_Q$ for some $g\in G$, and $gUg^{-1}\subset q^{-1}(C_Q)=C$.
+
+    If $k=0$, then $V=A\cong\bbR^l$, $l>0$, is a normal vector group. Let $q:G\to Q=G\slash V$, and let $C_Q$ be given by induction, with $C_Q\times\bbR^m\cong Q$. The closed subgroup $H=q^{-1}(C_Q)$ contains $V$, with $H\slash V\cong C_Q$ compact, so by Lemma~\ref{lem iwasawa extensions} it has a compact subgroup $C$ with $V\times C\cong H$, $(0,c)\mapsto c$. With Lemma~\ref{lem transport rays},
+    \[C\times\bbR^l\times\bbR^m\cong H\times\bbR^m\cong G,\]
+    with $(c,0,0)\mapsto c$. A compact $U<G$ is conjugated into $H$ as in the case $k>0$, and then into $C$ by Lemma~\ref{lem iwasawa extensions}.
+
+    \emph{Case 2: $\frakg$ is semisimple.} By Theorem~\ref{thm cartan involutions}, $\frakg$ has an optimal inner product $h$ and a Cartan involution $\theta$ with $\ad_{\theta X}=-\ad_X^\ast$. Let $\frakg=\frakk\oplus\frakp$ be the decomposition into the eigenspaces of $\theta$ for $1$ and $-1$; then $\ad_X$ is skew-adjoint for $X\in\frakk$ and self-adjoint for $X\in\frakp$. If $\frakp=0$, then $\theta=\id$, $\sfK$ is negative definite, and $G_0$ is compact by Weyl's Corollary~\ref{cor weyl theorem}; so $G$ is compact, and $C=G$.
+
+    Let $\frakp\neq0$. The adjoint representation maps $G$ into $\Aut(\frakg)$, a closed subgroup of $\GL(\frakg)$ with identity component $\Ad(G_0)$ (Theorem~\ref{thm whitehead lemmas}), so $\Ad(G)$ is a union of components of $\Aut(\frakg)$, hence closed. We show that it is self-adjoint for $h$. By the proof of Proposition~\ref{prop optimal automorphisms}(2), every $g\in\Aut(\frakg)$ lies in $G_1$, and then by part (1), its polar decomposition is $g=k\rme^S$ with $S\in\Der(\frakg)=\ad(\frakg)$ self-adjoint, so $S=\ad_X$ with $X\in\frakp$, and $\rme^{tS}\in\Aut(\frakg)_0=\Ad(G_0)$ for all $t$. Hence, if $g\in\Ad(G)$, then $k\in\Ad(G)$ and $g^\ast=\rme^Sk^{-1}\in\Ad(G)$, and if a self-adjoint $\rme^S$ lies in $\Ad(G)$, then so does every $\rme^{tS}$. By Proposition~\ref{prop self-adjoint groups}, with $K_{\mathrm{ad}}=\Ad(G)\cap\Or(h)$, the map $(k,X)\mapsto k\rme^{\ad_X}$ is a diffeomorphism $K_{\mathrm{ad}}\times\frakp\to\Ad(G)$, and every compact subgroup of $\Ad(G)$ is conjugate into $K_{\mathrm{ad}}$.
+
+    Let $\wh K=\Ad^{-1}(K_{\mathrm{ad}})$, a closed subgroup of $G$ with Lie algebra $\frakk$ (the $X$ with $\ad_X$ skew-adjoint), which contains the kernel of $\Ad$. Then
+    \[\wh K\times\frakp\to G,\qquad(k,X)\mapsto k\exp X,\]
+    is a diffeomorphism. Indeed, for $g\in G$ write $\Ad_g=k_{\mathrm{ad}}\rme^{\ad_X}$; since $\Ad_{\exp X}=\rme^{\ad_X}$, $g\exp(-X)\in\wh K$, and $X$ is determined by $\Ad_g$, since $\ad$ is injective. So the map is bijective, with the smooth inverse $g\mapsto(g\exp(-X),X)$, where $X$ depends smoothly on $\Ad_g$. Hence $\wh K$ has finitely many components, and $\dim\wh K=\dim G-\dim\frakp<\dim G$. By induction, $\wh K$ has a compact subgroup $C$ with $C\times\bbR^j\cong\wh K$, so $C\times\bbR^j\times\frakp\cong G$, with $(c,0,0)\mapsto c$. If $U<G$ is compact, then so is $\Ad(U)$, and $\Ad_g\Ad(U)\Ad_g^{-1}\subset K_{\mathrm{ad}}$ for some $g\in G$; so $gUg^{-1}\subset\wh K$, and by induction a conjugate of $gUg^{-1}$ by an element of $\wh K$ lies in $C$.
+\end{proof}
+
+The proof of (iii) used only (ii), so by Proposition~\ref{prop self-adjoint groups}(2), $K=G\cap\U(V)$ is a maximal compact subgroup of a self-adjoint group $G$: $\Or_n$, $\U_n$, $\Or_p\times\Or_q$ and $\U_n$ are the maximal compact subgroups of $\GL_n(\bbR)$, $\GL_n(\bbC)$, $\Or_{p,q}$ and $\Sp_{2n}(\bbR)$. Here is how the induction runs for a group that is not a matrix group, and what Case~2 gives for complex groups.
+
+\begin{example}\label{ex cartan iwasawa malcev}
+    \begin{enumerate}
+        \item The universal covering group $\wt G$ of $\SL_2(\bbR)$ goes through Case 2, with the optimal inner product $\tr(AB^\top)$ of Example~\ref{ex optimal inner products classical} (up to scale), $\frakk=\frakso_2$ and $\frakp$ the traceless symmetric matrices. Since $\wt G\cong\wh K\times\frakp$ is connected and simply connected, so is $\wh K$, a $1$-dimensional Lie group: $\wh K\cong\bbR$. It goes through Case 1 with $V=\wh K$ and $C=\{e\}$. So $\wt G\cong\bbR^3$, and its only compact subgroup is $\{e\}$, while its center $\ker\Ad\cong\bbZ$ lies in $\wh K\cong\bbR$ as a lattice.
+        \item If $\frakg$ is complex semisimple, regarded as a real Lie algebra, its Killing form is $2\Re\sfK$ in terms of the complex Killing form $\sfK$, since $\tr_\bbR T=2\Re\tr_\bbC T$ for complex-linear $T$. So the conjugation $\theta$ of a compact real form $\fraku$ is a Cartan involution of the real Lie algebra $\frakg$, with $\frakk=\fraku$ and $\frakp=\rmi\fraku$. For example, $\SL_n(\bbC)=\SU_n\exp(\rmi\fraksu_n)$, as in Example~\ref{ex self-adjoint groups}(1).
+    \end{enumerate}
+\end{example}
+
+The theorem reduces the homotopy theory of all Lie groups to the compact groups of \S\S\ref{sec: maximal tori}--\ref{sec: bott periodicity}.
+
+\begin{cor}\label{cor homotopy lie groups}
+    Let $G$ be a Lie group and $C$ a maximal compact subgroup of $G_0$. Then $C$ is connected and $\pi_k(G)\cong\pi_k(C)$ for $k\geq1$. Hence $\pi_2(G)=0$, and $\pi_3(G)\cong\bbZ^s$, where $s$ is the number of simple ideals of the Lie algebra of $C$; in particular, $\pi_3(G)$ is torsion-free.
+\end{cor}
+\begin{proof}
+    For $k\geq1$, $\pi_k(G)=\pi_k(G_0)$. By Theorem~\ref{thm cartan iwasawa malcev}(i), $G_0\cong C\times\bbR^n$, so $C$ is connected and $C\to G_0$ is a homotopy equivalence. Now apply Theorem~\ref{thm bott even cells} and Corollary~\ref{cor pi3 compact} to $C$.
+\end{proof}
+
+For example, $\SL_2(\bbR)$ has $C=\SO_2$, so $\pi_1(\SL_2(\bbR))\cong\bbZ$ and $\pi_3(\SL_2(\bbR))=0$, while $\SL_2(\bbC)$ has $C=\SU_2\cong\bbS^3$ and $\pi_3(\SL_2(\bbC))\cong\bbZ$. Maximal tori, defined for compact groups in \S\ref{sec: maximal tori}, make sense in every Lie group: a torus is a compact connected abelian subgroup, and it is maximal if no torus contains it properly.
+
+\begin{cor}[{{\cite[Cor.~14.1.4]{HN}}}]\label{cor maximal tori conjugate}
+    In a connected Lie group, every torus is contained in a maximal torus, and any two maximal tori are conjugate.
+\end{cor}
+\begin{proof}
+    Let $C$ be a maximal compact subgroup, connected by Corollary~\ref{cor homotopy lie groups}, of rank $r$. Every torus $S$ of $G$ has a conjugate $gSg^{-1}\subset C$, which lies in a maximal torus $T$ of $C$ (Theorem~\ref{thm maximal tori}(3)). So every torus has dimension $\leq r$, the maximal tori of $C$, of dimension $r$, are maximal in $G$, and $S\subset g^{-1}Tg$. If $S$ is maximal, then $gSg^{-1}=T$; so every maximal torus of $G$ is conjugate to a maximal torus of $C$, and these are conjugate to each other.
+\end{proof}
+
+When the center is finite, the subgroup $\wh K$ of Case~2 is itself compact, and $G\slash\wh K$ is the Hadamard manifold of the proof.
+
+\begin{cor}\label{cor semisimple symmetric space}
+    Let $G$ be a connected Lie group with semisimple Lie algebra and finite center, and let $\theta$, $\frakp$, $\wh K$ and $h$ be as in Case~2 of the proof of Theorem~\ref{thm cartan iwasawa malcev}. Then $\wh K$ is a maximal compact subgroup of $G$, and $g\mapsto\Ad_g\Ad_g^\ast$ induces a diffeomorphism from $G\slash\wh K$ onto the Hadamard manifold $P_{\Ad(G)}$ of Proposition~\ref{prop self-adjoint groups}, which is a symmetric space diffeomorphic to $\frakp$.
+\end{cor}
+\begin{proof}
+    Since $G$ is connected, the kernel of $\Ad$ is the center, which is finite. So $\wh K\slash\ker\Ad\cong K_{\mathrm{ad}}$ is compact, and so is $\wh K$. It contains the compact subgroup $C$ of the proof, which is maximal, so $\wh K=C$. The map $g\mapsto\Ad_g\Ad_g^\ast$ is the orbit map of $\rmI$ under the transitive action $g\cdot p=\Ad_gp\Ad_g^\ast$ of $G$ on $P_{\Ad(G)}$, and the stabilizer of $\rmI$ is $\{g\mid\Ad_g\in\Or(h)\}=\wh K$. By the Orbit Theorem~\ref{thm 6.2.8 RS1 orbit}, it induces an injective immersion $G\slash\wh K\to P_{\Ad(G)}$, onto, between manifolds of the same dimension $\dim\frakp$, hence a diffeomorphism. The inversion $p\mapsto p^{-1}$ of the positive definite operators is an isometry fixing $\rmI$ with differential $-\id$ (Example~\ref{ex symmetric spaces}(5)), which preserves $P_{\Ad(G)}=\{\rme^{\ad_X}\mid X\in\frakp\}$; so $P_{\Ad(G)}$ has a geodesic symmetry at $\rmI$, and at every point by homogeneity.
+\end{proof}
+
+The points of $P_{\Ad(G)}$ are inner products: $p=aa^\ast$ corresponds to $h\left(p^{-1}\cdot,\cdot\right)=h\left(a^{-1}\cdot,a^{-1}\cdot\right)=h_{a^{-1}}$, which is again optimal, since $a^{-1}\in\Aut(\frakg)$. So $G\slash\wh K$ is the space of optimal inner products in the $\Ad(G)$-orbit of $h$, and in Case~2 Cartan's fixed point theorem finds an optimal inner product invariant under a given compact subgroup. For $\SL_n(\bbR)$ this is $\SL_n(\bbR)\slash\SO_n$, the positive definite matrices of determinant $1$, and for $\SO^+_{n,1}$ it is hyperbolic space (Example~\ref{ex symmetric spaces}(3)).
+
+Homogeneous spaces $G\slash H$ in general need not retract onto an orbit of a maximal compact subgroup, but up to homotopy they do. We need two consequences of the exact sequence of a fibration (Theorem~\ref{thm long exact sequence of serre fibration}).
+
+\begin{lem}\label{lem fibration weakly contractible}
+    Let $p:E\to B$ be a surjective Serre fibration. Call a space weakly contractible if it is path-connected and all its homotopy groups vanish.
+    \begin{enumerate}
+        \item If every fiber is weakly contractible, then $p$ is a weak homotopy equivalence.
+        \item If $B$ is weakly contractible, then the inclusion of every fiber is a weak homotopy equivalence.
+    \end{enumerate}
+\end{lem}
+\begin{proof}
+    (1) For $k\geq1$, in the exact sequence $\pi_k(F)\to\pi_k(E)\to\pi_k(B)\to\pi_{k-1}(F)$, the outer terms are trivial, so $p_\ast$ is injective (a homomorphism with trivial kernel) and onto. On $\pi_0$: if $p(e_1)$ and $p(e_2)$ are joined by a path, its lift starting at $e_1$ ends in the fiber of $e_2$, which is path-connected. (2) For $k\geq1$, the exact sequence $0=\pi_{k+1}(B)\to\pi_k(F)\to\pi_k(E)\to\pi_k(B)=0$ gives the isomorphism. On $\pi_0$: lifting a path from $p(e)$ to $p(F)$ joins any $e\in E$ to $F$, and if $f_1,f_2\in F$ are joined by a path in $E$, then $[f_2]\in\pi_0(F,f_1)$ maps to the base point of $\pi_0(E,f_1)$, so it lies in the image of $\pi_1(B)=0$, i.e., $[f_2]=[f_1]$.
+\end{proof}
+
+A weakly contractible manifold is contractible: every manifold has a Morse function with compact sublevel sets \cite[Cor.~6.8]{Milnor}, so it has the homotopy type of a $CW$-complex (Theorem~\ref{thm morse cw}), and a weak homotopy equivalence between $CW$-complexes is a homotopy equivalence (Theorem~\ref{thm whitehead}). The same argument upgrades every weak homotopy equivalence between manifolds.
+
+\begin{cor}\label{cor G mod C contractible}
+    If $G$ has finitely many components and $C$ is a maximal compact subgroup, then $G\slash C$ is contractible.
+\end{cor}
+\begin{proof}
+    The quotient map $G\to G\slash C$ is a principal $C$-bundle (Example~\ref{ex homogeneous principal bundles}), hence locally trivial and a Serre fibration (Theorem~\ref{thm local fibration}). Since $C$ meets every component of $G$, $G\slash C$ is path-connected. By Theorem~\ref{thm cartan iwasawa malcev}(i), $\pi_k(C)\to\pi_k(G)$ is bijective for all $k\geq0$. In the exact sequence
+    \[\pi_k(C)\to\pi_k(G)\to\pi_k(G\slash C)\overset{\partial}{\to}\pi_{k-1}(C)\to\pi_{k-1}(G),\qquad k\geq1,\]
+    the first map is onto, so the second is trivial, and the last is injective, so $\partial$ is trivial. By exactness at $\pi_k(G\slash C)$, every element lies in the kernel of $\partial$, which is the trivial image of $\pi_k(G)$. So $G\slash C$ is weakly contractible, hence contractible.
+\end{proof}
+
+\begin{thm}[Homotopy Mostow theorem {{\cite{Mostow}}}]\label{thm homotopy mostow}\index{Theorem!Mostow}
+    Let $G$ be a Lie group and $H<G$ a closed subgroup, both with finitely many components. Let $K_H$ be a maximal compact subgroup of $H$, and $K$ a maximal compact subgroup of $G$ containing $K_H$. Then $K\cap H=K_H$, and the inclusion $K\slash K_H\to G\slash H$ is a homotopy equivalence.
+\end{thm}
+\begin{proof}
+    $K$ exists, since by Theorem~\ref{thm cartan iwasawa malcev}(ii) a conjugate $g^{-1}Cg$ of a maximal compact subgroup contains $K_H$, and $K\cap H$ is a compact subgroup of $H$ containing $K_H$, hence equal to it. The maps
+    \[p_1:G\slash K_H\to G\slash K,\qquad p_2:G\slash K_H\to G\slash H\]
+    are locally trivial, with fibers $gK\slash K_H\cong K\slash K_H$ and $gH\slash K_H\cong H\slash K_H$: if $s$ is a local section of $G\to G\slash K$ over $U$, then $(x,kK_H)\mapsto s(x)kK_H$ is a trivialization of $p_1$ over $U$, and likewise for $p_2$. So they are Serre fibrations (Theorem~\ref{thm local fibration}). By Corollary~\ref{cor G mod C contractible}, $G\slash K$ and $H\slash K_H$ are contractible. By Lemma~\ref{lem fibration weakly contractible}, the fiber inclusion $K\slash K_H\to G\slash K_H$ and the projection $p_2$ are weak homotopy equivalences, and so is their composition, the inclusion $K\slash K_H\to G\slash H$. Since both are manifolds, it is a homotopy equivalence.
+\end{proof}
+
+The finiteness of $\pi_0(H)$ is needed: for $G=\bbR$ and $H=\bbZ$, $K=K_H=\{0\}$, but $\bbR\slash\bbZ$ is a circle. Mostow proved more: $G\slash H$ is diffeomorphic to a vector bundle over $K\slash K_H$ \cite{Mostow}. For $H=K$, the theorem is Corollary~\ref{cor G mod C contractible}. The groups of Example~\ref{ex self-adjoint groups} are self-adjoint, so their maximal compact subgroups are their intersections with $\Or_n$ or $\U_n$, and the theorem computes the homotopy types of many spaces of linear-algebraic structures.
+
+\begin{example}[Spaces of linear structures]\label{ex homotopy mostow}
+    \begin{enumerate}
+        \item The spaces $G\slash K$ are contractible: the inner products $\GL_n(\bbR)\slash\Or_n=P_n$, the Siegel upper half-space $\Sp_{2n}(\bbR)\slash\U_n$, and hyperbolic space $\SO^+_{n,1}\slash\SO_n$.
+        \item The complex structures on $\bbR^{2n}$, i.e., the $J$ with $J^2=-\rmI_{2n}$, form the conjugation orbit $\GL_{2n}(\bbR)\slash\GL_n(\bbC)\simeq\Or_{2n}\slash\U_n$; the symplectic forms on $\bbR^{2n}$ form $\GL_{2n}(\bbR)\slash\Sp_{2n}(\bbR)\simeq\Or_{2n}\slash\U_n$ as well, since $\Or_{2n}\cap\Sp_{2n}(\bbR)=\U_n$. The real structures on $\bbC^n$ form $\GL_n(\bbC)\slash\GL_n(\bbR)\simeq\U_n\slash\Or_n$, the space of real forms $g\bbR^n$ of Example~\ref{ex symmetric spaces}(5), and the splittings $\bbR^n=V\oplus W$ with $\dim V=k$ form $\GL_n(\bbR)\slash(\GL_k(\bbR)\times\GL_{n-k}(\bbR))\simeq\Gr_k(\bbR^n)$: up to homotopy, a splitting is the choice of $V$.
+        \item The nondegenerate symmetric bilinear forms of signature $(p,q)$ on $\bbR^n$, $n=p+q$, form $\GL_n(\bbR)\slash\Or_{p,q}\simeq\Or_n\slash(\Or_p\times\Or_q)=\Gr_p(\bbR^n)$: up to homotopy, a form is the choice of a positive definite $p$-plane. In $\bbR^{p,q}$, the positive definite $k$-planes form $\Or_{p,q}\slash(\Or_k\times\Or_{p-k,q})\simeq\Or_p\slash(\Or_k\times\Or_{p-k})=\Gr_k(\bbR^p)$, and the pseudo-sphere $Y_+=\Or_{p,q}\slash\Or_{p-1,q}$ of \S\ref{sec: dS and AdS} is $\simeq\Or_p\slash\Or_{p-1}=\bbS^{p-1}$, as found there explicitly (here $\Or_{p-1,q}$ is the stabilizer of $\bf{e}_1$, the self-adjoint group $\{1\}\times\Or_{p-1,q}$).
+    \end{enumerate}
+\end{example}
+
+Quotients of $G\slash C$ by discrete groups are the locally symmetric spaces and their generalizations, and they are aspherical.
+
+\begin{cor}\label{cor aspherical quotients}
+    Let $G$ have finitely many components, $C$ a maximal compact subgroup, and $\varGamma<G$ a discrete subgroup without nontrivial elements of finite order. Then $\varGamma$ acts freely and properly on $G\slash C$, and $\varGamma\bslash G\slash C$ is an aspherical manifold with fundamental group $\varGamma$.
+\end{cor}
+\begin{proof}
+    If $\gamma gC=gC$, then $\gamma\in\varGamma\cap gCg^{-1}$, a compact discrete group, hence finite, so $\gamma=e$. If $x_n\to x$ and $\gamma_nx_n\to y$ in $G\slash C$, then using local sections of $G\to G\slash C$ we can write $x_n=g_nC$ and $\gamma_ng_nc_n=g'_n$ with $g_n\to g$, $g'_n\to g'$ and $c_n\in C$; after passing to a subsequence $c_n\to c$, so $\gamma_n\to g'c^{-1}g^{-1}$, and the action is proper (Corollary~\ref{cor 6.3.3 RS1}). So $\varGamma\bslash G\slash C$ is a manifold and $G\slash C\to\varGamma\bslash G\slash C$ a covering (Corollary~\ref{cor 6.5.1 RS1}), with deck group $\varGamma$. Since $G\slash C$ is contractible (Corollary~\ref{cor G mod C contractible}), it is the universal cover, $\pi_1(\varGamma\bslash G\slash C)\cong\varGamma$ (Theorem~\ref{thm 6.8 Bredon}), and $\pi_k(\varGamma\bslash G\slash C)\cong\pi_k(G\slash C)=0$ for $k\geq2$ (Corollary~\ref{cor homotopy groups of coverings}).
+\end{proof}
+
+For connected $G$ with semisimple Lie algebra and finite center, $G\slash C$ has $\sec\leq0$ by Corollary~\ref{cor semisimple symmetric space}, and asphericity also follows from Corollary~\ref{cor cartan-hadamard topology}; the closed hyperbolic surfaces $\varGamma\bslash\bbH^2$ are examples. But the corollary needs no curvature: for the Heisenberg group $N=\Heis_3(\bbR)$ of Example~\ref{example Heisenberg group}, the quotient $\varGamma\bslash N$ by the integer matrices $\varGamma$ is a compact aspherical $3$-manifold with the nonabelian fundamental group $\varGamma$. Here $C=\{e\}$ since $N$ has no nontrivial compact subgroups: by Corollary~\ref{cor compact subgroups of GL}, their elements are diagonalizable over $\bbC$, and a diagonalizable unipotent matrix is $\rmI_3$.
+
+\begin{rem}[(*) Restricted roots]\label{rem restricted roots}
+    The roots of a compact group (\S\ref{sec: roots}) have an analog for the noncompact directions. Let $\frakg$ be semisimple with a Cartan involution $\theta$, $\frakg=\frakk\oplus\frakp$, and $h_\theta$ the optimal inner product of Theorem~\ref{thm cartan involutions}(3), and let $\fraka\subset\frakp$ be a maximal abelian subspace. The operators $\ad_H$, $H\in\fraka$, are self-adjoint and commute, so they are simultaneously diagonalizable with real eigenvalues, and
+    \[\frakg=\frakg_0\oplus\bigoplus_{\lambda\in\varSigma}\frakg_\lambda,\qquad\frakg_\lambda=\{A\in\frakg\mid[H,A]=\lambda(H)A\text{ for all }H\in\fraka\},\]
+    an $h_\theta$-orthogonal decomposition, where the \emph{restricted roots} $\varSigma\subset\fraka^\ast\setminus\{0\}$ are the nonzero $\lambda$ with $\frakg_\lambda\neq0$. By the Jacobi identity, $[\frakg_\lambda,\frakg_\mu]\subset\frakg_{\lambda+\mu}$, and since $\theta\ad_H\theta=\ad_{\theta H}=-\ad_H$, $\theta\frakg_\lambda=\frakg_{-\lambda}$, so $\varSigma=-\varSigma$. The space $\frakg_0$ is $\theta$-invariant, and its part in $\frakp$ commutes with $\fraka$, so it is $\fraka$ by maximality: $\frakg_0=\fraka\oplus\rmC_\frakk(\fraka)$. Since $\ad(\fraka)$ is an abelian Lie triple system of self-adjoint operators, $\{\rme^{\ad_H}\mid H\in\fraka\}$ is a flat totally geodesic submanifold of $P_n$ (\S\ref{sec: symmetric spaces}), contained in $P_{\Ad(G)}$, for any $G$ with Lie algebra $\frakg$. For $\fraksl_n(\bbR)$ with $\theta(A)=-A^\top$, $\fraka$ can be the diagonal matrices of trace $0$, and with $\varepsilon_i(H)=H_{ii}$ the restricted roots are the $\varepsilon_i-\varepsilon_j$, $i\neq j$, with $\frakg_{\varepsilon_i-\varepsilon_j}=\bbR E_{ij}$, the same pattern as the roots of $\SU_n$, and $\dim\fraka=n-1$. For $\frakso_{n,1}$, $\frakp$ consists of the matrices $P_\bf{x}=\left(\begin{smallmatrix}0&\bf{x}\\\bf{x}^\top&0\end{smallmatrix}\right)$, $\bf{x}\in\bbR^n$, and $[P_\bf{x},P_\bf{y}]=\diag\left(\bf{x}\bf{y}^\top-\bf{y}\bf{x}^\top,0\right)$ vanishes only for parallel $\bf{x},\bf{y}$, so $\dim\fraka=1$; with $\fraka=\bbR H$, $H=E_{1,n+1}+E_{n+1,1}$, the restricted roots are $\pm\lambda$, $\lambda(H)=1$, each with an $(n-1)$-dimensional root space. Unlike roots, restricted roots can have multiplicities, and $\varSigma$ can be non-reduced, with $\lambda$ and $2\lambda$ both restricted roots (for $\fraksu_{p,q}$, $p\neq q$). Any two maximal abelian subspaces of $\frakp$ are conjugate by an element of the connected subgroup of $\Aut(\frakg)$ with Lie algebra $\ad(\frakk)$, so their common dimension is the rank of $P_{\Ad(G)}$, and $\varSigma$ is a root system, whose Weyl chambers cut the flats $\exp(\fraka)$ \cite[\S~VI.4]{Knapp}.
+\end{rem}
+
+\begin{hrem*}
+    \'E.~Cartan proved the conjugacy of maximal compact subgroups of semisimple groups in 1929, with his fixed point theorem (\S\ref{sec: npc fixed points}). Malcev (1945) and Iwasawa (1949) extended the theorem to all connected Lie groups, Iwasawa proving the decomposition $G\cong C\times\bbR^n$. The inductive proof followed here is that of Hochschild's book \cite[Ch.~XV]{Hochschild}, and Mostow (1955) constructed the fibration of $G\slash H$ over $K\slash K_H$.
+\end{hrem*}
+
 
 
 \section{Lie's third theorem}\label{sec: global Lie III}
 
-Planned content: Cartan's geometric proof of global Lie III (Theorem~\ref{thm 1.14.3 DK global Lie's third}), after van Est and J.~Ebert's notes \cite{EbertLieIII} and \cite[\S~1.14]{DK}, the closest book source (DK integrate $\frakg$ by a quotient of the Banach Lie group of paths in $\frakg$, and use $H^2(G;\bbR)=0$ for simply connected $G$, \cite[Thm.~1.14.2]{DK}, where we use $\pi_2(G)=0$); the proof via Levi's theorem \cite[Thm.~4.4.4.15]{Borcherds} follows in \Part~\ref{part Lie Theory}.
-\begin{itemize}
-    \item Lemma: if $\pi_1(M)=\pi_2(M)=0$, every closed $2$-form $\alpha$ on $M$ is exact. Paths from a base point paired with $\bbR$, modulo adding $\int_\varSigma\alpha$ over homotopies rel endpoints (well defined by $\pi_2(M)=0$, Stokes and Whitney approximation), form a principal $\bbR$-bundle with a connection of curvature $\alpha$; a global section (affine combinations of local sections) yields a primitive. This is the universal covering construction one dimension up. Sources: the same path construction builds the Kostant-Pressley-Segal central extension \cite[\S~2.5, after Prop.~2.5.12]{Brylinski}; the existence of a bundle with connection of prescribed curvature is the Weil-Kostant theorem \cite[Thm.~2.2.15]{Brylinski}, proved there by sheaf cohomology, which we avoid.
-    \item Reuse the central extensions $\frakh\oplus_c\bbR$ of Proposition~\ref{prop central extensions h2}, with the $2$-cocycle $c$ of a splitting \cite[Prop.~7.5.18]{HN}. Theorem: let $0\to\bbR\to\frakg\to\frakh\to 0$ be a central extension and $H$ a simply connected group integrating $\frakh$ with $\pi_2(H)=0$. Let $\alpha$ be the left-invariant closed $2$-form on $H$ with $\alpha_e=-c$, and choose $\tau^1$ with $\dd\tau^1=\alpha$. Let $\tau^i$, $i\geq 2$, be the components of the Maurer-Cartan form of $H$. Then $\theta^1=\pi^\ast\tau^1+\dd t$, $\theta^i=\pi^\ast\tau^i$ is a complete Maurer-Cartan form on $H\times\bbR$ (the $t$-component of each flow solves an ODE driven by the $H$-component), so Theorem~\ref{thm 8.7 Sharpe} makes $H\times\bbR$ a Lie group with Lie algebra $\frakg$.
-    \item Global Lie III by induction on $\dim\frakg$, with base case $\frakz(\frakg)=0$ given by the adjoint group (Example~\ref{ex adjoint group}) and $\pi_2(H)=0$ from Corollary (a) in \S\ref{sec: maximal compact subgroups}; in the induction step one divides by a one-dimensional central ideal.
-    \item Corollaries: for a simply connected $G$ and an ideal $\frakh\subset\frakg$, integrate $\frakg\slash\frakh$ to a simply connected $Q$ and apply Lie II to get $G\to Q$; its kernel is closed with identity component the analytic subgroup $H$. By the exact homotopy sequence it is connected (since $\pi_1(Q)=0$) and simply connected (since $\pi_2(Q)=0$). Hence (i) normal analytic subgroups of simply connected groups are closed and simply connected, with simply connected quotient (sharpening Proposition~\ref{prop closure normal analytic}); (ii) the Lie correspondence of Remark~\ref{rem Lie correspondence} is exact; (iii) Goto: the commutator subgroup $[G,G]$ of a simply connected group is closed (Proposition~\ref{prop 11.2.4 HN}); (iv) the Levi decomposition at the group level, $G\cong\rmR(G)\rtimes S$ with $S$ simply connected semisimple, given the algebraic Levi decomposition.
-    \item Historical note: \'E.~Cartan (1930s), W.~van Est (1987).
-    \item Serre's infinite-dimensional counterexample (and the van Est-Korthagen loop-group example, \cite[Rem.~1.14.5]{DK}): $(\GL(V)\times\GL(V))\slash C$, for $V$ an infinite-dimensional complex Hilbert space and $C\cong\bbT^2$ central, with Kuiper's theorem (cf.\ \S\ref{sec: inf-dim groups}), where $\pi_1=0$ but $\pi_2\neq 0$ and a central extension fails to integrate.
-    \item (*) One degree up (\cite[\S~2.5]{Brylinski}, \cite[Rem.~1.14.5]{DK}): on $\Omega G$, $\pi_1=0$ but $\pi_2(\Omega G)=\pi_3(G)\neq 0$, so the Lemma fails; integrating the Cartan $3$-form over the loops gives a closed $2$-form on $\Omega G$ that measures the failure, and the same path construction gives the central extension of the loop group exactly when its periods are integral.
-\end{itemize}
+The local form of Lie's third theorem (Theorem~\ref{thm local Lie's third}) integrates every Lie algebra to a local Lie group, and its global form, Theorem~\ref{thm 1.14.3 DK global Lie's third}, was stated in \Part~\ref{part Lie group actions} without proof. The topology of Lie groups computed in the previous \sect\ now gives a geometric proof, due to \'E.~Cartan; we follow van Est's exposition as explained by Ebert \cite{EbertLieIII}. A Lie algebra $\frakg$ with trivial center is the Lie algebra of its adjoint group (Example~\ref{ex adjoint group}). Otherwise, dividing $\frakg$ by a central line $\bbR E$ gives a smaller Lie algebra $\frakh$, which we may assume to be the Lie algebra of a simply connected group $H$, and $\frakg$ is a central extension of $\frakh$, of the form $\frakh\oplus_c\bbR$ by Proposition~\ref{prop central extensions h2}. By Theorem~\ref{thm 8.7 Sharpe}, a simply connected Lie group with Lie algebra $\frakg$ is the same thing as a simply connected manifold with a complete $\frakg$-valued $1$-form that is an isomorphism on each tangent space and satisfies the Maurer-Cartan equation. On $H\times\bbR$ such a form is built from the Maurer-Cartan form of $H$, the form $\dd t$, and a primitive of a left-invariant closed $2$-form on $H$, so everything depends on whether this $2$-form is exact. On a simply connected manifold, a closed $1$-form is exact, by Cartan's Fundamental Theorem~\ref{thm 7.14 Sharpe fundamental global} for the group $\bbR$: its integral along a path from a base point depends only on the endpoint. For a closed $2$-form one integrates over homotopies of paths instead, and the topological input becomes $\pi_2(H)=0$, which we proved in Corollary~\ref{cor homotopy lie groups} through the maximal compact subgroups.
+
+Let $M$ be a connected manifold with a base point $m_0$, and let $\alpha$ be a closed $2$-form on $M$. All paths and homotopies below are smooth. Reparametrizing, we may assume that the paths are constant near their ends and that the homotopies $\varSigma(u,s)$ of paths are independent of $u$ near $u=0$ and $u=1$, so that concatenations of paths, and the gluings of squares below, are smooth again. Reparametrizations do not change the integrals of $\alpha$ below: a homotopy that only moves points along one path has rank at most $1$, and $\alpha$ pulls back to zero under it. For two paths $\gamma_0,\gamma_1$ from $m_0$ to the same point $m$, a \emph{filling} is a homotopy relative to the endpoints from $\gamma_0$ to $\gamma_1$, i.e., a map $\varSigma:[0,1]\times[0,1]\to M$ with
+\[\varSigma(0,s)=\gamma_0(s),\qquad\varSigma(1,s)=\gamma_1(s),\qquad\varSigma(u,0)=m_0,\qquad\varSigma(u,1)=m,\]
+(Figure~\ref{fig path bundle}, left), and its \emph{area} is $\int_\varSigma\alpha=\int_{[0,1]^2}\varSigma^\ast\alpha$, the square being oriented by $\dd u\wedge\dd s$. If $M$ is simply connected, every such pair has a filling, since continuously homotopic smooth maps are smoothly homotopic relative to a closed set on which the homotopy is fixed, by the Whitney Approximation Theorem~\ref{thm whitney approx} in its relative form \cite[Thms.~6.26, 6.29]{Lee}. Two fillings of the same pair glue to a sphere, and the areas of spheres are the obstruction to choosing areas consistently.
+
+\begin{defn}[Spherical periods]\label{defn spherical periods}\index{Spherical periods}
+    The spherical periods of a closed $2$-form $\alpha$ on $M$ are the integrals $\int_{\bbS^2}f^\ast\alpha$ over the smooth maps $f:\bbS^2\to M$.
+\end{defn}
+
+By the Stokes-Cartan Theorem~\ref{thm stokes-cartan}, the spherical periods depend only on the homotopy class of $f$: if $F:[0,1]\times\bbS^2\to M$ is a smooth homotopy from $f$ to $f'$, then
+\[\int_{\bbS^2}f'^\ast\alpha-\int_{\bbS^2}f^\ast\alpha=\int_{\partial([0,1]\times\bbS^2)}F^\ast\alpha=\int_{[0,1]\times\bbS^2}F^\ast\dd\alpha=0,\]
+and homotopic smooth maps are smoothly homotopic \cite[Thm.~6.29]{Lee}. The following construction is the universal covering one dimension up: paths from $m_0$, together with a number, modulo the areas of fillings.
+
+\begin{prop}[{{\cite[Cor.~2.5.8]{Brylinski}}}]\label{prop path bundle}
+    Let $M$ be a connected and simply connected manifold, let $\alpha$ be a closed $2$-form on $M$, and let $\varPi\subset\bbR$ be either $\{0\}$ or a cyclic group $\lambda\bbZ$ containing all spherical periods of $\alpha$. Then there is a principal $\bbR\slash\varPi$-bundle $\pi:P\to M$ with a connection form $\omega$ such that $\dd\omega=\pi^\ast\alpha$. If $\varPi=\{0\}$, then $P$ has a global section $s$, and $\beta=s^\ast\omega$ satisfies $\dd\beta=\alpha$.
+\end{prop}
+\begin{proof}
+    \emph{Step 1: areas modulo $\varPi$.} Let $\varSigma,\varSigma'$ be fillings of $\gamma_0,\gamma_1$. The map $f$ on $[0,2]\times[0,1]$ equal to $\varSigma(u,s)$ for $u\leq1$ and to $\varSigma'(2-u,s)$ for $u\geq1$ is smooth, equals $\gamma_0(s)$ near $u=0$ and near $u=2$, and is constant near $s=0$ and near $s=1$. So it is a smooth map of the sphere, through the spherical coordinates
+    \[(u,s)\mapsto\left(\sin\pi s\cos\pi u,\sin\pi s\sin\pi u,-\cos\pi s\right),\]
+    and its integral $\pm\left(\int_\varSigma\alpha-\int_{\varSigma'}\alpha\right)$ is a spherical period, which lies in $\varPi$. Hence the class $\kappa(\gamma_0,\gamma_1)\in\bbR\slash\varPi$ of the area of a filling depends only on $\gamma_0$ and $\gamma_1$. Reversing a filling ($u\mapsto1-u$) and stacking two fillings shows that
+    \[\kappa(\gamma_1,\gamma_0)=-\kappa(\gamma_0,\gamma_1),\qquad\kappa(\gamma_0,\gamma_1)+\kappa(\gamma_1,\gamma_2)=\kappa(\gamma_0,\gamma_2).\]
+    Two more rules compute $\kappa$ from fillings whose area is evident. Denote by $\gamma\cdot c$ the concatenation, first $\gamma$, then $c$.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $c$ is a path starting at $m$, then $\kappa(\gamma_0\cdot c,\gamma_1\cdot c)=\kappa(\gamma_0,\gamma_1)$: concatenate a filling of $\gamma_0,\gamma_1$ with the map $(u,s)\mapsto c(s)$, whose image is a curve and adds no area.
+        \item Let $F:[0,1]\times[0,1]\to M$ be a map with $F(u,0)=m_0$, so that the paths $F_u=F(u,\cdot)$ end at the points of the curve $c(u)=F(u,1)$. Then $\kappa(F_0\cdot c,F_1)$ is the class of $\int_F\alpha$: the homotopy $u\mapsto F_u\cdot\restr{c}{[u,1]}$ is, after reparametrization, a filling of $F_0\cdot c$ and $F_1$, and the part of it traced by $c$ adds no area.
+    \end{enumerate}
+
+    \emph{Step 2: the bundle.} Let $P$ be the set of pairs $(\gamma,t)$ of a path $\gamma$ from $m_0$ and $t\in\bbR\slash\varPi$, modulo the relation $(\gamma_0,t)\sim(\gamma_1,t+\kappa(\gamma_0,\gamma_1))$ for paths with the same endpoint, which is an equivalence relation by Step~1. Let $\pi[\gamma,t]=\gamma(1)$, and let $\bbR\slash\varPi$ act by $[\gamma,t]\cdot r=[\gamma,t+r]$, freely and transitively on the fibers. Let $U$ be the domain of a chart $\bf{x}$ with $\bf{x}(U)$ a ball centered at $\bf{x}(m_U)=0$. Fix a path $\gamma_U$ from $m_0$ to $m_U$, and for $m\in U$ let $\gamma^U_m=\gamma_U\cdot\ell_m$, where $\ell_m(s)=\bf{x}^{-1}(s\bf{x}(m))$ is the radial segment to $m$. Then $\varGamma_U(s,m)=\gamma^U_m(s)$ is a smooth map $[0,1]\times U\to M$ with $\varGamma_U(0,\cdot)=m_0$ and $\varGamma_U(1,\cdot)=\id_U$. Let $j_s(m)=(s,m)$ and
+    \[\beta_U=\int_0^1j_s^\ast\left(\iota_{\partial_s}\varGamma_U^\ast\alpha\right)\dd s\in\Omega^1(U).\]
+    Since $\varGamma_U^\ast\alpha$ is closed, Cartan's formula gives $\frac{\dd}{\dd s}j_s^\ast\varGamma_U^\ast\alpha=j_s^\ast\Lie_{\partial_s}\varGamma_U^\ast\alpha=\dd j_s^\ast\iota_{\partial_s}\varGamma_U^\ast\alpha$, as in the proof of the Poincar\'e Lemma~\ref{lem poincare classic}, and integrating over $s\in[0,1]$ gives $\dd\beta_U=\restr{\alpha}{U}$. Moreover, for a path $c$ in $U$, the map $F(u,s)=\varGamma_U(s,c(u))$ has $\int_F\alpha=-\int_c\beta_U$, so by rule (b) (Figure~\ref{fig path bundle}, right),
+    \begin{equation}\label{eq path bundle local}
+        \kappa\left(\gamma^U_{c(0)}\cdot c,\gamma^U_{c(1)}\right)=-\int_c\beta_U.
+    \end{equation}
+    The map $\varPhi_U:U\times\bbR\slash\varPi\to\pi^{-1}(U)$, $(m,t)\mapsto[\gamma^U_m,t]$, is bijective and equivariant. For another such chart domain $V$ and $m\in U\cap V$, $[\gamma^U_m,t]=[\gamma^V_m,t+g_{UV}(m)]$ with $g_{UV}(m)=\kappa(\gamma^U_m,\gamma^V_m)$. Let $m'\in U\cap V$, let $W\subset U\cap V$ be a coordinate ball centered at $m'$, and for $m\in W$ let $c$ be the radial segment from $m'$ to $m$ in $W$. By Step~1, rule (a) and \eqref{eq path bundle local},
+    \[g_{UV}(m)=\kappa\left(\gamma^U_m,\gamma^U_{m'}\cdot c\right)+\kappa\left(\gamma^U_{m'}\cdot c,\gamma^V_{m'}\cdot c\right)+\kappa\left(\gamma^V_{m'}\cdot c,\gamma^V_m\right)=g_{UV}(m')+\int_c(\beta_U-\beta_V).\]
+    The form $\beta_U-\beta_V$ is closed, and its integral along radial segments from the center of $W$ is a primitive of it on $W$ (this is the formula of the Poincar\'e Lemma). So $g_{UV}$ is smooth, with $\dd g_{UV}=\beta_U-\beta_V$. Hence the bijections $\varPhi_U$ are charts of a manifold structure on $P$ (Hausdorff, since $\pi$ separates the fibers and each fiber lies in a chart), with the transition maps $(m,t)\mapsto(m,t+g_{UV}(m))$, and $P$ is a principal $\bbR\slash\varPi$-bundle by Proposition~\ref{prop equiv local triv pfb}.
+
+    \emph{Step 3: the connection.} With $t_U$ the second coordinate of $\varPhi_U^{-1}$, define $\omega=\dd t_U+\pi^\ast\beta_U$ on $\pi^{-1}(U)$. Since $t_V=t_U+g_{UV}\circ\pi$ and $\dd g_{UV}=\beta_U-\beta_V$, these forms agree on overlaps. The form $\omega$ is invariant under the action, takes the value $1$ on the generator $\partial_t$ of the action, and $\dd\omega=\pi^\ast\dd\beta_U=\pi^\ast\alpha$.
+
+    \emph{Step 4: a global section for $\varPi=\{0\}$.} Each fiber is then an affine line on which $\bbR$ acts by translations, so affine combinations of its points are well defined. For a partition of unity $(\rho_U)$ subordinate to a cover by chart domains as above, with local sections $s_U(m)=[\gamma^U_m,0]$, the affine combination $s=\sum_U\rho_Us_U$ is a smooth global section, and $\dd s^\ast\omega=s^\ast\pi^\ast\alpha=\alpha$.
+\end{proof}
+
+\begin{figure}[tp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \fill[gray!20] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0) .. controls (3.6,-1.4) and (1.2,-1.4) .. (0,0);
+        \draw[thick] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0);
+        \draw[thick] (0,0) .. controls (1.2,-1.4) and (3.6,-1.4) .. (4.8,0);
+        \foreach \a in {1.3,0.65,0,-0.7}{\draw[densely dotted] (0,0) .. controls (1.2,\a) and (3.6,\a) .. (4.8,0);}
+        \fill (0,0) circle (1.6pt) node[left] {$m_0$};
+        \fill (4.8,0) circle (1.6pt) node[right] {$m$};
+        \node at (2.4,1.72) {$\gamma_1$};
+        \node at (2.4,-1.32) {$\gamma_0$};
+        \node at (3.15,0.65) {$\varSigma$};
+        \begin{scope}[xshift=6.2cm]
+            \draw[dashed] (3.3,0) circle (2);
+            \fill[gray!20] (3.3,0) -- (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0) -- cycle;
+            \draw[thick] (0,0) .. controls (1,0.9) and (2.2,-0.7) .. (3.3,0);
+            \draw (3.3,0) -- (4.05,-0.95);
+            \draw (3.3,0) -- (3.85,1.0);
+            \draw[densely dotted] (3.3,0) -- (4.33,-0.45);
+            \draw[densely dotted] (3.3,0) -- (4.37,0.2);
+            \draw[densely dotted] (3.3,0) -- (4.18,0.62);
+            \draw[thick,->] (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0);
+            \fill (0,0) circle (1.6pt) node[left] {$m_0$};
+            \fill (3.3,0) circle (1.6pt) node[left] {$m_U$};
+            \fill (4.05,-0.95) circle (1.4pt) node[below] {$c(0)$};
+            \fill (3.85,1.0) circle (1.4pt) node[above] {$c(1)$};
+            \node at (0.7,0.75) {$\gamma_U$};
+            \node at (4.75,0.05) {$c$};
+            \node at (3.3,-1.6) {$U$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Left: a filling $\varSigma$ (shaded) of two paths $\gamma_0,\gamma_1$ from $m_0$ to $m$ (solid), swept out by the paths $\varSigma(u,\cdot)$ (dotted). Right: the paths $\gamma^U_m=\gamma_U\cdot\ell_m$ (solid) in a chart domain $U$ (dashed), and the map $F(u,s)=\varGamma_U(s,c(u))$ along a path $c$ (solid, arrow); the radial segments $\ell_{c(u)}$ (dotted) sweep out the shaded region, whose area is $-\int_c\beta_U$ by \protect\eqref{eq path bundle local}.}
+    \label{fig path bundle}
+\end{figure}
+
+\begin{cor}\label{cor closed two-forms exact}
+    If $\pi_1(M)=\pi_2(M)=0$, then every closed $2$-form on $M$ is exact.
+\end{cor}
+\begin{proof}
+    Every smooth $f:\bbS^2\to M$ is homotopic to a constant map, so its spherical period is $0$ by the remark preceding Proposition~\ref{prop path bundle}. Apply that proposition with $\varPi=\{0\}$.
+\end{proof}
+
+The hypothesis $\pi_2(M)=0$ cannot be dropped: the area form of $\bbS^2$ is not exact, since by the Stokes-Cartan Theorem a primitive would give it total area $0$. Now we integrate central extensions. Recall from Proposition~\ref{prop central extensions h2} the Lie algebra $\frakh\oplus_c\bbR$ of a $2$-cocycle $c$ on $\frakh$, with the bracket $[(A,s),(B,t)]=([A,B],c(A,B))$, and let $E=(0,1)$ span the central line $0\oplus\bbR$.
+
+\begin{thm}[Integrating central extensions]\label{thm integrating central extensions}
+    Let $H$ be a simply connected Lie group with Lie algebra $\frakh$ and Maurer-Cartan form $\tau$, and let $c$ be a $2$-cocycle on $\frakh$. The left-invariant $2$-form $\alpha$ on $H$ with $\alpha_e=-c$ is exact. For every $1$-form $\tau^1$ with $\dd\tau^1=\alpha$, the $\frakh\oplus_c\bbR$-valued form
+    \[\theta=\left(\pi^\ast\tau,\ \pi^\ast\tau^1+\dd t\right)\]
+    on $H\times\bbR$, where $\pi:H\times\bbR\to H$ is the projection and $t$ the coordinate of $\bbR$, is the Maurer-Cartan form of a unique Lie group structure on $G=H\times\bbR$ with identity $(e,0)$. The group $G$ is simply connected with Lie algebra $\frakh\oplus_c\bbR$, and $\pi:G\to H$ is a homomorphism whose kernel $\{e\}\times\bbR=\exp(\bbR E)$ is central.
+\end{thm}
+\begin{proof}
+    On left-invariant vector fields, $[A_\rmL,B_\rmL]=[A,B]_\rmL$ and $\alpha(A_\rmL,B_\rmL)=-c(A,B)$ is constant, so the formula for the exterior derivative gives
+    \[\dd\alpha(A_\rmL,B_\rmL,C_\rmL)=c([A,B],C)-c([A,C],B)+c([B,C],A)=0\]
+    by the cocycle condition. Since $\pi_1(H)=0$ and $\pi_2(H)=0$ (Corollary~\ref{cor homotopy lie groups}), $\alpha$ is exact by Corollary~\ref{cor closed two-forms exact}. We check the hypotheses of Theorem~\ref{thm 8.7 Sharpe} for $\theta$. For tangent vectors $X,Y$ of $H\times\bbR$, the structure equation $\dd\theta(X,Y)+[\theta(X),\theta(Y)]=0$ has the $\frakh$-component $\pi^\ast\left(\dd\tau+\frac12[\tau,\tau]\right)(X,Y)=0$, the Maurer-Cartan equation of $H$, and the $\bbR$-component
+    \[\dd\tau^1(\pi_\ast X,\pi_\ast Y)+c(\tau(\pi_\ast X),\tau(\pi_\ast Y))=\alpha(\pi_\ast X,\pi_\ast Y)-\alpha(\pi_\ast X,\pi_\ast Y)=0,\]
+    since $\alpha$ is left-invariant with $\alpha_e=-c$, i.e., $\alpha=-c(\tau,\tau)$. Next, $\theta$ is an isomorphism on each tangent space, since $\tau$ is and $\dd t$ is nonzero on $\partial_t$. Finally, the constant vector field $\theta^{-1}(A,r)$ projects to the left-invariant field $A_\rmL$ on $H$ and has the $\partial_t$-component $r-\tau^1(A_\rmL)$, so its integral curve through $(h,t)$ is
+    \[u\mapsto\left(h\exp(uA),\ t+\int_0^u\left(r-\tau^1(A_\rmL)_{h\exp(vA)}\right)\dd v\right),\]
+    defined for all $u$. So $\theta$ is complete, and since $H\times\bbR$ is simply connected, Theorem~\ref{thm 8.7 Sharpe}(a) gives the unique Lie group structure on $G=H\times\bbR$ with identity $(e,0)$ and Maurer-Cartan form $\theta$.
+
+    Let $p:\frakh\oplus_c\bbR\to\frakh$ be the projection, so that $\pi^\ast\tau=p\circ\theta$. For $g\in G$, the maps $\pi\circ L_g$ and $L_{\pi(g)}\circ\pi$ from $G$ to $H$ both pull $\tau$ back to $p\circ\theta$, since $\theta$ and $\tau$ are left-invariant, and they agree at $e$. By the uniqueness in Cartan's Fundamental Theorem~\ref{thm 7.14 Sharpe fundamental global}, they coincide, so $\pi$ is a homomorphism. Its kernel $\{e\}\times\bbR$ is a connected subgroup with Lie algebra $\ker p=\bbR E$, i.e., $\exp(\bbR E)$, and it is central since $E$ is central and $G$ is connected.
+\end{proof}
+
+Changing the primitive does not change the group: two primitives differ by a closed $1$-form $\dd f$, since $H$ is simply connected, and $\tau^1+\dd f$ gives the same group in the coordinates $(h,t+f(h))$.
+
+\begin{example}[The Heisenberg group]\label{ex heisenberg central extension}
+    Let $H=\bbR^2$ with coordinates $(a,b)$, so that $\tau=(\dd a,\dd b)$ in the basis $X,Y$ of $\frakh=\bbR^2$, and let $c(X,Y)=1$. Then $\frakh\oplus_c\bbR$, with $Z=E$, has the brackets $[X,Y]=Z$, $[X,Z]=[Y,Z]=0$ of the Heisenberg algebra of Example~\ref{example Heisenberg group}. Here $\alpha=-\dd a\wedge\dd b$, and with the primitive $\tau^1=-a\,\dd b$,
+    \[\theta=\dd a\,X+\dd b\,Y+(\dd t-a\,\dd b)\,Z.\]
+    This is the Maurer-Cartan form of $\Heis_3(\bbR)$ in the coordinates $(a,b,t)$ of the matrix $g$ with the entries $a,b$ above the diagonal and $t$ in the corner: $g^{-1}\dd g$ has the entries $\dd a$, $\dd b$, and $\dd t-a\,\dd b$ in the corner. So the group of Theorem~\ref{thm integrating central extensions} is $\Heis_3(\bbR)$. The primitive $\frac12(b\,\dd a-a\,\dd b)=-a\,\dd b+\dd\frac{ab}2$ gives the coordinates $t'=t-\frac{ab}2$, in which the product is
+    \[(a_1,b_1,t'_1)(a_2,b_2,t'_2)=\left(a_1+a_2,\ b_1+b_2,\ t'_1+t'_2+\tfrac12(a_1b_2-a_2b_1)\right),\]
+    the form in which the Heisenberg group appears in quantum mechanics.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm 1.14.3 DK global Lie's third}, existence]
+    We prove that every Lie algebra $\frakg$ is the Lie algebra of a simply connected Lie group, by induction on $\dim\frakg$; the case $\frakg=0$ is trivial. If $\frakz(\frakg)=0$, then $\ad:\frakg\to\frakgl(\frakg)$ is injective, and the adjoint group $\Ad(\frakg)$ of Example~\ref{ex adjoint group} has the Lie algebra $\ad(\frakg)\cong\frakg$; so does its universal covering group (Theorem~\ref{thm 7.7. Lee covering group}), which is simply connected. Otherwise, choose $E\neq0$ in $\frakz(\frakg)$. The ideal $\bbR E$ makes $\frakg$ a central extension of $\frakh=\frakg\slash\bbR E$ by $\bbR$, so $\frakg\cong\frakh\oplus_c\bbR$ for a $2$-cocycle $c$ by Proposition~\ref{prop central extensions h2}(2). By the induction hypothesis, $\frakh$ is the Lie algebra of a simply connected group $H$, and Theorem~\ref{thm integrating central extensions} gives a simply connected group with Lie algebra $\frakg$.
+\end{proof}
+
+The theorem would be immediate if every Lie algebra had a faithful representation, which is Ado's theorem (Remark~\ref{rem Lie III}); the proof above replaces this algebraic fact by the topological one, $\pi_2(H)=0$. It also shows how the simply connected group is assembled: from the adjoint groups of centerless Lie algebras by successive central extensions by $\bbR$. Combined with Lie's second theorem, it gives the global structure of the normal subgroups of simply connected groups.
+
+\begin{cor}\label{cor ideals simply connected}
+    Let $G$ be a simply connected Lie group, and let $N$ be the normal analytic subgroup with Lie algebra an ideal $\frakn$ of $\frakg$. Then $N$ is closed and simply connected, and $G\slash N$ is a simply connected Lie group with Lie algebra $\frakg\slash\frakn$. So every exact sequence $0\to\frakn\to\frakg\to\frakq\to0$ of Lie algebras is the sequence of Lie algebras of an exact sequence $1\to N\to G\to Q\to1$ of simply connected Lie groups, unique up to isomorphism.
+\end{cor}
+\begin{proof}
+    By Theorem~\ref{thm 1.14.3 DK global Lie's third}, $\frakq=\frakg\slash\frakn$ is the Lie algebra of a simply connected group $Q$, and by Lie's Second Theorem~\ref{thm second principle}, the quotient map $\frakg\to\frakq$ is the differential of a homomorphism $\varphi:G\to Q$. Its image is a subgroup containing $\exp_Q(\frakq)$, hence a neighborhood of $e$, so it is open and equal to the connected group $Q$. The kernel $K=\ker\varphi$ is a closed normal subgroup with Lie algebra $\frakn$ (Example~\ref{example kernel Lie subgroup}), so its identity component is $N$, and $\varphi$ induces an isomorphism $G\slash K\cong Q$ (Proposition~\ref{prop quotient group}). Since $G\to G\slash K$ is a principal $K$-bundle (Example~\ref{ex homogeneous principal bundles}), the exact homotopy sequence (Theorem~\ref{thm long exact sequence of serre fibration}) contains
+    \[\pi_2(Q)\to\pi_1(K)\to\pi_1(G)\to\pi_1(Q)\to\pi_0(K)\to\pi_0(G).\]
+    As $\pi_1(Q)=0$ and $G$ is connected, $K$ is connected, i.e., $K=N$. As $\pi_2(Q)=0$ (Corollary~\ref{cor homotopy lie groups}) and $\pi_1(G)=0$, $\pi_1(N)=0$. Uniqueness follows from that of simply connected groups with a given Lie algebra (Theorem~\ref{thm second principle}).
+\end{proof}
+
+In particular, Lie's functor $\Lief$ from simply connected Lie groups to Lie algebras, an equivalence of categories by Remark~\ref{rem Lie correspondence}, is exact: it identifies the exact sequences of simply connected groups with the exact sequences of Lie algebras. Corollary~\ref{cor ideals simply connected} sharpens Proposition~\ref{prop closure normal analytic}, which allowed the closure of $N$ to add central directions of $\frakg\slash\frakn$. The dense line in the torus $\bbT^2$ is the image of a line in $\bbR^2$, which is closed: normal analytic subgroups fail to be closed only because of the fundamental group of $G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm 1.14.3 DK global Lie's third}, center]
+    Let $G$ be simply connected. Its center $\rmZ(G)$ is the kernel of $\Ad$, since $G$ is connected, so it is a closed normal subgroup with Lie algebra $\ker\ad=\frakz(\frakg)$ (Example~\ref{example kernel Lie subgroup}). By Corollary~\ref{cor ideals simply connected}, its identity component $\rmZ(G)_0$ is simply connected. By Corollary~\ref{cor structure of abelian Lie groups}, the simply connected, connected abelian group $\rmZ(G)_0$ is a vector group, so its exponential map, the restriction of $\exp$ to $\frakz(\frakg)$, is an isomorphism.
+\end{proof}
+
+\begin{cor}\label{cor derived series closed}
+    Let $G$ be a simply connected Lie group. The groups $D^m(G)$ of the derived series, $C^m(G)$ of the lower central series, and the radical $\rmR(G)$ are closed and simply connected. The quotient $G\slash[G,G]$ is the vector group $\frakg\slash[\frakg,\frakg]$, and $G\slash\rmR(G)$ is a simply connected semisimple group.
+\end{cor}
+\begin{proof}
+    These are the normal analytic subgroups with the Lie algebras $D^m(\frakg)$, $C^m(\frakg)$ and $\frakrad(\frakg)$ (Propositions~\ref{prop 11.2.4 HN} and~\ref{prop radical group}), so Corollary~\ref{cor ideals simply connected} applies. The quotient $G\slash[G,G]$ is a simply connected abelian group, hence a vector group by Corollary~\ref{cor structure of abelian Lie groups}. A solvable ideal of $\frakg\slash\frakrad(\frakg)$ has a solvable preimage in $\frakg$, which therefore lies in $\frakrad(\frakg)$, so $\frakg\slash\frakrad(\frakg)$ is semisimple.
+\end{proof}
+
+Without simple connectivity, $[G,G]$ need not be closed. The center of the universal covering group $\wt S$ of $\SL_2(\bbR)$ is infinite cyclic, generated by some $z$ (Example~\ref{ex cartan iwasawa malcev}(1)). For irrational $\lambda$, the elements $(z^n,\rme^{2\pi\rmi n\lambda})$ form a discrete central subgroup $\varGamma$ of $\wt S\times\U_1$, and $G=(\wt S\times\U_1)\slash\varGamma$ is a connected Lie group. Since $[\wt S,\wt S]=\wt S$ (Proposition~\ref{prop 11.2.4 HN}, as $[\fraksl_2,\fraksl_2]=\fraksl_2$) and $\U_1$ is central, $[G,G]$ is the image of $\wt S\times\{1\}$, whose preimage $\wt S\times\{\rme^{2\pi\rmi n\lambda}\mid n\in\bbZ\}$ is dense in $\wt S\times\U_1$. So $[G,G]$ is a dense proper subgroup of $G$.
+
+\begin{rem}[Levi decomposition of groups]\label{rem levi groups}
+    By Levi's theorem (\Part~\ref{part Lie Theory}), every Lie algebra is a semidirect sum $\frakg=\fraks\ltimes\frakrad(\frakg)$ with a semisimple subalgebra $\fraks\cong\frakg\slash\frakrad(\frakg)$. If $G$ is simply connected and $S$ is the simply connected group with Lie algebra $\fraks$, then $\rmR(G)$ is simply connected by Corollary~\ref{cor derived series closed}, and Proposition~\ref{prop 11.1.19 HN} gives $G\cong S\ltimes\rmR(G)$. For a connected $G$, the analytic subgroup with Lie algebra $\fraks$ is the image of $S$, and $G=S\,\rmR(G)$, with $S\cap\rmR(G)$ discrete since its Lie algebra is $\fraks\cap\frakrad(\frakg)=0$.
+\end{rem}
+
+\begin{rem}[Lie's third theorem via Levi's theorem {{\cite[Thms.~4.4.4.12, 4.4.4.15]{Borcherds}}}]\label{rem lie III via levi}
+    Conversely, Levi's theorem gives a proof of Theorem~\ref{thm 1.14.3 DK global Lie's third} that needs no topology beyond universal coverings. If $\frakg=\frakh\ltimes_\beta\frakn$ and $H$, $N$ are simply connected with Lie algebras $\frakh$, $\frakn$, then Lie's Second Theorem~\ref{thm second principle} integrates $\beta:\frakh\to\Der(\frakn)$ to an action $\gamma:H\to\Aut(\frakn)\cong\Aut(N)$, and $H\ltimes_\gamma N$ is a simply connected group with Lie algebra $\frakg$, as in Proposition~\ref{prop 11.1.19 HN}. A solvable $\frakr\neq0$ has $[\frakr,\frakr]\neq\frakr$, so every hyperplane $\frakr'\supset[\frakr,\frakr]$ is an ideal and $\frakr=\bbR A\ltimes\frakr'$; by induction, $\frakr$ is the Lie algebra of an iterated semidirect product $\bbR\ltimes(\bbR\ltimes\cdots)$. A semisimple $\fraks$ has trivial center and is the Lie algebra of the universal covering group of its adjoint group. So $\frakg=\fraks\ltimes\frakrad(\frakg)$ is the Lie algebra of $S\ltimes R$.
+
+    Levi's theorem itself reduces, by induction on $\dim\frakrad(\frakg)$, to the case where $\frakr=\frakrad(\frakg)$ is abelian. Then $\frakr$ is a module over $\fraks=\frakg\slash\frakr$, and for a linear section $\sigma:\fraks\to\frakg$ of the projection, $c(A,B)=[\sigma A,\sigma B]-\sigma[A,B]$ is a $2$-cocycle of $\fraks$ with values in $\frakr$, as in Proposition~\ref{prop central extensions h2} for trivial coefficients. A Levi subalgebra is the image of a section that is a homomorphism, and such a section exists iff $c$ is a coboundary. So it suffices that $\rmH^2(\fraks,V)=0$ for every finite-dimensional $\fraks$-module $V$, and after complexifying we may take $\fraks$ and $V$ complex. Here the geometry of this \chap\ does most of the work. Let $\fraku$ be a compact real form of $\fraks$ (Theorem~\ref{thm cartan involutions}); the universal covering group $U$ of its adjoint group is compact by Weyl's Corollary~\ref{cor weyl theorem}, and Lie's second theorem integrates $V$ to a representation of $U$, unitary for some inner product (Proposition~\ref{prop 5.5.6 RS1}). Hence $V$ is a sum of irreducible modules, since orthogonal complements of submodules are submodules, and $\fraku$ acts by skew-Hermitian operators, so the trace form $\beta_V(A,B)=\tr(\rho(A)\rho(B))$ is negative definite on $\fraku\slash\ker\rho$ and nondegenerate on $\fraks\slash\ker\rho$. For trivial $V$, $\rmH^2(\fraks,V)=0$ by Corollary~\ref{cor semisimple h1 h2}, whose proof works over $\bbC$. For irreducible nontrivial $V$, let $\varGamma_V=\sum_i\rho(\bf{y}_i)\rho(\bf{z}_i)$ for dual bases of $\fraks\slash\ker\rho$ with respect to $\beta_V$. It commutes with $\rho(\fraks)$, so its kernel is a submodule, and $\tr\varGamma_V=\dim(\fraks\slash\ker\rho)>0$; by irreducibility, $\varGamma_V$ is invertible. The homotopy $dPf+Pdf=\varGamma_V\circ f$ of the proof of Theorem~\ref{thm whitehead lemmas}, with $\rho$ in place of $\ad$, then shows that every cocycle $f$ is the coboundary of $\varGamma_V^{-1}\circ Pf$, so $\rmH^q(\fraks,V)=0$ for all $q\geq1$. In \Part~\ref{part Lie Theory}, the complete reducibility and the nondegeneracy of $\beta_V$ are proved algebraically instead, with Cartan's criterion (Theorem~\ref{thm cartan solvability}) in place of the compact form.
+\end{rem}
+
+\begin{hrem*}
+    Lie proved the local theorem (1888-93), at a time when global Lie groups had not been conceived. \'E.~Cartan obtained the global theorem in the 1930s and proved in 1936 that $\pi_2$ of a compact Lie group vanishes. The proof of this \sect, which needs nothing but $\pi_2(G)=0$ and Theorem~\ref{thm 8.7 Sharpe}, was presented by W.~van Est (1987), who ascribed it to Cartan; we followed Ebert's account \cite{EbertLieIII}. Duistermaat and Kolk \cite[\S~1.14]{DK} integrate $\frakg$ instead to a quotient of the Banach Lie group of paths in $\frakg$, using $\rmH^2(G)=0$ for simply connected $G$ \cite[Thm.~1.14.2]{DK}; the proof through Ado's theorem is the most common one.
+\end{hrem*}
+
+The finite dimension of $\frakg$ entered the proof only through $\pi_2(H)=0$, and in infinite dimensions the theorem fails.
+
+\begin{rem}[A Banach Lie algebra without a group]\label{rem serre counterexample}
+    The following example is due to Serre \cite[\S~5]{EbertLieIII}. Let $V$ be an infinite-dimensional separable complex Hilbert space. The group $\GL(V)$ of bounded invertible operators is open in the Banach space of bounded operators, hence a Banach Lie group (\S\ref{sec: inf-dim groups}). Its unitary group is contractible by Kuiper's theorem \cite{Kuiper}, and so is $\GL(V)$, which deformation retracts onto it by the polar decomposition. So $G=\GL(V)\times\GL(V)$ is simply connected. Its center contains the torus $C=\U_1\times\U_1$ of pairs of scalars. For irrational $\lambda$, the line $\frakn=\bbR(\rmi,\rmi\lambda)\subset\frakc$ is a central ideal of $\frakg$, and its analytic subgroup $N=\left\{\left(\rme^{\rmi s},\rme^{\rmi\lambda s}\right)\right\}$ is dense in $C$. Suppose $\frakg\slash\frakn$ were the Lie algebra of a Banach Lie group $Q$. Lie's second theorem holds for Banach Lie groups with the same proof \cite[\S~1.14]{DK}, so the quotient map is the differential of a homomorphism $\varphi:G\to Q$. Its kernel is closed and contains $N$, hence $C$, so $\frakc\subset\ker\varphi_{\ast e}=\frakn$, a contradiction. Thus $\frakg\slash\frakn$ integrates to no Banach Lie group. In finite dimensions this is excluded by Corollary~\ref{cor ideals simply connected}, whose conclusion fails here, as $N$ is not closed. In the proof of Theorem~\ref{thm 1.14.3 DK global Lie's third}, $\frakg\slash\frakn$ is a central extension of $\frakh=\frakg\slash\frakc$ by $\frakc\slash\frakn\cong\bbR$, and $\frakh$ is the Lie algebra of $H=G\slash C$, but the exact homotopy sequence of $G\to H$ gives $\pi_1(H)=0$ and $\pi_2(H)\cong\pi_1(C)\cong\bbZ^2$, so Corollary~\ref{cor closed two-forms exact} is not available.
+\end{rem}
+
+\begin{rem}[Loop groups]\label{rem loop group extensions}
+    For a compact simply connected simple Lie group $K$, the group $\varOmega K$ of smooth loops based at $e$, with the pointwise product, is an infinite-dimensional Lie group with $\pi_1(\varOmega K)=\pi_2(K)=0$ and $\pi_2(\varOmega K)=\pi_3(K)\cong\bbZ$ (Corollary~\ref{cor homotopy lie groups}). For an $\Ad$-invariant inner product on $\frakk$, the form $c(A,B)=\int_0^1\left\langle A(s),B'(s)\right\rangle\dd s$ is a $2$-cocycle on the Lie algebra of $\varOmega K$, the loops in $\frakk$, and the central extension by $c$ is a version of the affine Kac-Moody algebra. The spherical periods of the left-invariant form $\alpha$ with $\alpha_e=-c$ form a cyclic group $\varPi=\lambda\bbZ$, since $\pi_2(\varOmega K)\cong\bbZ$, and $\lambda\neq0$, as Duistermaat and Kolk compute for $K=\SU_2$ \cite[Rem.~1.14.5]{DK}. The construction of Proposition~\ref{prop path bundle}, with this $\varPi$, gives the central extension of the loop group by the circle $\bbR\slash\varPi$, constructed in this way by Pressley and Segal \cite[\S~2.5, after Prop.~2.5.12, and \S~6.4]{Brylinski}. On $\varOmega K\times\varOmega K$, the cocycle $c(A_1,B_1)+\mu\,c(A_2,B_2)$ with irrational $\mu$ has the dense group $\lambda(\bbZ+\mu\bbZ)$ of spherical periods, and van Est and Korthagen showed that its central extension integrates to no Banach Lie group \cite[Rem.~1.14.5]{DK}.
+\end{rem}
 
 
 \section{(*) Further applications}\label{sec: further lie applications}
@@ -9181,7 +9700,9 @@ Planned content, following \cite[\S\S~7.1-7.5]{Woodhouse}, with \cite[\S\S~20.1,
 \begin{itemize}
     \item The covariant phase space \cite[\S~7.2]{Woodhouse}: for a first-order Lagrangian field theory with Poincar\'e-Cartan form $\varPi$ (\S\ref{sec: noether}), the space of solutions carries the $2$-form $\omega(\delta_1\phi,\delta_2\phi)=\int_\varSigma\iota_{\delta_2\phi}\iota_{\delta_1\phi}\varPi$ over a Cauchy hypersurface $\varSigma$ (define for Minkowski space: a spacelike hypersurface met once by every inextendible causal line), independent of $\varSigma$ because the integrand is closed on solutions (Stokes). For linear equations the solution space is a vector space and everything is linear algebra: identifying solutions with Cauchy data gives the canonical form \cite[\S~7.1]{Woodhouse}. Example: the Klein-Gordon field, $\omega(\phi_1,\phi_2)=\int_\varSigma(\phi_1\partial_t\phi_2-\phi_2\partial_t\phi_1)\,\dd^3\bf{x}$, a Wronskian like that of the Jacobi fields in \S\ref{sec: caustics maslov}. Symmetries of $\varPi$ give momentum maps on the solution space (energy, momentum, the Poincar\'e group) \cite[\S~7.3]{Woodhouse}. Woodhouse's further examples \cite[\S\S~7.2, 7.3]{Woodhouse}: the conformally invariant wave equation, with the term $\frac16R\phi^2$ in the Lagrangian, and the Hilbert action of Einstein's equations, whose phase space is degenerate along the diffeomorphisms (remark).
     \item Gauge fields as connections (\Chap~\ref{ch: connections}): the Maxwell and Yang-Mills Lagrangians $-\frac12\lVert F_A\rVert^2$. The form $\omega$ is degenerate along the orbits of the gauge group (\S\ref{sec principal connections}); in temporal gauge the phase space is $\T^\ast\mathcal A(\varSigma)$, the gauge group of $\varSigma$ acts with momentum map the Gauss law $\nabla_A^\ast E$, and the physical phase space is the reduction at $0$ (\S\ref{sec: momentum maps}) \cite[\S~20.2]{NairQFT}. For Maxwell's equations on $\bbR^3$ the reduced space consists of the transverse fields.
-    \item Chern-Simons theory on $\varSigma\times\bbR$ \cite[\S~20.6.7]{NairQFT}: the Lagrangian $\frac k{4\pi}\tr\left(A\wedge\dd A+\frac23A\wedge A\wedge A\right)$ (check the normalization) is first order in time, so the phase space is the space of connections on $\varSigma$ with $\omega=\frac k{4\pi}\int_\varSigma\tr(\delta_1A\wedge\delta_2A)$ and the constraint $F_A=0$; the reduced phase space is the space of flat connections of the example in \S\ref{sec: momentum maps}.
+    \item Chern-Simons theory on $\varSigma\times\bbR$ \cite[\S~20.6.7]{NairQFT}: the Lagrangian
+    \[\frac k{4\pi}\tr\left(A\wedge\dd A+\frac23A\wedge A\wedge A\right)\]
+    (check the normalization) is first order in time, so the phase space is the space of connections on $\varSigma$ with $\omega=\frac k{4\pi}\int_\varSigma\tr(\delta_1A\wedge\delta_2A)$ and the constraint $F_A=0$; the reduced phase space is the space of flat connections of the example in \S\ref{sec: momentum maps}.
     \item Polarizations of field theories \cite[\S~7.4]{Woodhouse}: for the Klein-Gordon field the splitting of solutions into positive and negative frequencies is a K\"ahler polarization of the solution space, the one used for free bosons in \S\ref{sec: fock spaces}; on the solutions $\phi=f(t+x)$ of the two-dimensional wave equation the constants and the step functions add a real direction, with the topological charge $f(\infty)-f(-\infty)$ labelling the leaves (as for the radiative modes of the gravitational field). Nonhyperbolic examples \cite[\S~7.5]{Woodhouse}: boundary values of harmonic functions on a disc, and the connections on a bundle over a symplectic $4$-manifold, where anti-self-duality is the vanishing of a momentum map (Donaldson-Kronheimer; remark).
     \item Remark: the infinite-dimensional manifolds here are treated formally (compare \S\ref{sec: inf-dim groups}); the linear and abelian cases are rigorous.
 \end{itemize}

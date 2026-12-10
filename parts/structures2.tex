@@ -505,7 +505,7 @@ We can thus give the following definition.
     For adjoint-equivariance, it suffices to verify it for every $\omega_i$ restricted to $\pi^{-1}(U_i)$. Since  $\Phi_g^\ast((\pi^\ast f_i)\wt\omega_i)=(\pi^\ast f_i)(\Phi_g^\ast \wt\omega_i)$ and all $\wt\omega_i$ are equivariant, the assertion follows.
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{prop principal connections complete}
     Principal connections are complete.
 \end{prop}
 \begin{proof}
@@ -1180,10 +1180,9 @@ In particular, if $\sigma$ is injective (faithful), then $\Hol_m(\calH E)$ and $
     Choose a point $p\in P_m$ and take the integral curve $t\mapsto \gamma^h(t)$ through $p$ of the horizontal lift $X^h$ of $X$ to $P$. Then \eqref{eq 1.2.11 RS2} implies
     \[s\circ\gamma(t)=\iota\left(\gamma^h(t),\wt{s}(\gamma^h(t))\right)\]
     and thus
-    \begin{multline}
-        \restr{\frac{\dd}{\dd t}}{0} s\circ\gamma(t)=\restr{\frac{\dd}{\dd t}}{0} \iota\left(\gamma^h(t),\wt{s}(\gamma^h(t))\right)=\\
-        =\restr{\frac{\dd}{\dd t}}{0} \iota_{\wt{s}(p)}(\gamma^h(t))+\restr{\frac{\dd}{\dd t}}{0}\iota_p\left(\wt{s}(\gamma^h(t))\right).
-    \end{multline}
+    \[
+        \restr{\frac{\dd}{\dd t}}{0} s\circ\gamma(t)=\restr{\frac{\dd}{\dd t}}{0} \iota\left(\gamma^h(t),\wt{s}(\gamma^h(t))\right)=\restr{\frac{\dd}{\dd t}}{0} \iota_{\wt{s}(p)}(\gamma^h(t))+\restr{\frac{\dd}{\dd t}}{0}\iota_p\left(\wt{s}(\gamma^h(t))\right).
+    \]
     For the first term, using \eqref{eq 1.3.5 RS2}, we have
     \[\restr{\frac{\dd}{\dd t}}{0}\iota_{\wt{s}(p)}(\gamma^h(t))=(\iota_{\wt{s}(p)})_\ast X_p^h=X^h_{s(m)}.\]
     This is the horizontal part of $s_\ast(m)$ at $s(m)$. The second term reads
@@ -3115,8 +3114,7 @@ We would like to classify principal connections $\omega\in\Omega^1(P;\frakk)$ on
     Choosing $g=\rme^{tA}$ and differentiating at $t=0$, we obtain $(\vartheta\circ \iota')_\ast(A,0)=\Phi_{k_0\ast}^{-1}\circ \iota_{\ast(e,e)}(A,0)$. Using this, we compute 
     \begin{multline}
         \varLambda'(A)=(\vartheta^\ast \omega)(u_0')\circ \iota'_\ast(A,0)=\omega(u_0\cdot k_0^{-1})((\vartheta\circ \iota')_{\ast(e,e)}(A,0))=\\
-        =\omega(u_0\cdot k_0^{-1})(\Phi_{k_0\ast}^{-1}\circ \iota_{\ast(e,e)}(A,0))=(\Phi_{k^{-1}}^\ast\omega)(\iota_{\ast(e,e)}(A,0))=\\
-        =\Ad_{k_0}(\varLambda(A)).
+        =\omega(u_0\cdot k_0^{-1})(\Phi_{k_0\ast}^{-1}\circ \iota_{\ast(e,e)}(A,0))=(\Phi_{k^{-1}}^\ast\omega)(\iota_{\ast(e,e)}(A,0))=\Ad_{k_0}(\varLambda(A)).
     \end{multline}
 \end{proof}
 

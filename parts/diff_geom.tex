@@ -1504,17 +1504,15 @@ where the component functions $t^{i_1,\ldots,i_r}_{j_1,\ldots,j_s}$ are defined 
 Finally, every \gls{vb} isomorphism $h:E\to E'$ induces isomorphisms 
 \[\bbT^r_s h:\bbT^r_s E\to \bbT^r_s E',\quad \bbT^r_s h=h\otimes \overset{r}{\cdots}\otimes h\otimes h^{-\top}\otimes\overset{s}{\cdots}\otimes h^{-\top},\]
 with the same base map $\underline{h}$. As a $(r+s)$-linear mapping, $\bbT^r_s h$ takes the form 
-\begin{multline}
-    \left(\bbT^r_s h \cdot t\right)(x_1,\ldots,x_s,\xi^1,\ldots,x^r)=\\
-    =t\left(h^{-1}(x_1),\ldots,h^{-1}(x_s),h^\top(\xi^1),\ldots,h^\top(\xi^r)\right)
-\end{multline}
+\[
+    \left(\bbT^r_s h \cdot t\right)(x_1,\ldots,x_s,\xi^1,\ldots,x^r)=t\left(h^{-1}(x_1),\ldots,h^{-1}(x_s),h^\top(\xi^1),\ldots,h^\top(\xi^r)\right)
+\]
 for all $t\in \bbT^r_s E_m$, $x_i\in E'_{\underline{h}(m)}$, and $\xi^i\in E^{\prime\ast}_{\underline{h}(m)}$. The corresponding transport operators $\bbT^r_s h_\ast$ (see \eqref{eq def transport op}) satisfy 
 \[\bbT^r_s h_\ast(t_1\otimes t_2)=(\bbT^r_s h_\ast \cdot t_1)\otimes(\bbT^r_s h_\ast \cdot t_2)\label{eq 2.4.15 RS1}\]
 for all $t_i\in \Gamma^\infty(\bbT^r_s E)$, and 
-\begin{multline}
-    \left(\bbT^r_s h_\ast \cdot t\right)(u_1,\ldots,u_s,\sigma_1,\ldots,\sigma_r)=\\
-    =t\left(h_\ast^{-1}u_1,\ldots,h_\ast^{-1}u_s,h^\ast \sigma_1,\ldots,h^\ast \sigma_r\right)\circ \underline{h}^{-1}
-\end{multline}
+\[
+    \left(\bbT^r_s h_\ast \cdot t\right)(u_1,\ldots,u_s,\sigma_1,\ldots,\sigma_r)=t\left(h_\ast^{-1}u_1,\ldots,h_\ast^{-1}u_s,h^\ast \sigma_1,\ldots,h^\ast \sigma_r\right)\circ \underline{h}^{-1}
+\]
 for all $t\in \Gamma^\infty(\bbT^r_s E)$, $u_i\in\Gamma^\infty(E')$, $\sigma_i\in \Gamma^\infty(E^{\prime\ast})$ (recall Definition~\ref{def pullback morphism} of the pullback $h^\ast$).
 
 Let $(U,\varphi)$ be a local chart on $M$. Recall that the differentials of the coordinate functions $x^i(m)=\varphi^i(m)$ form a local coframe $(\dd x^1,\ldots,\dd x^n)$ dual to the local tangent frame $(\partial_1,\ldots,\partial_n)$, cf.\ \eqref{eq tangent coordinate frame}. The induced local frame in the tensor bundle $\bbT^r_s M$ consists of the local sections 

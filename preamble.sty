@@ -532,8 +532,10 @@
 \newcommand{\frakm}{\mathfrak{m}}
 \newcommand{\frakM}{\mathfrak{M}}
 \newcommand{\frakb}{\mathfrak{b}}
+\newcommand{\frakc}{\mathfrak{c}}
 \newcommand{\frakd}{\mathfrak{d}}
 \newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\frakq}{\mathfrak{q}}
 \newcommand{\frakr}{\mathfrak{r}}
 \newcommand{\fraks}{\mathfrak{s}}
 \newcommand{\frakt}{\mathfrak{t}}
@@ -785,10 +787,8 @@
 \def\middle#1{\mathrel{}\originalmiddle#1\mathrel{}}
 
 % This definition needs graphicx
-\newcommand{\PRLsep}{   %decorative line used to separate sections
-    \noindent\makebox[\linewidth]{
-      \resizebox{0.5\linewidth}{1pt}{$\blacklozenge$}
-    }
+\newcommand{\PRLsep}{%decorative line used to separate sections; zero \parfillskip, since parskip's [parfill] adds 30pt after a full-width line
+    \par{\noindent\parfillskip=0pt\makebox[\linewidth]{\resizebox{0.5\linewidth}{1pt}{$\blacklozenge$}}\par}%
 }
 
 % define \tuple and \set which allow line breaks at commas in inline math

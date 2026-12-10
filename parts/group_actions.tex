@@ -1082,9 +1082,9 @@ Similarly, for the coadjoint representation we have
     where $f_{m_1}:M_2\to N$ and $f_{m_2}:M_1\to N$ are the partial mappings. In particular, if $M_1=M_2\cong \bbR$ then we have the ``product rule'' for derivatives along the diagonal:
     \[\restr{\frac{\dd}{\dd t}}{t}\varphi(t,t)=\restr{\frac{\dd}{\dd s}}{s=t}\varphi(s,t)+\restr{\frac{\dd}{\dd s}}{s=t}\varphi(t,s).\]
     Applying this to $\gamma$ we get (using $F^A$ for the flow of $A_\rmL$)
-    \begin{multline}
+    \[
         \dot\gamma(0)=\restr{\frac{\dd}{\dd t}}{t=0} \Fl^{B}_t\circ \Fl^{A}_t (e)=\restr{\frac{\dd}{\dd s}}{s=0}\Fl^{B}_{s}(e)+\restr{\frac{\dd}{\dd s}}{s=0}\Fl^{A}_{s}(e)=B+A.
-    \end{multline}
+    \]
 \end{proof}
 
 When the elements do not commute, the following two propositions provide an approximate formula.
@@ -1769,9 +1769,9 @@ agreeing with our previous results, including Dynkin's formula.
     and compare coefficients in the differential equation, we find $a_1=\dot\gamma$ and 
     \[na_n=\ad_\gamma a_{n-1},\]
     or 
-    \begin{multline}
-        \xi(t,s)=s\dot\gamma(t)+\frac{s}{2}\ad_{\gamma(t)}\dot\gamma(t)+\cdots+\frac{s^n}{n!}\ad_{\gamma(t)}^{n-1}\dot\gamma(t)+\cdots=\\=\sum_{n=1}^\infty \frac{s^n}{n!}(\ad_\gamma)^{n-1}\dot\gamma(t).
-    \end{multline}
+    \[
+        \xi(t,s)=s\dot\gamma(t)+\frac{s}{2}\ad_{\gamma(t)}\dot\gamma(t)+\cdots+\frac{s^n}{n!}\ad_{\gamma(t)}^{n-1}\dot\gamma(t)+\cdots=\sum_{n=1}^\infty \frac{s^n}{n!}(\ad_\gamma)^{n-1}\dot\gamma(t).
+    \]
     With the earlier notation $\phi(z)=(\rme^z-1)/z$, we have then at $s=1$
     \[\left(\rmR_{\rme^{-\gamma(t)}}\right)_\ast \partial_t \rme^{\gamma(t)}=\xi(t,1)=\phi(\ad_{\gamma(t)})\dot\gamma(t).\label{1793}\]
     Now to the proof of the \gls{bch} formula. Suppose that $A,B$ are chosen small enough to be within the domain of $\mu$, so that $\gamma(t)=\mu(tA,B)$ is defined for all $|t|\leq 1$. Then, by \eqref{3168} and \eqref{2379}, \eqref{1793} becomes
@@ -1994,11 +1994,10 @@ It is almost obvious that the definition of the exponential map together with it
         +\T_{\Fl^{Z(t)}(x)}\Fl^{-tA}\circ \T_x\Fl^{Z(t)}\circ\int_0^1 \left(\Fl^{sZ(t)}\right)_\ast^{-1}\frac{\dd Z}{\dd t}(t)\dd s\,(x).\label{7979}
     \end{multline}
     Now, combining \eqref{47973} with \eqref{dexp series} and \eqref{eq Z(t)}, we get:
-    \begin{multline}
+    \[
         \int_0^1\left(\Fl^{sZ(t)}\right)_\ast^{-1}\frac{\dd Z}{\dd t}(t)\dd s
-        =\int_0^1 \rme^{-s\ad_{Z(t)}}\dd s \cdot \frac{\dd Z}{\dd t}(t)=\\
-        =\rme^{-\ad_{Z(t)}}A=\left(\Fl^{Z(t)}\right)_\ast^{-1} A.
-    \end{multline}
+        =\int_0^1 \rme^{-s\ad_{Z(t)}}\dd s \cdot \frac{\dd Z}{\dd t}(t)=\rme^{-\ad_{Z(t)}}A=\left(\Fl^{Z(t)}\right)_\ast^{-1} A.
+    \]
     If we apply \eqref{78735} with $F$ and $v$ replaced by $\Fl^{Z(t)}$ and $A$, respectively, we see that the right hand side in \eqref{7979} is equal to $0$. Hence $\Fl^{-tA}\circ \Fl^{Z(t)}=\Fl^{Z(0)}=\Fl^B$, or:
     \[\Fl^{Z(t)}=\Fl^{tA}\circ \Fl^B,\]
     which for $t=1$ becomes the required identity in (b).
@@ -2020,7 +2019,7 @@ It is almost obvious that the definition of the exponential map together with it
     Another proof, based on Cartan's Fundamental Theorem and Cartan-K\"ahler theory, will be given in Example~\ref{example Lie III EDS}. 
 \end{proof}
 
-In fact, a global version of this theorem holds, first obtained by \'Elie Cartan. We only provide the statement without proof. The proof relies on the theory of infinite-dimensional Lie groups, and the basic idea is to show that equation \eqref{1794} defines a group structure on the path space $\rmP(\frakg)$ (of all continuous paths $[0,1]\to \frakg$) which makes it a Banach Lie group, and the identity component $\rmP(\frakg)_0$ into a closed normal subgroup. Then the quotient group $\rmP(\frakg)/\rmP(\frakg)_0$ turns out to be a simply connected Lie group with Lie algebra isomorphic to $\frakg$. Showing that $\rmP(\frakg)_0$ is closed requires either a deep exploration of the topology of Lie groups (one needs to show that $\pi_2(G)=0$ for any Lie group, or at least that the second cohomology group is trivial, as in \cite{DK}), or structure theory of Lie algebras (via Ado's theorem). See Remark~\ref{rem Lie III} below for more comments on the proof.
+In fact, a global version of this theorem holds, first obtained by \'Elie Cartan. We prove it in \S\ref{sec: global Lie III}, by Cartan's geometric argument, once the topology of Lie groups is available. The proof of \cite[\S~1.14]{DK} relies on the theory of infinite-dimensional Lie groups, and the basic idea is to show that equation \eqref{1794} defines a group structure on the path space $\rmP(\frakg)$ (of all continuous paths $[0,1]\to \frakg$) which makes it a Banach Lie group, and the identity component $\rmP(\frakg)_0$ into a closed normal subgroup. Then the quotient group $\rmP(\frakg)/\rmP(\frakg)_0$ turns out to be a simply connected Lie group with Lie algebra isomorphic to $\frakg$. Showing that $\rmP(\frakg)_0$ is closed requires either a deep exploration of the topology of Lie groups (one needs to show that $\pi_2(G)=0$ for any Lie group, or at least that the second cohomology group is trivial, as in \cite{DK}), or structure theory of Lie algebras (via Ado's theorem). See Remark~\ref{rem Lie III} below for more comments on the proof.
 
 \begin{thm}[Cartan-Lie (1936)/Global Lie III {{\cite[Thm.~1.14.3]{DK}}}]\label{thm 1.14.3 DK global Lie's third}\index{Theorem!Cartan-Lie (Global Lie III)}
     For every finite-dimensional Lie algebra $\frakg$ there exists a simply connected Lie group $\wt{G}$ whose Lie algebra is isomorphic to $\frakg$. The restriction of the exponential mapping $\exp:\frakg\to\wt{G}$ to the center $\mathfrak{z}=\frakz(\frakg)$ induces an isomorphism from the vector group $(\mathfrak{z},+)$ onto the identity component of the center $\rmZ(\wt{G})$.

@@ -10051,14 +10051,14 @@ We will be interested in what higher-order terms can appear in the Taylor series
 \begin{example}\label{ex tableau}
     \begin{enumerate}
         \item The Cauchy-Riemann system $u_{x}=v_{y}$, $u_{y}=-v_{x}$ has tableau 
-        \begin{multline}
-            A=\<(\partial_{u}\otimes\dd x+\partial_{v}\otimes\dd y),(-\partial_{v}\otimes \dd x+\partial_{u}\otimes\dd y)\>\cong\\
-            \cong \left\{
+        \[
+            A=\<(\partial_{u}\otimes\dd x+\partial_{v}\otimes\dd y),(-\partial_{v}\otimes \dd x+\partial_{u}\otimes\dd y)\>\cong
+             \left\{
                 \begin{pmatrix}
                     a& -b\\b&a
                 \end{pmatrix}\middle|a,b\in\bbR
             \right\}.
-        \end{multline}
+        \]
         \item  The tableau $A=\{0\}$ corresponds to a Pfaffian system. The equations are $u^a_{x^i}=0$ for all $i,a$. The only solutions to this system are constants. We say that \emph{solutions depend on $s$ constants}.
         \item When $A=W\otimes V^\ast$, there are no equations and any map is a solution. We say that \emph{solutions depend on $s$ functions of $n$ variables}.
         \item Let $L^\ast\subset V^\ast$ be a $k$-dimensional linear subspace and let $A=W\otimes L^\ast$. If $L^\ast=\<\dd x^1,\ldots,\dd x^k\>$, the equations are $u^a_{x^\rho}=0$, $k+1\leq \rho\leq n$, and the solutions are $u^a(x^1,\ldots,x^n)=f^a(x^1,\ldots,x^k)$, where $f^a$ are arbitrary functions. We say that \emph{solutions depend on $s$ functions of $k$ variables}. With respect to adapted bases we may write elements of $A$ in block form as $\left(\begin{smallmatrix}
@@ -10459,8 +10459,7 @@ where $p=p^a_{ij}\partial_{u^a}\otimes \dd x^i\otimes \dd x^j\in A^{(1)}_E$. Thu
     Once we establish this we are done, since it follows that the dimension $A_E^{(1)}\cong\calS^2$ is given by 
     \begin{multline}
         s_1+s_2\binom{3}{1}+s_3\binom{4}{2}+\cdots+s_n\binom{n+1}{n-1}=\\
-        =(s_1+\cdots+s_n)+2(s_2+\cdots +s_n)+\cdots +ns_n=\\
-        =s'_1+2s'_2+\cdots+ns'_n
+        =(s_1+\cdots+s_n)+2(s_2+\cdots +s_n)+\cdots +ns_n=s'_1+2s'_2+\cdots+ns'_n
     \end{multline}
     by ($\ast$). To establish ($\ast$), we have from \eqref{eq 5.17 Ivey}  that 
     \[\dim (A_E)_p=s'_{p+1}+\cdots+s'_n,\]
