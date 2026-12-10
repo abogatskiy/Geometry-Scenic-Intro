@@ -1,0 +1,22 @@
+% README banner: the title page artwork (figures/titlepage_art.png), shifted up under the lettering of
+% figures/titlepage_lettering.tex and cropped to 2:1.  Built by assets/readme/build.sh.
+\documentclass{article}
+\usepackage[paperwidth=148mm,paperheight=74mm,margin=0pt]{geometry}
+\usepackage{tikz,graphicx,fontspec}
+\pagestyle{empty}
+\def\TPdir{}
+\input{titlepage_lettering}
+\newcommand{\ARTSHIFT}{4.2cm}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[black] (current page.south west) rectangle (current page.north east);
+  % the A5 artwork, top-aligned with the page and shifted up by \ARTSHIFT
+  \node[inner sep=0pt,anchor=north] at ([yshift=\ARTSHIFT]current page.north) {\includegraphics[width=148mm,height=210mm]{titlepage_art.png}};
+  \node[TPivory,inner sep=0pt,anchor=north] (TPtitle) at ([yshift=-0.9cm]current page.north)
+    {\TPfont\fontsize{30}{34}\selectfont Differential Geometry};
+  \node[inner sep=0pt] at ([yshift=-0.5*\TPsep]TPtitle.base) {\TPGtwo};
+  \node[TPivory,inner sep=0pt,anchor=north] at ([yshift=-\TPsep]TPtitle.base)
+    {\TPfont\addfontfeatures{LetterSpace=12}\large\scshape an introduction by a scenic route};
+\end{tikzpicture}
+\null
+\end{document}
