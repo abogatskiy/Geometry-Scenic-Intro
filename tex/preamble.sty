@@ -57,6 +57,7 @@
   \long\def\@makefntext{\postdisplaypenalty\@M\orig@makefntext}}
 \makeatother
 \makeindex
+\indexsetup{othercode=\raggedright} % narrow index columns: no overfull entries
 \usepackage[footnotesize]{caption}
 \captionsetup{width=0.8\textwidth}
 \DeclareCaptionLabelFormat{bf-parens}{\textbf{Fig.~#2}}
@@ -612,10 +613,13 @@
 \renewcommand{\i}{\mathrm{i}}
 \renewcommand{\Re}{\operatorname{\mathsf{Re}}}
 \renewcommand{\Im}{\operatorname{\mathsf{Im}}}
-\newcommand{\Ad}{\mathrm{Ad}}
-\newcommand{\ad}{\mathrm{ad}}
+% Names of objects (groups, maps, tensors): an operator's thin space on the left (t\ad_A, (a+b)\id_V),
+% but an ordinary symbol on the right, so that \circ, \times, + after them keep binary spacing.
+\newcommand{\lop}[1]{\mathop{}\!#1}
+\DeclareRobustCommand{\Ad}{\lop{\mathrm{Ad}}}
+\DeclareRobustCommand{\ad}{\lop{\mathrm{ad}}}
 \newcommand{\Adg}{\mathrm{\mathbf{Ad}}}
-\newcommand{\Fl}{\mathrm{Fl}}
+\DeclareRobustCommand{\Fl}{\lop{\mathrm{Fl}}}
 
 \newcommand{\KP}{\mathbb{K}\mathbb{P}}
 \newcommand{\RP}{\mathbb{R}\mathbb{P}}
@@ -633,7 +637,7 @@
 % \DeclareMathOperator{\Ad}{Ad}
 % \DeclareMathOperator{\Adg}{\mathbf{Ad}}
 % \DeclareMathOperator{\Span}{span}
-\newcommand{\diag}{\mathrm{diag}}
+\DeclareMathOperator{\diag}{diag} % operator spacing: $\pi\rmi\diag(\ldots)$ gets a thin space
 \renewcommand{\implies}{\Rightarrow}
 \DeclareMathOperator{\graph}{graph}
 \DeclareMathOperator{\sign}{sign}
@@ -641,7 +645,7 @@
 \DeclareMathOperator{\hor}{hor}
 \DeclareMathOperator{\mor}{Mor}
 \DeclareMathOperator{\rel}{rel\,}
-\DeclareMathOperator{\id}{id}
+\DeclareRobustCommand{\id}{\lop{\mathrm{id}}}
 \DeclareMathOperator{\ob}{Ob}
 \DeclareMathOperator{\Der}{Der}
 \DeclareMathOperator{\Gr}{Gr}
@@ -662,7 +666,7 @@
 \DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\rank}{rk}
 \DeclareMathOperator{\ord}{ord}
-\DeclareMathOperator{\pr}{pr}
+\DeclareRobustCommand{\pr}{\lop{\mathrm{pr}}}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\Lin}{Lin}
@@ -670,32 +674,32 @@
 \DeclareMathOperator{\Ind}{Ind}
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Diff}{Diff}
-\DeclareMathOperator{\Pin}{Pin}
-\DeclareMathOperator{\Spin}{Spin}
+\DeclareRobustCommand{\Pin}{\lop{\mathrm{Pin}}}
+\DeclareRobustCommand{\Spin}{\lop{\mathrm{Spin}}}
 \DeclareMathOperator{\Hol}{Hol}
-\DeclareMathOperator{\Ric}{\mathsf{Ric}}
+\DeclareRobustCommand{\Ric}{\lop{\mathsf{Ric}}}
 \DeclareMathOperator{\Mon}{Mon}
-\DeclareMathOperator{\Aff}{Aff}
-\DeclareMathOperator{\SAff}{ASL}
-\DeclareMathOperator{\Heis}{Heis}
+\DeclareRobustCommand{\Aff}{\lop{\mathrm{Aff}}}
+\DeclareRobustCommand{\SAff}{\lop{\mathrm{ASL}}}
+\DeclareRobustCommand{\Heis}{\lop{\mathrm{Heis}}}
 \DeclareMathOperator{\heis}{\mathfrak{heis}}
-\DeclareMathOperator{\GL}{GL}
-\DeclareMathOperator{\PGL}{\mathbb{P}GL}
-\DeclareMathOperator{\SL}{SL}
-\DeclareMathOperator{\PSL}{\mathbb{P}SL}
-\DeclareMathOperator{\Or}{O}
-\DeclareMathOperator{\SO}{SO}
-\DeclareMathOperator{\CO}{CO}
-\DeclareMathOperator{\SE}{SE}
-\DeclareMathOperator{\U}{U}
-\DeclareMathOperator{\SU}{SU}
-\DeclareMathOperator{\PSU}{\mathbb{P}SU}
-\DeclareMathOperator{\Sp}{Sp}
+\DeclareRobustCommand{\GL}{\lop{\mathrm{GL}}}
+\DeclareRobustCommand{\PGL}{\lop{\mathrm{\mathbb{P}GL}}}
+\DeclareRobustCommand{\SL}{\lop{\mathrm{SL}}}
+\DeclareRobustCommand{\PSL}{\lop{\mathrm{\mathbb{P}SL}}}
+\DeclareRobustCommand{\Or}{\lop{\mathrm{O}}}
+\DeclareRobustCommand{\SO}{\lop{\mathrm{SO}}}
+\DeclareRobustCommand{\CO}{\lop{\mathrm{CO}}}
+\DeclareRobustCommand{\SE}{\lop{\mathrm{SE}}}
+\DeclareRobustCommand{\U}{\lop{\mathrm{U}}}
+\DeclareRobustCommand{\SU}{\lop{\mathrm{SU}}}
+\DeclareRobustCommand{\PSU}{\lop{\mathrm{\mathbb{P}SU}}}
+\DeclareRobustCommand{\Sp}{\lop{\mathrm{Sp}}}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\codim}{codim}
-\DeclareMathOperator{\Alt}{Alt}
-\DeclareMathOperator{\Sym}{Sym}
+\DeclareRobustCommand{\Alt}{\lop{\mathrm{Alt}}}
+\DeclareRobustCommand{\Sym}{\lop{\mathrm{Sym}}}
 \DeclareMathOperator{\gr}{gr}
 \DeclareMathOperator{\coker}{coker}
 \DeclareMathOperator{\coim}{coim}
@@ -713,14 +717,14 @@
 \let\grad\relax
 \DeclareMathOperator{\grad}{grad}
 \DeclareMathOperator*{\res}{res}
-\DeclareMathOperator{\Lief}{\bf{Lie}}
+\DeclareRobustCommand{\Lief}{\lop{{\bf{Lie}}}}
 \DeclareMathOperator{\PDO}{PDO}
 \DeclareMathOperator{\OP}{OP}
 \DeclareMathOperator{\tra}{\mathsf{tra}}
 \DeclareMathOperator{\dev}{\mathsf{dev}}
 \DeclareMathOperator{\hol}{\mathsf{hol}}
 \DeclareMathOperator{\vol}{\mathsf{vol}}
-\DeclareMathOperator{\frakhol}{\mathfrak{hol}}
+\DeclareRobustCommand{\frakhol}{\lop{\mathfrak{hol}}}
 
 
 \newcommand{\Contact}{\bf{Con}}

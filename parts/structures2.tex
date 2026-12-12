@@ -526,7 +526,7 @@ Thus, principal connections are Ehresmann connections and define global parallel
 
 
 \begin{cor}
-    If $\omega$ is a principal connection form, then $\Omega^\omega\in \Omega^2_{\hor}(P;\frakg)^\Ad$. Thus, via Proposition~\ref{prop 1.2.12 RS2}, we can identify $\Omega^\omega$ with a bundle-valued $2$-form $\sfR\in\Omega^2(M;\Ad(P))$.
+    If $\omega$ is a principal connection form, then $\Omega^\omega\in \Omega^2_{\hor}(P;\frakg)^{\Ad}$. Thus, via Proposition~\ref{prop 1.2.12 RS2}, we can identify $\Omega^\omega$ with a bundle-valued $2$-form $\sfR\in\Omega^2(M;\Ad(P))$.
 \end{cor}
 \begin{proof}
     From Corollary~\ref{cor curvature 2-form} it is obvious that $\Omega^\omega$ is horizontal since $\hor X=\hor Y=0$ if $X,Y$ are vertical. To verify equivariance, recall that $\hor X=X-\calV(X)$ and note that $\calV\circ \Phi_{g\ast}=\Phi_{g\ast}\circ \calV$. Thus 
@@ -541,8 +541,8 @@ Thus, principal connections are Ehresmann connections and define global parallel
 \begin{rem}
     Any principal connection form $\omega\in\Omega^1(P;\frakg)$ is clearly not horizontal because it assigns value $A$ to the vertical Killing vector field $A_\ast$. 
     However, if $\omega$ and $\omega'$ are two arbitrary principal connection forms on $P$, then their difference is horizontal of type $\Ad$:
-    \[(\omega-\omega')\in \Omega^1_{\hor}(P;\frakg)^\Ad\cong \Omega^1(M;\Ad(P)).\]
-    Conversely, $\omega'$ is a principal connection form iff this is true. The crucial implication of this is that, while there is no natural vector space structure on the set $\calA(P)$ of principal connections on $P$, \emph{it can be identified with an affine space modeled on $\Omega^1_{\hor}(P;\frakg)^\Ad$} (recall that an affine space is nothing but a torsor of a vector space as an abelian group).
+    \[(\omega-\omega')\in \Omega^1_{\hor}(P;\frakg)^{\Ad}\cong \Omega^1(M;\Ad(P)).\]
+    Conversely, $\omega'$ is a principal connection form iff this is true. The crucial implication of this is that, while there is no natural vector space structure on the set $\calA(P)$ of principal connections on $P$, \emph{it can be identified with an affine space modeled on $\Omega^1_{\hor}(P;\frakg)^{\Ad}$} (recall that an affine space is nothing but a torsor of a vector space as an abelian group).
 \end{rem}
 
 
@@ -882,7 +882,7 @@ Next, let us discuss the transformation properties of connections under principa
     \[\scrF=-m\frac{\dd z\wedge\dd \wb{z}}{(1+|z|^2)}.\]
     This is $\frac{\rmi m}{2}\mathsf{v}_{\bbS^2}$, where $\mathsf{v}_{\bbS^2}=\sin\theta\dd\theta\wedge\dd\varphi$ is the standard area form on $\bbS^2$. Therefore it is easy to compute the total integral of the curvature:
     \[\int_{\bbS^2} \scrF =2\pi \rmi m.\]
-    Since the integer $m$ fully classifies all circle bundles over the sphere, this result is pretty surprising in that it relates local connection-dependent information to a global topological invariant of bundles that is independent of a connection. In fact, it is even stronger. Let $\omega'$ be an arbitrary principal connection on this bundle. Then the difference $\omega'-\omega^{c,m}\in\Omega^1(L(m;1);\frakg)^\Ad$ can be identified with a $1$-form $\eta\in\Omega^1(\bbS^2;\rmi \bbR)$. Therefore, $\scrF'-\scrF=\dd \eta$ and, by the Stokes-Cartan Theorem~\ref{thm stokes-cartan}, \emph{the integral of the curvature is independent of the connection}, and is expressed in terms of the only topological invariant that completely classifies $\U_1$-bundles over $\bbS^2$. This is an electromagnetic version of the Gauss-Bonnet Theorem~\ref{thm gauss-bonnet}. In fact, since in both cases we are dealing with $\U_1$-connections on $2$-dimensional manifolds, we have just given a second proof of the `connection-invariance' part of the Gauss-Bonnet Theorem -- one still needs to compute the actual value of the total curvature, which we have only done for monopole bundles here.\index{Theorem!Gauss-Bonnet}
+    Since the integer $m$ fully classifies all circle bundles over the sphere, this result is pretty surprising in that it relates local connection-dependent information to a global topological invariant of bundles that is independent of a connection. In fact, it is even stronger. Let $\omega'$ be an arbitrary principal connection on this bundle. Then the difference $\omega'-\omega^{c,m}\in\Omega^1(L(m;1);\frakg)^{\Ad}$ can be identified with a $1$-form $\eta\in\Omega^1(\bbS^2;\rmi \bbR)$. Therefore, $\scrF'-\scrF=\dd \eta$ and, by the Stokes-Cartan Theorem~\ref{thm stokes-cartan}, \emph{the integral of the curvature is independent of the connection}, and is expressed in terms of the only topological invariant that completely classifies $\U_1$-bundles over $\bbS^2$. This is an electromagnetic version of the Gauss-Bonnet Theorem~\ref{thm gauss-bonnet}. In fact, since in both cases we are dealing with $\U_1$-connections on $2$-dimensional manifolds, we have just given a second proof of the `connection-invariance' part of the Gauss-Bonnet Theorem -- one still needs to compute the actual value of the total curvature, which we have only done for monopole bundles here.\index{Theorem!Gauss-Bonnet}
 \end{example}
 
 
@@ -1407,20 +1407,20 @@ In particular, if $G\overset{\sigma}{\acts}F$ is a linear representation, then $
 
 
 Since we would like to study bundles up to isomorphism, the action of the gauge group $\Gau(P)=\Aut_M(P)$ on the space of connections $\calA(P)$ will be crucial. We will now characterize the infinitesimal version of this action. The gauge algebra $\gau(P)$ can be identified with sections of the adjoint bundle $\Ad(P)$: \index{Adjoint vector bundle}
-\[\gau(P)\cong \Omega^0(M;\Ad(P))=\Omega^0_{\hor}(P;\frakg)^\Ad.\]
-Indeed, each $G$-invariant vector field $X\in\Gamma^\infty(\calV P)$, by composition with the global trivialization $\psi^{-1}:\calV P\to P\times\frakg$ (cf.\ Lemma~\ref{lem 1.3.1 RS2}), produces an element of $\Omega^0_{\hor}(P;\frakg)^\Ad$.
+\[\gau(P)\cong \Omega^0(M;\Ad(P))=\Omega^0_{\hor}(P;\frakg)^{\Ad}.\]
+Indeed, each $G$-invariant vector field $X\in\Gamma^\infty(\calV P)$, by composition with the global trivialization $\psi^{-1}:\calV P\to P\times\frakg$ (cf.\ Lemma~\ref{lem 1.3.1 RS2}), produces an element of $\Omega^0_{\hor}(P;\frakg)^{\Ad}$.
 
 An automorphism $\vartheta\in\Aut(P)$ acts on $\calA(P)$ by pullbacks along the inverse, $\omega\mapsto \vartheta_\ast\omega$. For the action of the subgroup $\Gau(P)$, there is an alternative formula for this action which we now derive. 
 
 Recall that each vertical automorphism $\vartheta\in \Gau(P)$ corresponds to a unique equivariant function $\varphi:P\to G$ defined by 
 \[\varphi\in \Hom_G(P,G),\quad \vartheta(p)=p\cdot \varphi(p)^{-1}.\]
 Here, $G$ acts on itself by conjugations, and the equivariance property reads $\varphi(p\cdot g)=g^{-1}\varphi(p)g$ (which immediately follows from $\vartheta(p\cdot g)=\vartheta(p)\cdot g$). Similarly, each invariant vertical vector field $Y\in \gau(P)$ can be identified, via the global trivialization $\psi^{-1}$, with a function 
-\[\wt\zeta\coloneqq \psi^{-1}\circ Y\in \Omega^0_{\hor}(P;\frakg)^\Ad.\]
+\[\wt\zeta\coloneqq \psi^{-1}\circ Y\in \Omega^0_{\hor}(P;\frakg)^{\Ad}.\]
 Indeed, it is easy to check that $\Phi_g^\ast \zeta=\Ad_g^{-1}\zeta$. This, in turn, is identified via Proposition~\ref{prop 1.2.12 RS2} with a section of the associated adjoint bundle: \index{Adjoint vector bundle}
 \[\zeta\in \Omega^0(M;\Ad(P))=\Gamma^\infty(\Ad(P)).\]
 Explicitly, the identification is $\zeta(m)=\iota_p(\wt\zeta(p))=[(p,\wt\zeta(p))]\in P\times^G \frakg$, where $p\in P_m$.
 We can write these identifications as isomorphisms
-\[\gau(P)\cong \Omega^0_{\hor}(P;\frakg)^\Ad\cong \Gamma^\infty(\Ad(P)).\]
+\[\gau(P)\cong \Omega^0_{\hor}(P;\frakg)^{\Ad}\cong \Gamma^\infty(\Ad(P)).\]
 The next proposition computes the action of the gauge group on the Lie algebra of all infinitesimal automorphisms.
 
 \begin{prop}
@@ -1450,7 +1450,7 @@ The next proposition computes the action of the gauge group on the Lie algebra o
     where $\varphi\in \Hom_G(P,G)$ is the element representing $\vartheta\in \Gau(P)$.
 \end{prop}
 \begin{proof}
-    We will prove the equivalent property $\vartheta^\ast\omega=\Ad_\varphi^{-1}\omega+\varphi^\ast\theta_G$. It suffices to check this on invariant vector fields $X\in \fX(G)^G$. By the last proposition, and since $\varphi^\ast f=\Ad_\varphi^{-1}f$ for all $f\in \Omega^0_{\hor}(P;\frakg)^\Ad$, 
+    We will prove the equivalent property $\vartheta^\ast\omega=\Ad_\varphi^{-1}\omega+\varphi^\ast\theta_G$. It suffices to check this on invariant vector fields $X\in \fX(G)^G$. By the last proposition, and since $\varphi^\ast f=\Ad_\varphi^{-1}f$ for all $f\in \Omega^0_{\hor}(P;\frakg)^{\Ad}$, 
     \[(\vartheta^\ast\omega)(X)=\vartheta^\ast(\omega(\vartheta_\ast X))=\Ad_\varphi^{-1}(\omega(\vartheta_\ast X))=(\Ad_\varphi^{-1}\omega+\varphi^\ast\theta_G)(X).\]
 \end{proof}
 
@@ -1508,17 +1508,17 @@ is closed and that the stabilizers $\Gau(P)_\omega$ are compact, so that the act
 
 
 
-In the previous \sect\ we computed the natural action of the gauge group $\Gau(P)$ on the space of connections $\calA(P)$. As is clear from Proposition~\ref{prop action of Gau(P) on calA(P)}, this is in fact a smooth action of an infinite-dimensional Lie group on an infinite-dimensional smooth manifold. The natural question is then: what is the infinitesimal action, or what are the Killing vector fields corresponding to this action? Since $\calA(P)$ is an affine space modeled on $\Omega^1_{\hor}(P;\frakg)^\Ad$, its tangent spaces are naturally identified with the same space:
-\[\T_\omega\calA(P)\cong \Omega^1_{\hor}(P;\frakg)^\Ad.\]
-Thus, an infinitesimal gauge transformation $\zeta\in\Omega^0_{\hor}(P;\frakg)^\Ad\cong\gau(P)$ generates a Killing vector field $\zeta_\ast\in \fX(\calA(P))\cong C^\infty(\calA(P),\Omega^1_{\hor}(P;\frakg)^\Ad)$. In other words, the map $(\zeta,\omega)\mapsto\zeta_\ast(\omega)$ is an object that takes a horizontal $0$-form $\zeta$ (of type $\Ad$) and a connection form $\omega$, and produces a horizontal $1$-form (again of type $\Ad$). This is exactly the missing analog of an exterior derivative on these spaces of sections! We now turn to studying this object.
+In the previous \sect\ we computed the natural action of the gauge group $\Gau(P)$ on the space of connections $\calA(P)$. As is clear from Proposition~\ref{prop action of Gau(P) on calA(P)}, this is in fact a smooth action of an infinite-dimensional Lie group on an infinite-dimensional smooth manifold. The natural question is then: what is the infinitesimal action, or what are the Killing vector fields corresponding to this action? Since $\calA(P)$ is an affine space modeled on $\Omega^1_{\hor}(P;\frakg)^{\Ad}$, its tangent spaces are naturally identified with the same space:
+\[\T_\omega\calA(P)\cong \Omega^1_{\hor}(P;\frakg)^{\Ad}.\]
+Thus, an infinitesimal gauge transformation $\zeta\in\Omega^0_{\hor}(P;\frakg)^{\Ad}\cong\gau(P)$ generates a Killing vector field $\zeta_\ast\in \fX(\calA(P))\cong C^\infty(\calA(P),\Omega^1_{\hor}(P;\frakg)^{\Ad})$. In other words, the map $(\zeta,\omega)\mapsto\zeta_\ast(\omega)$ is an object that takes a horizontal $0$-form $\zeta$ (of type $\Ad$) and a connection form $\omega$, and produces a horizontal $1$-form (again of type $\Ad$). This is exactly the missing analog of an exterior derivative on these spaces of sections! We now turn to studying this object.
 
 \begin{prop}
     The Killing vector field generated by an infinitesimal gauge transformation $\zeta\in\Gamma^\infty(\Ad(P))\cong\gau(P)$ on $\calA(P)$ is given by
     \[-\zeta_\ast(\omega)=\dd \wt{\zeta}+[\omega,\wt{\zeta}],\quad \omega\in\calA(P),\]
-    where $\wt{\zeta}\in \Omega^0_{\hor}(P;\frakg)^\Ad$ is the corresponding equivariant function.
+    where $\wt{\zeta}\in \Omega^0_{\hor}(P;\frakg)^{\Ad}$ is the corresponding equivariant function.
 \end{prop}
 \begin{proof}
-    Let $\gamma:(-\epsilon,\epsilon)\to \Gau(P)$ be a path in $\Gau(P)$ such that $\dot\gamma(0)=\zeta$ (where we think of $\zeta$ as an element of $\gau(P)$ directly). Let $\wt\gamma$ be the corresponding path in $\Omega^0_{\hor}(P;\frakg)^\Ad$. We have $\dot{\wt\gamma}(0)=\wt{\zeta}$. Then, by Proposition~\ref{prop action of Gau(P) on calA(P)},
+    Let $\gamma:(-\epsilon,\epsilon)\to \Gau(P)$ be a path in $\Gau(P)$ such that $\dot\gamma(0)=\zeta$ (where we think of $\zeta$ as an element of $\gau(P)$ directly). Let $\wt\gamma$ be the corresponding path in $\Omega^0_{\hor}(P;\frakg)^{\Ad}$. We have $\dot{\wt\gamma}(0)=\wt{\zeta}$. Then, by Proposition~\ref{prop action of Gau(P) on calA(P)},
     \[-\zeta_\ast(\omega)=\restr{\frac{\dd}{\dd t}}{0}(\gamma(-t)\cdot \omega)=\restr{\frac{\dd}{\dd t}}{0}\left(\Ad_{\wt{\gamma}(-t)}(\omega-(\wt{\gamma}(-t))^\ast\theta_G)\right)=[\omega,\wt{\zeta}]+\dd\wt{\zeta},\]
     where the last equality follows from the definition of the Lie bracket on a Lie group and the definition of the Maurer-Cartan form.
 \end{proof}
@@ -1614,7 +1614,7 @@ Now we derive a general formula for the covariant exterior derivative.
 \end{proof}
 
 \begin{rem}
-    As a special case, for $\wt\alpha\in\Omega^k_{\hor}(P;\frakg)^\Ad$, since $\ad (\omega)\wedge\wt\alpha=[\omega,\wt\alpha]$, Proposition~\ref{prop 1.4.3 RS2} implies the formula we obtained at the beginning of this \sect:
+    As a special case, for $\wt\alpha\in\Omega^k_{\hor}(P;\frakg)^{\Ad}$, since $\ad (\omega)\wedge\wt\alpha=[\omega,\wt\alpha]$, Proposition~\ref{prop 1.4.3 RS2} implies the formula we obtained at the beginning of this \sect:
     \[\rmD^\omega\wt\alpha=\dd\wt\alpha+[\omega,\wt\alpha].\]
     Thus, in particular, $\rmD^\omega\Omega^\omega=\dd\Omega^\omega+[\omega,\Omega^\omega]$, and the Bianchi identity takes the form
     \[\dd\Omega^\omega+[\omega,\Omega^\omega]=0.\label{eq 1.4.11 RS2 Bianchi}\]
@@ -2799,7 +2799,7 @@ Clearly, $\tau$ yields the obstruction to the existence of a torsion-free connec
 \begin{prop}[{{\cite[Prop.~2.2.6]{RS2}}}]\label{prop 2.2.6 RS2}
     Let $P$ be a $G$-structure. Then
     \begin{enumerate}
-        \item If $\omega$ and $\omega'$ are torsion-free connections on $P$ and $\omega'-\omega=\alpha\in\Omega^1_{\hor}(P;\frakg)^\Ad$, then $\wt\alpha(u)\in\ker\delta$ for every $u\in P$. In particular, if $\ker\delta=0$, then $P$ admits at most one torsion-free connection.
+        \item If $\omega$ and $\omega'$ are torsion-free connections on $P$ and $\omega'-\omega=\alpha\in\Omega^1_{\hor}(P;\frakg)^{\Ad}$, then $\wt\alpha(u)\in\ker\delta$ for every $u\in P$. In particular, if $\ker\delta=0$, then $P$ admits at most one torsion-free connection.
         \item $P$ has a torsion-free connection iff it is torsion-free.
     \end{enumerate}
 \end{prop}
@@ -2827,7 +2827,7 @@ Note that the map $\delta$ can be written as acting on $\kappa\in\Hom(V,\frakg)$
 This is a special instance  of a \emph{Spencer differential}, cf.~\S\ref{sec: spencer cohomology}. We may summarize this discussion as follows.\index{Cohomology!Spencer}
 
 \begin{prop}
-    Let $P$ be a $G$-structure on $M$, let $\vartheta:\T M\to P\times^G V$ be the soldering map, and let $\omega$ be a principal connection form on $P$ with torsion $2$-form $\Theta\in\Omega^2_{\hor}(P;V)^\sigma$. If $\omega'=\omega+\alpha$ is another principal connection on $P$, then its torsion form is $\Theta'=\Theta+\Delta(\alpha)$, where $\Delta:\Omega^1_{\hor}(P;\frakg)^\Ad\to \Omega^2_{\hor}(P;V)^\sigma$ is induced from the Spencer differential 
+    Let $P$ be a $G$-structure on $M$, let $\vartheta:\T M\to P\times^G V$ be the soldering map, and let $\omega$ be a principal connection form on $P$ with torsion $2$-form $\Theta\in\Omega^2_{\hor}(P;V)^\sigma$. If $\omega'=\omega+\alpha$ is another principal connection on $P$, then its torsion form is $\Theta'=\Theta+\Delta(\alpha)$, where $\Delta:\Omega^1_{\hor}(P;\frakg)^{\Ad}\to \Omega^2_{\hor}(P;V)^\sigma$ is induced from the Spencer differential 
     \[\delta:\Hom(V,\frakg)\to \Hom\left(\bigwedge\nolimits^2 V,V\right),\quad (\delta\kappa) (v\wedge w)=\kappa(v)w-\kappa(w)v,\quad v,w\in V.\]
 \end{prop}
 
@@ -4273,7 +4273,7 @@ Lastly, let us consider the special case of reductive geometries. Suppose we hav
 
 \begin{defn}[Principal connection of a reductive geometry]
     On a reductive Cartan geometry $(P\to M,\eta)$ with reductive decomposition $\frakg=\frakh\oplus\frakm$, the corresponding principal connection form is 
-    \[\omega^\frakm\coloneqq \eta_\frakh\quad \in\Omega^1(P;\frakh)^\Ad.\]
+    \[\omega^\frakm\coloneqq \eta_\frakh\quad \in\Omega^1(P;\frakh)^{\Ad}.\]
     The corresponding horizontal distribution is $\calH^\frakm P=\ker\omega^\frakm=\ker\eta_\frakh=\eta^{-1}(\frakm)$.
 \end{defn}
 

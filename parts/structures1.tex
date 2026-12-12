@@ -8587,7 +8587,7 @@ Now we will allow $m$ to vary as well, so it is clear that $\Gr_n(\T M)$ has dim
 \[\dd u^a=p^a_i(E)\dd x^i,\quad a=1,\ldots,s\]
 for some unique smooth functions $p_i^a(E)$. Let $\bf{p}=(p^a_i):\Gr_n(\T U,\bf{x})\to \bbR^{ns}$. Then the map 
 \[(\bf{x},\bf{u},\bf{p}):\Gr_n(\T U,\bf{x})\to \bbR^n\times\bbR^s\times\bbR^{ns}\]
-embeds $\Gr_n(\T U,\bf{x})$ as an open subset of $\bbR^{n+s+ns}$. The coordinate chart $(\Gr_n(\T U,\bf{x}),(\bf{x},\bf{y},\bf{p}))$ is called the \emph{canonical extension} of $(U,(\bf{x},\bf{y}))$.
+embeds $\Gr_n(\T U,\bf{x})$ as an open subset of $\bbR^{n+s+ns}$. The coordinate chart $(\bf{x},\bf{y},\bf{p})$ on $\Gr_n(\T U,\bf{x})$ is called the \emph{canonical extension} of the chart $(\bf{x},\bf{y})$ on $U$.
 
 Any diffeomorphism $F:M\to M'$ naturally induces a diffeomorphism $F^{(1)}:\Gr_n(\T M)\to \Gr_n(\T M')$ defined by 
 \[F^{(1)}(E)=F_\ast(E)\subset \T_{F(\pi(E))}M',\]
@@ -14293,8 +14293,8 @@ The geometric source of a spectral parameter is a symmetry. For pseudospherical 
     \begin{enumerate}
         \item $\eta(\lambda)=U(\lambda)\dd x+V(\lambda)\dd y$ is flat for all $\lambda$ iff $u_{xy}=\sin u\cos u$, and for $\lambda=1$ it is the Darboux derivative of the frame \eqref{eq 7.21 Ivey} of the corresponding pseudospherical surface.
         \item If $u$ solves the sine-Gordon equation and $F(\lambda)\in\SO_3$ solves $F(\lambda)^{-1}\dd F(\lambda)=\eta(\lambda)$ on a simply connected domain, then
-        \[\bf{x}_\lambda=-\lambda\left((\partial_\lambda F(\lambda))F(\lambda)^{-1}\right)^\vee\]
-        is a pseudospherical surface whose asymptotic coordinates are $(\lambda^{-1}x,\lambda y)$, the surface of the solution $u(\lambda x',\lambda^{-1}y')$ in the coordinates $(x',y')$; here $\vee:\frakso_3\to\bbR^3$ inverts $\bf{a}\mapsto\wh{\bf{a}}$, $\wh{\bf{a}}\bf{v}=\bf{a}\times\bf{v}$ (\emph{Sym's formula}).
+        \[A_{\bf{x}_\lambda}=-\lambda(\partial_\lambda F(\lambda))F(\lambda)^{-1}\]
+        defines a pseudospherical surface $\bf{x}_\lambda$ whose asymptotic coordinates are $(\lambda^{-1}x,\lambda y)$, the surface of the solution $u(\lambda x',\lambda^{-1}y')$ in the coordinates $(x',y')$; here $A_{\bf{a}}\bf{v}=\bf{a}\times\bf{v}$ identifies $\bbR^3$ with $\frakso_3$ as in Example~\ref{example Lie algebras of so3 and su2} (\emph{Sym's formula}).
     \end{enumerate}
 \end{prop}
 \begin{proof}
@@ -14302,8 +14302,8 @@ The geometric source of a spectral parameter is a symmetry. For pseudospherical 
 
     (2) With $u'$ as in (1), $F(\lambda)$ is the frame of the pseudospherical surface of $u'$ in its asymptotic coordinates $(x',y')$, and by \eqref{eq 7.22 Ivey}, this surface $\bf{x}'$ satisfies
     \[\dd\bf{x}'=F(\lambda)(\cos u,-\sin u,0)\,\dd x'+F(\lambda)(\cos u,\sin u,0)\,\dd y'.\]
-    On the other hand, differentiating $\eta=F^{-1}\dd F$ in $\lambda$ gives $\dd\left((\partial_\lambda F)F^{-1}\right)=F(\partial_\lambda\eta)F^{-1}$, and $F\wh{\bf{a}}F^{-1}=(F\bf{a})^\wedge$ for $F\in\SO_3$. Here $\lambda\partial_\lambda\eta=-\lambda^{-1}U_1\dd x+\lambda V_1\dd y$, where $U_1$, $V_1$ are the parts of $U(1)$, $V(1)$ containing $\sin u$ and $\cos u$, with $U_1^\vee=(\cos u,-\sin u,0)$ and $V_1^\vee=(-\cos u,-\sin u,0)$. So
-    \[-\lambda\,\dd\left((\partial_\lambda F)F^{-1}\right)^\vee=F(\cos u,-\sin u,0)\,\lambda^{-1}\dd x+F(\cos u,\sin u,0)\,\lambda\,\dd y=\dd\bf{x}',\]
+    On the other hand, differentiating $\eta=F^{-1}\dd F$ in $\lambda$ gives $\dd\left((\partial_\lambda F)F^{-1}\right)=F(\partial_\lambda\eta)F^{-1}$, and $FA_{\bf{a}}F^{-1}=A_{F\bf{a}}$ for $F\in\SO_3$. Here $\lambda\partial_\lambda\eta=-\lambda^{-1}U_1\dd x+\lambda V_1\dd y$, where $U_1$, $V_1$ are the parts of $U(1)$, $V(1)$ containing $\sin u$ and $\cos u$, with $U_1=A_{(\cos u,-\sin u,0)}$ and $V_1=A_{(-\cos u,-\sin u,0)}$. So
+    \[-\lambda\,\dd\left((\partial_\lambda F)F^{-1}\right)=A_{\bf{w}},\qquad\bf{w}=F(\cos u,-\sin u,0)\,\lambda^{-1}\dd x+F(\cos u,\sin u,0)\,\lambda\,\dd y=\dd\bf{x}',\]
     and $\bf{x}_\lambda=\bf{x}'$ up to a translation.
 \end{proof}
 

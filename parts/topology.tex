@@ -7267,7 +7267,7 @@ The next Theorem shows that a map $E\to B$ that is a Serre fibration locally aro
 \end{thm}
 \begin{proof}
     First we show surjectivity. Let $g \in \pi_n(B,B_0,*)$ be represented by $\gamma:(\bbD^n,\bbS^{n-1},*)\to (B,B_0,*)$.
-    By \gls{hlp} there exists a lifting $\wt\gamma:\bbD^n\to E$ with $\wt\gamma(*)=*$ and $p\circ \wt\gamma=\gamma$. We then have $\wt\gamma(\bbS^{n-1})\subset E_0$ and thus $\wt\gamma$ represents a preimage pf $g$ under $p_\ast$.
+    By \gls{hlp} there exists a lifting $\wt\gamma:\bbD^n\to E$ with $\wt\gamma(*)=*$ and $p\circ \wt\gamma=\gamma$. We then have $\wt\gamma(\bbS^{n-1})\subset E_0$ and thus $\wt\gamma$ represents a preimage of $g$ under $p_\ast$.
 
     To show injectivity, let $g_0,g_1\in \pi_n(E,E_0,*)$ be represented by $\gamma_0,\gamma_1$ and have the same image under $p_\ast$. Then there exists a homotopy $\phi_t:(\bbD^n,\bbS^{n-1},*)\to (B,B_0,*)$ such that $\phi_0=p\circ \gamma_0$ and $\phi_1=p\circ \gamma_1$. Consider the subspace $T=\bbD^n\times\partial I\cup *\times I$ and define $G:T\to E$ by 
     \[G(x,t)=
@@ -7707,22 +7707,22 @@ The simplest nonabelian examples of compact Lie groups are the 3-dimensional rot
 
 \begin{example}[$\SO_3(\bbR)$ and its double cover $\SU_2$]\label{example su2 and so3}
     The rotation group $\SO_3(\bbR)$ is known to be a Lie group because, for example, it can be parametrized by Euler angles as coordinates in a way that makes the group structure obviously smooth. We will have a general proof that orthogonal groups are Lie groups in \S\ref{sec: classical groups}. This group can be alternatively parametrized by vectors $\bf{n}\in\bbR^3$ as follows:
-    \[R_{\bf{n}}=I+\frac{\sin |\bf{n}|}{|\bf{n}|}A_{\bf{n}}+\frac{1-\cos |\bf{n}|}{|\bf{n}|}A_{\bf{n}}^2,\]
-    where $|\bf{n}|=\sqrt{n_1^2+n_2^2+n_3^2}$ is the rotation angle and 
-    \[A_\omega=\begin{pmatrix}
+    \[R_{\bf{n}}=\rmI_3+\frac{\sin \lVert\bf{n}\rVert}{\lVert\bf{n}\rVert}A_{\bf{n}}+\frac{1-\cos\lVert\bf{n}\rVert}{\lVert\bf{n}\rVert^2}A_{\bf{n}}^2,\]
+    where $\lVert\bf{n}\rVert=\sqrt{n_1^2+n_2^2+n_3^2}$ is the rotation angle and 
+    \[A_{\bm{\omega}}=\begin{pmatrix}
         0&-\omega_3&\omega_2\\
         \omega_3&0&-\omega_1\\
         -\omega_2&\omega_1&0
     \end{pmatrix},\quad 
-    A^2_\omega=\begin{pmatrix}
+    A^2_{\bm{\omega}}=\begin{pmatrix}
         -\omega_3^2-\omega_2^2 &\omega_1\omega_2 &\omega_3\omega_1\\
         \omega_1\omega_2& -\omega_3^2-\omega_1^2 & \omega_2\omega_3\\
         \omega_3\omega_1 & \omega_2\omega_3 & -\omega_1^2-\omega_2^2
     \end{pmatrix}
     .\]
     It is easy to check two important equalities 
-    \[A_{\omega\times \xi}=A_\omega A_\xi-A_\xi A_\omega=[A_\omega,A_\xi],\quad \omega\cdot\xi=-\tr(A_\omega A_\xi).\label{eq R3->so(3) hom}\]
-    If $|\bf{n}|\notin 2\pi\bbZ$, then $R_{\bf{n}}$ is a rotation around the axis through $\bf{n}$, through the angle $|\bf{n}|$. Furthermore, if $0<|\bf{n}|<\pi$, then $R_{\bf{n}}$ is the unique rotation such that, for each nonzero vector $\bf{x}\perp \bf{n}$ in the plane of the rotation, the triple $(\bf{x},R_{\bf{n}} \bf{x},\bf{n})$ has positive orientation, i.e., $\det (\bf{x},R_{\bf{n}} \bf{x},\bf{n})>0$. The mapping $\bf{n}\mapsto R_{\bf{n}}$ is surjective from the closed ball $|\bf{n}|\leq \pi$ onto $\SO_3(\bbR)$, and a diffeomorphism from the open ball $|\bf{n}|<\pi$ onto the dense subset of $\SO_3(\bbR)$ of rotations through an angle $<\pi$. Near the boundary sphere $S_\pi=\{\bf{n}\in\bbR^3\mid |\bf{n}|=\pi\}$, one can check that $\bf{n}\mapsto R_{\bf{n}}$ is a smooth two-fold covering map mapping $\bf{n}$ and $(|\bf{n}|-2\pi)\frac{\bf{n}}{|\bf{n}|}$ to the same element of $\SO_3(\bbR)$. In particular, $\bf{n}\to R_{\bf{n}}$ is a smooth two-fold covering from the sphere $S_\pi$ onto the subset of rotations through the angle $\pi$, mapping the antipodal points $\pm \bf{n}$ to the same element of $\SO_3(\bbR)$. We thus see that $\SO_3(\bbR)$ is diffeomorphic to the real projective space $\RP^3$, which is the quotient of the closed ball $\bbD^3$ by the map that identifies antipodal boundary points, or equivalently the antipodal quotient of $\bbS^3$.
+    \[A_{\bm{\omega}\times\bm{\xi}}=A_{\bm{\omega}} A_{\bm{\xi}}-A_{\bm{\xi}} A_{\bm{\omega}}=[A_{\bm{\omega}},A_{\bm{\xi}}],\quad \bm{\omega}\cdot\bm{\xi}=-\tfrac12\tr(A_{\bm{\omega}} A_{\bm{\xi}}).\label{eq R3->so(3) hom}\]
+    If $\lVert\bf{n}\rVert\notin 2\pi\bbZ$, then $R_{\bf{n}}$ is a rotation around the axis through $\bf{n}$, through the angle $\lVert\bf{n}\rVert$. Furthermore, if $0<\lVert\bf{n}\rVert<\pi$, then $R_{\bf{n}}$ is the unique rotation such that, for each nonzero vector $\bf{x}\perp \bf{n}$ in the plane of the rotation, the triple $(\bf{x},R_{\bf{n}} \bf{x},\bf{n})$ has positive orientation, i.e., $\det (\bf{x},R_{\bf{n}} \bf{x},\bf{n})>0$. The mapping $\bf{n}\mapsto R_{\bf{n}}$ is surjective from the closed ball $\lVert\bf{n}\rVert\leq \pi$ onto $\SO_3(\bbR)$, and a diffeomorphism from the open ball $\lVert\bf{n}\rVert<\pi$ onto the dense subset of $\SO_3(\bbR)$ of rotations through an angle $<\pi$. Near the boundary sphere $S_\pi=\{\bf{n}\in\bbR^3\mid \lVert\bf{n}\rVert=\pi\}$, one can check that $\bf{n}\mapsto R_{\bf{n}}$ is a smooth two-fold covering map mapping $\bf{n}$ and $(\lVert\bf{n}\rVert-2\pi)\frac{\bf{n}}{\lVert\bf{n}\rVert}$ to the same element of $\SO_3(\bbR)$. In particular, $\bf{n}\to R_{\bf{n}}$ is a smooth two-fold covering from the sphere $S_\pi$ onto the subset of rotations through the angle $\pi$, mapping the antipodal points $\pm \bf{n}$ to the same element of $\SO_3(\bbR)$. We thus see that $\SO_3(\bbR)$ is diffeomorphic to the real projective space $\RP^3$, which is the quotient of the closed ball $\bbD^3$ by the map that identifies antipodal boundary points, or equivalently the antipodal quotient of $\bbS^3$.
     
     The group $\SU_2$ is defined as the set of $2\times2$ complex matrices that preserve the standard Hermitian dot product $\lVert(z,w)\rVert^2=|z|^2+|w|^2$ on $\bbC^2$:
     \[\SU_2=\left\{g(a,b)=
@@ -8460,6 +8460,12 @@ Note that one can also define infinite-dimensional representations even of finit
     Classical Lie groups are defined as groups of invertible matrices, and those matrices comprise the so called \emph{defining representations} of those groups. Moreover, very often in introductory courses on Lie groups it is assumed that all groups under consideration are matrix groups. It is therefore natural to ask whether every Lie group is isomorphic to some matrix group (such groups are also called \emph{linear}).\index{Linear group} The answer is no: not every finite-dimensional Lie group has a finite-dimensional faithful representation. The simplest example of a \emph{nonlinear} group is $\widetilde{\SL_2}(\bbR)$, the universal covering group of $\SL_2(\bbR)$. \index{Nonlinear group} We will be able to show that it can't have a faithful representation later (see Example~\ref{ex SL2R nonlinear}). Spin groups in even dimensions are also nonlinear. The fact of existence of such Lie groups is the ultimate justification for using general differential geometry to study them.
 \end{rem}
 
+In Example~\ref{ex Lie group representations}, the polynomials of degree at most $d-1$ form a subspace of $P^n_d$ that every $\tau(A)$ maps to itself, so $\tau$ restricts to a smaller representation. Representations with no such smaller pieces are the building blocks.
+
+\begin{defn}[Irreducible representation]\label{defn irreducible representation}\index{Irreducible representation}\index{Representation!irreducible}
+    A subspace $W\subset V$ is \emph{invariant} under a representation $\rho:G\to\GL(V)$ if $\rho(g)W\subset W$ for all $g\in G$. The representation is irreducible if $V\neq0$ and its only invariant subspaces are $0$ and $V$. The same definitions apply to homomorphisms $\rho:\varGamma\to\GL(V)$ of any group $\varGamma$, with $V$ a vector space over any field.
+\end{defn}
+
 Every Lie group has a canonical representation on its own tangent space at the identity.
 
 \begin{defn}[Adjoint representation]\label{defn adjoint representation}\index{Adjoint representation}
@@ -8764,7 +8770,7 @@ We are finally ready to show, once again, that $\ad_A B$ indeed satisfies the pr
 
 \begin{example}[Lie algebras of $\SO_3(\bbR)$ and $\SU_2$]\label{example Lie algebras of so3 and su2}
     Continuing Example~\ref{example su2 and so3}, 
-    the Lie algebra of $\SO_3(\bbR)$ can clearly be identified with the Lie algebra of antisymmetric $3\times 3$ real matrices. Moreover, it can be identified with the Lie algebra $(\bbR^3,\times)$, where $\times$ is the vector product, via the isomorphism $\omega\mapsto A_{\omega}$ (see formula \eqref{eq R3->so(3) hom}). 
+    the Lie algebra of $\SO_3(\bbR)$ can clearly be identified with the Lie algebra of antisymmetric $3\times 3$ real matrices. Moreover, it can be identified with the Lie algebra $(\bbR^3,\times)$, where $\times$ is the vector product, via the isomorphism $\bm{\omega}\mapsto A_{\bm{\omega}}$, $A_{\bm{\omega}}\bf{x}=\bm{\omega}\times\bf{x}$ (see formula \eqref{eq R3->so(3) hom}). 
     
     The Lie algebra of $\SU_2$, denoted $\fraksu_2$, can be identified with the space
     \[\fraksu_2=\left\{
