@@ -9039,6 +9039,32 @@ The Cartan $3$-form $\omega$ of Example~\ref{ex cartan 3-form} detects $\pi_3(G)
 So the squared lengths of the coroots are integer multiples of the period $p_0$ of a generator of $\pi_3(G)$: their ratios $1$, $2$, $3$ (Lemma~\ref{lem root angles}) are integers, as they must be. For $\SU_2$ with the metric of Example~\ref{ex bi-invariant metrics}, we may take $\varphi_\alpha=\id$, and $\lVert\alpha^\vee\rVert^2=4\pi^2$, in agreement with Example~\ref{ex cartan 3-form}. Since $\omega$ is closed but not exact, it represents a nonzero class in the cohomology of $G$, the class spanning $\rmH^3(\SU_2)$ in Example~\ref{ex cohomology compact groups}.
 
 
+For simple $\frakg$, $[\omega]$ spans the cohomology of $G$ in degree $3$, and there is none in degrees $1$ and $2$. By Example~\ref{ex cohomology compact groups}, each class in $\rmH^k(G)$ contains exactly one bi-invariant form, so it remains to find the $\Ad$-invariant alternating $k$-forms $\varphi$ on $\frakg$. Differentiating $\varphi\left(\Ad_{\exp(tA)}A_1,\ldots,\Ad_{\exp(tA)}A_k\right)=\varphi(A_1,\ldots,A_k)$ at $t=0$ shows that they are $\ad$-invariant: $A\cdot\varphi=0$ for all $A\in\frakg$, where
+\[(A\cdot\varphi)(A_1,\ldots,A_k)=-\sum_j\varphi(A_1,\ldots,[A,A_j],\ldots,A_k).\]
+Conversely, $\ad$-invariant forms are $\Ad$-invariant, since $G$ is connected and $\Ad_{\exp A}=\rme^{\ad_A}$. Bi-invariant forms are closed (Example~\ref{ex cohomology compact groups}), and on left-invariant vector fields the exterior derivative of a left-invariant form is
+\[(\dd\varphi)(A_0,\ldots,A_k)=\sum_{i<j}(-1)^{i+j}\varphi\left([A_i,A_j],A_0,\ldots,\wh A_i,\ldots,\wh A_j,\ldots,A_k\right).\]
+For $k=1$ this is $\delta\varphi$, and for $k=2$, $\dd\varphi=0$ is the cocycle condition of Definition~\ref{defn lie algebra cohomology low}. In degree $3$ we use the Whitehead lemmas of \S\ref{sec: cartan involutions}, which are pure algebra.
+
+\begin{prop}\label{prop cohomology compact low degrees}
+    Let $G$ be a compact connected Lie group with semisimple Lie algebra $\frakg$. Then $\rmH^1(G)=\rmH^2(G)=0$. If $\frakg$ is simple, then $\rmH^3(G)\cong\bbR$, spanned by the class of the Cartan $3$-form $\omega$.
+\end{prop}
+\begin{proof}
+    Let $\varphi$ be an invariant alternating $k$-form on $\frakg$. By Theorem~\ref{thm structure semisimple}, $\frakg$ is a sum of simple ideals $\fraks_i$, and $[\fraks_i,\fraks_i]$ is a nonzero ideal of $\fraks_i$, so $[\frakg,\frakg]=\frakg$.
+
+    For $k=1$, invariance reads $\varphi([A,B])=0$, so $\varphi=0$; this is the case $\frakz(\frakg)=0$ of Example~\ref{ex cohomology compact groups}.
+
+    For $k=2$, invariance gives $\varphi([A,B],C)=-\varphi(B,[A,C])=\varphi([A,C],B)$, and with $B$ in place of $A$, $\varphi([B,C],A)=\varphi([B,A],C)=-\varphi([A,B],C)$. So the cocycle condition $\dd\varphi=0$,
+    \[\varphi([A,B],C)+\varphi([B,C],A)+\varphi([C,A],B)=0,\]
+    reduces to $\varphi([C,A],B)=0$ for all $A,B,C$, and $\varphi=0$.
+
+    For $k=3$, regard $\varphi$ as a bi-invariant form on $G$, and let $A\in\frakg$. The flow of $A_\rmL$ is the right multiplication by $\exp(tA)$, so $\Lie_{A_\rmL}\varphi$ is left-invariant with value $A\cdot\varphi=0$ at $e$. By Cartan's magic formula, $\dd i_{A_\rmL}\varphi=\Lie_{A_\rmL}\varphi-i_{A_\rmL}\dd\varphi=0$. So the left-invariant $2$-form $i_{A_\rmL}\varphi$ is closed, i.e., $i_A\varphi=\varphi(A,\cdot,\cdot)$ is a $2$-cocycle, and by Corollary~\ref{cor semisimple h1 h2} it is $\delta f_A$ for some $f_A\in\frakg^\ast$, unique since $\rmH^1(\frakg)=0$. Hence $A\mapsto f_A$ is linear, and $b(A,B)=f_A(B)$ is a bilinear form with
+    \[\varphi(A,B,C)=\delta f_A(B,C)=-b(A,[B,C]).\]
+    The Jacobi identity gives $\delta(X\cdot f)=X\cdot\delta f$ for $f\in\frakg^\ast$ and $X\in\frakg$, and the invariance of $\varphi$ reads $i_{[X,A]}\varphi=X\cdot i_A\varphi$. So $\delta f_{[X,A]}=\delta(X\cdot f_A)$, and by uniqueness $f_{[X,A]}=X\cdot f_A$, i.e., $b([X,A],B)=-b(A,[X,B])$: $b$ is invariant. Its skew part is an invariant alternating $2$-form, so it vanishes by the case $k=2$. So $b$ is symmetric, and by Proposition~\ref{prop invariant forms simple}, $b=c\,\sfK$ for some $c\in\bbR$. The bi-invariant metric of $G$ is $\langle\cdot,\cdot\rangle=-c_0\sfK$ with $c_0>0$ (Corollary~\ref{cor classification bi-invariant metrics}), so $\varphi(A,B,C)=-c\,\sfK(A,[B,C])=\frac c{c_0}\omega(A,B,C)$. Conversely, $\omega$ is invariant, and $\omega\neq0$, since $\omega([B,C],B,C)=\lVert[B,C]\rVert^2>0$ for $B,C$ that do not commute. So the invariant alternating $3$-forms are the multiples of $\omega$, and Example~\ref{ex cohomology compact groups} gives the claim.
+\end{proof}
+
+So for simple $\frakg$, a closed $3$-form on $G$ is exact iff its period on a generator of $\pi_3(G)\cong\bbZ$ vanishes: it is $c\,\omega+\dd\eta$, with period $c\,p_0$ by Proposition~\ref{prop periods cartan 3-form}.
+
+
 \section{Bott periodicity}\label{sec: bott periodicity}
 
 On $\bbS^{n+1}$, the minimal geodesics between antipodal points form a sphere $\bbS^n$, every other geodesic has index $\geq2n$, and Bott's Theorem~\ref{thm bott lemma} gave the suspension isomorphisms of Corollary~\ref{cor freudenthal morse}. In $\SU_{2m}$, the role of the antipodal point is played by $-\rmI_{2m}$, and the minimal geodesics from $\rmI_{2m}$ to $-\rmI_{2m}$ form a Grassmannian. We follow \cite[\S~23]{Milnor} and use the bi-invariant metric $\langle A,B\rangle=-\tr(AB)$ on $\fraksu_{2m}$ (Example~\ref{ex bi-invariant metrics}), whose geodesics through $\rmI_{2m}$ are the $t\mapsto\rme^{tA}$.
@@ -9665,12 +9691,13 @@ The finite dimension of $\frakg$ entered the proof only through $\pi_2(H)=0$, an
 \end{rem}
 
 
-\section{(*) Further applications}\label{sec: further lie applications}
-
-Planned content:
-\begin{itemize}
-    \item In \Part~\ref{Part Homology} (\S\ref{sec: cohomology of Lie groups}): $H^\ast_{\mathrm{dR}}(G)\cong\left(\bigwedge\frakg^\ast\right)^G$; $H^1=H^2=0$ for compact semisimple $G$, and the Cartan $3$-form generates $H^3$ for compact simple $G$; Hopf's theorem; $\chi(G\slash T)=\lvert W\rvert$ and Weyl's Lefschetz proof of the conjugacy of maximal tori.
-\end{itemize}
+% Section removed: H^1, H^2, H^3 are Proposition~\ref{prop cohomology compact low degrees}; the rest is planned in \S\ref{sec: cohomology of Lie groups}.
+% \section{(*) Further applications}\label{sec: further lie applications}
+%
+% Planned content:
+% \begin{itemize}
+%     \item In \Part~\ref{Part Homology} (\S\ref{sec: cohomology of Lie groups}): $H^\ast_{\mathrm{dR}}(G)\cong\left(\bigwedge\frakg^\ast\right)^G$; $H^1=H^2=0$ for compact semisimple $G$, and the Cartan $3$-form generates $H^3$ for compact simple $G$; Hopf's theorem; $\chi(G\slash T)=\lvert W\rvert$ and Weyl's Lefschetz proof of the conjugacy of maximal tori.
+% \end{itemize}
 
 
 \chapter{Geometric Quantization \texorpdfstring{\ucmark}{}}\label{ch geometric quantization}
