@@ -355,9 +355,9 @@ The above lemma, combined with Theorem~\ref{prop locally klein}, allows us to co
     If $(P\to M,\eta)$ is a complete locally Klein geometry of type $(G,H)$, then it naturally induces a Klein manifold structure on $M$ of type $(\varGamma,\wt{G},H'_0)$ for some $\varGamma<\wt{G}$ such that $\varGamma\cong\pi_1(M,m)$. In particular, $M\cong \varGamma\bslash \wt{G}\slash H_0'$.
 \end{cor}
 
-Now we can try to give a local bundle-free definition of Klein manifolds. Since $\varGamma\bslash G\slash H$ is locally diffeomorphic to $G\slash H$, and these local diffeomorphisms are unique up to the action of an element of $\varGamma<G$, we can propose the following definition. Unfortunately, it is only equivalent to the previous definition when $(G,H)$ is effective, i.e., when the action of $H$ on $G\slash H$ is faithful. This explains, in part, why Klein's classic definition assumed effectiveness.
+Now we can try to give a local bundle-free definition of Klein manifolds. Since $\varGamma\bslash G\slash H$ is locally diffeomorphic to $G\slash H$, and these local diffeomorphisms are unique up to the action of an element of $\varGamma<G$, we can propose the following definition, illustrated in Figure~\ref{fig:klein}. Unfortunately, it is only equivalent to the previous definition when $(G,H)$ is effective, i.e., when the action of $H$ on $G\slash H$ is faithful. This explains, in part, why Klein's classic definition assumed effectiveness.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[line width=.6pt]
         % a surface M of genus 2 and the model G/H; two charts of M, overlapping in M, are developed into G/H
@@ -1058,7 +1058,7 @@ Using $\calC$, one can give a geometric interpretation to the well-known method 
     \[F\left(u',\pm\sqrt{2x'},x'_{u'}\right)=0.\]
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % u_xx+u=0: solutions sin(x+c), c=0,0.9,1.8, and 0.5 sin(x+0.4), x in [0,7.4] (x scaled by 0.72, u by 1.15);
@@ -1587,7 +1587,7 @@ As a result of these observations, we can give a coordinate-invariant definition
     Let $E\overset{\pi}{\to} M$ be a \gls{vb} and fix an integer $r>0$. The Cartan distribution, or the \emph{$r$-th order canonical contact system}, $\calC<\T \rmJ^rE$ is defined as follows: for a point $p\in \rmJ^rE$, the fiber $\calC_p$ is defined as the span of all R-planes $L_{p'}$ for $p'\in (\rmJ^{r+1}E)_p$. In other words, $\calC$ is the union of all tangent spaces of $r$-graphs of all sections $s$ such that $\rmj^r_m s=p$.
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % J^1(R,R) with coordinates (x,u,p), projection (x,u,p) -> 2(x+0.35u, 0.6u+0.8p); f(x)=0.6x+0.225x^2 on [0,2.75]
@@ -1740,7 +1740,7 @@ is not of the form \eqref{eq 3.2.5 Kras}. Consequently, maximal integral manifol
     An $r$-th order differential equation on a \gls{fb} $E\to M$ is a submanifold $\calE\subset \rmJ^r E$ endowed with the restricted Cartan distribution $\calC(\calE)=\calC\cap \T \calE$. A maximal integral manifold (of dimension $\dim M$) of the Cartan distribution $\calC(\calE)$ is called a (generalized) solution of the equation $\calE$.
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/oscillator}
     \caption{A generalized trajectory of the harmonic oscillator and its projection to the $qu$-plane.}
@@ -1958,7 +1958,7 @@ As the above example shows, finding a contact transformation that maps the equat
     with $\alpha_1,\alpha_2\in \{-1,1\}$. This formula defines $4$ exceptional integrals. However, from the geometric point of view, the system \eqref{eq 1.1.25 Kras} defines only one generalized solution, which is a surface of the fourth order and degenerately projecting to the $\bf{x}$-plane. Formula \eqref{eq 1.1.26 Kras} defines the four branches of this generalized solution. Figure~\ref{fig clairaut} shows the analogous equation with one independent variable.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % u=xp-p^3/3: solutions u=ax-a^3/3, a=-1.6,-1.4,...,1.6; envelope x=a^2, u=2a^3/3; x scaled by 1.9, u by 1.15
@@ -2197,35 +2197,6 @@ Only sections that depend on the $p^j_i$ affinely \emph{and} satisfy these relat
     For example, for the above $\SO_2$ action, we get 
     \[\wb q=\frac{q}{(\cos\epsilon-p\sin\epsilon)^3}.\]
 \end{example}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        % u=f(x)=1.75-0.22x^2 on [1,2.5], unit 1.5cm, rotated by eps=40 degrees; point x_0=1.8
-        \draw[->,gray] (-0.9,0) -- (5.0,0) node[right,black] {$x$};
-        \draw[->,gray] (0,-0.3) -- (0,4.6) node[above,black] {$u$};
-        \draw[line width=0.35pt] (0,0) -- (3.696,2.130);
-        \draw[line width=0.35pt] (0,0) -- (1.463,4.008);
-        \draw[->,dashed,line width=0.5pt] (2.644,1.649) -- (2.618,1.690) -- (2.592,1.730) -- (2.565,1.770) -- (2.537,1.810) -- (2.509,1.849) -- (2.480,1.887) -- (2.450,1.926) -- (2.420,1.963) -- (2.389,2.000) -- (2.358,2.037) -- (2.326,2.074) -- (2.294,2.109) -- (2.261,2.145) -- (2.227,2.179) -- (2.193,2.214) -- (2.159,2.247) -- (2.124,2.280) -- (2.088,2.313) -- (2.052,2.345) -- (2.015,2.377) -- (1.978,2.408) -- (1.941,2.438) -- (1.903,2.468) -- (1.864,2.497) -- (1.826,2.525) -- (1.786,2.553) -- (1.746,2.581) -- (1.706,2.608) -- (1.666,2.634) -- (1.625,2.659) -- (1.583,2.684) -- (1.541,2.708) -- (1.499,2.732) -- (1.457,2.755) -- (1.414,2.777) -- (1.371,2.798) -- (1.327,2.819) -- (1.284,2.840) -- (1.239,2.859) -- (1.195,2.878);
-        \draw[line width=0.35pt] (0.866,0.499) -- (0.858,0.514) -- (0.848,0.529) -- (0.839,0.544) -- (0.830,0.558) -- (0.820,0.573) -- (0.810,0.587) -- (0.799,0.601) -- (0.789,0.615) -- (0.778,0.629) -- (0.767,0.642) -- (0.755,0.655) -- (0.744,0.669) -- (0.732,0.681) -- (0.720,0.694) -- (0.708,0.707) -- (0.695,0.719) -- (0.683,0.731) -- (0.670,0.743) -- (0.657,0.754) -- (0.643,0.766) -- (0.630,0.777) -- (0.616,0.787) -- (0.602,0.798) -- (0.588,0.809) -- (0.574,0.819) -- (0.560,0.829) -- (0.545,0.838) -- (0.531,0.848) -- (0.516,0.857) -- (0.501,0.866) -- (0.486,0.874) -- (0.470,0.883) -- (0.455,0.891) -- (0.439,0.898) -- (0.423,0.906) -- (0.408,0.913) -- (0.392,0.920) -- (0.375,0.927) -- (0.359,0.933) -- (0.343,0.939);
-        \node at (0.804,0.957) {\small $\epsilon$};
-        \draw[line width=0.5pt] (1.916,2.177) -- (3.484,0.935);
-        \draw[line width=0.35pt] (3.307,1.905) -- (3.317,1.887) -- (3.326,1.869) -- (3.335,1.850) -- (3.344,1.831) -- (3.352,1.811) -- (3.359,1.792) -- (3.366,1.772) -- (3.372,1.752) -- (3.377,1.732) -- (3.382,1.712) -- (3.387,1.691) -- (3.390,1.671) -- (3.394,1.650) -- (3.396,1.629) -- (3.398,1.609) -- (3.399,1.588) -- (3.400,1.567) -- (3.400,1.546) -- (3.399,1.525) -- (3.398,1.504) -- (3.396,1.484) -- (3.394,1.463) -- (3.391,1.442) -- (3.387,1.422) -- (3.383,1.401) -- (3.378,1.381) -- (3.372,1.361) -- (3.366,1.341) -- (3.359,1.321) -- (3.352,1.302) -- (3.344,1.282) -- (3.336,1.263) -- (3.327,1.244) -- (3.317,1.226) -- (3.307,1.208) -- (3.297,1.190) -- (3.285,1.172) -- (3.274,1.155) -- (3.261,1.138) -- (3.249,1.121);
-        \node at (3.647,1.486) {\small $\phi$};
-        \draw[line width=0.5pt] (0.069,2.899) -- (2.068,2.956);
-        \draw[line width=0.35pt] (1.308,3.585) -- (1.328,3.577) -- (1.347,3.569) -- (1.366,3.561) -- (1.385,3.552) -- (1.403,3.542) -- (1.421,3.532) -- (1.439,3.521) -- (1.457,3.510) -- (1.474,3.498) -- (1.491,3.485) -- (1.507,3.473) -- (1.523,3.459) -- (1.539,3.445) -- (1.554,3.431) -- (1.569,3.416) -- (1.583,3.401) -- (1.597,3.386) -- (1.611,3.370) -- (1.624,3.353) -- (1.636,3.337) -- (1.648,3.320) -- (1.659,3.302) -- (1.670,3.284) -- (1.681,3.266) -- (1.691,3.248) -- (1.700,3.229) -- (1.709,3.210) -- (1.717,3.191) -- (1.724,3.171) -- (1.731,3.152) -- (1.738,3.132) -- (1.744,3.112) -- (1.749,3.092) -- (1.753,3.071) -- (1.757,3.051) -- (1.761,3.030) -- (1.763,3.010) -- (1.766,2.989) -- (1.767,2.968) -- (1.768,2.947);
-        \node at (1.839,3.483) {\small $\phi$};
-        \draw[line width=0.9pt] (1.500,2.295) -- (1.545,2.275) -- (1.590,2.254) -- (1.635,2.233) -- (1.680,2.211) -- (1.725,2.189) -- (1.770,2.166) -- (1.815,2.142) -- (1.860,2.118) -- (1.905,2.093) -- (1.950,2.067) -- (1.995,2.041) -- (2.040,2.015) -- (2.085,1.987) -- (2.130,1.960) -- (2.175,1.931) -- (2.220,1.902) -- (2.265,1.873) -- (2.310,1.842) -- (2.355,1.812) -- (2.400,1.780) -- (2.445,1.748) -- (2.490,1.716) -- (2.535,1.682) -- (2.580,1.649) -- (2.625,1.614) -- (2.670,1.579) -- (2.715,1.544) -- (2.760,1.508) -- (2.805,1.471) -- (2.850,1.434) -- (2.895,1.396) -- (2.940,1.357) -- (2.985,1.318) -- (3.030,1.278) -- (3.075,1.238) -- (3.120,1.197) -- (3.165,1.156) -- (3.210,1.114) -- (3.255,1.071) -- (3.300,1.028) -- (3.345,0.984) -- (3.390,0.939) -- (3.435,0.894) -- (3.480,0.849) -- (3.525,0.803) -- (3.570,0.756) -- (3.615,0.708) -- (3.660,0.660) -- (3.705,0.612) -- (3.750,0.562);
-        \draw[line width=0.9pt] (-0.326,2.722) -- (-0.279,2.736) -- (-0.231,2.749) -- (-0.183,2.761) -- (-0.134,2.774) -- (-0.085,2.785) -- (-0.036,2.797) -- (0.014,2.807) -- (0.064,2.818) -- (0.114,2.828) -- (0.165,2.837) -- (0.216,2.846) -- (0.268,2.855) -- (0.320,2.863) -- (0.372,2.870) -- (0.425,2.877) -- (0.478,2.884) -- (0.531,2.890) -- (0.585,2.896) -- (0.640,2.902) -- (0.694,2.906) -- (0.749,2.911) -- (0.805,2.915) -- (0.860,2.918) -- (0.917,2.921) -- (0.973,2.924) -- (1.030,2.926) -- (1.087,2.928) -- (1.145,2.929) -- (1.203,2.930) -- (1.262,2.930) -- (1.321,2.930) -- (1.380,2.930) -- (1.439,2.928) -- (1.499,2.927) -- (1.560,2.925) -- (1.620,2.923) -- (1.682,2.920) -- (1.743,2.917) -- (1.805,2.913) -- (1.867,2.909) -- (1.930,2.904) -- (1.993,2.899) -- (2.056,2.893) -- (2.120,2.887) -- (2.184,2.881) -- (2.249,2.874) -- (2.314,2.866) -- (2.379,2.858) -- (2.445,2.850) -- (2.511,2.841);
-        \fill (2.700,1.556) circle (1.5pt);
-        \node at (2.786,0.942) {\small $(x_0,u_0)$};
-        \fill (1.068,2.927) circle (1.5pt);
-        \node[right,inner sep=4pt] at (3.750,0.562) {$u=f(x)$};
-        \node[right,inner sep=4pt] at (2.511,2.841) {$\wb u=\wb f\left(\wb x\right)$};
-    \end{tikzpicture}
-    \caption{The first prolongation of a rotation. The rotation by the angle $\epsilon$ (dashed arrow) carries the graph $u=f(x)$ to the graph $\protect\wb u=\protect\wb f\left(\protect\wb x\right)$ (thick), and the tangent line at $(x_0,u_0)$ to the tangent line at the image point (thin segments); this determines $\protect\wb p_0$ from $(x_0,u_0,p_0)$. The angle $\phi$ between the ray from the origin and the tangent line is the same at both points.}
-    \label{fig prolonged rotation}
-\end{figure}
 
 \begin{example}[{{\cite[Example~4.20]{OlverEquiv}}}]
     Recall the vector fields $X_-,X_0,X_+$ from \eqref{eq sl2 action on plane} generating the action of $\SL_2(\bbR)$ by \glspl{flt} on the $(x,u)$-plane. Using the variable $p$ for $u_x$, we find that the first prolongation of this action is generated by 
@@ -2645,6 +2616,35 @@ For example, if $r=0$, then simply by rectifying any vector field $X\in\calY$, s
     \[\kappa(x,p,q)=(1+p^2)^{-3/2}q.\]
     An easy computation shows that $X^{(2)}(\kappa)=0$ for all $p,q$, hence $\kappa$ is the additional second-order differential invariant. It is exactly the curvature of the graph of $u=f(x)$, so we have just proved that the curvature of a curve is invariant under rotations.
 \end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        % u=f(x)=1.75-0.22x^2 on [1,2.5], unit 1.5cm, rotated by eps=40 degrees; point x_0=1.8
+        \draw[->,gray] (-0.9,0) -- (5.0,0) node[right,black] {$x$};
+        \draw[->,gray] (0,-0.3) -- (0,4.6) node[above,black] {$u$};
+        \draw[line width=0.35pt] (0,0) -- (3.696,2.130);
+        \draw[line width=0.35pt] (0,0) -- (1.463,4.008);
+        \draw[->,dashed,line width=0.5pt] (2.644,1.649) -- (2.618,1.690) -- (2.592,1.730) -- (2.565,1.770) -- (2.537,1.810) -- (2.509,1.849) -- (2.480,1.887) -- (2.450,1.926) -- (2.420,1.963) -- (2.389,2.000) -- (2.358,2.037) -- (2.326,2.074) -- (2.294,2.109) -- (2.261,2.145) -- (2.227,2.179) -- (2.193,2.214) -- (2.159,2.247) -- (2.124,2.280) -- (2.088,2.313) -- (2.052,2.345) -- (2.015,2.377) -- (1.978,2.408) -- (1.941,2.438) -- (1.903,2.468) -- (1.864,2.497) -- (1.826,2.525) -- (1.786,2.553) -- (1.746,2.581) -- (1.706,2.608) -- (1.666,2.634) -- (1.625,2.659) -- (1.583,2.684) -- (1.541,2.708) -- (1.499,2.732) -- (1.457,2.755) -- (1.414,2.777) -- (1.371,2.798) -- (1.327,2.819) -- (1.284,2.840) -- (1.239,2.859) -- (1.195,2.878);
+        \draw[line width=0.35pt] (0.866,0.499) -- (0.858,0.514) -- (0.848,0.529) -- (0.839,0.544) -- (0.830,0.558) -- (0.820,0.573) -- (0.810,0.587) -- (0.799,0.601) -- (0.789,0.615) -- (0.778,0.629) -- (0.767,0.642) -- (0.755,0.655) -- (0.744,0.669) -- (0.732,0.681) -- (0.720,0.694) -- (0.708,0.707) -- (0.695,0.719) -- (0.683,0.731) -- (0.670,0.743) -- (0.657,0.754) -- (0.643,0.766) -- (0.630,0.777) -- (0.616,0.787) -- (0.602,0.798) -- (0.588,0.809) -- (0.574,0.819) -- (0.560,0.829) -- (0.545,0.838) -- (0.531,0.848) -- (0.516,0.857) -- (0.501,0.866) -- (0.486,0.874) -- (0.470,0.883) -- (0.455,0.891) -- (0.439,0.898) -- (0.423,0.906) -- (0.408,0.913) -- (0.392,0.920) -- (0.375,0.927) -- (0.359,0.933) -- (0.343,0.939);
+        \node at (0.804,0.957) {\small $\epsilon$};
+        \draw[line width=0.5pt] (1.916,2.177) -- (3.484,0.935);
+        \draw[line width=0.35pt] (3.307,1.905) -- (3.317,1.887) -- (3.326,1.869) -- (3.335,1.850) -- (3.344,1.831) -- (3.352,1.811) -- (3.359,1.792) -- (3.366,1.772) -- (3.372,1.752) -- (3.377,1.732) -- (3.382,1.712) -- (3.387,1.691) -- (3.390,1.671) -- (3.394,1.650) -- (3.396,1.629) -- (3.398,1.609) -- (3.399,1.588) -- (3.400,1.567) -- (3.400,1.546) -- (3.399,1.525) -- (3.398,1.504) -- (3.396,1.484) -- (3.394,1.463) -- (3.391,1.442) -- (3.387,1.422) -- (3.383,1.401) -- (3.378,1.381) -- (3.372,1.361) -- (3.366,1.341) -- (3.359,1.321) -- (3.352,1.302) -- (3.344,1.282) -- (3.336,1.263) -- (3.327,1.244) -- (3.317,1.226) -- (3.307,1.208) -- (3.297,1.190) -- (3.285,1.172) -- (3.274,1.155) -- (3.261,1.138) -- (3.249,1.121);
+        \node at (3.647,1.486) {\small $\phi$};
+        \draw[line width=0.5pt] (0.069,2.899) -- (2.068,2.956);
+        \draw[line width=0.35pt] (1.308,3.585) -- (1.328,3.577) -- (1.347,3.569) -- (1.366,3.561) -- (1.385,3.552) -- (1.403,3.542) -- (1.421,3.532) -- (1.439,3.521) -- (1.457,3.510) -- (1.474,3.498) -- (1.491,3.485) -- (1.507,3.473) -- (1.523,3.459) -- (1.539,3.445) -- (1.554,3.431) -- (1.569,3.416) -- (1.583,3.401) -- (1.597,3.386) -- (1.611,3.370) -- (1.624,3.353) -- (1.636,3.337) -- (1.648,3.320) -- (1.659,3.302) -- (1.670,3.284) -- (1.681,3.266) -- (1.691,3.248) -- (1.700,3.229) -- (1.709,3.210) -- (1.717,3.191) -- (1.724,3.171) -- (1.731,3.152) -- (1.738,3.132) -- (1.744,3.112) -- (1.749,3.092) -- (1.753,3.071) -- (1.757,3.051) -- (1.761,3.030) -- (1.763,3.010) -- (1.766,2.989) -- (1.767,2.968) -- (1.768,2.947);
+        \node at (1.839,3.483) {\small $\phi$};
+        \draw[line width=0.9pt] (1.500,2.295) -- (1.545,2.275) -- (1.590,2.254) -- (1.635,2.233) -- (1.680,2.211) -- (1.725,2.189) -- (1.770,2.166) -- (1.815,2.142) -- (1.860,2.118) -- (1.905,2.093) -- (1.950,2.067) -- (1.995,2.041) -- (2.040,2.015) -- (2.085,1.987) -- (2.130,1.960) -- (2.175,1.931) -- (2.220,1.902) -- (2.265,1.873) -- (2.310,1.842) -- (2.355,1.812) -- (2.400,1.780) -- (2.445,1.748) -- (2.490,1.716) -- (2.535,1.682) -- (2.580,1.649) -- (2.625,1.614) -- (2.670,1.579) -- (2.715,1.544) -- (2.760,1.508) -- (2.805,1.471) -- (2.850,1.434) -- (2.895,1.396) -- (2.940,1.357) -- (2.985,1.318) -- (3.030,1.278) -- (3.075,1.238) -- (3.120,1.197) -- (3.165,1.156) -- (3.210,1.114) -- (3.255,1.071) -- (3.300,1.028) -- (3.345,0.984) -- (3.390,0.939) -- (3.435,0.894) -- (3.480,0.849) -- (3.525,0.803) -- (3.570,0.756) -- (3.615,0.708) -- (3.660,0.660) -- (3.705,0.612) -- (3.750,0.562);
+        \draw[line width=0.9pt] (-0.326,2.722) -- (-0.279,2.736) -- (-0.231,2.749) -- (-0.183,2.761) -- (-0.134,2.774) -- (-0.085,2.785) -- (-0.036,2.797) -- (0.014,2.807) -- (0.064,2.818) -- (0.114,2.828) -- (0.165,2.837) -- (0.216,2.846) -- (0.268,2.855) -- (0.320,2.863) -- (0.372,2.870) -- (0.425,2.877) -- (0.478,2.884) -- (0.531,2.890) -- (0.585,2.896) -- (0.640,2.902) -- (0.694,2.906) -- (0.749,2.911) -- (0.805,2.915) -- (0.860,2.918) -- (0.917,2.921) -- (0.973,2.924) -- (1.030,2.926) -- (1.087,2.928) -- (1.145,2.929) -- (1.203,2.930) -- (1.262,2.930) -- (1.321,2.930) -- (1.380,2.930) -- (1.439,2.928) -- (1.499,2.927) -- (1.560,2.925) -- (1.620,2.923) -- (1.682,2.920) -- (1.743,2.917) -- (1.805,2.913) -- (1.867,2.909) -- (1.930,2.904) -- (1.993,2.899) -- (2.056,2.893) -- (2.120,2.887) -- (2.184,2.881) -- (2.249,2.874) -- (2.314,2.866) -- (2.379,2.858) -- (2.445,2.850) -- (2.511,2.841);
+        \fill (2.700,1.556) circle (1.5pt);
+        \node at (2.786,0.942) {\small $(x_0,u_0)$};
+        \fill (1.068,2.927) circle (1.5pt);
+        \node[right,inner sep=4pt] at (3.750,0.562) {$u=f(x)$};
+        \node[right,inner sep=4pt] at (2.511,2.841) {$\wb u=\wb f\left(\wb x\right)$};
+    \end{tikzpicture}
+    \caption{The first prolongation of a rotation. The rotation by the angle $\epsilon$ (dashed arrow) carries the graph $u=f(x)$ to the graph $\protect\wb u=\protect\wb f\left(\protect\wb x\right)$ (thick), and the tangent line at $(x_0,u_0)$ to the tangent line at the image point (thin segments); this determines $\protect\wb p_0$ from $(x_0,u_0,p_0)$. The angle $\phi$ between the ray from the origin and the tangent line is the same at both points.}
+    \label{fig prolonged rotation}
+\end{figure}
 
 
 \begin{rem}\label{rem counting differential invariants}
@@ -3849,6 +3849,32 @@ The functional relationships between the fundamental differential invariants wil
     For example, in the unparametrized Euclidean curve problem, the classifying curve is parametrized by the two curvature invariants $(\kappa,\kappa_s)$ (Figure~\ref{fig signature curve}), whereas in the fixed problem, one uses all four invariants $(v,\kappa,v_s,\kappa_s)$ to parametrize the classifying curve.
 \end{example} 
 
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        % ellipse x=1.6cos t, y=sin t and its image under a rotation by 55 degrees and a translation;
+        % signature (kappa,kappa_s), kappa=ab/(a^2 sin^2 t+b^2 cos^2 t)^{3/2}, kappa_s=kappa'(t)/|x'(t)|; max|kappa_s|=1.4509
+        % signature axes: kappa scaled by 2.3, kappa_s by 1.0339, origin (5.7,-1.4); circle of radius 0.8 has kappa=1.25
+        \draw[line width=0.9pt] (1.600,0.000) -- (1.598,0.052) -- (1.591,0.105) -- (1.580,0.156) -- (1.565,0.208) -- (1.545,0.259) -- (1.522,0.309) -- (1.494,0.358) -- (1.462,0.407) -- (1.426,0.454) -- (1.386,0.500) -- (1.342,0.545) -- (1.294,0.588) -- (1.243,0.629) -- (1.189,0.669) -- (1.131,0.707) -- (1.071,0.743) -- (1.007,0.777) -- (0.940,0.809) -- (0.871,0.839) -- (0.800,0.866) -- (0.726,0.891) -- (0.651,0.914) -- (0.573,0.934) -- (0.494,0.951) -- (0.414,0.966) -- (0.333,0.978) -- (0.250,0.988) -- (0.167,0.995) -- (0.084,0.999) -- (0.000,1.000) -- (-0.084,0.999) -- (-0.167,0.995) -- (-0.250,0.988) -- (-0.333,0.978) -- (-0.414,0.966) -- (-0.494,0.951) -- (-0.573,0.934) -- (-0.651,0.914) -- (-0.726,0.891) -- (-0.800,0.866) -- (-0.871,0.839) -- (-0.940,0.809) -- (-1.007,0.777) -- (-1.071,0.743) -- (-1.131,0.707) -- (-1.189,0.669) -- (-1.243,0.629) -- (-1.294,0.588) -- (-1.342,0.545) -- (-1.386,0.500) -- (-1.426,0.454) -- (-1.462,0.407) -- (-1.494,0.358) -- (-1.522,0.309) -- (-1.545,0.259) -- (-1.565,0.208) -- (-1.580,0.156) -- (-1.591,0.105) -- (-1.598,0.052) -- (-1.600,0.000) -- (-1.598,-0.052) -- (-1.591,-0.105) -- (-1.580,-0.156) -- (-1.565,-0.208) -- (-1.545,-0.259) -- (-1.522,-0.309) -- (-1.494,-0.358) -- (-1.462,-0.407) -- (-1.426,-0.454) -- (-1.386,-0.500) -- (-1.342,-0.545) -- (-1.294,-0.588) -- (-1.243,-0.629) -- (-1.189,-0.669) -- (-1.131,-0.707) -- (-1.071,-0.743) -- (-1.007,-0.777) -- (-0.940,-0.809) -- (-0.871,-0.839) -- (-0.800,-0.866) -- (-0.726,-0.891) -- (-0.651,-0.914) -- (-0.573,-0.934) -- (-0.494,-0.951) -- (-0.414,-0.966) -- (-0.333,-0.978) -- (-0.250,-0.988) -- (-0.167,-0.995) -- (-0.084,-0.999) -- (-0.000,-1.000) -- (0.084,-0.999) -- (0.167,-0.995) -- (0.250,-0.988) -- (0.333,-0.978) -- (0.414,-0.966) -- (0.494,-0.951) -- (0.573,-0.934) -- (0.651,-0.914) -- (0.726,-0.891) -- (0.800,-0.866) -- (0.871,-0.839) -- (0.940,-0.809) -- (1.007,-0.777) -- (1.071,-0.743) -- (1.131,-0.707) -- (1.189,-0.669) -- (1.243,-0.629) -- (1.294,-0.588) -- (1.342,-0.545) -- (1.386,-0.500) -- (1.426,-0.454) -- (1.462,-0.407) -- (1.494,-0.358) -- (1.522,-0.309) -- (1.545,-0.259) -- (1.565,-0.208) -- (1.580,-0.156) -- (1.591,-0.105) -- (1.598,-0.052) -- cycle;
+        \draw[line width=0.9pt] (4.218,-1.239) -- (4.174,-1.211) -- (4.127,-1.187) -- (4.078,-1.166) -- (4.027,-1.149) -- (3.974,-1.136) -- (3.920,-1.126) -- (3.863,-1.121) -- (3.805,-1.119) -- (3.746,-1.122) -- (3.685,-1.128) -- (3.624,-1.138) -- (3.561,-1.153) -- (3.498,-1.170) -- (3.434,-1.192) -- (3.370,-1.218) -- (3.305,-1.247) -- (3.241,-1.279) -- (3.177,-1.316) -- (3.113,-1.355) -- (3.049,-1.398) -- (2.987,-1.444) -- (2.925,-1.493) -- (2.864,-1.545) -- (2.805,-1.599) -- (2.746,-1.657) -- (2.690,-1.716) -- (2.634,-1.778) -- (2.581,-1.843) -- (2.530,-1.909) -- (2.481,-1.976) -- (2.434,-2.046) -- (2.389,-2.117) -- (2.347,-2.189) -- (2.308,-2.261) -- (2.271,-2.335) -- (2.237,-2.410) -- (2.206,-2.484) -- (2.178,-2.559) -- (2.153,-2.634) -- (2.132,-2.709) -- (2.113,-2.783) -- (2.098,-2.856) -- (2.086,-2.929) -- (2.077,-3.001) -- (2.072,-3.071) -- (2.070,-3.140) -- (2.071,-3.208) -- (2.076,-3.273) -- (2.084,-3.337) -- (2.096,-3.398) -- (2.110,-3.457) -- (2.128,-3.514) -- (2.150,-3.568) -- (2.174,-3.619) -- (2.202,-3.668) -- (2.232,-3.713) -- (2.265,-3.755) -- (2.302,-3.794) -- (2.341,-3.829) -- (2.382,-3.861) -- (2.426,-3.889) -- (2.473,-3.913) -- (2.522,-3.934) -- (2.573,-3.951) -- (2.626,-3.964) -- (2.680,-3.974) -- (2.737,-3.979) -- (2.795,-3.981) -- (2.854,-3.978) -- (2.915,-3.972) -- (2.976,-3.962) -- (3.039,-3.947) -- (3.102,-3.930) -- (3.166,-3.908) -- (3.230,-3.882) -- (3.295,-3.853) -- (3.359,-3.821) -- (3.423,-3.784) -- (3.487,-3.745) -- (3.551,-3.702) -- (3.613,-3.656) -- (3.675,-3.607) -- (3.736,-3.555) -- (3.795,-3.501) -- (3.854,-3.443) -- (3.910,-3.384) -- (3.966,-3.322) -- (4.019,-3.257) -- (4.070,-3.191) -- (4.119,-3.124) -- (4.166,-3.054) -- (4.211,-2.983) -- (4.253,-2.911) -- (4.292,-2.839) -- (4.329,-2.765) -- (4.363,-2.690) -- (4.394,-2.616) -- (4.422,-2.541) -- (4.447,-2.466) -- (4.468,-2.391) -- (4.487,-2.317) -- (4.502,-2.244) -- (4.514,-2.171) -- (4.523,-2.099) -- (4.528,-2.029) -- (4.530,-1.960) -- (4.529,-1.892) -- (4.524,-1.827) -- (4.516,-1.763) -- (4.504,-1.702) -- (4.490,-1.643) -- (4.472,-1.586) -- (4.450,-1.532) -- (4.426,-1.481) -- (4.398,-1.432) -- (4.368,-1.387) -- (4.335,-1.345) -- (4.298,-1.306) -- (4.259,-1.271) -- cycle;
+        \draw[line width=0.9pt,dashed] (0.300,-3.300) circle (0.8);
+        \node at (0,0) {$S$};
+        \node at (3.300,-2.550) {$g\cdot S$};
+        \node at (0.300,-3.300) {$S_0$};
+        \fill (1.171,0.682) circle (1.5pt) node[above right,inner sep=2pt] {\small $z$};
+        \fill (3.413,-1.200) circle (1.5pt) node[above left,inner sep=2pt] {\small $g\cdot z$};
+        \draw[->,gray] (5.500,-1.400) -- (9.955,-1.400) node[right,black] {$\kappa$};
+        \draw[->,gray] (5.700,-3.300) -- (5.700,0.500) node[above,black] {$\kappa_s$};
+        \draw[line width=0.9pt] (9.380,-1.400) -- (9.357,-1.799) -- (9.288,-2.165) -- (9.179,-2.469) -- (9.037,-2.694) -- (8.870,-2.836) -- (8.688,-2.900) -- (8.498,-2.898) -- (8.308,-2.845) -- (8.122,-2.757) -- (7.946,-2.648) -- (7.780,-2.530) -- (7.628,-2.410) -- (7.488,-2.294) -- (7.363,-2.186) -- (7.250,-2.086) -- (7.149,-1.997) -- (7.060,-1.917) -- (6.981,-1.846) -- (6.912,-1.783) -- (6.851,-1.728) -- (6.799,-1.679) -- (6.754,-1.636) -- (6.715,-1.597) -- (6.683,-1.562) -- (6.656,-1.531) -- (6.635,-1.502) -- (6.619,-1.475) -- (6.607,-1.449) -- (6.601,-1.424) -- (6.598,-1.400) -- (6.601,-1.376) -- (6.607,-1.351) -- (6.619,-1.325) -- (6.635,-1.298) -- (6.656,-1.269) -- (6.683,-1.238) -- (6.715,-1.203) -- (6.754,-1.164) -- (6.799,-1.121) -- (6.851,-1.072) -- (6.912,-1.017) -- (6.981,-0.954) -- (7.060,-0.883) -- (7.149,-0.803) -- (7.250,-0.714) -- (7.363,-0.614) -- (7.488,-0.506) -- (7.628,-0.390) -- (7.780,-0.270) -- (7.946,-0.152) -- (8.122,-0.043) -- (8.308,0.045) -- (8.498,0.098) -- (8.688,0.100) -- (8.870,0.036) -- (9.037,-0.106) -- (9.179,-0.331) -- (9.288,-0.635) -- (9.357,-1.001) -- (9.380,-1.400) -- cycle;
+        \fill (7.325,-2.152) circle (1.5pt);
+        \filldraw[fill=white] (8.575,-1.400) circle (1.5pt);
+        \node at (8.115,0.750) {$\scrC(S)=\scrC(g\cdot S)$};
+        \node[below,inner sep=5pt] at (8.575,-1.400) {\small $\scrC(S_0)$};
+    \end{tikzpicture}
+    \caption{Left: an ellipse $S$ with semi-axes $a=1.6$, $b=1$, its image $g\cdot S$ under a Euclidean motion $g$, and a circle $S_0$ of radius $0.8$ (dashed). Right: the classifying curve of $S$ in the $(\kappa,\kappa_s)$-plane (the axes have different scales), which is also that of $g\cdot S$; the points $z$ and $g\cdot z$ have the same image (black dot). The classifying curve is traced twice as the ellipse is traced once, because of the symmetry of the ellipse under the rotation by $\pi$. The classifying curve of the circle is a single point (hollow dot).}
+    \label{fig signature curve}
+\end{figure}
+
 See \cite{Calabi1998} for applications of the classifying curve to the problem of object recognition in computer vision. Of course, this ``solution'' reduces one to another potentially difficult \emph{identification problem} --- when do two parametrized submanifolds coincide? One approach to the latter problem is to use the \gls{immt} to realize the classifying submanifold as the graph of a function, which eliminates the reparametrization ambiguity. Alternatively, in an algebraic context, a solution can be provided by Gr\"obner basis techniques. Neither approach completely resolves the general identification problem, but particular cases can often be handled effectively.
 
 \begin{rem}
@@ -3889,32 +3915,6 @@ where $I$ ranges over strictly increasing multi-indices $1\leq i_1\leq \ldots\le
 \begin{example}
     The components Maurer-Cartan form $\theta_G$ on a Lie group $G$ w.r.t.\ an arbitrary basis of the Lie algebra comprise a global coframe for $\T^\ast G$.
 \end{example}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        % ellipse x=1.6cos t, y=sin t and its image under a rotation by 55 degrees and a translation;
-        % signature (kappa,kappa_s), kappa=ab/(a^2 sin^2 t+b^2 cos^2 t)^{3/2}, kappa_s=kappa'(t)/|x'(t)|; max|kappa_s|=1.4509
-        % signature axes: kappa scaled by 2.3, kappa_s by 1.0339, origin (5.7,-1.4); circle of radius 0.8 has kappa=1.25
-        \draw[line width=0.9pt] (1.600,0.000) -- (1.598,0.052) -- (1.591,0.105) -- (1.580,0.156) -- (1.565,0.208) -- (1.545,0.259) -- (1.522,0.309) -- (1.494,0.358) -- (1.462,0.407) -- (1.426,0.454) -- (1.386,0.500) -- (1.342,0.545) -- (1.294,0.588) -- (1.243,0.629) -- (1.189,0.669) -- (1.131,0.707) -- (1.071,0.743) -- (1.007,0.777) -- (0.940,0.809) -- (0.871,0.839) -- (0.800,0.866) -- (0.726,0.891) -- (0.651,0.914) -- (0.573,0.934) -- (0.494,0.951) -- (0.414,0.966) -- (0.333,0.978) -- (0.250,0.988) -- (0.167,0.995) -- (0.084,0.999) -- (0.000,1.000) -- (-0.084,0.999) -- (-0.167,0.995) -- (-0.250,0.988) -- (-0.333,0.978) -- (-0.414,0.966) -- (-0.494,0.951) -- (-0.573,0.934) -- (-0.651,0.914) -- (-0.726,0.891) -- (-0.800,0.866) -- (-0.871,0.839) -- (-0.940,0.809) -- (-1.007,0.777) -- (-1.071,0.743) -- (-1.131,0.707) -- (-1.189,0.669) -- (-1.243,0.629) -- (-1.294,0.588) -- (-1.342,0.545) -- (-1.386,0.500) -- (-1.426,0.454) -- (-1.462,0.407) -- (-1.494,0.358) -- (-1.522,0.309) -- (-1.545,0.259) -- (-1.565,0.208) -- (-1.580,0.156) -- (-1.591,0.105) -- (-1.598,0.052) -- (-1.600,0.000) -- (-1.598,-0.052) -- (-1.591,-0.105) -- (-1.580,-0.156) -- (-1.565,-0.208) -- (-1.545,-0.259) -- (-1.522,-0.309) -- (-1.494,-0.358) -- (-1.462,-0.407) -- (-1.426,-0.454) -- (-1.386,-0.500) -- (-1.342,-0.545) -- (-1.294,-0.588) -- (-1.243,-0.629) -- (-1.189,-0.669) -- (-1.131,-0.707) -- (-1.071,-0.743) -- (-1.007,-0.777) -- (-0.940,-0.809) -- (-0.871,-0.839) -- (-0.800,-0.866) -- (-0.726,-0.891) -- (-0.651,-0.914) -- (-0.573,-0.934) -- (-0.494,-0.951) -- (-0.414,-0.966) -- (-0.333,-0.978) -- (-0.250,-0.988) -- (-0.167,-0.995) -- (-0.084,-0.999) -- (-0.000,-1.000) -- (0.084,-0.999) -- (0.167,-0.995) -- (0.250,-0.988) -- (0.333,-0.978) -- (0.414,-0.966) -- (0.494,-0.951) -- (0.573,-0.934) -- (0.651,-0.914) -- (0.726,-0.891) -- (0.800,-0.866) -- (0.871,-0.839) -- (0.940,-0.809) -- (1.007,-0.777) -- (1.071,-0.743) -- (1.131,-0.707) -- (1.189,-0.669) -- (1.243,-0.629) -- (1.294,-0.588) -- (1.342,-0.545) -- (1.386,-0.500) -- (1.426,-0.454) -- (1.462,-0.407) -- (1.494,-0.358) -- (1.522,-0.309) -- (1.545,-0.259) -- (1.565,-0.208) -- (1.580,-0.156) -- (1.591,-0.105) -- (1.598,-0.052) -- cycle;
-        \draw[line width=0.9pt] (4.218,-1.239) -- (4.174,-1.211) -- (4.127,-1.187) -- (4.078,-1.166) -- (4.027,-1.149) -- (3.974,-1.136) -- (3.920,-1.126) -- (3.863,-1.121) -- (3.805,-1.119) -- (3.746,-1.122) -- (3.685,-1.128) -- (3.624,-1.138) -- (3.561,-1.153) -- (3.498,-1.170) -- (3.434,-1.192) -- (3.370,-1.218) -- (3.305,-1.247) -- (3.241,-1.279) -- (3.177,-1.316) -- (3.113,-1.355) -- (3.049,-1.398) -- (2.987,-1.444) -- (2.925,-1.493) -- (2.864,-1.545) -- (2.805,-1.599) -- (2.746,-1.657) -- (2.690,-1.716) -- (2.634,-1.778) -- (2.581,-1.843) -- (2.530,-1.909) -- (2.481,-1.976) -- (2.434,-2.046) -- (2.389,-2.117) -- (2.347,-2.189) -- (2.308,-2.261) -- (2.271,-2.335) -- (2.237,-2.410) -- (2.206,-2.484) -- (2.178,-2.559) -- (2.153,-2.634) -- (2.132,-2.709) -- (2.113,-2.783) -- (2.098,-2.856) -- (2.086,-2.929) -- (2.077,-3.001) -- (2.072,-3.071) -- (2.070,-3.140) -- (2.071,-3.208) -- (2.076,-3.273) -- (2.084,-3.337) -- (2.096,-3.398) -- (2.110,-3.457) -- (2.128,-3.514) -- (2.150,-3.568) -- (2.174,-3.619) -- (2.202,-3.668) -- (2.232,-3.713) -- (2.265,-3.755) -- (2.302,-3.794) -- (2.341,-3.829) -- (2.382,-3.861) -- (2.426,-3.889) -- (2.473,-3.913) -- (2.522,-3.934) -- (2.573,-3.951) -- (2.626,-3.964) -- (2.680,-3.974) -- (2.737,-3.979) -- (2.795,-3.981) -- (2.854,-3.978) -- (2.915,-3.972) -- (2.976,-3.962) -- (3.039,-3.947) -- (3.102,-3.930) -- (3.166,-3.908) -- (3.230,-3.882) -- (3.295,-3.853) -- (3.359,-3.821) -- (3.423,-3.784) -- (3.487,-3.745) -- (3.551,-3.702) -- (3.613,-3.656) -- (3.675,-3.607) -- (3.736,-3.555) -- (3.795,-3.501) -- (3.854,-3.443) -- (3.910,-3.384) -- (3.966,-3.322) -- (4.019,-3.257) -- (4.070,-3.191) -- (4.119,-3.124) -- (4.166,-3.054) -- (4.211,-2.983) -- (4.253,-2.911) -- (4.292,-2.839) -- (4.329,-2.765) -- (4.363,-2.690) -- (4.394,-2.616) -- (4.422,-2.541) -- (4.447,-2.466) -- (4.468,-2.391) -- (4.487,-2.317) -- (4.502,-2.244) -- (4.514,-2.171) -- (4.523,-2.099) -- (4.528,-2.029) -- (4.530,-1.960) -- (4.529,-1.892) -- (4.524,-1.827) -- (4.516,-1.763) -- (4.504,-1.702) -- (4.490,-1.643) -- (4.472,-1.586) -- (4.450,-1.532) -- (4.426,-1.481) -- (4.398,-1.432) -- (4.368,-1.387) -- (4.335,-1.345) -- (4.298,-1.306) -- (4.259,-1.271) -- cycle;
-        \draw[line width=0.9pt,dashed] (0.300,-3.300) circle (0.8);
-        \node at (0,0) {$S$};
-        \node at (3.300,-2.550) {$g\cdot S$};
-        \node at (0.300,-3.300) {$S_0$};
-        \fill (1.171,0.682) circle (1.5pt) node[above right,inner sep=2pt] {\small $z$};
-        \fill (3.413,-1.200) circle (1.5pt) node[above left,inner sep=2pt] {\small $g\cdot z$};
-        \draw[->,gray] (5.500,-1.400) -- (9.955,-1.400) node[right,black] {$\kappa$};
-        \draw[->,gray] (5.700,-3.300) -- (5.700,0.500) node[above,black] {$\kappa_s$};
-        \draw[line width=0.9pt] (9.380,-1.400) -- (9.357,-1.799) -- (9.288,-2.165) -- (9.179,-2.469) -- (9.037,-2.694) -- (8.870,-2.836) -- (8.688,-2.900) -- (8.498,-2.898) -- (8.308,-2.845) -- (8.122,-2.757) -- (7.946,-2.648) -- (7.780,-2.530) -- (7.628,-2.410) -- (7.488,-2.294) -- (7.363,-2.186) -- (7.250,-2.086) -- (7.149,-1.997) -- (7.060,-1.917) -- (6.981,-1.846) -- (6.912,-1.783) -- (6.851,-1.728) -- (6.799,-1.679) -- (6.754,-1.636) -- (6.715,-1.597) -- (6.683,-1.562) -- (6.656,-1.531) -- (6.635,-1.502) -- (6.619,-1.475) -- (6.607,-1.449) -- (6.601,-1.424) -- (6.598,-1.400) -- (6.601,-1.376) -- (6.607,-1.351) -- (6.619,-1.325) -- (6.635,-1.298) -- (6.656,-1.269) -- (6.683,-1.238) -- (6.715,-1.203) -- (6.754,-1.164) -- (6.799,-1.121) -- (6.851,-1.072) -- (6.912,-1.017) -- (6.981,-0.954) -- (7.060,-0.883) -- (7.149,-0.803) -- (7.250,-0.714) -- (7.363,-0.614) -- (7.488,-0.506) -- (7.628,-0.390) -- (7.780,-0.270) -- (7.946,-0.152) -- (8.122,-0.043) -- (8.308,0.045) -- (8.498,0.098) -- (8.688,0.100) -- (8.870,0.036) -- (9.037,-0.106) -- (9.179,-0.331) -- (9.288,-0.635) -- (9.357,-1.001) -- (9.380,-1.400) -- cycle;
-        \fill (7.325,-2.152) circle (1.5pt);
-        \filldraw[fill=white] (8.575,-1.400) circle (1.5pt);
-        \node at (8.115,0.750) {$\scrC(S)=\scrC(g\cdot S)$};
-        \node[below,inner sep=5pt] at (8.575,-1.400) {\small $\scrC(S_0)$};
-    \end{tikzpicture}
-    \caption{Left: an ellipse $S$ with semi-axes $a=1.6$, $b=1$, its image $g\cdot S$ under a Euclidean motion $g$, and a circle $S_0$ of radius $0.8$ (dashed). Right: the classifying curve of $S$ in the $(\kappa,\kappa_s)$-plane (the axes have different scales), which is also that of $g\cdot S$; the points $z$ and $g\cdot z$ have the same image (black dot). The classifying curve is traced twice as the ellipse is traced once, because of the symmetry of the ellipse under the rotation by $\pi$. The classifying curve of the circle is a single point (hollow dot).}
-    \label{fig signature curve}
-\end{figure}
 
 Suppose we are given two coframes, one $\bm\theta$ on a manifold $M$, and $\bar{\bm\theta}$ on a manifold $\wb M$ of the \emph{same} dimension $n$. The basic \emph{equivalence problem} for coframes is to determine whether the two coframes can be mapped to each other by a (local) diffeomorphism $F:M\to \wb M$, so that 
 \[F^\ast\wb{\theta}^i=\theta^i,\quad i=1,\ldots,n.\label{eq 8.7 OlverEquiv}\]
@@ -4453,7 +4453,7 @@ Three kinds of functions have now appeared, and it is worth keeping them apart: 
     Consider the usual action \eqref{eq 3.3 OlverCo2} of $\SO_2$, which is regular on $M=\bbR^2\setminus\{0\}$. The positive $u$-axis defines a slice $\varSigma=\{(0,v)\mid v>0\}$ to the orbits (Figure~\ref{fig slice moving frame}). The map $I:M\to \varSigma$ which rotates the point $(x,u)$ to the point $(0,r)\in\varSigma$, where $r=\sqrt{x^2+u^2}$, is clearly $\SO_2$-equivariant. The moving frame $\rho:M\to \SO_2$ induced by this choice of slice is therefore given by the equivariant map $\phi=\arctan (x/u)\in\SO_2$ that computes the angle of rotation needed to get from $(x,u)$ to the slice. The corresponding moving frame section $\sigma$ is given by $\sigma(x,u)=(\arctan(x/u),(x,u))$. Pulling back the lifted invariants \eqref{eq 3.6 OlverCo2} produces the invariants $\sigma^\ast y=0$, $\sigma^\ast v=r$. If $f(x,u)$ is any function, then $L(\phi,(x,u))=f(y,v)$ is its lifted counterpart, and so its invariantization is the radial invariant $\iota[f](x,u)=f(0,r)$. The reader should try computing other moving frames and the corresponding invariants by choosing other slices, e.g., $\{(v,v)\mid v>0\}$, or $\{(v,v^2)\mid v>0\}$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % orbits of SO_2 (circles of radius 1.2, 1.85, 2.5), slice = positive u-axis, m at polar angle 20 degrees
@@ -4666,7 +4666,7 @@ The characterization of submanifolds that are singular to all orders is of impor
     The parabolas and straight lines form the general solution to the ODE $u_{xx}u_{xxxx}-\frac53 u_{xxx}^2=0$ (Figure~\ref{fig osculating parabola}).
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % u=1/x on [0.42,2.6], unit 2.1cm; at (1,1): tangent line u=2-x and osculating parabola (x,u)=(1+t+t^2/2, 1-t+t^2/2)
@@ -5456,7 +5456,7 @@ In particular, $S$ has maximal symmetry iff it has rank $0$, meaning that all th
     Any translationally equivalent surface $\wb S$ must have the same classifying manifold, so that $\wb S$ also has order $1$ and rank $2$, and has the same functional relationships among its corresponding twelve invariants. All twelve are polynomials in $a_1=-x/y$ and $a_3=-1/y$, so $\scrC(S)$ is a graph over its projection to the coordinates $(a_1,a_2,a_3)$ (Figure~\ref{fig translation classifying}).
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \input{figures/translation_classifying}
@@ -5621,7 +5621,7 @@ If $G^{(r)}$ acts freely on $\rmJ^r$, then the group transformation $g(z)$ deter
     The rigidity order of a circle under the Euclidean group $\rmE_2$ is two, since the only curves that are second-order congruent to a circle are translates of it. On the other hand, a generic curve in the plane has rigidity order $3$ under $\rmE_2$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % logarithmic spiral r=1.7 exp(0.25 theta), theta in [-1.5,2.7]; tangent line and osculating circle
@@ -6012,7 +6012,7 @@ The first dependency between $\wh\eta_0^1$ and $\wh\eta_0^4$ leads to the reduct
     Finally, the Maurer-Cartan equations for the Euclidean group reduce to the classical Frenet-Serret equations for curves.\index{Equation!Frenet-Serret} The curvature was obtained by normalization, without any forms, in Example~\ref{ex se2 normalization}.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % plane curve x(t)=(t,t^2/2), unit 1.5cm; frames at t=0.5 and t=1.7; osculating circle at t=0.5 has radius (1+t^2)^{3/2}=1.398
@@ -6299,7 +6299,7 @@ Therefore, let us focus on first-order $G$-structures for the moment. In the fir
     \[\theta_u(X)=\iota_u^{-1}(\pi_\ast(X)),\quad u\in\Fr(\T M),\; X\in \T_u \Fr(\T M).\]
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % M: parallelogram patch; frame bundle: box of vertical fibers above it
@@ -6614,7 +6614,7 @@ By counting dimensions, the kernel of any pseudo-connection $\omega$ at any poin
 
 On the other hand, if $p\in P$, then the soldering form $\theta$ maps $\T_p P$ surjectively onto $V$ and its kernel is exactly the vertical subspace $\ker\pi_{\ast}$. Thus, restricted to any horizontal subspace $\calH_p<\T_p P$, $\theta$ becomes an isomorphism. In other words, a pseudo-connection specifies ``horizontal'' directions in the bundle, and the soldering form identifies them with directions in the model tangent space of $M$, which we call $V$. Let us now show that the space of all possible choices of pseudo-connection is an affine space.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % P as a box of fibers over M (a line); two horizontal subspaces at p
@@ -6656,7 +6656,7 @@ Based on our discussion of the jet bundles in the preceding \chap, the total spa
 
 We have successfully lifted the coframe on $M$ to form a local coframe on $P$ in ``as close to canonical'' a way as possible and described the total space $\rmJ^1 P$ of such liftings. From here, we can essentially follow the solution of the equivalence problem for coframes: we compute the derivatives of the coframe on $P$ and extract the structure functions. The crucial complication is that, in a $G$-equivalence problem, there is \emph{no single coframe} on $P$, but rather a continuum of different liftings of the local coframe on $M$. Only the parts of the structure functions of these coframes on $P$ that are independent of the choice of this lifting (i.e., of the pseudo-connection) are intrinsic quantities of the $G$-structure. It is \emph{these} quantities that are called the \emph{structure functions of the $G$-structure}, or sometimes the \emph{intrinsic structure functions}. In common cases, it turns out to be possible to identify a \emph{canonical coframe} (potentially not on $P$ but on some prolongation) known as a \emph{Cartan geometry}, in which case these \emph{are} the structure functions of that coframe.\index{Cartan geometry}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % left: coordinate frame field; the two paths close up
@@ -6751,7 +6751,7 @@ we can form an \emph{invariant} function $[c]:P\to \coker\delta$.
 \end{rem}
 
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \begin{center}
         \begin{tikzpicture}[>=stealth,scale=1]
                 \draw[gray] (-2.5,0) -- (2.5,0);
@@ -6865,7 +6865,7 @@ The converse of Corollary~\ref{thm vii.2.2 Sternberg} is true for \emph{some} gr
     and so $\eta\circ c:P\to \Hom(V_1\wedge V_1,V\slash V_1)$.
 \end{rem}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % Horizontal lift of the square [0,a]^2, a=1.8, from the origin.
@@ -10817,7 +10817,7 @@ One of the main theorems about prolongation is the following strengthening of Th
 
 The full process for describing the integral manifolds of a system is thus summarized by \emph{Cartan's algorithm}, illustrated by the flow chart in Figure~\ref{fig cartan algorithm} for linear Pfaffian systems (it is essentially the same for all systems). 
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,font=\footnotesize,
             box/.style={draw,align=center,inner sep=4pt}]
@@ -12817,13 +12817,6 @@ Having constructed $h$, we can finally define a natural orthonormal frame. Note 
 
 Thus, Darboux frames provide the necessary unique lifting of $\varSigma$ into $\SE_3$, and $H,K$ become well-defined differential invariants. The main question now is: to what extent do the functions $H$ and $K$ determine the surface? That is, given an open subset $U\subset\bbR^2$ and functions $H,K\in C^\infty(U)$, does there exist (locally) a map $\bf{x}:U\to \bbE^3$ such that $H$ and $K$ are (the pullbacks of) the mean and Gauss curvatures of $\varSigma=\bf{x}(U)$? There are certain inequalities on admissible pairs of functions because $H,K$ are symmetric functions of the principal curvatures (so, e.g., $H=0$ implies $K\leq 0$). However, stronger compatibility conditions are uncovered when one differentiates and checks that mixed partials commute (in the spirit of the Frobenius Theorem). But first, consider the following two examples of surfaces which demonstrate that $H$ and $K$ don't uniquely determine an immersed surface even in the absence of umbilic points.
 
-\begin{figure}[tp]
-    \centering
-    \input{figures/helicoid}
-    \caption{A $1$-parameter family of minimal ($H=0$) isometric immersions of a surface connecting the helicoid (top left) to the catenoid (bottom right). From \cite{Spivak3}.}
-    \label{fig:helicoid}
-\end{figure}
-
 \begin{example}[Helicoid]\label{ex helicoid}
     Let $a>0$ be a constant and consider the following map $\bf{x}:\bbR^2\to \bbR^3$:
     \[\bf{x}(s,t)=(s\cos t,s\sin t,at).\]
@@ -13567,7 +13560,7 @@ We now examine a geometrically natural class of surfaces, called \emph{linear We
     As we showed in Theorem~\ref{thm invariant equations}, all differential equations with a given symmetry group can be written in terms of only the differential invariants of that group, which allows one to classify all invariant differential equations. In the context of surfaces, equations written in terms of $H$, $K$, and their covariant derivatives, describe valid conguency-invariant families of surfaces in Euclidean space. Any functional relationship between $H$ and $K$ also imposes functional relationships between all of their derivatives. Weingarten surfaces are thus the simplest such family of surfaces, namely the surfaces with one-dimensional classifying space (``rank $1$ surfaces'' in the language of Definition~\ref{defn rank of submanifold}), see Figure~\ref{fig:weingarten}.
 \end{rem}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \includegraphics[scale=1]{figures/weingarten.pdf}
     \caption{Top row: B-spline surface $S$, corresponding isolines of Gaussian curvature $K$ (red) and mean curvature $H$ (blue), and
@@ -13649,7 +13642,7 @@ Since $(\bf{T},\bf{\epsilon},e_3)$ gives an orthonormal frame of $\bbE^3$, when 
     0&\kappa_{\mathrm{g}}&0&-\tau_{\mathrm{g}}\\
     0&\kappa_{\mathrm{n}}&\tau_{\mathrm{g}}&0
 \end{pmatrix}\dd s\]
-for some functions $\kappa_{\mathrm{g}}(s),\kappa_{\mathrm{n}}(s),\tau_{\mathrm{g}}(s)$. To interpret these functions, notice that 
+for some functions $\kappa_{\mathrm{g}}(s),\kappa_{\mathrm{n}}(s),\tau_{\mathrm{g}}(s)$ (Figure~\ref{fig:geodesic curvature}). To interpret these functions, notice that 
 \begin{align}
     \kappa_{\mathrm{g}}&=\kappa\sin\varpi=\<\kappa \bf{N},\bf{\epsilon}\>;\\
     \kappa_{\mathrm{n}}&=\kappa\cos\varpi=\<\kappa \bf{N},e_3\>.\\
@@ -13685,7 +13678,7 @@ Finally, $\tau_{\mathrm{g}}$ measures what the torsion (as a curve in $\bbE^3$) 
     \end{enumerate}
 \end{xca}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \draw[line width=.5pt] (0.57,0.45) .. controls (0.73,0.97) and (0.90,1.45) .. (1.30,1.86) .. controls (1.70,2.26) and (2.19,2.47) .. (2.61,2.80);
@@ -13761,7 +13754,7 @@ Conversely, we may start with a solution of the \gls{sge} and produce a pseudosp
 \]
 and $2u$ is the angle between the $x$ and $y$-curves. From here it is easy to see that $H=-2\cot(2u)$. \gls{sge} is equivalent to the Gauss-Kodazzi equations on $H$ with $K=-1$, so by the Fundamental Theorem of Surfaces, each solution of \gls{sge} determines a unique immersed surface up to a rigid motion. 
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/SG1soliton}
     \caption{The $1$-soliton solution \eqref{eq SGE 1-soliton} (with lines of constant $y$) of \gls{sge} and the corresponding pseudospherical surfaces for different values of $\lambda^2$. The first three surfaces have the lines of curvature marked on them. The rightmost is the pseudosphere $\lambda=1$ with the asymptotic lines marked on it. Note the asymptotic lines becoming tangent at the edge of the surface.}
@@ -13786,7 +13779,7 @@ For example, the famous \emph{1-soliton}\index{soliton} solution (also called a 
 \[u=2\arctan(c\exp(\lambda x+\lambda^{-1}y)),\quad c\neq 0, \lambda\neq 0,\label{eq SGE 1-soliton}\]
 gives the standard \emph{pseudosphere} when $\lambda^2=1$ and \emph{Dini's surfaces} when $\lambda^2\neq 1$, see Figure~\ref{fig: SGE 1-soliton}.\index{Pseudosphere}\index{Dini's surface} (Note that $c$ can be assumed to be $1$ after a shift and/or flip of one of the axes.)
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering 
     \input{figures/poincare}
     \caption{Poincar\'e's hyperbolic half-plane and disk models with some of their geodesics.}
@@ -13919,6 +13912,13 @@ We can immediately observe that multiplying $f$ (or $\theta$) by a unit complex 
     \[f(z)=-\i \rme^{-\i z/a},\quad g(z)=\rme^{\i z/a},\quad a>0,\]
     and its conjugate surface is the helicoid (although a slight reparametrization will be necessary to bring to the same form as in Example~\ref{ex helicoid}). This agrees with the standard way of picturing the Riemann surface of $z=\ln w$ as a helicoid. The rest of this $1$-parameter family of surfaces is shown in Figure~\ref{fig:helicoid}.
 \end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/helicoid}
+    \caption{A $1$-parameter family of minimal ($H=0$) isometric immersions of a surface connecting the helicoid (top left) to the catenoid (bottom right). From \cite{Spivak3}.}
+    \label{fig:helicoid}
+\end{figure}
 
 
 \begin{xca}
@@ -14098,7 +14098,7 @@ B\"acklund transformations are a particular form of integrable extension which a
     One can also obtain other interesting exact solutions from these formulas. While $\lambda_1$ and $\lambda_2$ are real, we can put $\lambda_1=\rme^{\i t}=-\lambda_2^{-1}$ for $t\in \bbR$, and discover that the formula for the $2$-soliton solution gives another real solution of sine-Gordon, which is periodic in $x-y$ and is called a \emph{breather} (Figure~\ref{fig:breather}).
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \includegraphics[scale=0.2]{figures/SG2soliton.png}
     \caption{A $2$-soliton solution of \gls{sge} (height profiles at constant $y$ for \eqref{eq sge 2-soliton}) and the corresponding pseudospherical surface.}
@@ -14126,7 +14126,7 @@ Note that $J$ need not be transverse to the fibers of $\pr_1$ or $\pr_2$.
     Let $\theta$ be the standard cotact form on $\rmJ^1(\bbR^2,\bbR)$. On $B_\lambda$, let $J=\<\pr_1^\ast\theta,\pr_2^\ast\wb\theta\>$. Then it is easy to check that (\ref{eq 7.37a Ivey}-\ref{eq 7.37b Ivey}) are satisfied.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \includegraphics[scale=0.2]{figures/SGbreather.png}
     \caption{A breather wave solution of \gls{sge} (height profiles at constant $x+y$) and the corresponding pseudospherical surface.}
@@ -14454,7 +14454,7 @@ On a closed surface $\varSigma$, we will consider vector fields $X$ that have on
 \[\ind X\coloneqq \sum_{i=1}^r \ind_{m_i}X.\]
 One can prove directly that $\ind X=\chi(\varSigma)$ for any admissible $X$, as was first done by Poincar\'e in 1881. The idea is to first show that the index is independent of the particular vector field $X$, and then to associate to every triangulation a standard vector field as in Figure~\ref{fig poincare-hopf} whose index is manifestly $V-E+F$. Instead of detailing this argument, we will obtain the same result indirectly via the following theorem.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/poincare-hopf}
     \caption{A standard vector field associated to a triangulation in the direct proof of Poincar\'e's Theorem. From \cite{Ivey}. \label{fig poincare-hopf}}

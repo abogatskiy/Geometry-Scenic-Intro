@@ -1,19 +1,233 @@
-The following tracks provide shorter routes through the book focused more on specific topics. Some of them are significantly longer than others, and some are not yet finished (particularly the last three).
+% Ragged bottom: the diagrams cannot break, so a stretched page would open gaps above them. The group keeps the setting local.
+\begingroup
+\raggedbottom
+The diagrams below give shorter routes through the book, each focused on one topic. An arrow from one \chap\ to another means that the second uses the first. Gray boxes are the \chap s a route needs. White boxes, joined by dashed arrows, are \chap s it uses only occasionally, for an example or a remark; they can be looked up when they come up. A box with a thick frame stands for an earlier route as a whole, and a dotted frame marks \chap s that are not yet written. Some routes are much longer than others, and the later ones are not finished.
 
-\begin{itemize}
-    \item \textbf{Basic differential geometry:} \Chap s \ref{ch category I}-\ref{ch: differential forms}.
-    \item \textbf{Lie theory:} requires basic differential geometry; \Chap s \ref{ch Lie I}, \ref{chap: Lie theory ii}-\ref{sec: Lie theory iii}, \ref{ch applications in Lie groups}, \Part~\ref{part Lie Theory}.
-    \item \textbf{Bundles and connections:} requires basic differential geometry; \Chap s \ref{chap: Fiber bundles}-\ref{ch: differential forms}, \ref{ch group actions}-\ref{ch pfb}, \ref{ch: connections}-\ref{ch affine structures}.
-    \item \textbf{Cartan geometry:} requires bundles and includes connections; \Part s \ref{Part Structured Geom I}-\ref{Part Structured Geom II}. This includes several relatively independent parts:
-        \begin{itemize}
-            \item Symmetries in differential equations: \Chap~\ref{ch: diff eq and sym}.
-            \item Equivalence problems: \S\ref{sec: jets and cartan distr}, \Chap~\ref{ch equivalence problems}.
-            \item Exterior differential systems: \Chap s \ref{chap: EDSs}.
-            \item Theory of surfaces in Euclidean space: \Chap s \ref{chap: EDSs}-\ref{chap curves and surfaces}
-            \item Klein and Cartan geometries: \Chap~\ref{chap: Klein geom}, \Part~\ref{Part Structured Geom II}.
-        \end{itemize}
-    \item \textbf{Homology and cohomology:} particular \chap s require basic differential geometry; \Chap s \ref{ch category I}-\ref{ch: general topology}, \ref{ch homotopy theory}, \Part~\ref{Part Homology}.
-    \item \textbf{Riemann surfaces and integrable systems:} requires Riemannian and complex geometry; \S\ref{sec: complex projective curves}, \S\ref{sec: zero curvature}, \Chap~\ref{ch riemann surfaces}, \S\ref{sec: integrable systems}.
-    \item \textbf{Classical geometries:} requires bundles and connections; \Part~\ref{Part Classical Geom}.
-    \item \textbf{Gauge theory:} requires bundles and connections; \Chap s \ref{ch riemannian geom}-\ref{ch complex geom}, \Part~\ref{Part III}.
-\end{itemize}
+\tikzset{
+    guide/.style={draw, rounded corners=2pt, align=center, text width=2.05cm, minimum height=0.8cm, inner sep=2pt, font=\scriptsize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    need/.style={guide, fill=gray!20},
+    occ/.style={guide, fill=white},
+    route/.style={guide, fill=gray!20, very thick},
+    planned/.style={dotted, thick},
+}
+
+\section*{Basic differential geometry}
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[need] (c1) at (0,0) {\ref{ch category I}\\Category theory I};
+    \node[need] (c2) at (2.55,0) {\ref{ch: general topology}\\General topology};
+    \node[need] (c3) at (5.1,0) {\ref{ch manifolds}\\Manifolds};
+    \node[need] (c7) at (7.65,0) {\ref{chap: Fiber bundles}\\Fiber bundles};
+    \node[need] (c8) at (10.2,0) {\ref{ch vector bundles}\\Vector bundles};
+    \node[need] (c4) at (2.55,-1.2) {\ref{ch covering spaces}\\Covering spaces};
+    \node[need] (c5) at (5.1,-1.2) {\ref{ch homotopy theory}\\Homotopy theory};
+    \node[need] (c6) at (7.65,-1.2) {\ref{ch Lie I}\\Lie theory I};
+    \node[need] (c9) at (10.2,-1.2) {\ref{ch vector fields}\\Vector fields};
+    \node[need] (c10) at (10.2,-2.4) {\ref{ch: differential forms}\\Differential forms};
+    \draw[->] (c1) -- (c2);
+    \draw[->] (c2) -- (c3);
+    \draw[->] (c3) -- (c7);
+    \draw[->] (c7) -- (c8);
+    \draw[->] (c2) -- (c4);
+    \draw[->] (c4) -- (c5);
+    \draw[->] (c3) -- (c6);
+    \draw[->] (c8) -- (c9);
+    \draw[->] (c9) -- (c10);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Homology and cohomology}
+Only the cohomology of differential forms needs the differential geometry.
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[need] (c1) at (0,0) {\ref{ch category I}\\Category theory I};
+    \node[need] (c2) at (2.55,0) {\ref{ch: general topology}\\General topology};
+    \node[need] (c31) at (5.1,0) {\ref{ch homology of spaces}\\Homology of spaces};
+    \node[need] (c32) at (7.65,0) {\ref{ch derived functors}\\Derived functors};
+    \node[need] (c33) at (10.2,0) {\ref{ch homological algebra IV}\\Homological algebra IV};
+    \node[need] (c29) at (2.55,-1.2) {\ref{ch homological algebra I}\\Homological algebra I};
+    \node[occ] (c5) at (5.1,-1.2) {\ref{ch homotopy theory}\\Homotopy theory};
+    \node[need] (c36) at (7.65,-1.2) {\ref{ch group cohomology}\\Group (co)homology};
+    \node[need, planned] (cpl) at (10.2,-1.2) {\ref{ch spectral sequences}, \ref{ch cohomology of spaces}, \ref{ch: Lie algebra cohomology}--\ref{ch cohomology applications}\\Further cohomology};
+    \node[need] (c10) at (2.55,-2.4) {\ref{ch: differential forms}\\Differential forms};
+    \node[need] (c30) at (5.1,-2.4) {\ref{ch differential form cohomology}\\Cohomology of forms};
+    \node[occ] (c23) at (7.65,-2.4) {\ref{ch riemannian geom}\\Riemannian geometry};
+    \node[occ] (c24) at (10.2,-2.4) {\ref{ch complex geom}\\Complex geometry};
+    \draw[->] (c1) -- (c2);
+    \draw[->] (c2) -- (c31);
+    \draw[->] (c31) -- (c32);
+    \draw[->] (c32) -- (c33);
+    \draw[->] (c1) -- (c29);
+    \draw[->] (c29) -- (c31);
+    \draw[->, dashed] (c5) -- (c31);
+    \draw[->] (c32) -- (c36);
+    \draw[->] (c33) -- (cpl);
+    \draw[->] (c10) -- (c30);
+    \draw[->] (c29) -- (c30);
+    \draw[->, dashed] (c23) -- (c30);
+    \draw[->, dashed] (c24) to[out=-150, in=-30] (c30);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Bundles and connections}
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (b) at (0,0) {\ref{ch category I}--\ref{ch: differential forms}\\Basic differential geometry};
+    \node[need] (c11) at (2.55,0) {\ref{chap: Lie theory ii}\\Lie theory II};
+    \node[need] (c12) at (5.1,0) {\ref{sec: Lie theory iii}\\Lie theory III};
+    \node[need] (c13) at (7.65,0) {\ref{ch group actions}\\Group actions};
+    \node[need] (c14) at (10.2,0) {\ref{ch pfb}\\Principal bundles};
+    \node[occ] (c19) at (5.1,-1.2) {\ref{chap curves and surfaces}\\Curves and surfaces};
+    \node[need] (c20) at (7.65,-1.2) {\ref{ch: connections}\\Connections};
+    \node[need] (c21) at (10.2,-1.2) {\ref{ch affine structures}\\Affine structures};
+    \node[occ] (c15) at (7.65,-2.4) {\ref{chap: Klein geom}\\Klein geometry};
+    \node[occ] (c17) at (10.2,-2.4) {\ref{ch equivalence problems}\\Equivalence problems};
+    \draw[->] (b) -- (c11);
+    \draw[->] (c11) -- (c12);
+    \draw[->] (c12) -- (c13);
+    \draw[->] (c13) -- (c14);
+    \draw[->] (c14) -- (c20);
+    \draw[->] (c20) -- (c21);
+    \draw[->, dashed] (c19) -- (c20);
+    \draw[->, dashed] (c15) -- (c21);
+    \draw[->, dashed] (c17) -- (c21);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Cartan geometry}
+\Part s~\ref{Part Structured Geom I} and~\ref{Part Structured Geom II} contain several relatively independent routes: symmetries of differential equations (\Chap~\ref{ch: diff eq and sym}), equivalence problems (\Chap~\ref{ch equivalence problems}, after \S\ref{sec: jets and cartan distr}), exterior differential systems and the theory of surfaces in Euclidean space (\Chap s~\ref{chap: EDSs} and~\ref{chap curves and surfaces}), and Klein and Cartan geometries (\Chap s~\ref{chap: Klein geom} and~\ref{ch: cartan geom}).
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (b) at (0,0) {\ref{ch category I}--\ref{ch: differential forms}\\Basic differential geometry};
+    \node[need] (c16) at (2.55,0) {\ref{ch: diff eq and sym}\\Differential equations};
+    \node[need] (c17) at (5.1,0) {\ref{ch equivalence problems}\\Equivalence problems};
+    \node[need] (c18) at (7.65,0) {\ref{chap: EDSs}\\Exterior differential systems};
+    \node[need] (c19) at (10.2,0) {\ref{chap curves and surfaces}\\Curves and surfaces};
+    \node[route] (bc) at (0,-1.35) {Bundles and connections};
+    \node[need] (c15) at (2.55,-1.35) {\ref{chap: Klein geom}\\Klein geometry};
+    \node[need] (c22) at (7.65,-1.35) {\ref{ch: cartan geom}\\Cartan geometry};
+    \draw[->] (b) -- (c16);
+    \draw[->] (c16) -- (c17);
+    \draw[->] (c17) -- (c18);
+    \draw[->] (c18) -- (c19);
+    \draw[->] (b) -- (bc);
+    \draw[->] (bc) -- (c15);
+    \draw[->] (c15) -- (c22);
+    \draw[->] (c18) -- (c22);
+    \draw[->] (c19) -- (c22);
+    \draw[->] (bc.south) to[out=-25, in=-155] (c22.south);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Classical geometries}
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (cg) at (0,0) {\ref{chap: Klein geom}--\ref{ch: cartan geom}\\Cartan geometry};
+    \node[need] (c23) at (2.55,0) {\ref{ch riemannian geom}\\Riemannian geometry};
+    \node[need] (c24) at (5.1,0) {\ref{ch complex geom}\\Complex geometry};
+    \node[need] (c26) at (7.65,0) {\ref{ch symplectic geom}\\Symplectic geometry};
+    \node[need] (c27) at (10.2,0) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \node[need] (c25) at (7.65,-1.2) {\ref{ch riemann surfaces}\\Riemann surfaces};
+    \node[need] (c28) at (10.2,-1.2) {\ref{ch geometric quantization}\\Geometric quantization};
+    \draw[->] (cg) -- (c23);
+    \draw[->] (c23) -- (c24);
+    \draw[->] (c24) -- (c26);
+    \draw[->] (c26) -- (c27);
+    \draw[->] (c24) -- (c25);
+    \draw[->] (c27) -- (c28);
+    \draw[->] (c25) -- (c28);
+    \draw[->, dashed] (c25) -- (c26);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Lie theory}
+The structure theory of compact Lie groups in \Chap~\ref{ch applications in Lie groups} is proved with Riemannian, complex and symplectic geometry.
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (b) at (0,0) {\ref{ch category I}--\ref{ch: differential forms}\\Basic differential geometry};
+    \node[need] (c11) at (2.55,0) {\ref{chap: Lie theory ii}\\Lie theory II};
+    \node[need] (c12) at (5.1,0) {\ref{sec: Lie theory iii}\\Lie theory III};
+    \node[need] (c13) at (7.65,0) {\ref{ch group actions}\\Group actions};
+    \node[need] (c27) at (10.2,0) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \node[route] (cg) at (2.55,-1.2) {\ref{chap: Klein geom}--\ref{ch: cartan geom}\\Cartan geometry};
+    \node[need] (cl) at (7.65,-1.2) {\ref{ch riemannian geom}, \ref{ch complex geom}, \ref{ch symplectic geom}\\Riemannian, complex, symplectic};
+    \node[need, planned] (p8) at (10.2,-1.2) {\Part~\ref{part Lie Theory}\\Lie theory};
+    \draw[->] (b) -- (c11);
+    \draw[->] (c11) -- (c12);
+    \draw[->] (c12) -- (c13);
+    \draw[->] (c13) -- (c27);
+    \draw[->] (cg) -- (cl);
+    \draw[->] (cl) -- (c27);
+    \draw[->] (c27) -- (p8);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Riemann surfaces and integrable systems}
+The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective curves} of the Cartan geometry route, and ends with \S\ref{sec: integrable systems}.
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (cg) at (0,0) {\ref{chap: Klein geom}--\ref{ch: cartan geom}\\Cartan geometry};
+    \node[need] (c23) at (2.55,0) {\ref{ch riemannian geom}\\Riemannian geometry};
+    \node[need] (c24) at (5.1,0) {\ref{ch complex geom}\\Complex geometry};
+    \node[need] (c25) at (7.65,0) {\ref{ch riemann surfaces}\\Riemann surfaces};
+    \node[need] (int) at (10.2,0) {\S\ref{sec: integrable systems}\\Integrable systems};
+    \node[need] (c26) at (7.65,-1.2) {\ref{ch symplectic geom}\\Symplectic geometry};
+    \draw[->] (cg) -- (c23);
+    \draw[->] (c23) -- (c24);
+    \draw[->] (c24) -- (c25);
+    \draw[->] (c25) -- (int);
+    \draw[->] (c24) -- (c26);
+    \draw[->] (c26) -- (int);
+    \draw[->, dashed] (c25) -- (c26);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\section*{Gauge theory}
+\par\nopagebreak\vspace{4pt}\nopagebreak
+{\centering
+\begin{tikzpicture}[>=stealth]
+    \node[route] (bc) at (0,0) {Bundles and connections};
+    \node[need, planned] (c41) at (2.55,0) {\ref{ch chern-weil}\\Chern-Weil theory};
+    \node[need, planned] (c44) at (5.1,0) {\ref{ch characteristic classes}\\Characteristic classes};
+    \node[need, planned] (c46) at (7.65,0) {\ref{ch index theorems}\\Index theorems};
+    \node[occ] (c25) at (10.2,0) {\ref{ch riemann surfaces}\\Riemann surfaces};
+    \node[need] (c5) at (0,-1.2) {\ref{ch homotopy theory}\\Homotopy theory};
+    \node[need, planned] (c42) at (2.55,-1.2) {\ref{ch fiber sequences}\\Fiber sequences};
+    \node[need, planned] (c43) at (5.1,-1.2) {\ref{ch classification pfb}\\Classification of bundles};
+    \node[need, planned] (c45) at (7.65,-1.2) {\ref{ch clifford dirac}\\Dirac operators};
+    \node[need] (cl) at (10.2,-1.2) {\ref{ch riemannian geom}, \ref{ch complex geom}\\Riemannian, complex};
+    \node[occ] (c27) at (5.1,-2.4) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \draw[->] (bc) -- (c41);
+    \draw[->] (c41) -- (c44);
+    \draw[->] (c44) -- (c46);
+    \draw[->] (c5) -- (c42);
+    \draw[->] (c42) -- (c43);
+    \draw[->] (c43) -- (c44);
+    \draw[->] (c45) -- (c46);
+    \draw[->] (cl) -- (c45);
+    \draw[->, dashed] (c25) -- (c46);
+    \draw[->, dashed] (c27) -- (c43);
+\end{tikzpicture}\par}\vspace{4pt}
+
+\endgroup
+
+% Former list of routes, replaced by the diagrams above:
+% The following tracks provide shorter routes through the book focused more on specific topics. Some of them are significantly longer than others, and some are not yet finished (particularly the last three).
+%
+% \begin{itemize}
+%     \item \textbf{Basic differential geometry:} \Chap s \ref{ch category I}-\ref{ch: differential forms}.
+%     \item \textbf{Lie theory:} requires basic differential geometry; \Chap s \ref{ch Lie I}, \ref{chap: Lie theory ii}-\ref{sec: Lie theory iii}, \ref{ch applications in Lie groups}, \Part~\ref{part Lie Theory}.
+%     \item \textbf{Bundles and connections:} requires basic differential geometry; \Chap s \ref{chap: Fiber bundles}-\ref{ch: differential forms}, \ref{ch group actions}-\ref{ch pfb}, \ref{ch: connections}-\ref{ch affine structures}.
+%     \item \textbf{Cartan geometry:} requires bundles and includes connections; \Part s \ref{Part Structured Geom I}-\ref{Part Structured Geom II}. This includes several relatively independent parts:
+%         \begin{itemize}
+%             \item Symmetries in differential equations: \Chap~\ref{ch: diff eq and sym}.
+%             \item Equivalence problems: \S\ref{sec: jets and cartan distr}, \Chap~\ref{ch equivalence problems}.
+%             \item Exterior differential systems: \Chap s \ref{chap: EDSs}.
+%             \item Theory of surfaces in Euclidean space: \Chap s \ref{chap: EDSs}-\ref{chap curves and surfaces}
+%             \item Klein and Cartan geometries: \Chap~\ref{chap: Klein geom}, \Part~\ref{Part Structured Geom II}.
+%         \end{itemize}
+%     \item \textbf{Homology and cohomology:} particular \chap s require basic differential geometry; \Chap s \ref{ch category I}-\ref{ch: general topology}, \ref{ch homotopy theory}, \Part~\ref{Part Homology}.
+%     \item \textbf{Riemann surfaces and integrable systems:} requires Riemannian and complex geometry; \S\ref{sec: complex projective curves}, \S\ref{sec: zero curvature}, \Chap~\ref{ch riemann surfaces}, \S\ref{sec: integrable systems}.
+%     \item \textbf{Classical geometries:} requires bundles and connections; \Part~\ref{Part Classical Geom}.
+%     \item \textbf{Gauge theory:} requires bundles and connections; \Chap s \ref{ch riemannian geom}-\ref{ch complex geom}, \Part~\ref{Part III}.
+% \end{itemize}

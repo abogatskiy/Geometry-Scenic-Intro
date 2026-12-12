@@ -97,7 +97,7 @@ Here is a list of examples that will accompany us through this and the next chap
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % axis
@@ -637,7 +637,7 @@ So at the single point $m$ the metric looks Euclidean to first order. Along the 
     For the second formulation, $\langle\partial_r,Y\rangle=\frac1r \sfg_{ij}x^iY^j=\frac1r\sum_j x^jY^j$ is the Euclidean inner product of $Y$ with $x\slash r$, which vanishes for $Y$ tangent to the coordinate sphere through $x$ and equals $1$ for $Y=\partial_r$.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1.6]
         % image of a polar grid under the conformal map z -> z + 0.2 z^2 (orthogonality is preserved)
@@ -724,7 +724,7 @@ To get uniform control over the size of geodesic balls, consider the map $F$ giv
 
 Combining both directions: \emph{a constant-speed curve is locally minimizing iff it is a geodesic.} Geodesics need not minimize globally, though: a great circle arc on $\bbS^n$ longer than $\pi$ is a geodesic, but the complementary arc is shorter. Also, minimizing curves need not be unique (meridians between antipodal points of $\bbS^n$), nor need they exist (Figure~\ref{fig hopf-rinow failures}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % left panel: punctured plane
@@ -991,7 +991,7 @@ In higher dimensions, every $2$-plane $\varPi\subset\T_mM$ determines a surface 
 \[S_\varPi=\exp_m\left(\varPi\cap B_\varepsilon(0)\right)\]
 be the surface swept out by the geodesics starting at $m$ in the directions of $\varPi$ (Figure~\ref{fig plane section}). It is an embedded surface, as the image of a submanifold under a diffeomorphism onto an open set. Riemann measured the curvature of $M$ in the direction of $\varPi$ by the Gauss curvature of $S_\varPi$ at $m$, with its induced metric. A priori, this depends on the metric of $M$ in a whole neighborhood of $m$, and in a complicated way. In fact, it is given by the same quotient \eqref{eq sectional quotient}, now computed in $M$.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1.3]
         % the surface S_Pi below the plane: radial geodesics (r cos a, 0.35 r sin a - 0.2 r^2), r in [0,1.8]
@@ -1367,7 +1367,7 @@ We use the covariant derivative along a map from \Chap~\ref{ch: connections}. Fo
 
 The variation field is the infinitesimal displacement from $\gamma$ to the neighboring geodesics (Figure~\ref{fig jacobi fields}(a)).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % (a) variation through geodesics, gamma(t)=(t,0.35 sin(0.9t)) scaled by 1.6 in x
@@ -1439,7 +1439,7 @@ So the Jacobi equation reads $J''+\sfR_{\dot\gamma}J=0$. By Proposition~\ref{pro
 \[\langle\sfR_{\dot\gamma}X,X\rangle=\sec(X,\dot\gamma)\lVert\dot\gamma\rVert^2.\]
 So on $\dot\gamma^\perp$ the Jacobi operator is a symmetric matrix whose diagonal entries in an orthonormal basis are sectional curvatures (times $\lVert\dot\gamma\rVert^2$), and the Jacobi equation is the equation $\ddot{x}+Kx=0$ of a system of coupled oscillators with ``stiffness'' given by curvature. Positive curvature pulls neighboring geodesics back towards $\gamma$, and negative curvature pushes them away (Figure~\ref{fig jacobi curvature}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % top row: geodesics from m on a cap (k>0), a plane (k=0), a saddle (k<0)
@@ -1658,7 +1658,7 @@ By Corollary~\ref{cor conjugate points null}, the caustic has measure zero. Alon
 
 So every geodesic from $m$ touches the caustic tangentially at its first conjugate point, as in Figure~\ref{fig ellipsoid caustic}(b). The cusps of the caustic in the figure are the points where the transversality assumption fails: there, the kernel of $(\exp_m)_\ast$ becomes tangent to $\wt C_m$. Our model spaces and groups are far from this generic picture, because their symmetries force all geodesics from $m$ to refocus simultaneously.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,rays/.style={gray,line width=0.08pt}]
         \input{figures/ellipsoid_caustic}
@@ -1778,7 +1778,7 @@ Now the main geometric consequence. If $\gamma(c)$ is conjugate to $\gamma(a)$ w
     for small $\varepsilon>0$. The last claim is Corollary~\ref{cor minimizing index zero}.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % (a) unit sphere of radius 1.6 seen from the side; the geodesic is the outline great circle, from m (th=90) counterclockwise past -m (th=270) to m' (th=324), length 1.3 pi
@@ -1955,7 +1955,7 @@ To pass from ``local diffeomorphism'' to a global statement we need a criterion 
     (2) By the path lifting property (Theorem~\ref{Path lifting property}), the extension of $\gamma=\pi\circ\wt\gamma$ to $\bbR$ lifts to a curve starting at $\wt\gamma(0)$, which is a geodesic since $\pi$ is a local isometry, and which extends $\wt\gamma$ by uniqueness of geodesics.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % left: the universal cover R^2 of the flat torus, lifts of m on the lattice Z^2 (spacing 1.5cm), balls of radius 0.45
@@ -2573,7 +2573,7 @@ In Euclidean space the focal points are the classical centers of curvature. For 
 
 For a surface in $\bbE^3$ the focal set consists of the two \emph{focal surfaces}\index{Focal surface} swept by the two centers of curvature; these are the focal surfaces of the normal line congruence in the sense of Definition~\ref{def line congruence}. The parallel surfaces $\bf{x}+r\bf{n}$ of Example~\ref{xca 7.4.15 Ivey} have the differential $\dd\bf{x}\circ(\id-rW)$, so they are immersed exactly where $r$ is not a principal radius $\kappa_i^{-1}$, and they become singular where they meet the focal surfaces. For a plane curve $c$ with curvature $\kappa$, the focal set is the \emph{evolute}\index{Evolute}, the curve $c+\kappa^{-1}\bf{n}$ of its centers of curvature, and by Proposition~\ref{prop caustic envelope}, adapted to $\exp^\perp$, it is the envelope of the normals. Differentiating $c+\kappa^{-1}\bf{n}$ by the Frenet formula $\dot{\bf{n}}=-\kappa\dot c$ (arc length) gives $\frac{\dd}{\dd s}\left(\kappa^{-1}\right)\bf{n}$, so the evolute has a cusp where $\dot\kappa=0$, at the \emph{vertices} of the curve. A simple closed convex curve has at least four vertices \cite[\S~1-7]{doCarmo}, so its evolute has at least four cusps (Figure~\ref{fig evolute}). The fronts $c+r\bf{n}$, the curves parallel to $c$, are smooth as long as they do not reach the evolute, and develop cusps on it.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1.5]
         % ellipse c(t)=(2cos t,1.5 sin t); outward unit normal n=(1.5cos t,2 sin t)/q, q=sqrt(2.25cos^2 t+4 sin^2 t)
@@ -2640,7 +2640,7 @@ which is where the $S$-Jacobi condition comes from.
 
 Three loci have now appeared: the caustic of a point, its cut locus, and the focal set of a submanifold. The cut locus of a submanifold $S$ is defined like that of a point: along each unit-speed normal geodesic, the \emph{cut point} is where it stops minimizing the distance to $S$. By Theorem~\ref{thm focal index}, a normal geodesic does not minimize beyond its first focal point, so cut points come no later than first focal points, just as cut points of a point come no later than first conjugate points (Theorem~\ref{thm no minimizing past conjugate}). Figure~\ref{fig caustic cut focal} shows both situations. In each, the cut locus is an arc whose interior points are reached by two minimizing geodesics of the same length, and whose endpoints are cusps of the focal set, resp.\ of the caustic, where the two minimizing geodesics come together. For the ellipse this is elementary: a point $(x_0,0)$ of the major axis with $\lvert x_0\rvert<(a^2-b^2)\slash a$ has the two nearest points $(a\cos t,\pm b\sin t)$, $\cos t=ax_0\slash(a^2-b^2)$, which merge at the cusp $\lvert x_0\rvert=(a^2-b^2)\slash a$ of the evolute; for the ellipsoid the picture was computed numerically, and that the cut locus is such an arc is a theorem of Itoh and Kiyohara \cite{ItohKiyohara}.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,rays/.style={gray!70,line width=0.08pt}]
         % (a) the ellipse c(t)=(2cos t,1.5 sin t), scale 1.3: evolute (focal set) dashed, cut locus = segment |x|<=1.75/2 on the major axis
@@ -2723,7 +2723,7 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
     Combining (2)-(4) proves the theorem.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % (a) torus with radii 1.35, 0.65 standing on its rim, axis horizontal, seen obliquely and 20 degrees from above (patch data in
@@ -2898,7 +2898,7 @@ By Corollary~\ref{cor conjugate points null}, for every $m$, almost every $m'$ i
 By Theorem~\ref{thm path space homotopy equivalence}, the same holds for $\Omega^\ast(M;m,m')$. (In fact, $\Omega^\ast$ has the homotopy type of a $CW$-complex, and $f$ is a homotopy equivalence \cite[Cor.~17.2, Thm.~17.3]{Milnor}; we only need homotopy groups.) If the geodesics with energy in $[a,b]$ may be degenerate but all have index $\geq\lambda$, Proposition~\ref{prop degenerate morse} applied to $E_B$ gives $\pi_i\left(\Omega^b,\Omega^a\right)=0$ for $i<\lambda$. To turn this into homotopy groups of $M$, note first that for $m'$ in the same component as $m$, composing with a fixed path from $m'$ to $m$ gives a homotopy equivalence $\Omega^\ast(M;m,m')\simeq\Omega^\ast(M;m,m)=\Omega M$, the loop space of Definition~\ref{defn loop space}. By Lemma~\ref{lemma on suspension and loops} with $X=\bbS^{k-1}$, $\varSigma\bbS^{k-1}=\bbS^k$,
 \[\pi_k(M)\cong\pi_{k-1}(\Omega M)\qquad(k\geq1).\]
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         \draw (0,0) circle (1.8);
@@ -2983,7 +2983,7 @@ By naturality (Proposition~\ref{prop naturality of exp}), $s_m(\exp_m X)=\exp_m(
     (2) $s_{\gamma(0)}$ maps $\gamma(u)$ to $\gamma(-u)$, and $s_{\gamma(t\slash2)}$ maps $\gamma(t\slash2+u')$ to $\gamma(t\slash2-u')$, hence $\gamma(-u)$ to $\gamma(u+t)$. An isometry maps parallel fields to parallel fields (Proposition~\ref{prop naturality LC}); if $E$ is parallel along $\gamma$, then $s_{\gamma(a)}$ maps it to the parallel field $u\mapsto-E(2a-u)$ along $u\mapsto\gamma(2a-u)$, since the two agree at $u=a$. Composing two such maps gives $E(u)\mapsto E(u+t)$. (1) A geodesic defined on $[0,b)$ is extended by $s_{\gamma(b-\varepsilon)}$ to $[0,2b-2\varepsilon)$, so $M$ is complete. By Theorem~\ref{thm Hopf-Rinow}, any two points are the endpoints of a geodesic $\gamma:[0,1]\to M$, and $s_{\gamma(1\slash2)}$ exchanges them. (3) $\nabla\sfR$ is a tensor of type $(1,4)$, invariant under the isometry $s_m$ (Proposition~\ref{prop naturality LC}); at $m$, $s_m$ acts on it by $(-1)^{1+4}=-1$, so $(\nabla\sfR)_m=0$.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % a geodesic drawn as a gently curved arc; parameter u in [-1.5,4] maps to (1.6u, 0.25 sin(0.6u))
@@ -3221,7 +3221,7 @@ The second description makes sense in any metric space, and it is the one that g
 
 In $\bbE^n$ this is an equality, and it fails on the unit sphere: for antipodal $m_1,m_2$, a midpoint $m$ and its antipode $m'$, the left side is $\pi^2$ and the right side is $\frac12\cdot\frac{\pi^2}4\cdot2-\frac{\pi^2}4=0$ (compare Figure~\ref{fig semi-parallelogram}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         % hyperbolic-looking triangle: sides bowed inwards
@@ -4126,7 +4126,7 @@ How much of the geometry does the spectrum determine? Not all of it, already for
 
 Parallel transport around a closed curve need not return a vector to itself. On the round $\bbS^2$, transporting around the boundary of a region rotates tangent vectors by its area (Example~\ref{ex round sphere 2}): around the triangle of Figure~\ref{fig holonomy triangle}, bounded by three quarter great circles, the rotation is $\frac\pi2$. The group of all such rotations measures how far a metric is from flat, and its invariants are exactly the extra parallel structures that the metric carries. The general theory of holonomy groups of connections was developed in \S\ref{sec holonomy}; here we specialize it to the Levi-Civita connection.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,scale=1]
         \input{figures/holonomy_triangle}
@@ -6600,7 +6600,7 @@ For connected $G$, the Casimir functions of the Lie-Poisson structure are the fu
     which is the Euler-Arnold equation $\dot\xi=\ad^\dagger_\xi\xi$, since $\rmI\left(\ad^\dagger_\xi\xi\right)(B)=\langle\xi,[\xi,B]\rangle=-(\ad^\ast_\xi m)(B)$. So the body momentum moves on a coadjoint orbit, $m(t)=\Ad^\ast_{g(t)^{-1}}J_\rmL$. For the rigid body, $m=\rmI\bm{\omega}$ is the angular momentum in the body frame, $\dot m=m\times\bm{\omega}$, and $m$ moves on the intersection of the sphere $\lVert m\rVert=\mathrm{const}$ with the ellipsoid $\frac12m\cdot\rmI^{-1}m=E$ (Figure~\ref{fig rigid body}).
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \input{figures/rigid_body}
@@ -6668,7 +6668,7 @@ So the momentum of a symmetry is conserved when $X$ is an allowed velocity, and 
     No Hamiltonian flow behaves like this: the flow $\varphi_t$ of the reduced equations preserves no volume form $\rho\,\dd u\wedge\dd\nu$ on the plane, so it is not the Hamiltonian flow of any symplectic form (Proposition~\ref{prop poisson bracket}(4)). Indeed, $S=\{u>0,\ E<1\}$ has compact closure, hence finite volume, and $\varphi_1(S)\subset S$, since $u$ does not decrease. A point $(0,\nu_0)$ with $\nu_0\neq0$ and $E<1$ lies on a solution on which $u$ increases strictly, so $\varphi_{-1}(0,\nu_0)$ has $u<0$, and by continuity so does $\varphi_{-1}(\bf{y})$ for all $\bf{y}$ in an open set $V\subset S$ near $(0,\nu_0)$. Then $V\cap\varphi_1(S)=\emptyset$, and $\varphi_1(S)$ has smaller volume than $S$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \input{figures/chaplygin_sleigh}
@@ -7361,7 +7361,7 @@ A torus has dense proper subgroups, such as the lines of irrational slope in $\b
     If $[B,Y]=0$, then $\Ad_{\exp(sY)}B=\rme^{s\ad_Y}B=B$ for all $s$, hence $\Ad_tB=B$ for all $t\in T$ by density, and $[B,\frakt]=0$. So $\frakt+\bbR B$ is abelian, and $B\in\frakt$ by Lemma~\ref{lem maximal abelian}. By Proposition~\ref{prop kronecker}(1), the $Y\in\frakt$ for which $\exp Y$ is a topological generator of $T$ are dense (Figure~\ref{fig maximal torus}).
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % (a) the Lie algebra t = R^2 with the lattice Lambda = Z^2 (unit 1cm); Y=(sqrt3-1,sqrt2-1)
@@ -7462,7 +7462,7 @@ By (1), the centralizer $\rmC_G(A)=\{g\mid\Ad_gA=A\}$ of an element $A\in\frakg$
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         % (a) t of U_2 in coordinates (theta_1,theta_2), fundamental square of side 2 pi = 3cm; point (0.72,0.27)2pi and its mirror image
@@ -7611,7 +7611,7 @@ The \emph{character}\index{Group character} of $\rho$ is $\chi_\rho(g)=\tr\rho(g
 
 For $G=\bbT^n=\bbR^n\slash2\pi\bbZ^n$, the irreducible representations are one-dimensional by Lemma~\ref{lem schur}, since $\rho(g)$ commutes with $\rho(G)$, hence they are the characters $\bf{x}\mapsto\rme^{\rmi\langle\bf{k},\bf{x}\rangle}$ with $\bf{k}\in\bbZ^n$, as in the proof of Proposition~\ref{prop kronecker}. So Theorem~\ref{thm peter weyl decomposition}(1) is the completeness of Fourier series, which we met in Example~\ref{ex spectra tori spheres}(1).
 
-For a connected $G$ with a maximal torus $T$, a class function is determined by its restriction to $T$, which is $W$-invariant (Corollary~\ref{cor class functions}). So by Theorem~\ref{thm peter weyl decomposition}(2), a representation of $G$ is determined up to isomorphism by the multiplicities of the characters of $T$ in its restriction to $T$.
+For a connected $G$ with a maximal torus $T$, a class function is determined by its restriction to $T$, which is $W$-invariant (Corollary~\ref{cor class functions}). So by Theorem~\ref{thm peter weyl decomposition}(2), a representation of $G$ is determined up to isomorphism by the restriction of its character to $T$.
 
 The first noncommutative case is $\SU_2$. As in Example~\ref{example su2 and so3}, write its elements as
 \[g(a,b)=\begin{pmatrix}a&b\\-\wb b&\wb a\end{pmatrix},\qquad\lvert a\rvert^2+\lvert b\rvert^2=1,\]
@@ -7638,7 +7638,7 @@ Let $V_l$ be the space of homogeneous polynomials of degree $l$ in $\bf{z}=(z^1,
     If $\rho$ were not isomorphic to any $V_l$, all $c_l$ would vanish by Theorem~\ref{thm schur orthogonality}(1), so $\chi_\rho=0$ on $T$, hence everywhere, contradicting $\chi_\rho(e)=\dim\rho>0$. The $V_l$ have different dimensions, so they are pairwise non-isomorphic.
 \end{proof}
 
-So $L^2(\SU_2)=\widehat\bigoplus_{l\geq0}\calM_{\rho_l}$ with $\dim\calM_{\rho_l}=(l+1)^2$, and a representation of $\SU_2$ is determined by the multiplicities of the characters $\rme^{\rmi m\theta}$ of $T$ in it: for instance $V_l\otimes V_m\cong V_{l+m}\oplus V_{l+m-2}\oplus\cdots\oplus V_{\lvert l-m\rvert}$, the Clebsch-Gordan rule, since both sides have the character $\chi_l\chi_m$, by the identity $\sin(l+1)\theta\,\chi_m(t_\theta)=\sum_{j=0}^{\min(l,m)}\sin(l+m+1-2j)\theta$. On the round $\bbS^3\cong\SU_2$, the matrix elements are the spherical harmonics of $\bbS^3$:
+So $L^2(\SU_2)=\widehat\bigoplus_{l\geq0}\calM_{\rho_l}$ with $\dim\calM_{\rho_l}=(l+1)^2$, and a representation of $\SU_2$ is determined by its character on $T$: for instance $V_l\otimes V_m\cong V_{l+m}\oplus V_{l+m-2}\oplus\cdots\oplus V_{\lvert l-m\rvert}$, the Clebsch-Gordan rule, since both sides have the character $\chi_l\chi_m$, by the identity $\sin(l+1)\theta\,\chi_m(t_\theta)=\sum_{j=0}^{\min(l,m)}\sin(l+m+1-2j)\theta$. On the round $\bbS^3\cong\SU_2$, the matrix elements are the spherical harmonics of $\bbS^3$:
 
 \begin{prop}\label{prop su2 matrix coefficients harmonic}
     The matrix elements of $V_l$ are exactly the restrictions to $\bbS^3$ of the harmonic homogeneous polynomials of degree $l$ on $\bbR^4$, so $\calM_{\rho_l}$ is the eigenspace of the Laplacian of the round $\bbS^3$ with the eigenvalue $l(l+2)$.
@@ -7682,7 +7682,9 @@ Everything rests on the way $T$ acts on $\frakm$: it rotates $2$-dimensional pla
 On an $\Ad(T)$-invariant plane $P$ with an inner product and an orientation, $t\mapsto\Ad_t|_P$ is a homomorphism from $T$ to the orthogonal group of $P$, with values in $\SO(P)\cong\U_1$ since $T$ is connected; so the angles of these rotations are given by homomorphisms $T\to\U_1$, the characters of $T$. A homomorphism $T\to\U_1$ is determined by its differential, a linear form on $\frakt$, which must be compatible with the lattice $\varLambda=\ker\left(\exp|_\frakt\right)$.
 
 \begin{lem}\label{lem characters torus}
-    Let $\varLambda^\ast=\{\mu\in\frakt^\ast\mid\mu(\varLambda)\subset\bbZ\}$ be the dual lattice. For $\mu\in\varLambda^\ast$,
+    Let
+    \[\varLambda^\ast=\{\mu\in\frakt^\ast\mid\mu(\varLambda)\subset\bbZ\}\]
+    be the dual lattice. For $\mu\in\varLambda^\ast$,
     \[t^\mu=\rme^{2\pi\rmi\mu(H)},\qquad t=\exp H,\]
     is a well-defined continuous homomorphism $T\to\U_1$, $t^{\mu+\nu}=t^\mu t^\nu$, and every continuous homomorphism $\chi:T\to\U_1$ is $t\mapsto t^\mu$ for exactly one $\mu\in\varLambda^\ast$.
 \end{lem}
@@ -7692,7 +7694,7 @@ On an $\Ad(T)$-invariant plane $P$ with an inner product and an orientation, $t\
 
 So the characters of $T$ are the points of the lattice $\varLambda^\ast$: the point of $t\mapsto t^\mu$ is its differential $2\pi\rmi\mu$, divided by $2\pi\rmi$, and products of characters correspond to sums. For $\U_n$, with $T$ the diagonal matrices and $H=\diag(2\pi\rmi h_1,\ldots,2\pi\rmi h_n)$, we have $\varLambda=\bbZ^n$, and with $\varepsilon_j(H)=h_j$, $\varLambda^\ast$ has the basis $\varepsilon_1,\ldots,\varepsilon_n$ and $t^\mu=t_1^{\mu_1}\cdots t_n^{\mu_n}$ for $\mu=\sum_j\mu_j\varepsilon_j$ and $t=\diag(t_1,\ldots,t_n)$. For $\SU_n$, $\frakt$ is the subspace $\sum_jh_j=0$, so $\varLambda=\{\bf{h}\in\bbZ^n\mid\sum_jh_j=0\}$, and $\varLambda^\ast$ consists of the restrictions of the $\sum_j\mu_j\varepsilon_j$, $\mu_j\in\bbZ$, i.e., $\varLambda^\ast\cong\bbZ^n\slash\bbZ(1,\ldots,1)$ (Figure~\ref{fig dual lattice su3}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \begin{scope}
@@ -7751,7 +7753,7 @@ So the characters of $T$ are the points of the lattice $\varLambda^\ast$: the po
         \draw[->,line width=0.4pt] (0,0) -- (0.884,0.510) node[anchor=west,inner sep=3.5pt,font=\scriptsize] {$\varepsilon_1$};
         \draw[->,line width=0.4pt] (0,0) -- (0.000,1.021) node[anchor=west,inner sep=3.5pt,font=\scriptsize] {$-\varepsilon_3$};
     \end{tikzpicture}
-    \caption{The lattice $\varLambda$ of $\SU_3$ and its dual. The plane is $\frakt=\{\diag(2\pi\rmi h_1,2\pi\rmi h_2,2\pi\rmi h_3)\mid\sum_jh_j=0\}$, with the inner product $\bf{h}\cdot\bf{h}'$, which also identifies $\frakt^\ast$ with $\frakt$. Black dots: $\varLambda$, with the basis $H_1$, $H_2$ (thick arrows) given by $\bf{h}=(1,-1,0)$, $(0,1,-1)$. Black and hollow dots: $\varLambda^\ast$, with the dual basis $\varepsilon_1$, $-\varepsilon_3$ (thin arrows); each dual basis vector is orthogonal to the other basis vector. Dashed: the lines $\varepsilon_1=n$, $n\in\bbZ$, which contain all of $\varLambda$, so that $t^{\varepsilon_1}=\rme^{2\pi\rmi\varepsilon_1(H)}$ is well defined on $T=\frakt\slash\varLambda$.}
+    \caption{The lattice $\varLambda$ of $\SU_3$ and its dual. The plane is $\frakt=\{\diag(2\pi\rmi h_1,2\pi\rmi h_2,2\pi\rmi h_3)\mid\sum_jh_j=0\}$, with the inner product $\bf{h}\cdot\bf{h}'$, which also identifies $\frakt^\ast$ with $\frakt$ (for this inner product, $\mu$ is drawn at $H_\mu\slash2\pi$, with $H_\mu$ as defined before Proposition~\ref{prop homogeneous line bundles}). Black dots: $\varLambda$, with the basis $H_1$, $H_2$ (thick arrows) given by $\bf{h}=(1,-1,0)$, $(0,1,-1)$. Black and hollow dots: $\varLambda^\ast$, with the dual basis $\varepsilon_1$, $-\varepsilon_3$ (thin arrows); each dual basis vector is orthogonal to the other basis vector. Dashed: the lines $\varepsilon_1=n$, $n\in\bbZ$, which contain all of $\varLambda$, so that $t^{\varepsilon_1}=\rme^{2\pi\rmi\varepsilon_1(H)}$ is well defined on $T=\frakt\slash\varLambda$.}
     \label{fig dual lattice su3}
 \end{figure}
 
@@ -7771,7 +7773,7 @@ So the characters of $T$ are the points of the lattice $\varLambda^\ast$: the po
 
 Replacing $v_k$ by $\wb v_k$ changes the signs of both $\alpha_k$ and $R_k$; all statements below involve them only through products such as $\alpha_k(X)R_k$ and $\alpha_k(Z)\alpha_k(Y)$, which do not depend on this choice.
 
-The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi\alpha_k(H)$ are the nonzero eigenvalues of $\ad_H$ on $\frakg_\bbC$. Geometrically, they belong to the Klein geometry $(G,T)$. The projection $\frakm\to\frakg\slash\frakt\cong\T_{[e]}(G\slash T)$ is an isomorphism intertwining $\Ad(T)$ on $\frakm$ with the isotropy representation $\underline{\Ad}:T\to\GL(\frakg\slash\frakt)$. So the lemma says that the isotropy group rotates the tangent space of $G\slash T$ at $[e]$ in the planes $P_k$, $\exp H$ by the angles $2\pi\alpha_k(H)$, and $T$ acts on $(P_k)_\bbC$ by the characters $t\mapsto t^{\pm\alpha_k}$. The adjoint orbits below enter only through the values $\alpha_k(X)$.
+The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi\alpha_k(H)$ are the nonzero eigenvalues of $\ad_H$ on $\frakg_\bbC$. Geometrically, they belong to the Klein geometry $(G,T)$. The projection $\frakm\to\frakg\slash\frakt\cong\T_{[e]}(G\slash T)$ is an isomorphism intertwining $\Ad(T)$ on $\frakm$ with the isotropy representation $\underline{\Ad}:T\to\GL(\frakg\slash\frakt)$. So the lemma says that the isotropy group rotates the tangent space of $G\slash T$ at $[e]$ in the planes $P_k$, $\exp H$ by the angles $2\pi\alpha_k(H)$, and $T$ acts on $(P_k)_\bbC$ by the two characters $T\to\U_1$, $t\mapsto t^{\pm\alpha_k}$, of Lemma~\ref{lem characters torus}. The adjoint orbits below enter only through the values $\alpha_k(X)$.
 
 \begin{example}[The rotation lemma for $\SO_3$]\label{ex torus planes so3}
     Identify $\frakso_3$ with $\bbR^3$ as in Example~\ref{ex conjugacy classes so3 su2}, so that $\Ad$ is the standard action and $[\wh{\bf{a}},\wh{\bf{b}}]=(\bf{a}\times\bf{b})^\wedge$, with the inner product $\langle\wh{\bf{a}},\wh{\bf{b}}\rangle=\bf{a}\cdot\bf{b}$, and let $T$ be the rotations about $\bf{e}_3$, so that $\exp(h\wh{\bf{e}}_3)$ is the rotation by the angle $h$. Then $\frakm$ is the single plane $P_1=\operatorname{span}\left(\wh{\bf{e}}_1,\wh{\bf{e}}_2\right)$, $m=1$, and for $H=h\wh{\bf{e}}_3$ (Figure~\ref{fig torus planes so3}):
@@ -7783,7 +7785,7 @@ The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi
     The eigenvector of the lemma is $v_1=\frac1{\sqrt2}\left(\wh{\bf{e}}_1-\rmi\wh{\bf{e}}_2\right)$, with $\Ad_{\exp H}v_1=\rme^{\rmi h}v_1$. Its conjugate $\wb v_1$ has the character $\rme^{-\rmi h}$, and choosing it instead replaces $\alpha_1$ and $R_1$ by $-\alpha_1$ and $-R_1$: the same rotations, seen from $-\bf{e}_3$. For $\SU_2$, acting on $\fraksu_2\cong\bbR^3$ through the double covering of Example~\ref{example su2 and so3}, $t_\theta$ acts as the rotation by $2\theta$, so the same plane is rotated twice as fast: $2\pi\alpha_1(H)=2\theta$ for $H=\diag(\rmi\theta,-\rmi\theta)$, i.e., $\alpha_1=2\varepsilon$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \fill[gray!15] (0,0) ellipse[x radius=2.2,y radius=0.75];
@@ -7827,7 +7829,7 @@ The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi
     In higher rank, $\calO_X\cap\frakt$ has more points: for $\SU_3$ and a regular $X$, it consists of the six points of Figure~\ref{fig weyl group}(b); for the singular $X=\diag(\rmi,\rmi,-2\rmi)$, which is fixed by the transposition of the first two entries, it consists of the three diagonal matrices with the entries $\rmi,\rmi,-2\rmi$ in some order.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \input{figures/adjoint_orbit_so3}
@@ -7858,7 +7860,9 @@ It is a $G$-invariant symplectic form on $\calO_X$.
 
 Next, the complex structure. On $\CP^1=\SU_2\slash T$, multiplication by $\rmi$ on $\T_{[e]}\CP^1$ commutes with the isotropy representation $\underline{\Ad}$ of $T$, which rotates the tangent plane. In general $T$ rotates the planes $P_k$, and the generators $\pm R_k$ of these rotations, which are themselves rotations through $\pm\frac\pi2$ and hence complex structures on $P_k$, commute with $\Ad(T)$; the signs are chosen by an element $X$, as the phase of $\ad_X$. On $\frakm_X$ the operator $\ad_X$ is skew-symmetric and invertible, so $-\ad_X^2$ is positive definite. Let $\lvert\ad_X\rvert=\left(-\ad_X^2\right)^{1\slash2}$, and
 \[\sfJ=\ad_X\lvert\ad_X\rvert^{-1},\quad\text{i.e.,}\quad\sfJ|_{P_k}=\operatorname{sgn}(\alpha_k(X))R_k\quad\text{for }\alpha_k(X)\neq0.\]
-Let $\frakn^+$ and $\frakn^-$ be the sums of the eigenspaces of $\ad_X$ on $\frakg_\bbC$ with the eigenvalues $\rmi c$, $c>0$, and $c<0$, respectively. Since $\ad_X$ is real, $\frakn^-=\wb{\frakn^+}$, and $(\frakm_X)_\bbC=\frakn^+\oplus\frakn^-$.
+Let $\frakn^+$ and $\frakn^-$ be the sums of the eigenspaces of $\ad_X$ on $\frakg_\bbC$ with the eigenvalues $\rmi c$, $c>0$, and $c<0$, respectively:
+\[\frakn^+=\bigoplus_{c>0}\ker\left(\ad_X-\rmi c\right),\qquad\frakn^-=\bigoplus_{c<0}\ker\left(\ad_X-\rmi c\right).\]
+Since $\ad_X$ is real, $\frakn^-=\wb{\frakn^+}$, and $(\frakm_X)_\bbC=\frakn^+\oplus\frakn^-$.
 
 \begin{prop}\label{prop complex structure orbits}
     Let $X\in\frakt$.
@@ -7947,9 +7951,10 @@ Now the topology. The proof of Theorem~\ref{thm maximal tori}(1) found the criti
         \node[font=\scriptsize,anchor=south] at (1.473,1.701) {$\varepsilon_2=\varepsilon_3$};
         \draw[thick] (0.508,-1.466) -- (1.016,1.173) -- (-1.523,0.293) -- cycle;
         \fill (0.508,-1.466) circle (1.7pt);
-        \node[inner sep=1pt] at (0.735,-1.662) {$0$};
+        \node[inner sep=1pt] at (0.82,-1.64) {$0$};
         \fill (1.016,1.173) circle (1.7pt);
-        \node[inner sep=1pt] at (1.073,1.468) {$4$};
+        \node[inner sep=1pt] at (0.80,1.45) {$4$};
+        \node[inner sep=1pt] at (1.32,1.08) {$X$};
         \fill (-1.523,0.293) circle (1.7pt);
         \node[inner sep=1pt] at (-1.806,0.195) {$2$};
         \draw[->,thick] (0,0.0) -- (0,0.45) node[right,inner sep=2pt] {$Y$};
@@ -7975,10 +7980,10 @@ Now the topology. The proof of Theorem~\ref{thm maximal tori}(1) found the criti
         \fill (4.557,1.250) circle (1.7pt);
         \node[inner sep=1pt] at (4.330,1.446) {$4$};
         \draw[->,thick] (6.0,0.0) -- (6.0,0.6) node[right,inner sep=2pt] {$Y$};
-        \node[inner sep=1pt] at (5.189,-1.675) {$X$};
+        \node[inner sep=1pt] at (5.72,-1.52) {$X$};
         \node at (6.0,-3.35) {(b)};
     \end{tikzpicture}
-    \caption{The orbits of $\U_3$ through $X=\diag(-\rmi,0,0)$ (a), which is $\CP^2$, and through $X=\diag(\rmi,0,-\rmi)$ (b), which is $\mathrm{Flag}_{(1,2)}(\bbC^3)$, projected orthogonally to $\frakt$ modulo the center, with $Y=\diag(0,\rmi,3\rmi)$ pointing up (arrow). Dashed: the lines $\alpha_{jk}=\varepsilon_j-\varepsilon_k=0$. Dots: the points of $W\cdot X$, the critical points of $\langle\cdot,Y\rangle$, placed at the heights of their critical values and labeled with their indices; by Theorem~\ref{thm height function orbits}(2), the index is twice the number of dashed lines that do not separate the point from $Y$. In (a), $X$ is singular and $W\cdot X$ lies on the dashed lines; in (b), $X$ is regular, and $W\cdot X$ has one point in each of the six regions. Solid: the boundary of the projection of the orbit, the convex hull of $W\cdot X$ (Remark~\ref{rem height momentum}). Gray: the region containing $X$; every regular $X'$ in it gives the same complex structure $\sfJ_{X'}=\sfJ_X$, and $L_\lambda$ is positive iff $X_\lambda$ lies in it (Proposition~\ref{prop homogeneous line bundles}(3)).}
+    \caption{The orbits of $\U_3$ through $X=\diag(-\rmi,0,0)$ (a), which is $\CP^2$, and through $X=\diag(\rmi,0,-\rmi)$ (b), which is $\mathrm{Flag}_{(1,2)}(\bbC^3)$, projected orthogonally to $\frakt$ modulo the center, with $Y=\diag(0,\rmi,3\rmi)$ pointing up (arrow). Dashed: the lines $\alpha_{jk}=\varepsilon_j-\varepsilon_k=0$. Dots: the points of $W\cdot X$, the critical points of $\langle\cdot,Y\rangle$, placed at the heights of their critical values and labeled with their indices; by Theorem~\ref{thm height function orbits}(2), the index is twice the number of dashed lines that do not separate the point from $Y$. In (a), $X$ is singular and $W\cdot X$ lies on the dashed lines; in (b), $X$ is regular, and $W\cdot X$ has one point in each of the six regions. Solid: the boundary of the projection of the orbit, the convex hull of $W\cdot X$ (Remark~\ref{rem height momentum}). Gray: the region containing $X$; every regular $X'$ in it gives the same complex structure $\sfJ_{X'}=\sfJ_X$, and $L_\lambda$ is positive iff $H_\lambda$ lies in it (Proposition~\ref{prop homogeneous line bundles}(3)).}
     \label{fig flag polytopes}
 \end{figure}
 
@@ -8008,7 +8013,9 @@ Fibering $G$ over $G\slash T$ turns the simple connectivity of $G\slash T$ into 
 
 Finally, line bundles. The bundles $\calO(l)$ on $\CP^1=\SU_2\slash T$ are homogeneous: $\SU_2$ acts on $\calO(-1)\subset\CP^1\times\bbC^2$. In general, by Lemma~\ref{lem characters torus}, each $\lambda\in\varLambda^\ast$ gives the homogeneous line bundle
 \[L_\lambda=G\times^T\bbC_\lambda\to G\slash T,\label{eq homogeneous line bundles}\]
-where $T$ acts on $\bbC_\lambda=\bbC$ by $t\mapsto t^\lambda$ (\S\ref{sec: homogeneous bundles}); its sections are the functions $s$ on $G$ with $s(gt)=t^{-\lambda}s(g)$ (Proposition~\ref{prop 1.2.12 RS2}), and $G$ acts on them by left translations. The standard Hermitian product of $\bbC$ is $T$-invariant, so it is a Hermitian metric on $L_\lambda$. Let $X_\lambda\in\frakt$ with $\langle X_\lambda,H\rangle=2\pi\lambda(H)$ for $H\in\frakt$. The complement $\frakm$ gives $L_\lambda$ a canonical connection: the pair $(G,T)$ is reductive, $\frakg=\frakt\oplus\frakm$ with $\Ad(T)\frakm=\frakm$, so $G\to G\slash T$ carries the $G$-invariant principal connection with horizontal spaces $\rmL_{g\ast}\frakm$ (Example~\ref{ex 1.3.19 RS2}), which induces a Hermitian connection $\nabla$ on $L_\lambda$.
+where $t=\exp H\in T$ acts on $\bbC_\lambda=\bbC$ by multiplication with $t^\lambda=\rme^{2\pi\rmi\lambda(H)}\in\U_1$ (Lemma~\ref{lem characters torus}, \S\ref{sec: homogeneous bundles}); its sections are the functions $s$ on $G$ with $s(gt)=t^{-\lambda}s(g)$ (Proposition~\ref{prop 1.2.12 RS2}), and $G$ acts on them by left translations. The standard Hermitian product of $\bbC$ is $T$-invariant, so it is a Hermitian metric on $L_\lambda$. We identify $\frakt^\ast$ with $\frakt$ by the inner product, keeping the factor $2\pi$ of the characters: for $\mu\in\frakt^\ast$, $H_\mu\in\frakt$ is defined by
+\[\langle H_\mu,H\rangle=2\pi\mu(H),\qquad H\in\frakt,\label{notation H mu}\]
+so that $t^\mu=\rme^{\rmi\langle H_\mu,H\rangle}$ for $t=\exp H$. Since $\langle H_\mu,\varLambda\rangle\subset2\pi\bbZ$ iff $\mu\in\varLambda^\ast$, the map $\mu\mapsto H_\mu$ carries $\varLambda^\ast$ onto $2\pi$ times the lattice $\{H\in\frakt\mid\langle H,\varLambda\rangle\subset\bbZ\}$ dual to $\varLambda$ (Figure~\ref{fig dual lattice su3}). The complement $\frakm$ gives $L_\lambda$ a canonical connection: the pair $(G,T)$ is reductive, $\frakg=\frakt\oplus\frakm$ with $\Ad(T)\frakm=\frakm$, so $G\to G\slash T$ carries the $G$-invariant principal connection with horizontal spaces $\rmL_{g\ast}\frakm$ (Example~\ref{ex 1.3.19 RS2}), which induces a Hermitian connection $\nabla$ on $L_\lambda$.
 
 The tangent bundle itself is a sum of such bundles. By Proposition~\ref{prop 4.5.1 Sharpe} and Lemma~\ref{lem torus planes}, it splits into $G$-homogeneous plane bundles,
 \[\T(G\slash T)\cong G\times^T\frakm=\bigoplus_kG\times^TP_k.\]
@@ -8020,45 +8027,48 @@ Moving $X$ across a hyperplane $\alpha_k=0$ replaces $L_{\alpha_k}$ by its dual 
     Let $X\in\frakt$ be regular, give $G\slash T$ the complex structure $\sfJ_X$, and let $\lambda\in\varLambda^\ast$.
     \begin{enumerate}
         \item The curvature $F$ of $\nabla$ on $L_\lambda$ is given at $[e]$ by
-        \[\rmi F(A,B)=\langle X_\lambda,[A,B]\rangle,\qquad A,B\in\frakm.\]
-        So $\rmi F$ is the pullback of the Kirillov-Kostant-Souriau form $\omega_{X_\lambda}$ by $G\slash T\to\calO_{X_\lambda}$, $gT\mapsto\Ad_gX_\lambda$, and $c_1(L_\lambda,\nabla)=\frac1{2\pi}\omega_{X_\lambda}$.
+        \[\rmi F(A,B)=\langle H_\lambda,[A,B]\rangle,\qquad A,B\in\frakm.\]
+        So $\rmi F$ is the pullback of the Kirillov-Kostant-Souriau form $\omega_{H_\lambda}$ by $G\slash T\to\calO_{H_\lambda}$, $gT\mapsto\Ad_gH_\lambda$, and $c_1(L_\lambda,\nabla)=\frac1{2\pi}\omega_{H_\lambda}$.
         \item The $(0,1)$-part of $\nabla$ is an integrable $\wb\partial$-operator. So $L_\lambda$ is a holomorphic line bundle, $\nabla$ is its Chern connection, and $L_\lambda\otimes L_\mu\cong L_{\lambda+\mu}$ holomorphically.
-        \item $\rmi F$ is the fundamental form of a Hermitian metric iff $\alpha_k(X_\lambda)\alpha_k(X)>0$ for all $k$. In this case $L_\lambda$ is positive.
+        \item $\rmi F$ is the fundamental form of a Hermitian metric iff $\alpha_k(H_\lambda)\alpha_k(X)>0$ for all $k$. In this case $L_\lambda$ is positive.
         \item A holomorphic line bundle on $G\slash T$ is determined up to holomorphic isomorphism by its first Chern class.
     \end{enumerate}
 \end{prop}
 \begin{proof}
-    (1) By Example~\ref{ex 1.3.19 RS2}, the curvature of the connection form $\omega^0=\pr_\frakt\circ\theta_G$ is $\varOmega^0=-\frac12\pr_\frakt[\theta^0,\theta^0]-\pr_\frakt[\omega^0,\theta^0]$, where the second term vanishes since $[\frakt,\frakm]\subset\frakm$. So $\varOmega^0(A_\rmL,B_\rmL)=-[A,B]_\frakt$ for $A,B\in\frakm$, and by \eqref{eq def Rnabla} the curvature of $\nabla$ is $F(A,B)=-2\pi\rmi\lambda([A,B]_\frakt)=-\rmi\langle X_\lambda,[A,B]\rangle$, since the differential of $t\mapsto t^\lambda$ is $2\pi\rmi\lambda$ and $X_\lambda\perp\frakm$. By the proof of Theorem~\ref{thm kks form}, the pullback of $\omega_{X_\lambda}$ to $G$ is the left-invariant form with the value $\langle X_\lambda,[A,B]\rangle$ on $A_\rmL,B_\rmL$; so the pullback to $G\slash T$ and $\rmi F$ are $G$-invariant $2$-forms which agree at $[e]$.
+    (1) By Example~\ref{ex 1.3.19 RS2}, the curvature of the connection form $\omega^0=\pr_\frakt\circ\theta_G$ is $\varOmega^0=-\frac12\pr_\frakt[\theta^0,\theta^0]-\pr_\frakt[\omega^0,\theta^0]$, where the second term vanishes since $[\frakt,\frakm]\subset\frakm$. So $\varOmega^0(A_\rmL,B_\rmL)=-[A,B]_\frakt$ for $A,B\in\frakm$, and by \eqref{eq def Rnabla} the curvature of $\nabla$ is $F(A,B)=-2\pi\rmi\lambda([A,B]_\frakt)=-\rmi\langle H_\lambda,[A,B]\rangle$, since the differential of $t\mapsto t^\lambda$ is $2\pi\rmi\lambda$ and $H_\lambda\perp\frakm$. By the proof of Theorem~\ref{thm kks form}, the pullback of $\omega_{H_\lambda}$ to $G$ is the left-invariant form with the value $\langle H_\lambda,[A,B]\rangle$ on $A_\rmL,B_\rmL$; so the pullback to $G\slash T$ and $\rmi F$ are $G$-invariant $2$-forms which agree at $[e]$.
 
-    (2) For $A,B\in\frakn^-$, $[A,B]\in\frakn^-\subset\frakm_\bbC$ by the proof of Proposition~\ref{prop complex structure orbits}, so $F(A,B)=-\rmi\langle X_\lambda,[A,B]\rangle=0$: $F$ has no $(0,2)$-part, and, being imaginary, no $(2,0)$-part. Let $\wb\partial_L=\nabla^{0,1}$. In a local frame $e$ with $\nabla e=a\otimes e$, $\wb\partial_L(he)=(\wb\partial h+ha^{0,1})\otimes e$, and as in the proof of Proposition~\ref{prop holomorphic structures line bundles}(1), $\wb\partial_L^2(he)=h\,\wb\partial a^{0,1}\otimes e$. Since $\sfJ_X$ is integrable, $\dd=\partial+\wb\partial$, and $\wb\partial a^{0,1}$ is the $(0,2)$-part of $\dd a=F$, which vanishes. By Proposition~\ref{prop holomorphic structures line bundles}(1), $\wb\partial_L$ defines a holomorphic structure. Then $\nabla$ is Hermitian and compatible with it, so it is the Chern connection by Proposition~\ref{prop chern connection}. Finally, $\bbC_\lambda\otimes\bbC_\mu=\bbC_{\lambda+\mu}$, since $t^\lambda t^\mu=t^{\lambda+\mu}$, so $L_\lambda\otimes L_\mu\cong L_{\lambda+\mu}$ with the tensor product connection, whose $(0,1)$-part is the $\wb\partial$-operator of the tensor product.
+    (2) For $A,B\in\frakn^-$, $[A,B]\in\frakn^-\subset\frakm_\bbC$ by the proof of Proposition~\ref{prop complex structure orbits}, so $F(A,B)=-\rmi\langle H_\lambda,[A,B]\rangle=0$: $F$ has no $(0,2)$-part, and, being imaginary, no $(2,0)$-part. Let $\wb\partial_L=\nabla^{0,1}$. In a local frame $e$ with $\nabla e=a\otimes e$, $\wb\partial_L(he)=(\wb\partial h+ha^{0,1})\otimes e$, and as in the proof of Proposition~\ref{prop holomorphic structures line bundles}(1), $\wb\partial_L^2(he)=h\,\wb\partial a^{0,1}\otimes e$. Since $\sfJ_X$ is integrable, $\dd=\partial+\wb\partial$, and $\wb\partial a^{0,1}$ is the $(0,2)$-part of $\dd a=F$, which vanishes. By Proposition~\ref{prop holomorphic structures line bundles}(1), $\wb\partial_L$ defines a holomorphic structure. Then $\nabla$ is Hermitian and compatible with it, so it is the Chern connection by Proposition~\ref{prop chern connection}. Finally, $\bbC_\lambda\otimes\bbC_\mu=\bbC_{\lambda+\mu}$, since $t^\lambda t^\mu=t^{\lambda+\mu}$, so $L_\lambda\otimes L_\mu\cong L_{\lambda+\mu}$ with the tensor product connection, whose $(0,1)$-part is the $\wb\partial$-operator of the tensor product.
 
     (3) $\rmi F$ is $\sfJ$-invariant, being of type $(1,1)$, so the condition is that $\rmi F(\cdot,\sfJ\cdot)$ is positive definite at $[e]$. For $A,B\in P_k$, by Lemma~\ref{lem torus planes},
-    \[\rmi F(A,\sfJ B)=\langle[X_\lambda,A],\sfJ B\rangle=2\pi\alpha_k(X_\lambda)\operatorname{sgn}(\alpha_k(X))\langle A,B\rangle,\]
-    since $[X_\lambda,A]=2\pi\alpha_k(X_\lambda)R_kA$, $\sfJ B=\operatorname{sgn}(\alpha_k(X))R_kB$ and $R_k$ is orthogonal; and for $A\in P_k$, $B\in P_l$, $k\neq l$, it vanishes, since $[X_\lambda,A]\in P_k$ and $\sfJ B\in P_l$.
+    \[\rmi F(A,\sfJ B)=\langle[H_\lambda,A],\sfJ B\rangle=2\pi\alpha_k(H_\lambda)\operatorname{sgn}(\alpha_k(X))\langle A,B\rangle,\]
+    since $[H_\lambda,A]=2\pi\alpha_k(H_\lambda)R_kA$, $\sfJ B=\operatorname{sgn}(\alpha_k(X))R_kB$ and $R_k$ is orthogonal; and for $A\in P_k$, $B\in P_l$, $k\neq l$, it vanishes, since $[H_\lambda,A]\in P_k$ and $\sfJ B\in P_l$.
 
     (4) The metric $\sfg_X$ of Proposition~\ref{prop kahler orbits} is K\"ahler, and $G$ acts by isometries in the identity component of $\Isom(G\slash T,\sfg_X)$. By Theorem~\ref{thm dolbeault hodge} and Corollary~\ref{cor kahler laplacians}, every class in $\rmH^{0,1}(G\slash T)$ is represented by a $\Delta$-harmonic form, which is $G$-invariant by Proposition~\ref{prop harmonic forms invariant}. Its value at $[e]$ is a complex linear form on $\frakm$ invariant under $\Ad(T)$, which rotates each $P_k$ nontrivially; so it vanishes, and $\rmH^{0,1}(G\slash T)=0$. Since $G\slash T$ is simply connected (Theorem~\ref{thm height function orbits}(3)), two holomorphic line bundles with the same first Chern class are smoothly isomorphic by Corollary~\ref{cor line bundles simply connected}, and then holomorphically isomorphic by Proposition~\ref{prop holomorphic structures line bundles}(3).
 \end{proof}
 
-By (3), $L_\lambda$ is positive iff $X_\lambda$ lies in the same component of the complement of the hyperplanes $\alpha_k=0$ in $\frakt$ as $X$ (Figure~\ref{fig flag polytopes}). For regular $X_\lambda$, $L_\lambda$ is a line bundle over the coadjoint orbit $\calO_{X_\lambda}\cong G\slash T$ with a connection of curvature $-\rmi\omega_{X_\lambda}$, as the orbit method of the historical note after Example~\ref{ex coadjoint orbits so3} asks for. In particular, $\frac1{2\pi}\omega_{X_\lambda}$ has integral periods: $\int_S\frac1{2\pi}f^\ast\omega_{X_\lambda}\in\bbZ$ for every smooth map $f$ of a closed oriented surface $S$, by Proposition~\ref{prop first chern class}(4).
+By (3), $L_\lambda$ is positive iff $H_\lambda$ lies in the same component of the complement of the hyperplanes $\alpha_k=0$ in $\frakt$ as $X$ (Figure~\ref{fig flag polytopes}). For regular $H_\lambda$, $L_\lambda$ is a line bundle over the coadjoint orbit $\calO_{H_\lambda}\cong G\slash T$ with a connection of curvature $-\rmi\omega_{H_\lambda}$, as the orbit method of the historical note after Example~\ref{ex coadjoint orbits so3} asks for. In particular, $\frac1{2\pi}\omega_{H_\lambda}$ has integral periods: $\int_S\frac1{2\pi}f^\ast\omega_{H_\lambda}\in\bbZ$ for every smooth map $f$ of a closed oriented surface $S$, by Proposition~\ref{prop first chern class}(4).
 
 \begin{example}[Line bundles on $\CP^1$]\label{ex line bundles su2 orbit}
-    Let $G=\SU_2$ with $\langle A,B\rangle=-\tr(AB)$, $X=\diag(-\rmi,\rmi)$, and $\varepsilon\in\varLambda^\ast$ with $t_\theta^\varepsilon=\rme^{\rmi\theta}$ for $t_\theta=\diag\left(\rme^{\rmi\theta},\rme^{-\rmi\theta}\right)\in T$, so that $\calO_X\cong\CP^1$ with the standard complex structure by Example~\ref{ex cpn orbit}. The map $[g,c]\mapsto\left([g\bf{e}_1],c\,g\bf{e}_1\right)$ from $L_\varepsilon$ to $\calO(-1)\subset\CP^1\times\bbC^2$ is well defined, since $[gt_\theta,c]=[g,\rme^{\rmi\theta}c]$ and $gt_\theta\bf{e}_1=\rme^{\rmi\theta}g\bf{e}_1$, and it is an $\SU_2$-equivariant isomorphism of complex line bundles. So $L_{-l\varepsilon}\cong\calO(l)$ smoothly, hence holomorphically by Proposition~\ref{prop homogeneous line bundles}(4). For $\lambda=-l\varepsilon$, $2\pi\lambda(\diag(\rmi h,-\rmi h))=-lh$ and $X_\lambda=\frac l2X$, so $\alpha_1(X_\lambda)\alpha_1(X)=\frac l2\alpha_1(X)^2$, and $L_\lambda$ is positive for $l>0$. By Example~\ref{ex cpn orbit}, $\rmi F=\frac l2\omega_X=2l\,\omega_{\mathrm{FS}}$, which agrees with Example~\ref{ex curvature O(1)}.
+    Let $G=\SU_2$ with $\langle A,B\rangle=-\tr(AB)$, $X=\diag(-\rmi,\rmi)$, and $\varepsilon\in\varLambda^\ast$ with $t_\theta^\varepsilon=\rme^{\rmi\theta}$ for $t_\theta=\diag\left(\rme^{\rmi\theta},\rme^{-\rmi\theta}\right)\in T$, so that $\calO_X\cong\CP^1$ with the standard complex structure by Example~\ref{ex cpn orbit}. The map $[g,c]\mapsto\left([g\bf{e}_1],c\,g\bf{e}_1\right)$ from $L_\varepsilon$ to $\calO(-1)\subset\CP^1\times\bbC^2$ is well defined, since $[gt_\theta,c]=[g,\rme^{\rmi\theta}c]$ and $gt_\theta\bf{e}_1=\rme^{\rmi\theta}g\bf{e}_1$, and it is an $\SU_2$-equivariant isomorphism of complex line bundles. So $L_{-l\varepsilon}\cong\calO(l)$ smoothly, hence holomorphically by Proposition~\ref{prop homogeneous line bundles}(4). For $\lambda=-l\varepsilon$, $2\pi\lambda(\diag(\rmi h,-\rmi h))=-lh$ and $H_\lambda=\frac l2X$, so $\alpha_1(H_\lambda)\alpha_1(X)=\frac l2\alpha_1(X)^2$, and $L_\lambda$ is positive for $l>0$. By Example~\ref{ex cpn orbit}, $\rmi F=\frac l2\omega_X=2l\,\omega_{\mathrm{FS}}$, which agrees with Example~\ref{ex curvature O(1)}.
 \end{example}
 
 \begin{example}[Integral orbits of $\SO_3$ and $\SU_2$]\label{ex integral orbits so3 su2}
-    For $\SO_3$, with the inner product $\bf{a}\cdot\bf{b}$ and $\lambda=k\varepsilon$ (Example~\ref{ex lattices so3 su2}), $\langle X_\lambda,\omega\wh{\bf{e}}_3\rangle=2\pi\lambda(\omega\wh{\bf{e}}_3)=k\omega$, so $X_{k\varepsilon}=k\wh{\bf{e}}_3$. By Proposition~\ref{prop homogeneous line bundles}(1), the orbits that carry a homogeneous line bundle of $\SO_3$ with curvature $-\rmi\omega_X$ are the spheres of integer radius $k$. Let $\SU_2$ act on $\frakso_3\cong\bbR^3$ through the covering, with the inner product pulled back from $\bbR^3$. For $\lambda=l\varepsilon$, $\langle X_\lambda,\diag(\rmi\theta,-\rmi\theta)\rangle=l\theta$, and since $\diag(\rmi\theta,-\rmi\theta)$ maps to $2\theta\wh{\bf{e}}_3$, $X_{l\varepsilon}$ maps to $\frac l2\wh{\bf{e}}_3$: the orbits of $\SU_2$ with such bundles are the spheres of radius $\frac l2\in\frac12\bbZ$. All of them have integral periods, but on the spheres of half-integral radius only $\SU_2$ acts on the line bundle: $L_{\pm\varepsilon}\cong\calO(\mp1)$ (Example~\ref{ex line bundles su2 orbit}), and $-\rmI_2$ acts on the fibers of $\calO(-1)\subset\CP^1\times\bbC^2$ by $-1$. In the same way, under the diffeomorphism $\SU_2\slash T\to\SO_3\slash T$ induced by the covering, $L_{k\varepsilon}$ of $\SO_3$ pulls back to $L_{2k\varepsilon}\cong\calO(-2k)$. So the homogeneous line bundles of $\SO_3$ are those of even degree, among them the tangent bundle $L_{\pm\varepsilon}$, and $-\rmI_2$ acts trivially on the holomorphic sections of $\calO(2k)$, the homogeneous polynomials of degree $2k$ in $\bf{z}$: these representations of $\SU_2$, of odd dimension $2k+1$, are representations of $\SO_3$. In terms of the orbit method of the historical note after Example~\ref{ex coadjoint orbits so3}, the spheres of angular momenta that $\SO_3$ quantizes have integer radii, as orbital angular momentum does, and $\SU_2$ adds those of half-integral radius, the spins.
+    For $\SO_3$, with the inner product $\bf{a}\cdot\bf{b}$ and $\lambda=k\varepsilon$ (Example~\ref{ex lattices so3 su2}), $\langle H_\lambda,\omega\wh{\bf{e}}_3\rangle=2\pi\lambda(\omega\wh{\bf{e}}_3)=k\omega$, so $H_{k\varepsilon}=k\wh{\bf{e}}_3$. By Proposition~\ref{prop homogeneous line bundles}(1), the orbits that carry a homogeneous line bundle of $\SO_3$ with curvature $-\rmi\omega_X$ are the spheres of integer radius $k$. Let $\SU_2$ act on $\frakso_3\cong\bbR^3$ through the covering, with the inner product pulled back from $\bbR^3$. For $\lambda=l\varepsilon$, $\langle H_\lambda,\diag(\rmi\theta,-\rmi\theta)\rangle=l\theta$, and since $\diag(\rmi\theta,-\rmi\theta)$ maps to $2\theta\wh{\bf{e}}_3$, $H_{l\varepsilon}$ maps to $\frac l2\wh{\bf{e}}_3$: the orbits of $\SU_2$ with such bundles are the spheres of radius $\frac l2\in\frac12\bbZ$. All of them have integral periods, but on the spheres of half-integral radius only $\SU_2$ acts on the line bundle: $L_{\pm\varepsilon}\cong\calO(\mp1)$ (Example~\ref{ex line bundles su2 orbit}), and $-\rmI_2$ acts on the fibers of $\calO(-1)\subset\CP^1\times\bbC^2$ by $-1$. In the same way, under the diffeomorphism $\SU_2\slash T\to\SO_3\slash T$ induced by the covering, $L_{k\varepsilon}$ of $\SO_3$ pulls back to $L_{2k\varepsilon}\cong\calO(-2k)$. So the homogeneous line bundles of $\SO_3$ are those of even degree, among them the tangent bundle $L_{\pm\varepsilon}$, and $-\rmI_2$ acts trivially on the holomorphic sections of $\calO(2k)$, the homogeneous polynomials of degree $2k$ in $\bf{z}$: these representations of $\SU_2$, of odd dimension $2k+1$, are representations of $\SO_3$. In terms of the orbit method of the historical note after Example~\ref{ex coadjoint orbits so3}, the spheres of angular momenta that $\SO_3$ quantizes have integer radii, as orbital angular momentum does, and $\SU_2$ adds those of half-integral radius, the spins.
 \end{example}
 
 
 \section{Roots and Weyl groups}\label{sec: roots}
 
-In \S\ref{sec: G/T}, the maximal torus rotated the $2$-dimensional planes $P_k$ of $\frakm$, $\exp H$ by the angles $2\pi\alpha_k(H)$, and the hyperplanes $\alpha_k=0$ cut $\frakt$ into the regions of Figure~\ref{fig flag polytopes}, which decided the Morse indices, the complex structures and the positive line bundles of $G\slash T$. In this \sect\ we study the configuration of the weights $\pm\alpha_k$. It is a finite set of vectors, the root system, so rigid that it can be classified, and it determines the Weyl group. Everything rests on the groups of rank one: each plane $P_k$, together with its bracket, spans a copy of $\fraksu_2$. We follow \cite[Ch.~V]{BrockerTomDieck} and \cite[\S\S~3.9-3.11]{DK}, with the Morse theory of $G\slash T$ in place of the regular set where it shortens the arguments. Throughout, $G$ is a compact connected Lie group with a maximal torus $T$, $\varLambda=\ker\left(\exp|_\frakt\right)$, $W=\rmN_G(T)\slash T$, and $\langle\cdot,\cdot\rangle$ is an $\Ad$-invariant inner product on $\frakg$. We use it to identify $\frakt^\ast$ with $\frakt$: for $\mu\in\frakt^\ast$ let $H_\mu\in\frakt$ with $\langle H_\mu,H\rangle=\mu(H)$, and put $\langle\mu,\nu\rangle=\langle H_\mu,H_\nu\rangle$ and $\lVert\mu\rVert=\lVert H_\mu\rVert$.
+In \S\ref{sec: G/T}, the maximal torus rotated the $2$-dimensional planes $P_k$ of $\frakm$, $\exp H$ by the angles $2\pi\alpha_k(H)$, and the hyperplanes $\alpha_k=0$ cut $\frakt$ into the regions of Figure~\ref{fig flag polytopes}, which decided the Morse indices, the complex structures and the positive line bundles of $G\slash T$. In this \sect\ we study the linear forms $\pm\alpha_k$ themselves: how they are arranged in $\frakt^\ast$, and how this arrangement is related to the Weyl group $W$. The main tool is that each plane $P_k$, together with its bracket, spans a copy of $\fraksu_2$. We follow \cite[Ch.~V]{BrockerTomDieck} and \cite[\S\S~3.9-3.11]{DK}, with the Morse theory of $G\slash T$ in place of the regular set where it shortens the arguments. Throughout, $G$ is a compact connected Lie group with a maximal torus $T$, $\varLambda=\ker\left(\exp|_\frakt\right)$, $W=\rmN_G(T)\slash T$, and $\langle\cdot,\cdot\rangle$ is an $\Ad$-invariant inner product on $\frakg$. As in \S\ref{sec: G/T}, it identifies $\frakt^\ast$ with $\frakt$ by $\mu\mapsto H_\mu$, $\langle H_\mu,H\rangle=2\pi\mu(H)$, and we put
+\[\langle\mu,\nu\rangle=\langle H_\mu,H_\nu\rangle=2\pi\mu(H_\nu),\qquad\lVert\mu\rVert=\lVert H_\mu\rVert.\]
+
+The proof of Lemma~\ref{lem torus planes} split $\frakm\otimes\bbC$ into lines on which $T$ acts by the characters $t\mapsto t^{\pm\alpha_k}$. The argument works for every action of $T$. Let $\sigma$ be a representation of $T$ on a finite-dimensional complex vector space $V$. The operators $\sigma(t)$ commute and are unitary for a $T$-invariant inner product (Proposition~\ref{prop 5.5.6 RS1}), so they have a common orthonormal eigenbasis. Along a common eigenvector $v$, the eigenvalues, $\sigma(t)v=\chi(t)v$, form a continuous homomorphism $\chi:T\to\U_1$, which is $t\mapsto t^\mu$ for exactly one $\mu\in\varLambda^\ast$ by Lemma~\ref{lem characters torus}. So $V$ is the direct sum of the subspaces on which $T$ acts by a single character, and up to isomorphism the representation of $T$ is the list of the $\mu$ that occur, with the dimensions of these subspaces. The list depends on $\sigma$: $T$ acts on the line $\bbC_\lambda$ of \S\ref{sec: G/T} by $\lambda$ alone, the diagonal torus of $\U_n$ acts on $\bbC^n$ by $\varepsilon_1,\ldots,\varepsilon_n$, and $\Ad(T)$ acts on $\frakg_\bbC=\frakt_\bbC\oplus\frakm_\bbC$ by $0$ and the $\pm\alpha_k$. The last case is the one that describes $G$ itself.
 
 \begin{defn}[Weights, roots]\label{defn roots}\index{Weight}\index{Root}
-    Let $T$ act on a finite-dimensional complex vector space $V$ by a representation $\sigma$. For $\mu\in\varLambda^\ast$, let $V_\mu=\{v\in V\mid\sigma(t)v=t^\mu v\text{ for }t\in T\}$. The $\mu$ with $V_\mu\neq0$ are the \emph{weights} of $V$, i.e., the points of $\varLambda^\ast$ of the characters of $T$ that occur in $V$ (Lemma~\ref{lem characters torus}), and the $V_\mu$ its \emph{weight spaces}; the weights of a real representation are those of its complexification. The roots of $G$ are the nonzero weights of $\Ad|_T$ on $\frakg$, and $\frakg_\alpha\subset\frakg_\bbC$ is the root space of the root $\alpha$. We write $\Phi=\Phi(G,T)$ for the set of roots.
+    Let $T$ act on a finite-dimensional complex vector space $V$ by a representation $\sigma$. For $\mu\in\varLambda^\ast$, let
+    \[V_\mu=\{v\in V\mid\sigma(t)v=t^\mu v\text{ for }t\in T\}.\]
+    The $\mu$ with $V_\mu\neq0$ are the \emph{weights} of $V$, and the $V_\mu$ its \emph{weight spaces}, so that $V=\bigoplus_\mu V_\mu$; the weights of a real representation are those of its complexification. The roots of $G$ are the nonzero weights of $\Ad|_T$ on $\frakg$, and $\frakg_\alpha\subset\frakg_\bbC$ is the root space of the root $\alpha$. We write $\Phi=\Phi(G,T)$ for the set of roots.
 \end{defn}
-
-As in the proof of Lemma~\ref{lem torus planes}, the commuting unitary operators $\sigma(t)$, for a $T$-invariant inner product on $V$, have a common orthonormal eigenbasis, and the eigenvalues along each eigenvector form a character; so $V$ is the direct sum of its weight spaces.
 
 \begin{prop}\label{prop root decomposition}
     \begin{enumerate}
@@ -8094,15 +8104,15 @@ By Proposition~\ref{prop root decomposition}(3), the singular elements of $\frak
 A Weyl chamber consists of the $X\in\frakt$ at which every root has a prescribed sign, so it is an open convex cone, and the regular elements of $\frakt$ form the union of the chambers. The group $W$ permutes the walls and the chambers. For $\SO_3$ and $\SU_2$, the only wall is $0$, and the chambers are the two open half-lines of $\frakt$, the angular velocities about $\bf{e}_3$ in the positive and in the negative sense, which $W=\bbZ_2$ exchanges; the closure of either is identified with $\frakt\slash W=[0,\infty)$ of Example~\ref{ex conjugacy classes so3 su2}. For $\SU_3$, the walls are the dashed lines of Figures~\ref{fig weyl group}(b) and~\ref{fig flag polytopes}, and the six chambers are the regions between them. The complex structure $\sfJ_X$ of Proposition~\ref{prop complex structure orbits} depends only on the chamber of a regular $X$, since $\frakn^+$ is the sum of the root spaces $\frakg_\alpha$ with $\alpha(X)>0$.
 
 \begin{rem}[Affine walls and conjugate points]\label{rem affine walls conjugate points}
-    The element $\exp H$ of $T$ lies in the kernel of $t\mapsto t^\alpha$ iff $\alpha(H)\in\bbZ$, i.e., iff $H$ lies on one of the parallel translates $\{\alpha=n\}$, $n\in\bbZ$, of the wall $\ker\alpha$, the \emph{affine walls}. For a bi-invariant metric, the eigenvalues of $\ad_H$ are $0$ and $\pm2\pi\rmi\alpha(H)$, so by Example~\ref{ex jacobi bi-invariant}, $H\in\frakt$ is a singular point of $\exp$, i.e., $\exp H$ is conjugate to $e$ along the geodesic $s\mapsto\exp(sH)$, iff $H$ lies on an affine wall $\{\alpha=n\}$ with $n\neq0$.
+    The element $\exp H$ of $T$ lies in the kernel of the character $T\to\U_1$, $t\mapsto t^\alpha$, iff $\alpha(H)\in\bbZ$, i.e., iff $H$ lies on one of the parallel translates $\{\alpha=n\}$, $n\in\bbZ$, of the wall $\ker\alpha$, the \emph{affine walls}. For a bi-invariant metric, the eigenvalues of $\ad_H$ are $0$ and $\pm2\pi\rmi\alpha(H)$, so by Example~\ref{ex jacobi bi-invariant}, $H\in\frakt$ is a singular point of $\exp$, i.e., $\exp H$ is conjugate to $e$ along the geodesic $s\mapsto\exp(sH)$, iff $H$ lies on an affine wall $\{\alpha=n\}$ with $n\neq0$.
 \end{rem}
 
 Now the groups of rank one. For $\alpha\in\Phi$, let $U_\alpha$ be the identity component of the kernel of $t\mapsto t^\alpha$, a torus of codimension $1$ in $T$ with Lie algebra $\ker\alpha$, and let $G_\alpha=\rmC_G(U_\alpha)$. Inside $G_\alpha$, the torus $U_\alpha$ is central, and $G_\alpha\slash U_\alpha$ has a maximal torus of dimension $1$. The reflection of $\frakt$ in the wall $\ker\alpha$ will turn out to lie in $W$. It is best written with the vector orthogonal to the wall on which $\alpha$ takes the value $2$, which it maps to its negative.
 
 \begin{defn}[Coroot]\label{defn coroot}\index{Coroot}
-    The coroot of $\alpha\in\Phi$ is $\alpha^\vee=\frac{2H_\alpha}{\langle\alpha,\alpha\rangle}\in\frakt$, so that $\alpha(\alpha^\vee)=2$ and
-    \[s_\alpha(H)=H-\alpha(H)\alpha^\vee\]
-    is the orthogonal reflection of $\frakt$ in the wall $\ker\alpha$. We write $\Phi^\vee$ for the set of coroots and $\bbZ\Phi^\vee\subset\frakt$ for the \emph{coroot lattice} they generate.
+    The coroot of $\alpha\in\Phi$ and the reflection $s_\alpha$ of $\frakt$ are
+    \[\alpha^\vee=\frac{4\pi H_\alpha}{\langle\alpha,\alpha\rangle}\in\frakt,\qquad s_\alpha(H)=H-\alpha(H)\alpha^\vee.\]
+    Then $\alpha(\alpha^\vee)=2$, and $s_\alpha$ is the orthogonal reflection of $\frakt$ in the wall $\ker\alpha$. We write $\Phi^\vee$ for the set of coroots and $\bbZ\Phi^\vee\subset\frakt$ for the \emph{coroot lattice} they generate.
 \end{defn}
 
 \begin{thm}[Groups of rank one {{\cite[Ch.~V, (1.5), (1.6), (2.7)-(2.17)]{BrockerTomDieck}, \cite[Lem.~3.10.1, Thm.~3.10.2]{DK}, \cite[Prop.~12.4.10]{HN}}}]\label{thm rank one}
@@ -8122,9 +8132,9 @@ Now the groups of rank one. For $\alpha\in\Phi$, let $U_\alpha$ be the identity 
 
     Let $\gamma(s)=\exp(sH')$, $H'\in\frakt'$, be a loop generating $\pi_1(T')\cong\bbZ$, and $n'$ a representative of $w'$. Conjugation by $n'$ maps $\gamma$ to $\gamma^{-1}$. A path $n_r$ from $e$ to $n'$ in the connected $G'$ gives the homotopy of loops $n_r\gamma n_r^{-1}$ at $e$, so $\gamma$ and $\gamma^{-1}$ are homotopic in $G'$, and the image of $[\gamma]$ in $\pi_1(G')$ has order at most $2$. By Corollary~\ref{cor pi1 torus onto}, $\pi_1(T')\to\pi_1(G')$ is onto, and the connecting map $\pi_2(G'\slash T')\to\pi_1(T')$ maps onto its kernel, which contains $[\gamma]^2\neq0$. So $\pi_2\left(\bbS^{2k}\right)\neq0$, and $2k=2$ by Corollary~\ref{cor pi_n(S^k)=0}. Therefore $\dim\frakg^\alpha=\dim\frakt+2$: there is a single pair $\pm\beta$ of roots proportional to $\alpha$, namely $\pm\alpha$, with a single plane $P_\alpha$. Counting dimensions in Proposition~\ref{prop root decomposition}(2) gives $\dim\frakm=\lvert\Phi\rvert$.
 
-    (2) Let $A\in P_\alpha$ be a unit vector and $B=R_\alpha A$. By Proposition~\ref{prop root decomposition}(2), $[H,A]=2\pi\alpha(H)B$ and $[H,B]=-2\pi\alpha(H)A$ for $H\in\frakt$. The bracket $[A,B]$ lies in $\frakg^\alpha=\frakt\oplus P_\alpha$, it is orthogonal to $A$ and $B$, since $\langle[A,B],A\rangle=-\langle B,[A,A]\rangle=0$ and similarly for $B$, and $\langle[A,B],H\rangle=\langle B,[H,A]\rangle=2\pi\alpha(H)$. So $[A,B]=2\pi H_\alpha$, and $\fraks_\alpha$ is an ideal of $\frakg^\alpha$. With $E_1=H_\alpha\slash\lVert\alpha\rVert$, $E_2=A$, $E_3=B$ and $c=2\pi\lVert\alpha\rVert$,
+    (2) Let $A\in P_\alpha$ be a unit vector and $B=R_\alpha A$. By Proposition~\ref{prop root decomposition}(2), $[H,A]=2\pi\alpha(H)B$ and $[H,B]=-2\pi\alpha(H)A$ for $H\in\frakt$. The bracket $[A,B]$ lies in $\frakg^\alpha=\frakt\oplus P_\alpha$, it is orthogonal to $A$ and $B$, since $\langle[A,B],A\rangle=-\langle B,[A,A]\rangle=0$ and similarly for $B$, and $\langle[A,B],H\rangle=\langle B,[H,A]\rangle=2\pi\alpha(H)$. So $[A,B]=H_\alpha$, and $\fraks_\alpha$ is an ideal of $\frakg^\alpha$. With $E_1=H_\alpha\slash\lVert\alpha\rVert$, $E_2=A$, $E_3=B$ and $c=\lVert\alpha\rVert$,
     \[[E_1,E_2]=cE_3,\qquad[E_2,E_3]=cE_1,\qquad[E_3,E_1]=cE_2.\]
-    The basis $\bf{u}_1=\diag(\rmi,-\rmi)$, $\bf{u}_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, $\bf{u}_3=\left(\begin{smallmatrix}0&\rmi\\\rmi&0\end{smallmatrix}\right)$ of $\fraksu_2$ has $[\bf{u}_1,\bf{u}_2]=2\bf{u}_3$ and cyclically, so $\psi(\bf{u}_j)=\frac2cE_j$ is an isomorphism $\fraksu_2\to\fraks_\alpha$, with $\psi(2\pi\bf{u}_1)=\frac{2H_\alpha}{\lVert\alpha\rVert^2}=\alpha^\vee$. Since $\SU_2\cong\bbS^3$ is simply connected, Lie II (Theorem~\ref{thm second principle}) gives a homomorphism $\varphi_\alpha:\SU_2\to G$ with $\varphi_{\alpha\ast}=\psi$. Its image is generated by $\exp\fraks_\alpha\subset G_\alpha$, and its kernel is discrete, since $\psi$ is injective, hence finite. Finally, $\varphi_\alpha(\exp(2\pi s\bf{u}_1))=\exp(s\alpha^\vee)$.
+    The basis $\bf{u}_1=\diag(\rmi,-\rmi)$, $\bf{u}_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, $\bf{u}_3=\left(\begin{smallmatrix}0&\rmi\\\rmi&0\end{smallmatrix}\right)$ of $\fraksu_2$ has $[\bf{u}_1,\bf{u}_2]=2\bf{u}_3$ and cyclically, so $\psi(\bf{u}_j)=\frac2cE_j$ is an isomorphism $\fraksu_2\to\fraks_\alpha$, with $\psi(2\pi\bf{u}_1)=\frac{4\pi H_\alpha}{\lVert\alpha\rVert^2}=\alpha^\vee$. Since $\SU_2\cong\bbS^3$ is simply connected, Lie II (Theorem~\ref{thm second principle}) gives a homomorphism $\varphi_\alpha:\SU_2\to G$ with $\varphi_{\alpha\ast}=\psi$. Its image is generated by $\exp\fraks_\alpha\subset G_\alpha$, and its kernel is discrete, since $\psi$ is injective, hence finite. Finally, $\varphi_\alpha(\exp(2\pi s\bf{u}_1))=\exp(s\alpha^\vee)$.
 
     (3) For $s=1$, (2) gives $\exp\alpha^\vee=\varphi_\alpha(\rmI_2)=e$. For $\beta\in\varLambda^\ast$, $\beta(\varLambda)\subset\bbZ$.
 
@@ -8143,7 +8153,7 @@ In the proof, $[P_\alpha,P_\alpha]=\bbR H_\alpha$, so $\alpha^\vee$ is the eleme
 
 Through $X\in\frakt$ passes the orbit $S_\alpha=\Ad(G_\alpha)X$. Write $X=X_0+\frac{\alpha(X)}2\alpha^\vee$ with $X_0\in\ker\alpha$. The group $G_\alpha$ fixes $X_0$ and acts on $\fraks_\alpha\cong\fraksu_2\cong\bbR^3$ through $\varphi_\alpha(\SU_2)$, i.e., by all rotations (Example~\ref{example su2 and so3}), so for $\alpha(X)\neq0$, $S_\alpha$ is the round $2$-sphere of radius $\left\lVert\frac{\alpha(X)}2\alpha^\vee\right\rVert$ about $X_0$ in the affine space $X_0+\fraks_\alpha$. It meets $\frakt$ in the two points $X$ and $s_\alpha X$, its orthogonal projection to $\frakt$ is the segment between them, and $T$ rotates it about this axis (Figure~\ref{fig rank one}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \begin{scope}
@@ -8174,14 +8184,15 @@ The configuration of the roots is now constrained by integrality and by the refl
 \begin{defn}[Root system]\label{defn root system}\index{Root system}
     A root system in a Euclidean vector space $E$ is a finite set $\Phi\subset E\setminus\{0\}$ that spans $E$ and satisfies, for all $\alpha,\beta\in\Phi$:
     \begin{enumerate}
-        \item $s_\alpha(\Phi)=\Phi$, where $s_\alpha(x)=x-\langle x,\alpha^\vee\rangle\alpha$ is the reflection in $\alpha^\perp$, and $\alpha^\vee=\frac{2\alpha}{\langle\alpha,\alpha\rangle}$;
+        \item $s_\alpha(\Phi)=\Phi$, where $s_\alpha$ is the reflection in $\alpha^\perp$,
+        \[s_\alpha(x)=x-\langle x,\alpha^\vee\rangle\alpha,\qquad\alpha^\vee=\frac{2\alpha}{\langle\alpha,\alpha\rangle};\]
         \item $\langle\beta,\alpha^\vee\rangle\in\bbZ$;
         \item $\bbR\alpha\cap\Phi=\{\pm\alpha\}$.
     \end{enumerate}
     Its rank is $\dim E$, and its Weyl group $W(\Phi)$ is the group generated by the $s_\alpha$, $\alpha\in\Phi$. An \emph{isomorphism} of root systems is a linear isomorphism $E\to E'$ mapping $\Phi$ onto $\Phi'$.
 \end{defn}
 
-The Weyl group $W(\Phi)$ is finite, since it permutes the finite spanning set $\Phi$ and an element fixing $\Phi$ pointwise is the identity. Under the identification of $\frakt^\ast$ with $\frakt$, the coroot $\alpha^\vee=2H_\alpha\slash\langle\alpha,\alpha\rangle\in\frakt$ corresponds to the vector $2\alpha\slash\langle\alpha,\alpha\rangle$ of the root system, and $\langle\beta,\alpha^\vee\rangle=\beta(\alpha^\vee)$.
+The Weyl group $W(\Phi)$ is finite, since it permutes the finite spanning set $\Phi$ and an element fixing $\Phi$ pointwise is the identity. For the roots of $G$, the integers of the root system are the values on the coroots: $\langle\beta,2\alpha\slash\langle\alpha,\alpha\rangle\rangle=4\pi\beta(H_\alpha)\slash\langle\alpha,\alpha\rangle=\beta(\alpha^\vee)$, so the vector $2\alpha\slash\langle\alpha,\alpha\rangle$ of the root system and the coroot $\alpha^\vee\in\frakt$ give the same numbers $\langle\beta,\alpha^\vee\rangle=\beta(\alpha^\vee)$; under $\mu\mapsto H_\mu$, the former corresponds to $\alpha^\vee\slash2\pi$.
 
 \begin{cor}\label{cor roots root system}
     $\Phi(G,T)$ is a root system in the subspace $E\subset\frakt^\ast$ that it spans, the annihilator of $\frakz(\frakg)$, and $W(\Phi)\subset W$.
@@ -8215,7 +8226,7 @@ To study the chambers, it is convenient to treat the walls of $\frakt$ and the a
 
     (4) For $H'\neq H$, $H'$ separates $C$ from $s_H\gamma C$ iff $s_HH'$ separates $s_HC$ from $\gamma C$, iff $s_HH'$ separates $C$ from $\gamma C$, by (2). And $s_H$ exchanges the sides of $H$, so $H$ separates $C$ from $s_H\gamma C$ iff it does not separate $C$ from $\gamma C$.
 
-    (5) By (4), multiplying by a generator changes $\ell$ by $\pm1$, so $\ell(\gamma)$ is at most the length of any product of generators equal to $\gamma$. Conversely, let $\gamma\neq1$. Then $\gamma C\neq C$, so by (1) some wall $H$ of $C$ separates $C$ from $\gamma C$, and $\ell(s_H\gamma)=\ell(\gamma)-1$. Repeating, after $\ell(\gamma)$ steps we reach an element $\gamma'$ with $\ell(\gamma')=0$, i.e., $\gamma'C=C$, so $\gamma'=1$, and $\gamma$ is a product of $\ell(\gamma)$ generators. For the last claim, induct on $\ell(\gamma)$: if $\gamma\neq1$, take $H$ as before. Then $\gamma P\in\wb C\cap\gamma\wb C$ lies in the closed half-spaces of $H$ containing $C$ and $\gamma C$, i.e., on $H$, so $(s_H\gamma)P=\gamma P$ with $\ell(s_H\gamma)<\ell(\gamma)$, and $\gamma P=P$ by induction.
+    (5) By (4), multiplying by a generator changes $\ell$ by $\pm1$, so $\ell(\gamma)$ is at most the length of any product of generators equal to $\gamma$. Conversely, let $\gamma\neq e$. Then $\gamma C\neq C$, so by (1) some wall $H$ of $C$ separates $C$ from $\gamma C$, and $\ell(s_H\gamma)=\ell(\gamma)-1$. Repeating, after $\ell(\gamma)$ steps we reach an element $\gamma'$ with $\ell(\gamma')=0$, i.e., $\gamma'C=C$, so $\gamma'=e$, and $\gamma$ is a product of $\ell(\gamma)$ generators. For the last claim, induct on $\ell(\gamma)$: if $\gamma\neq e$, take $H$ as before. Then $\gamma P\in\wb C\cap\gamma\wb C$ lies in the closed half-spaces of $H$ containing $C$ and $\gamma C$, i.e., on $H$, so $(s_H\gamma)P=\gamma P$ with $\ell(s_H\gamma)<\ell(\gamma)$, and $\gamma P=P$ by induction.
 \end{proof}
 
 For the walls of $\frakt$, the group $\varGamma$ is $W(\Phi)$, and the compact group supplies the freeness.
@@ -8224,7 +8235,7 @@ For the walls of $\frakt$, the group $\varGamma$ is $W(\Phi)$, and the compact g
     $W=W(\Phi)$, and $W$ acts simply transitively on the Weyl chambers. In particular, $\lvert W\rvert$ is the number of chambers.
 \end{thm}
 \begin{proof}
-    By Corollary~\ref{cor roots root system} and Lemma~\ref{lem reflection groups}(3), $W(\Phi)\subset W$ acts transitively. Let $w\in W$ map a chamber $C$ to itself, with order $k$, and let $X\in C$. Then $Y=\sum_{j=0}^{k-1}w^jX$ lies in the convex cone $C$, so it is regular, and $wY=Y$. A representative $n\in\rmN_G(T)$ of $w$ lies in $\rmC_G(Y)$, which is $T$ by Proposition~\ref{prop adjoint orbits}(2); so $w=1$. Hence $W$ acts freely, and $\lvert W\rvert\leq\#\{\text{chambers}\}\leq\lvert W(\Phi)\rvert\leq\lvert W\rvert$.
+    By Corollary~\ref{cor roots root system} and Lemma~\ref{lem reflection groups}(3), $W(\Phi)\subset W$ acts transitively. Let $w\in W$ map a chamber $C$ to itself, with order $k$, and let $X\in C$. Then $Y=\sum_{j=0}^{k-1}w^jX$ lies in the convex cone $C$, so it is regular, and $wY=Y$. A representative $n\in\rmN_G(T)$ of $w$ lies in $\rmC_G(Y)$, which is $T$ by Proposition~\ref{prop adjoint orbits}(2); so $w=e$. Hence $W$ acts freely, and $\lvert W\rvert\leq\#\{\text{chambers}\}\leq\lvert W(\Phi)\rvert\leq\lvert W\rvert$.
 \end{proof}
 
 We fix a chamber $C$, the \emph{fundamental chamber}.
@@ -8261,7 +8272,7 @@ The integrality of root systems restricts the angles between roots, and this giv
 
     (3) Let $\sum_ic_i\alpha_i=0$, and let $v=\sum_{c_i>0}c_i\alpha_i=\sum_{c_j<0}(-c_j)\alpha_j$. Then, by (2),
     \[\lVert v\rVert^2=\sum_{c_i>0,\,c_j<0}c_i(-c_j)\langle\alpha_i,\alpha_j\rangle\leq0,\]
-    so $v=0$. For $X\in C$, $0=v(X)=\sum_{c_i>0}c_i\alpha_i(X)$ forces all $c_i\leq0$, and similarly all $c_i\geq0$. So $\Delta$ is linearly independent, and so are the $\alpha_i^\vee=2H_{\alpha_i}\slash\lVert\alpha_i\rVert^2$. If $\Delta$ did not span $E$, there would be $X\in\frakt$ with $\alpha_i(X)=0$ for all $i$ but $\beta(X)\neq0$ for some root $\beta$; by (1), $Y+sX\in C$ for $Y\in C$ and all $s$, but $\beta(Y+sX)$ changes sign for large $\lvert s\rvert$. By (1), every root is $w\alpha_i$ with $w$ a product of simple reflections, and $s_j(\alpha_k)=\alpha_k-\langle\alpha_k,\alpha_j^\vee\rangle\alpha_j$ has integer coefficients; so all roots are integer combinations of $\Delta$. Let $\omega_j\in\frakt$ with $\alpha_i(\omega_j)=\delta_{ij}$. Then $\omega_j\in\wb C$ by (1), so a positive root $\beta=\sum_in_i\alpha_i$ has $n_j=\beta(\omega_j)\geq0$.
+    so $v=0$. For $X\in C$, $0=v(X)=\sum_{c_i>0}c_i\alpha_i(X)$ forces all $c_i\leq0$, and similarly all $c_i\geq0$. So $\Delta$ is linearly independent, and so are the $\alpha_i^\vee=4\pi H_{\alpha_i}\slash\lVert\alpha_i\rVert^2$. If $\Delta$ did not span $E$, there would be $X\in\frakt$ with $\alpha_i(X)=0$ for all $i$ but $\beta(X)\neq0$ for some root $\beta$; by (1), $Y+sX\in C$ for $Y\in C$ and all $s$, but $\beta(Y+sX)$ changes sign for large $\lvert s\rvert$. By (1), every root is $w\alpha_i$ with $w$ a product of simple reflections, and $s_j(\alpha_k)=\alpha_k-\langle\alpha_k,\alpha_j^\vee\rangle\alpha_j$ has integer coefficients; so all roots are integer combinations of $\Delta$. Let $\omega_j\in\frakt$ with $\alpha_i(\omega_j)=\delta_{ij}$. Then $\omega_j\in\wb C$ by (1), so a positive root $\beta=\sum_in_i\alpha_i$ has $n_j=\beta(\omega_j)\geq0$.
 
     (4) This is Lemma~\ref{lem reflection groups}(5), by Theorem~\ref{thm weyl group chambers}.
 \end{proof}
@@ -8272,22 +8283,13 @@ In the rank-two case, Proposition~\ref{prop simple roots} and Lemma~\ref{lem roo
     Let $\Delta=\{\alpha_1,\alpha_2\}$, at the angle $\vartheta$. By Lemma~\ref{lem root angles} and Proposition~\ref{prop simple roots}(2), $\vartheta$ is $\frac\pi2$, $\frac{2\pi}3$, $\frac{3\pi}4$ or $\frac{5\pi}6$, with the length ratios $\lVert\alpha_2\rVert^2\slash\lVert\alpha_1\rVert^2$ arbitrary, $1$, $2$ and $3$, respectively, if $\lVert\alpha_2\rVert\geq\lVert\alpha_1\rVert$. The walls $\ker\alpha_1$, $\ker\alpha_2$ meet at the angle $\pi-\vartheta=\frac\pi m$ with $m=2,3,4,6$, so $s_1s_2$ is the rotation by $\frac{2\pi}m$, and $W$ is the dihedral group of order $2m$. By Proposition~\ref{prop simple roots}(1), $\Phi=W\alpha_1\cup W\alpha_2$. The four root systems obtained are called $A_1\times A_1$, $A_2$, $B_2$ and $G_2$; they are the root systems of $\SO_4$, $\SU_3$ and $\SO_5$ (Example~\ref{ex roots classical}), and of an exceptional compact group of dimension $14$, also called $G_2$ \cite[\S~5.6, Ch.~8]{Borcherds}; $B_2$ is also the root system of $\Sp_2$. They have $4$, $6$, $8$ and $12$ roots and chambers.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \input{figures/roots_rank_two}
     \end{tikzpicture}
     \caption{The root systems of rank two, with the roots as arrows (thick: the simple roots $\alpha_1$, $\alpha_2$), the walls dashed, and the fundamental chamber $C$ shaded; in $B_2$ and $G_2$ every wall is orthogonal to one root and contains another. In $A_1\times A_1$ the walls are orthogonal and the lengths of $\alpha_1$ and $\alpha_2$ are unrelated; in $A_2$, $B_2$, $G_2$ the angle between the walls of $C$ is $\frac\pi3$, $\frac\pi4$, $\frac\pi6$, and the ratio of the squared lengths of long and short roots is $1$, $2$, $3$.}
     \label{fig rank two}
-\end{figure}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_chambers}
-    \end{tikzpicture}
-    \caption{The Weyl chambers of $A_2$ (a) and of $B_2$ (b), with the walls dashed and the fundamental chamber $C$ shaded. (a) The chamber $wC$ is labeled by $w$, written as a product of the simple reflections $s_1$, $s_2$ in the walls $\ker\alpha_1$, $\ker\alpha_2$ of $C$, and $w_0=s_1s_2s_1=s_2s_1s_2$ maps $C$ to $-C$. The segment (thick) from $Y\in C$ to $Y'\in w_0C$ crosses the walls $\ker\alpha_2$, $s_2\ker\alpha_1$, $s_2s_1\ker\alpha_2$ in this order, and passes through the chambers $C$, $s_2C$, $s_2s_1C$, $s_2s_1s_2C$, a gallery of length $\ell(w_0)=3$. (b) The chambers labeled by the lengths of the corresponding elements of $W$, the number of walls separating them from $C$; the dots are the orbit of a regular element, one in each chamber.}
-    \label{fig chambers}
 \end{figure}
 
 The roots of a group decompose along with its Lie algebra, and the components are characterized by orthogonality.
@@ -8302,7 +8304,7 @@ The roots of a group decompose along with its Lie algebra, and the components ar
 \begin{proof}
     Let $\frakg=\frakg_1\oplus\frakg_2$ with nonzero ideals; then $[\frakg_1,\frakg_2]=0$, $\frakz(\frakg_i)=0$, and $\frakg_2=\rmC_\frakg(\frakg_1)$, which contains the ideal $\frakg_1^\perp$, since $[\frakg_1,\frakg_1^\perp]\subset\frakg_1\cap\frakg_1^\perp=0$; so $\frakg_2=\frakg_1^\perp$ by dimension. For $H=H_1+H_2\in\frakt$ with $H_i\in\frakg_i$, $[H_1,H']$ and $[H_2,H']$ lie in different ideals and add up to $0$ for $H'\in\frakt$, so $H_i\in\rmC_\frakg(\frakt)=\frakt$. Hence $\frakt=\frakt_1\oplus\frakt_2$ with $\frakt_i=\frakt\cap\frakg_i$, and $\ad(\frakt)$ preserves the $(\frakg_i)_\bbC$, so each root space lies in one of them. The roots $\Phi_1$ in $(\frakg_1)_\bbC$ vanish on $\frakt_2$, so their vectors $H_\alpha$ lie in $\frakt_1$, and similarly for $\Phi_2$; so $\Phi=\Phi_1\sqcup\Phi_2$ with $\Phi_1\perp\Phi_2$, and both are nonempty since the $\frakg_i$ are not abelian.
 
-    Conversely, let $\Phi=\Phi_1\sqcup\Phi_2$ with nonempty orthogonal parts. For $\alpha\in\Phi_1$ and $\beta\in\Phi_2$, $\alpha+\beta$ is neither $0$ nor a root, since $\langle\alpha+\beta,\beta\rangle\neq0$ and $\langle\alpha+\beta,\alpha\rangle\neq0$; so $[\frakg_\alpha,\frakg_\beta]=0$. Let $\frakt_1$ be the span of the $H_\alpha$, $\alpha\in\Phi_1$, $\frakt_2$ its orthogonal complement in $\frakt$, which contains the $H_\beta$, $\beta\in\Phi_2$, and $\frakg_1=\frakt_1\oplus\bigoplus_{\alpha\in\Phi_1}P_\alpha$. By the proof of Theorem~\ref{thm rank one}(2), $[P_\alpha,P_\alpha]=\bbR H_\alpha$, and for $\alpha,\beta\in\Phi_1$, $\alpha+\beta\notin\Phi_2$, as before; so $[\frakg_1,\frakg_1]\subset\frakg_1$. The other summands of $\frakg$ are $\frakt_2$, which commutes with the $P_\alpha$, $\alpha\in\Phi_1$, since $\alpha(H_\beta)=\langle\alpha,\beta\rangle=0$, and the $P_\beta$, $\beta\in\Phi_2$, which commute with them and preserve $\frakt_1$. So $\frakg_1$ is a nonzero proper ideal.
+    Conversely, let $\Phi=\Phi_1\sqcup\Phi_2$ with nonempty orthogonal parts. For $\alpha\in\Phi_1$ and $\beta\in\Phi_2$, $\alpha+\beta$ is neither $0$ nor a root, since $\langle\alpha+\beta,\beta\rangle\neq0$ and $\langle\alpha+\beta,\alpha\rangle\neq0$; so $[\frakg_\alpha,\frakg_\beta]=0$. Let $\frakt_1$ be the span of the $H_\alpha$, $\alpha\in\Phi_1$, $\frakt_2$ its orthogonal complement in $\frakt$, which contains the $H_\beta$, $\beta\in\Phi_2$, and $\frakg_1=\frakt_1\oplus\bigoplus_{\alpha\in\Phi_1}P_\alpha$. By the proof of Theorem~\ref{thm rank one}(2), $[P_\alpha,P_\alpha]=\bbR H_\alpha$, and for $\alpha,\beta\in\Phi_1$, $\alpha+\beta\notin\Phi_2$, as before; so $[\frakg_1,\frakg_1]\subset\frakg_1$. The other summands of $\frakg$ are $\frakt_2$, which commutes with the $P_\alpha$, $\alpha\in\Phi_1$, since $2\pi\alpha(H_\beta)=\langle\alpha,\beta\rangle=0$, and the $P_\beta$, $\beta\in\Phi_2$, which commute with them and preserve $\frakt_1$. So $\frakg_1$ is a nonzero proper ideal.
 \end{proof}
 
 Orthogonality of roots alone does not mean that their root spaces commute: in $B_2$, the orthogonal short roots $\varepsilon_1$ and $\varepsilon_2$ add up to the root $\varepsilon_1+\varepsilon_2$.
@@ -8325,6 +8327,16 @@ By Lemma~\ref{lem root angles}, the Dynkin diagram determines the Cartan matrix:
 \begin{thm}[Classification of root systems, Killing, \'E.~Cartan, Coxeter, Dynkin {{\cite[Ch.~V, (5.6)-(5.8)]{BrockerTomDieck}, \cite[Thm.~5.5.2.17]{Borcherds}}}]\label{thm classification root systems}\index{Theorem!classification of root systems}
     The Dynkin diagram of an irreducible root system of rank $r$ is one of the diagrams of Figure~\ref{fig dynkin} with $r$ vertices: $A_r$ ($r\geq1$), $B_r$ ($r\geq2$), $C_r$ ($r\geq3$), $D_r$ ($r\geq4$), $E_6$, $E_7$, $E_8$, $F_4$, $G_2$. Each of them is the Dynkin diagram of an irreducible root system, unique up to isomorphism.
 \end{thm}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \input{figures/roots_dynkin}
+    \end{tikzpicture}
+    \caption{The Dynkin diagrams of the irreducible root systems. Each circle is a simple root; single, double and triple edges join simple roots at the angles $\frac{2\pi}3$, $\frac{3\pi}4$, $\frac{5\pi}6$, and the arrow on a double or triple edge points towards the shorter root. Dotted segments stand for chains of any length; $A_r$, $B_r$, $C_r$, $D_r$ have $r$ vertices.}
+    \label{fig dynkin}
+\end{figure}
+
 \begin{proof}
     Let $e_i=\alpha_i\slash\lVert\alpha_i\rVert$. These unit vectors are linearly independent, $\langle e_i,e_j\rangle\leq0$, and $4\langle e_i,e_j\rangle^2$ is the number of edges between $i$ and $j$; call such a set of vectors \emph{admissible}, with the Dynkin diagram without arrows as its graph.
     \begin{enumerate}
@@ -8338,15 +8350,6 @@ By Lemma~\ref{lem root angles}, the Dynkin diagram determines the Cartan matrix:
     \end{enumerate}
     Uniqueness is Lemma~\ref{lem dynkin determines}. The root systems of $A_r$, $B_r$, $C_r$, $D_r$ are those of $\SU_{r+1}$, $\SO_{2r+1}$, $\Sp_r$, $\SO_{2r}$ (Example~\ref{ex dynkin classical}), that of $G_2$ is in Example~\ref{ex rank two root systems}, and explicit root systems of types $E_6$, $E_7$, $E_8$ and $F_4$ are constructed in \cite[\S~8.1]{Borcherds} and \cite[Ch.~V, \S~5]{BrockerTomDieck}.
 \end{proof}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_dynkin}
-    \end{tikzpicture}
-    \caption{The Dynkin diagrams of the irreducible root systems. Each circle is a simple root; single, double and triple edges join simple roots at the angles $\frac{2\pi}3$, $\frac{3\pi}4$, $\frac{5\pi}6$, and the arrow on a double or triple edge points towards the shorter root. Dotted segments stand for chains of any length; $A_r$, $B_r$, $C_r$, $D_r$ have $r$ vertices.}
-    \label{fig dynkin}
-\end{figure}
 
 \begin{example}[Dynkin diagrams of the classical groups {{\cite[Ch.~V, (6.2)-(6.6)]{BrockerTomDieck}}}]\label{ex dynkin classical}
     For the groups of Example~\ref{ex roots classical}, take $C=\{h_1>h_2>\cdots>h_n\}$ in $\frakt$ for $\SU_n$, $C=\{h_1>\cdots>h_n>0\}$ for $\SO_{2n+1}$ and $\Sp_n$, and $C=\{h_1>\cdots>h_{n-1}>\lvert h_n\rvert\}$ for $\SO_{2n}$. The positive roots are the $\varepsilon_j-\varepsilon_k$ and $\varepsilon_j+\varepsilon_k$, $j<k$, and the $\varepsilon_j$ or $2\varepsilon_j$ where they occur. With $\Delta_0=\{\varepsilon_j-\varepsilon_{j+1}\mid j<n\}$, the sets
@@ -8379,9 +8382,9 @@ The roots and the Weyl group of \S\ref{sec: roots} describe the topology of $G\s
     \[\mu:U_\alpha\times\SU_2\to G_\alpha,\qquad(u,g)\mapsto u\,\varphi_\alpha(g),\]
     is a homomorphism (as $U_\alpha$ is central in $G_\alpha$) with bijective differential, hence onto the connected $G_\alpha$, with finite kernel: a covering. Let $H=H_0+c\alpha^\vee\in\varLambda$, $H_0\in\ker\alpha$. The loop $\exp(sH)$, $0\leq s\leq1$, lifts to the path $s\mapsto\left(\exp(sH_0),\diag\left(\rme^{2\pi\rmi cs},\rme^{-2\pi\rmi cs}\right)\right)$, and it is null-homotopic in $G_\alpha$ iff this lift is a closed loop that is null-homotopic in $U_\alpha\times\SU_2$ (Theorem~\ref{homotopy lifting property}). Since $\SU_2$ is simply connected and $\pi_1(U_\alpha)$ is the lattice of $U_\alpha$, this happens iff $H_0=0$ and $c\in\bbZ$, i.e., iff $H\in\bbZ\alpha^\vee$. Finally, $\pi_2(G_\alpha)\cong\pi_2(U_\alpha\times\SU_2)\cong\pi_2\left(\bbS^3\right)=0$ by Corollaries~\ref{cor homotopy groups of coverings} and~\ref{cor pi_n(S^k)=0}, so $\partial$ is injective on $\pi_2(S_\alpha)$.
 
-    (3) We use Morse theory for a suitable $Y$. Since $\Delta$ is linearly independent, there is $Y\in\frakt$ with $\alpha_i(Y)=\delta\lVert\alpha_i\rVert$ for all $i$ and some $\delta>0$; then $Y\in C$. For $\beta=\sum_in_i\alpha_i>0$, the distance of $Y$ from $\ker\beta$ is
-    \[\frac{\beta(Y)}{\lVert\beta\rVert}=\frac{\delta\sum_in_i\lVert\alpha_i\rVert}{\left\lVert\sum_in_i\alpha_i\right\rVert}\geq\delta,\]
-    with equality for the simple roots. Since $W$ permutes the walls isometrically, every $wY$ has distance at least $\delta$ from all walls. If $\ell(w)\geq2$, the segment from $Y$ to $wY$ crosses two distinct walls $H_1$, $H_2$ separating $C$ from $wC$, at points $P_1$, $P_2$ in this order, so $\lVert Y-wY\rVert\geq\lVert Y-P_1\rVert+\lVert P_2-wY\rVert\geq2\delta$, and equality would force the segment to be orthogonal to both $H_1$ and $H_2$. Hence $\lVert Y-wY\rVert>2\delta=\lVert Y-s_iY\rVert$, since $\lVert\alpha_i^\vee\rVert=2\slash\lVert\alpha_i\rVert$. By (1), $f$ has its minimum at $X$, the value $c_0=f(X)+2\delta^2$ at the $r$ critical points $s_iX$ of index $2$, and larger values at all other critical points, whose indices are at least $4$.
+    (3) We use Morse theory for a suitable $Y$. Since $\Delta$ is linearly independent, there is $Y\in\frakt$ with $\langle H_{\alpha_i},Y\rangle=\delta\lVert\alpha_i\rVert$ for all $i$ and some $\delta>0$; then $Y\in C$. For $\beta=\sum_in_i\alpha_i>0$, the distance of $Y$ from $\ker\beta$ is
+    \[\frac{\langle H_\beta,Y\rangle}{\lVert\beta\rVert}=\frac{\delta\sum_in_i\lVert\alpha_i\rVert}{\left\lVert\sum_in_i\alpha_i\right\rVert}\geq\delta,\]
+    with equality for the simple roots. Since $W$ permutes the walls isometrically, every $wY$ has distance at least $\delta$ from all walls. If $\ell(w)\geq2$, the segment from $Y$ to $wY$ crosses two distinct walls $H_1$, $H_2$ separating $C$ from $wC$, at points $P_1$, $P_2$ in this order, so $\lVert Y-wY\rVert\geq\lVert Y-P_1\rVert+\lVert P_2-wY\rVert\geq2\delta$, and equality would force the segment to be orthogonal to both $H_1$ and $H_2$. Hence $\lVert Y-wY\rVert>2\delta=\lVert Y-s_iY\rVert$, since $Y-s_iY=\alpha_i(Y)\alpha_i^\vee=2\delta H_{\alpha_i}\slash\lVert\alpha_i\rVert$. By (1), $f$ has its minimum at $X$, the value $c_0=f(X)+2\delta^2$ at the $r$ critical points $s_iX$ of index $2$, and larger values at all other critical points, whose indices are at least $4$.
 
     We use the metric on $\calO_X$ induced from $\frakg$, for which $\nabla f(Z)$ is the orthogonal projection of $Y$ to $\T_Z\calO_X=[\frakg,Z]$. For $Z\in S_{\alpha_i}\subset\frakt\oplus P_{\alpha_i}=\frakg^{\alpha_i}$, the skew-adjoint $\ad_Z$ preserves $\frakg^{\alpha_i}$ and its orthogonal complement, so $[\frakg,Z]$ is the orthogonal sum of $[\frakg^{\alpha_i},Z]=\T_ZS_{\alpha_i}$ and a subspace orthogonal to $\frakg^{\alpha_i}\ni Y$; so $\nabla f$ is tangent to $S_{\alpha_i}$ along $S_{\alpha_i}$. At $m=s_iX$, $\T_mS_{\alpha_i}=P_{\alpha_i}$ is the negative eigenspace of the Hessian, and the positive one is its orthogonal complement (proof of Theorem~\ref{thm height function orbits}(2)). We claim that there are Morse coordinates $(u,v)\in\bbR^2\times\bbR^{n-2}$ at $m$, $f=c_0-\lVert u\rVert^2+\lVert v\rVert^2$, in which $S_{\alpha_i}=\{v=0\}$. Take coordinates $(x,y)\mapsto\exp_{\sigma(x)}\left(\sum_jy_jN_j(x)\right)$, with a chart $\sigma$ of $S_{\alpha_i}$ at $m$ and an orthonormal frame $N_j$ of its normal bundle (Theorem~\ref{thm tubular neighb}). Then $\partial_{y_j}f=\langle\nabla f,N_j\rangle=0$ on $S_{\alpha_i}=\{y=0\}$, so Hadamard's Lemma~\ref{lem Hadamard}, applied twice in $y$, gives $f(x,y)=f(x,0)+\sum_{j,k}y_jy_kh_{jk}(x,y)$ with $h=(h_{jk})$ smooth, symmetric, and positive definite near $m$. Let $v=h^{1\slash2}y$, with the smooth positive square root, and let $u(x)$ be Morse coordinates for $f|_{S_{\alpha_i}}$, which has a nondegenerate maximum at $m$ (Lemma~\ref{lem morse}). The map $(x,y)\mapsto(u,v)$ has an invertible differential at $m$, and does what we claimed.
 
@@ -8391,6 +8394,15 @@ The roots and the Weyl group of \S\ref{sec: roots} describe the topology of $G\s
 \end{proof}
 
 In Figure~\ref{fig flag polytopes}(b), the indices are twice the lengths of the elements $w$ labeling the chambers in Figure~\ref{fig chambers}(a), and by Figure~\ref{fig rank one}(b), the edges of the hexagon are the projections of the spheres $nS_{\alpha_i}$, $n\in\rmN_G(T)$, which join $wX$ to $ws_iX$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \input{figures/roots_chambers}
+    \end{tikzpicture}
+    \caption{The Weyl chambers of $A_2$ (a) and of $B_2$ (b), with the walls dashed and the fundamental chamber $C$ shaded. (a) The chamber $wC$ is labeled by $w$, written as a product of the simple reflections $s_1$, $s_2$ in the walls $\ker\alpha_1$, $\ker\alpha_2$ of $C$, and $w_0=s_1s_2s_1=s_2s_1s_2$ maps $C$ to $-C$. The segment (thick) from $Y\in C$ to $Y'\in w_0C$ crosses the walls $\ker\alpha_2$, $s_2\ker\alpha_1$, $s_2s_1\ker\alpha_2$ in this order, and passes through the chambers $C$, $s_2C$, $s_2s_1C$, $s_2s_1s_2C$, a gallery of length $\ell(w_0)=3$. (b) The chambers labeled by the lengths of the corresponding elements of $W$, the number of walls separating them from $C$; the dots are the orbit of a regular element, one in each chamber.}
+    \label{fig chambers}
+\end{figure}
 
 \begin{cor}[{{\cite[Ch.~V, (7.1), (7.5)]{BrockerTomDieck}, \cite[Prop.~3.11.1(i)]{DK}}}]\label{cor pi1 coroots}
     \begin{enumerate}
@@ -8414,7 +8426,8 @@ In Figure~\ref{fig flag polytopes}(b), the indices are twice the lengths of the 
 The center of $G$ is read off from the roots in the same way.
 
 \begin{defn}[Coweight lattice]\label{defn coweight lattice}\index{Coweight lattice}
-    The coweight lattice is $P^\vee=\{H\in\frakt\mid\alpha(H)\in\bbZ\text{ for all }\alpha\in\Phi\}$.
+    The coweight lattice is
+    \[P^\vee=\{H\in\frakt\mid\alpha(H)\in\bbZ\text{ for all }\alpha\in\Phi\}.\]
 \end{defn}
 
 If $\frakz(\frakg)=0$, then $\Phi$ spans $\frakt^\ast$, $P^\vee$ is a lattice, and since roots are integral on $\varLambda$ and on the coroots (Theorem~\ref{thm rank one}(3)),
@@ -8440,7 +8453,7 @@ The basis $\omega_1,\ldots,\omega_r$ of $P^\vee$ dual to the simple roots, $\alp
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \input{figures/roots_su2_so3}
@@ -8463,12 +8476,25 @@ For a compact connected $G$, with $\rmZ(G)_0\times\wt S\to G$ as in Theorem~\ref
 Finally, the conjugacy classes. By Proposition~\ref{prop conjugacy classes weyl}, they are parametrized by $T\slash W$, the quotient of $\frakt$ by the group generated by $W$ and the translations by $\varLambda$. For simply connected $G$, $\varLambda=\bbZ\Phi^\vee$, and the affine walls of Remark~\ref{rem affine walls conjugate points} take over the role of the walls.
 
 \begin{defn}[Affine Weyl group, alcoves]\label{defn alcoves}\index{Alcove}\index{Affine Weyl group}
-    The affine Weyl group $W_{\mathrm{aff}}$ is the group of affine maps of $\frakt$ generated by the reflections $s_{\alpha,n}(H)=H-(\alpha(H)-n)\alpha^\vee$ in the affine walls $\{\alpha=n\}$, $\alpha\in\Phi$, $n\in\bbZ$. The alcoves are the components of the complement of the affine walls.
+    The affine Weyl group $W_{\mathrm{aff}}$ is the group of affine maps of $\frakt$ generated by the reflections in the affine walls $\{\alpha=n\}$,
+    \[s_{\alpha,n}(H)=H-(\alpha(H)-n)\alpha^\vee,\qquad\alpha\in\Phi,\;n\in\bbZ.\]
+    The alcoves are the components of the complement of the affine walls.
 \end{defn}
 
 Since $s_{\alpha,n}=\tau_{n\alpha^\vee}\circ s_\alpha$, where $\tau_H$ is the translation by $H$, and $s_{\alpha,1}s_{\alpha,0}=\tau_{\alpha^\vee}$, $W_{\mathrm{aff}}$ is generated by $W$ and the translations by $\bbZ\Phi^\vee$; these form a normal subgroup, since $w\tau_Hw^{-1}=\tau_{wH}$, and meet $W$ trivially, so $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$. The affine walls are locally finite, and $s_{\alpha,n}$ maps $\{\beta=m\}$ to $\{s_\alpha\beta=m-n\beta(\alpha^\vee)\}$, so Lemma~\ref{lem reflection groups} applies. If $\frakz(\frakg)=0$, the alcoves are bounded, since each lies in a set $\{n_\alpha<\alpha<n_\alpha+1,\ \alpha\in\Phi\}$ and the roots span $\frakt^\ast$. The alcoves for $\SU_3$ are the triangles of Figure~\ref{fig alcoves}.
 
-The freeness of $W_{\mathrm{aff}}$ on the alcoves comes from topology, through the regular elements. Let $T_{\mathrm{reg}}=\{t\in T\mid t^\alpha\neq1\text{ for all }\alpha\in\Phi\}$, the image of the union of the alcoves under $\exp$, and let $G_{\mathrm{reg}}$ be the set of conjugates of elements of $T_{\mathrm{reg}}$.
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \input{figures/roots_alcoves}
+    \end{tikzpicture}
+    \caption{The alcoves of $\SU_3$: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$, the walls) cut $\frakt$ into triangles, which $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$ permutes simply transitively. The black dots form the coroot lattice $\bbZ\Phi^\vee=\varLambda$, generated by the simple coroots $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows), and the hollow dots complete the coweight lattice $P^\vee$, the vertices of the alcoves. The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\omega_1$, $\omega_2$, the last two the fundamental coweights, and they map to the three central elements of $\SU_3$; its points parametrize the conjugacy classes, as in Figure~\ref{fig weyl group}(b). The walls of $A_0$ are $\ker\alpha_1$, $\ker\alpha_2$ and $\{\alpha_1+\alpha_2=1\}$, where $\alpha_1+\alpha_2$ is the highest root.}
+    \label{fig alcoves}
+\end{figure}
+
+The freeness of $W_{\mathrm{aff}}$ on the alcoves comes from topology, through the regular elements. Let
+\[T_{\mathrm{reg}}=\{t\in T\mid t^\alpha\neq1\text{ for all }\alpha\in\Phi\},\]
+the image of the union of the alcoves under $\exp$, and let $G_{\mathrm{reg}}$ be the set of conjugates of elements of $T_{\mathrm{reg}}$.
 
 \begin{lem}[{{\cite[Ch.~V, (2.6), (7.3), (7.4)]{BrockerTomDieck}, \cite[Lems.~3.9.1-3.9.3]{DK}}}]\label{lem regular set}
     \begin{enumerate}
@@ -8507,23 +8533,14 @@ So loops and their null-homotopies in $G$ can be pushed off the singular set, al
     \end{enumerate}
 \end{thm}
 \begin{proof}
-    (1) By Lemma~\ref{lem regular set}(2) and Corollary~\ref{cor pi1 coroots}, $G_{\mathrm{reg}}$ is simply connected. The components of $G\slash T\times T_{\mathrm{reg}}$ are the $G\slash T\times O$, $O$ a component of $T_{\mathrm{reg}}$, and each is a connected covering of $G_{\mathrm{reg}}$, hence mapped diffeomorphically onto it. So each fiber of $q$ meets each component once, there are $\lvert W\rvert$ components, and $W$ permutes them simply transitively, by Lemma~\ref{lem regular set}(3). The exponential map is a covering $\frakt\to T$ with deck group $\varLambda$, so the components of $T_{\mathrm{reg}}$ are the images $\exp A$ of the alcoves $A$, with $\exp A=\exp A'$ iff $A'=A+H$ for some $H\in\varLambda$, and $n(\exp A)n^{-1}=\exp(wA)$. So $W\ltimes\varLambda$ acts transitively on the alcoves, and if $(w,H)$ maps $A$ to itself, then $w$ fixes the component $\exp A$, so $w=1$, and $A+H=A$ forces $H=0$, $A$ being bounded. Since $\varLambda=\bbZ\Phi^\vee$, this is $W_{\mathrm{aff}}$. The generators come from Lemma~\ref{lem reflection groups}(3).
+    (1) By Lemma~\ref{lem regular set}(2) and Corollary~\ref{cor pi1 coroots}, $G_{\mathrm{reg}}$ is simply connected. The components of $G\slash T\times T_{\mathrm{reg}}$ are the $G\slash T\times O$, $O$ a component of $T_{\mathrm{reg}}$, and each is a connected covering of $G_{\mathrm{reg}}$, hence mapped diffeomorphically onto it. So each fiber of $q$ meets each component once, there are $\lvert W\rvert$ components, and $W$ permutes them simply transitively, by Lemma~\ref{lem regular set}(3). The exponential map is a covering $\frakt\to T$ with deck group $\varLambda$, so the components of $T_{\mathrm{reg}}$ are the images $\exp A$ of the alcoves $A$, with $\exp A=\exp A'$ iff $A'=A+H$ for some $H\in\varLambda$, and $n(\exp A)n^{-1}=\exp(wA)$. So $W\ltimes\varLambda$ acts transitively on the alcoves, and if $(w,H)$ maps $A$ to itself, then $w$ fixes the component $\exp A$, so $w=e$, and $A+H=A$ forces $H=0$, $A$ being bounded. Since $\varLambda=\bbZ\Phi^\vee$, this is $W_{\mathrm{aff}}$. The generators come from Lemma~\ref{lem reflection groups}(3).
 
     (2) Every $H\in\frakt$ lies in the closure of some alcove $\gamma A_0$, so $\gamma^{-1}H\in\wb{A_0}$, and $\exp(\gamma^{-1}H)$ is $W$-conjugate to $\exp H$. With Theorem~\ref{thm maximal tori}(2), the map $\wb{A_0}\to G\slash\Ad$ is onto. If $\exp P$ and $\exp P'$ are conjugate, $P,P'\in\wb{A_0}$, then $w\exp P=\exp P'$ for some $w\in W$ by Proposition~\ref{prop conjugacy classes weyl}, so $P'=\gamma P$ for some $\gamma\in W_{\mathrm{aff}}$, and $P'=P$ by Lemma~\ref{lem reflection groups}(5). A continuous bijection of the compact $\wb{A_0}$ onto the Hausdorff space $G\slash\Ad\cong T\slash W$ is a homeomorphism.
 
-    (3) Let $g\in\rmC_G(t)$, $t=\exp P$ with $P$ in an alcove $A$. Then $gTg^{-1}\subset\rmC_G(t)_0=T$, so $g\in\rmN_G(T)$; its class $w$ fixes $t$, so $wP=P+H$ with $H\in\varLambda$, and $\tau_{-H}w\in W_{\mathrm{aff}}$ fixes $P$, hence maps $A$ to itself, and $w=1$ by (1).
+    (3) Let $g\in\rmC_G(t)$, $t=\exp P$ with $P$ in an alcove $A$. Then $gTg^{-1}\subset\rmC_G(t)_0=T$, so $g\in\rmN_G(T)$; its class $w$ fixes $t$, so $wP=P+H$ with $H\in\varLambda$, and $\tau_{-H}w\in W_{\mathrm{aff}}$ fixes $P$, hence maps $A$ to itself, and $w=e$ by (1).
 
     (4) Let $\wt\alpha$ be a maximal element of $\Phi^+$ for the order $\beta\leq\gamma$ iff $\gamma-\beta$ is a nonnegative combination of simple roots. Then $\langle\wt\alpha,\alpha_i\rangle\geq0$ for all $i$, as otherwise $s_i\wt\alpha=\wt\alpha-\langle\wt\alpha,\alpha_i^\vee\rangle\alpha_i>\wt\alpha$. All coefficients of $\wt\alpha=\sum_in_i\alpha_i$ are positive: if $n_j=0$ for some $j$, then, the Dynkin diagram being connected (Lemma~\ref{lem dynkin determines}), we may choose $j$ joined to some $i$ with $n_i>0$, and then $\langle\wt\alpha,\alpha_j\rangle=\sum_in_i\langle\alpha_i,\alpha_j\rangle<0$. If $\wt\alpha'$ is another maximal element, then $\langle\wt\alpha,\wt\alpha'\rangle=\sum_in'_i\langle\wt\alpha,\alpha_i\rangle>0$, since $\wt\alpha\neq0$ is not orthogonal to all simple roots; so $\wt\alpha-\wt\alpha'$ is $0$ or a root by Lemma~\ref{lem root angles}, and if it were a root, $\wt\alpha$ and $\wt\alpha'$ would be comparable. So the maximal element is unique, and every element of the finite set $\Phi^+$ lies below it. For $X\in C$ with $\wt\alpha(X)<1$, every $\beta>0$ has $0<\beta(X)\leq\wt\alpha(X)<1$, so the convex set $\{X\in C\mid\wt\alpha(X)<1\}$ meets no affine wall and has $0$ in its closure; it is contained in $A_0$, and it is all of $A_0$, since $A_0\subset C$ lies on one side of the affine wall $\{\wt\alpha=1\}$.
 \end{proof}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_alcoves}
-    \end{tikzpicture}
-    \caption{The alcoves of $\SU_3$: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$, the walls) cut $\frakt$ into triangles, which $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$ permutes simply transitively. The black dots form the coroot lattice $\bbZ\Phi^\vee=\varLambda$, generated by the simple coroots $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows), and the hollow dots complete the coweight lattice $P^\vee$, the vertices of the alcoves. The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\omega_1$, $\omega_2$, the last two the fundamental coweights, and they map to the three central elements of $\SU_3$; its points parametrize the conjugacy classes, as in Figure~\ref{fig weyl group}(b). The walls of $A_0$ are $\ker\alpha_1$, $\ker\alpha_2$ and $\{\alpha_1+\alpha_2=1\}$, where $\alpha_1+\alpha_2$ is the highest root.}
-    \label{fig alcoves}
-\end{figure}
 
 For $\SU_2$, Theorem~\ref{thm alcoves}(2) says that the conjugacy classes are the classes of $\diag\left(\rme^{\rmi\theta},\rme^{-\rmi\theta}\right)$, $0\leq\theta\leq\pi$. Simple connectivity is needed in (1)-(3). For $\SO_3$ in Figure~\ref{fig su2 so3}, the translation by the hollow dot $1\in\varLambda$, followed by $s_\alpha$, maps the fundamental alcove to itself; so the conjugacy classes correspond to the half of it, the rotation angles in $[0,\pi]$, and the rotation by $\pi$, from the midpoint, is a regular element whose centralizer $\Or_2$ is not a torus (Example~\ref{ex maximal tori classical}(3)).
 
@@ -8533,7 +8550,8 @@ For $\SU_2$, Theorem~\ref{thm alcoves}(2) says that the conjugacy classes are th
 Lemma~\ref{lem su2 class function integral} reduced the integral of a class function on $\SU_2$ to an integral over $T$. The same reduction works for every compact connected group, and the density $\sin^2\theta$ becomes the Jacobian of the conjugation map $(gT,t)\mapsto gtg^{-1}$. As in \S\ref{sec: G/T}, $G$ is connected, $T$ is a maximal torus with Weyl group $W$, and $\frakm=\frakt^\perp$ for a fixed bi-invariant metric. The quotient $G\slash T$ carries the normal homogeneous metric of Example~\ref{ex riemannian submersions}(3), and $\dd t$, $\dd(gT)$ are the Riemannian measures of $T$ and $G\slash T$ divided by the total volumes.
 
 \begin{lem}\label{lem weyl jacobian}
-    Let $J(t)=\det\left(\Ad_{t^{-1}}-\id\right)|_\frakm$ for $t\in T$.
+    For $t\in T$, let
+    \[J(t)=\det\left(\Ad_{t^{-1}}-\id\right)|_\frakm.\]
     \begin{enumerate}
         \item For $H\in\frakt$,
         \[J(\exp H)=\prod_{\alpha\in\Phi^+}\left\lvert\rme^{2\pi\rmi\alpha(H)}-1\right\rvert^2=\prod_{\alpha\in\Phi^+}4\sin^2\left(\pi\alpha(H)\right).\]
@@ -8617,15 +8635,16 @@ so that $\Delta=a_\delta$ with $\delta=(n-1,n-2,\ldots,0)$. Order $\bbZ^n$ lexic
 The proof of Theorem~\ref{thm weyl character un} used three features of $\U_n$: the Jacobian $J$ is the squared modulus of the Vandermonde determinant $\Delta$, the determinant $\Delta=a_\delta$ is itself an alternating sum, and the alternating sums $a_\mu$ have recognizable highest terms. For every compact connected $G$, Lemma~\ref{lem weyl jacobian}(1) writes $J$ as the squared modulus of a product over the positive roots, and the role of $\delta$ is taken over by half their sum. From now on, $G$ is compact and connected, with the roots $\Phi$, the fundamental chamber $C$, and the positive and simple roots of \S\ref{sec: roots}, and $N=\lvert\Phi^+\rvert$, so that $\dim G\slash T=\dim\frakm=2N$: by Theorem~\ref{thm rank one}(1), $\frakm$ is the sum of the $N$ planes $P_\alpha$, $\alpha>0$, one for each pair $\pm\alpha$ of roots.
 
 \begin{defn}[Dominant weights, Weyl vector]\label{defn dominant weights}\index{Dominant weight}\index{Weyl vector}
-    An element $\mu\in\frakt^\ast$ is dominant if $\langle\mu,\alpha\rangle\geq0$ for all $\alpha\in\Phi^+$, and \emph{strictly dominant} if $\langle\mu,\alpha\rangle>0$ for all $\alpha\in\Phi^+$. The Weyl vector is $\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha$.
+    An element $\mu\in\frakt^\ast$ is dominant if $\langle\mu,\alpha\rangle\geq0$ for all $\alpha\in\Phi^+$, and \emph{strictly dominant} if $\langle\mu,\alpha\rangle>0$ for all $\alpha\in\Phi^+$. The Weyl vector is
+    \[\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha.\]
 \end{defn}
 
-Since $\langle\mu,\alpha\rangle=\alpha(H_\mu)$, $\mu$ is dominant iff $H_\mu\in\wb C$, and strictly dominant iff $H_\mu\in C$; by Proposition~\ref{prop simple roots}(3), it suffices to check the simple roots. The group $W$ acts on $\frakt$ by isometries, and $H_{w\mu}=wH_\mu$. So by Theorem~\ref{thm weyl group chambers}, every $\mu$ with $\langle\mu,\alpha\rangle\neq0$ for all roots $\alpha$ is $W$-conjugate to exactly one strictly dominant element, by exactly one $w\in W$. For $\U_n$, $\rho=\frac12\sum_{j<k}(\varepsilon_j-\varepsilon_k)=\sum_j\left(\frac{n+1}2-j\right)\varepsilon_j$ differs from $\delta$ by $\frac{n-1}2(\varepsilon_1+\cdots+\varepsilon_n)$, and in general $\rho$ need not lie in $\varLambda^\ast$: for $\SO_3$, $\rho=\frac12\varepsilon$ (Example~\ref{ex roots classical}(2)).
+Since $\langle\mu,\alpha\rangle=2\pi\alpha(H_\mu)$, $\mu$ is dominant iff $H_\mu\in\wb C$, and strictly dominant iff $H_\mu\in C$; by Proposition~\ref{prop simple roots}(3), it suffices to check the simple roots. The group $W$ acts on $\frakt$ by isometries, and $H_{w\mu}=wH_\mu$. So by Theorem~\ref{thm weyl group chambers}, every $\mu$ with $\langle\mu,\alpha\rangle\neq0$ for all roots $\alpha$ is $W$-conjugate to exactly one strictly dominant element, by exactly one $w\in W$. For $\U_n$, $\rho=\frac12\sum_{j<k}(\varepsilon_j-\varepsilon_k)=\sum_j\left(\frac{n+1}2-j\right)\varepsilon_j$ differs from $\delta$ by $\frac{n-1}2(\varepsilon_1+\cdots+\varepsilon_n)$, and in general $\rho$ need not lie in $\varLambda^\ast$: for $\SO_3$, $\rho=\frac12\varepsilon$ (Example~\ref{ex roots classical}(2)).
 
 \begin{lem}[{{\cite[Ch.~V, (4.10)-(4.12)]{BrockerTomDieck}}}]\label{lem weyl vector}
     \begin{enumerate}
         \item For $w\in W$, $\rho-w\rho$ is the sum of the $\ell(w)$ positive roots $\alpha$ with $w^{-1}\alpha\in-\Phi^+$. In particular, $\rho-s_i\rho=\alpha_i$ and $\langle\rho,\alpha_i^\vee\rangle=1$ for every simple root, $\rho$ is strictly dominant, and $\det(w)=(-1)^{\ell(w)}$.
-        \item If $\mu$ is dominant and $w\in W$, then $\mu-w\mu$ is a combination of positive roots with nonnegative coefficients. If $\mu$ is strictly dominant and $w\neq1$, then $(w\mu)(X)<\mu(X)$ for all $X\in C$.
+        \item If $\mu$ is dominant and $w\in W$, then $\mu-w\mu$ is a combination of positive roots with nonnegative coefficients. If $\mu$ is strictly dominant and $w\neq e$, then $(w\mu)(X)<\mu(X)$ for all $X\in C$.
     \end{enumerate}
 \end{lem}
 \begin{proof}
@@ -8633,9 +8652,9 @@ Since $\langle\mu,\alpha\rangle=\alpha(H_\mu)$, $\mu$ is dominant iff $H_\mu\in\
     \[w\rho=\frac12\left(\sum_{\alpha\in\Phi^+\setminus S}\alpha-\sum_{\alpha\in S}\alpha\right)=\rho-\sum_{\alpha\in S}\alpha.\]
     For $w=s_i$, $S=\{\alpha_i\}$, since by Lemma~\ref{lem reflection groups}(2) the wall $\ker\alpha_i$ is the only one separating $C$ from $s_iC$. So $\alpha_i=\rho-s_i\rho=\langle\rho,\alpha_i^\vee\rangle\alpha_i$, and $\langle\rho,\alpha_i\rangle>0$ for all simple roots. Finally, $w$ is a product of $\ell(w)$ simple reflections (Proposition~\ref{prop simple roots}(4)), each of determinant $-1$.
 
-    (2) We induct on $\ell(w)$. If $w\neq1$, write $w=s_iw'$ with $\ell(w')=\ell(w)-1$ (Proposition~\ref{prop simple roots}(4)). By Lemma~\ref{lem reflection groups}(4), $\ker\alpha_i$ does not separate $C$ from $w'C$, so $\alpha_i>0$ on $w'C$, i.e., $\beta=w'^{-1}\alpha_i$ is a positive root. Since $W$ acts isometrically, $\langle w'\mu,\alpha_i^\vee\rangle=\langle\mu,\beta^\vee\rangle\geq0$, and
+    (2) We induct on $\ell(w)$. If $w\neq e$, write $w=s_iw'$ with $\ell(w')=\ell(w)-1$ (Proposition~\ref{prop simple roots}(4)). By Lemma~\ref{lem reflection groups}(4), $\ker\alpha_i$ does not separate $C$ from $w'C$, so $\alpha_i>0$ on $w'C$, i.e., $\beta=w'^{-1}\alpha_i$ is a positive root. Since $W$ acts isometrically, $\langle w'\mu,\alpha_i^\vee\rangle=\langle\mu,\beta^\vee\rangle\geq0$, and
     \[\mu-w\mu=(\mu-w'\mu)+\langle\mu,\beta^\vee\rangle\alpha_i.\]
-    If $\mu$ is strictly dominant and $w\neq1$, then $wH_\mu\neq H_\mu$, since $W$ acts freely on the chambers. So $\mu-w\mu$ is a nonzero combination of positive roots with nonnegative coefficients, which is positive on $C$.
+    If $\mu$ is strictly dominant and $w\neq e$, then $wH_\mu\neq H_\mu$, since $W$ acts freely on the chambers. So $\mu-w\mu$ is a nonzero combination of positive roots with nonnegative coefficients, which is positive on $C$.
 \end{proof}
 
 As for $\U_n$, we work with functions on $\frakt$, which may or may not come from functions on $T$. For $\mu\in\frakt^\ast$ and $H\in\frakt$, let
@@ -8679,8 +8698,8 @@ For $\U_n$, multiplying by $\rme^{\pi\rmi(n-1)(h_1+\cdots+h_n)}$ turns $\varDelt
     \[\langle\varphi_f,a_\mu\rangle=\frac1{\lvert W\rvert}\int_T\lvert a_\mu\rvert^2J\,\dd t>0,\]
     since the integrand is continuous and $\geq0$, and nonzero on the intersection of an open set where $a_\mu\neq0$ with the dense set where $J\neq0$. This contradiction proves surjectivity.
 
-    (3) For $s\neq0$ small, $\varDelta(sH_\rho)=\prod_{\alpha>0}2\rmi\sin(\pi s\langle\alpha,\rho\rangle)\neq0$. Since $(w\mu)(H_\rho)=\left(w^{-1}\rho\right)(H_\mu)$, Proposition~\ref{prop weyl denominator} gives $a_\mu(sH_\rho)=a_\rho(sH_\mu)=\varDelta(sH_\mu)$ for every $\mu$, so
-    \[\dim V_\lambda=\lim_{s\to0}\chi_\lambda(\exp(sH_\rho))=\lim_{s\to0}\prod_{\alpha>0}\frac{\sin(\pi s\langle\alpha,\lambda+\rho\rangle)}{\sin(\pi s\langle\alpha,\rho\rangle)}=\prod_{\alpha>0}\frac{\langle\alpha,\lambda+\rho\rangle}{\langle\alpha,\rho\rangle}.\qedhere\]
+    (3) For $s\neq0$ small, $\varDelta(sH_\rho)=\prod_{\alpha>0}2\rmi\sin\left(\tfrac s2\langle\alpha,\rho\rangle\right)\neq0$. Since $(w\mu)(H_\rho)=\left(w^{-1}\rho\right)(H_\mu)$, Proposition~\ref{prop weyl denominator} gives $a_\mu(sH_\rho)=a_\rho(sH_\mu)=\varDelta(sH_\mu)$ for every $\mu$, so
+    \[\dim V_\lambda=\lim_{s\to0}\chi_\lambda(\exp(sH_\rho))=\lim_{s\to0}\prod_{\alpha>0}\frac{\sin\left(\frac s2\langle\alpha,\lambda+\rho\rangle\right)}{\sin\left(\frac s2\langle\alpha,\rho\rangle\right)}=\prod_{\alpha>0}\frac{\langle\alpha,\lambda+\rho\rangle}{\langle\alpha,\rho\rangle}.\qedhere\]
 \end{proof}
 
 \begin{defn}[Highest weight]\label{defn highest weight}\index{Highest weight}
@@ -8701,7 +8720,7 @@ For $\U_n$, multiplying by $\rme^{\pi\rmi(n-1)(h_1+\cdots+h_n)}$ turns $\varDelt
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \fill[gray!15] (0,0) -- (30:2.6) arc[start angle=30,end angle=90,radius=2.6] -- cycle;
@@ -8740,37 +8759,37 @@ where the second equality holds since $\det\rme^{-\ad_A\slash2}=\rme^{-\tr\ad_A\
     Let $G$ be a compact connected Lie group.
     \begin{enumerate}
         \item For strictly dominant $\mu\in\frakt^\ast$ and regular $H\in\frakt$,
-        \[\int_{\calO_\mu}\rme^{2\pi\rmi\langle Z,H\rangle}\beta=\frac{a_\mu(H)}{(2\pi\rmi)^N\prod_{\alpha>0}\alpha(H)}.\]
+        \[\int_{\calO_\mu}\rme^{\rmi\langle Z,H\rangle}\beta=\frac{a_\mu(H)}{\rmi^N\prod_{\alpha>0}\alpha(H)}.\]
         \item For strictly dominant $\mu$, the symplectic volume of $\calO_\mu$ is
-        \[\int_{\calO_\mu}\beta=\prod_{\alpha>0}\frac{\langle\mu,\alpha\rangle}{\langle\rho,\alpha\rangle}.\]
+        \[\int_{\calO_\mu}\beta=(2\pi)^N\prod_{\alpha>0}\frac{\langle\mu,\alpha\rangle}{\langle\rho,\alpha\rangle}.\]
         \item (Kirillov's character formula) For dominant $\lambda\in\varLambda^\ast$ and all $A\in\frakg$,
-        \[\chi_\lambda(\exp A)\,j^{1\slash2}(A)=\int_{\calO_{\lambda+\rho}}\rme^{2\pi\rmi\langle Z,A\rangle}\beta.\]
-        In particular, $\dim V_\lambda$ is the symplectic volume of $\calO_{\lambda+\rho}$.
+        \[\chi_\lambda(\exp A)\,j^{1\slash2}(A)=\frac1{(2\pi)^N}\int_{\calO_{\lambda+\rho}}\rme^{\rmi\langle Z,A\rangle}\beta.\]
+        In particular, $\dim V_\lambda$ is the symplectic volume of $\calO_{\lambda+\rho}$ divided by $(2\pi)^N$.
     \end{enumerate}
 \end{thm}
 \begin{proof}
     (1) By Remark~\ref{rem height momentum}, $T$ acts on $(\calO_\mu,\omega)$ with the momentum map $Z\mapsto\langle Z,\cdot\rangle|_\frakt$, so $\langle\cdot,H\rangle$ is the component $\mu_H$ of Theorem~\ref{thm dh localization}. The vector field of $H$ at $Z$ is $[H,Z]$, which vanishes iff $Z\in\rmC_\frakg(H)=\frakt$ (Proposition~\ref{prop root decomposition}(3)), i.e., iff $Z\in\calO_\mu\cap\frakt=W\cdot H_\mu$, a set of $\lvert W\rvert$ points. Let $Z'=wH_\mu$. Then $\T_{Z'}\calO_\mu=\frakm=\bigoplus_{\alpha>0}P_\alpha$, on which $\exp(sH)$ acts by $\rme^{2\pi s\alpha(H)R_\alpha}$ (Proposition~\ref{prop root decomposition}(2)). In the proof of Theorem~\ref{thm dh localization}, take for the invariant metric the K\"ahler metric of Proposition~\ref{prop kahler orbits}; its complex structure at $Z'$ is $\operatorname{sgn}(\alpha(Z'))R_\alpha$ on $P_\alpha$, by the formula for $\sfJ$ before Proposition~\ref{prop complex structure orbits}. So the weights at $Z'$ are $2\pi\alpha(H)\operatorname{sgn}(\alpha(Z'))$, $\alpha>0$, and since $H_\mu\in C$,
     \[\prod_{\alpha>0}\operatorname{sgn}(\alpha(wH_\mu))=\prod_{\alpha>0}\operatorname{sgn}\left(\left(w^{-1}\alpha\right)(H_\mu)\right)=(-1)^{\ell(w)}=\det(w)\]
-    by the formula after Definition~\ref{defn simple roots} and Lemma~\ref{lem weyl vector}(1). With $\langle wH_\mu,H\rangle=(w\mu)(H)$, Theorem~\ref{thm dh localization}, with $2\pi\rmi$ in place of its $\lambda$, gives
-    \[\int_{\calO_\mu}\rme^{2\pi\rmi\langle Z,H\rangle}\beta=\left(\frac{2\pi}{2\pi\rmi}\right)^N\sum_{w\in W}\frac{\rme^{2\pi\rmi(w\mu)(H)}}{(2\pi)^N\det(w)\prod_{\alpha>0}\alpha(H)},\]
+    by the formula after Definition~\ref{defn simple roots} and Lemma~\ref{lem weyl vector}(1). With $\langle wH_\mu,H\rangle=2\pi(w\mu)(H)$, Theorem~\ref{thm dh localization}, with $\rmi$ in place of its $\lambda$, gives
+    \[\int_{\calO_\mu}\rme^{\rmi\langle Z,H\rangle}\beta=\left(\frac{2\pi}{\rmi}\right)^N\sum_{w\in W}\frac{\rme^{2\pi\rmi(w\mu)(H)}}{(2\pi)^N\det(w)\prod_{\alpha>0}\alpha(H)},\]
     which is the claim, since $\det(w)^{-1}=\det(w)$.
 
-    (2) The left side of (1) is continuous in $H$; let $H=sH_\rho$ with $s\to0$. As in the proof of Theorem~\ref{thm weyl character formula}(3), $a_\mu(sH_\rho)=\varDelta(sH_\mu)=\prod_{\alpha>0}2\rmi\sin(\pi s\langle\alpha,\mu\rangle)$, and $\prod_{\alpha>0}\alpha(sH_\rho)=s^N\prod_{\alpha>0}\langle\alpha,\rho\rangle$.
+    (2) The left side of (1) is continuous in $H$; let $H=sH_\rho$ with $s\to0$. As in the proof of Theorem~\ref{thm weyl character formula}(3), $a_\mu(sH_\rho)=\varDelta(sH_\mu)=\prod_{\alpha>0}2\rmi\sin\left(\tfrac s2\langle\alpha,\mu\rangle\right)$, and $\prod_{\alpha>0}\alpha(sH_\rho)=\left(\frac s{2\pi}\right)^N\prod_{\alpha>0}\langle\alpha,\rho\rangle$.
 
     (3) Let $H\in\frakt$ with $\varDelta(H)\neq0$. Then $H$ is regular, and by Theorem~\ref{thm weyl character formula}(1) and (1) for $\mu=\lambda+\rho$,
-    \[\chi_\lambda(\exp H)\,j^{1\slash2}(H)=\frac{a_{\lambda+\rho}(H)}{(2\pi\rmi)^N\prod_{\alpha>0}\alpha(H)}=\int_{\calO_{\lambda+\rho}}\rme^{2\pi\rmi\langle Z,H\rangle}\beta.\]
+    \[\chi_\lambda(\exp H)\,j^{1\slash2}(H)=\frac{a_{\lambda+\rho}(H)}{(2\pi\rmi)^N\prod_{\alpha>0}\alpha(H)}=\frac1{(2\pi)^N}\int_{\calO_{\lambda+\rho}}\rme^{\rmi\langle Z,H\rangle}\beta.\]
     Both sides are continuous in $A\in\frakg$ and $\Ad$-invariant, the right side since $\calO_{\lambda+\rho}$ and $\beta$ are; they agree on a dense subset of $\frakt$ (Lemma~\ref{lem weyl jacobian}(2)), hence on $\frakt$, hence on $\frakg$ by Corollary~\ref{cor class functions}. At $A=0$, $\chi_\lambda(e)=\dim V_\lambda$.
 \end{proof}
 
-For $\SU_2$, with $\lambda=l\varepsilon$, the orbit $\calO_{(l+1)\varepsilon}$ is the sphere of Example~\ref{ex kirillov su2} of area $l+1$, in our normalization, and (3) is that example: the factor $j^{1\slash2}$ is $\frac{\sin(s\slash2)}{s\slash2}$, the ratio of the denominator $\rme^{\rmi s\slash2}-\rme^{-\rmi s\slash2}$ to its linearization. So $V_\lambda$ is attached to the orbit through $\lambda+\rho$, not through $\lambda$, and the function $\chi_\lambda\circ\exp$, multiplied by the square root of the Jacobian of $\exp$, is the Fourier transform of the Liouville measure of this orbit. The volumes in (2) give the volume of the group.
+For $\SU_2$, with the inner product of Example~\ref{ex integral orbits so3 su2} and $\lambda=l\varepsilon$, the orbit $\calO_{(l+1)\varepsilon}$ is the sphere of radius $\frac{l+1}2$ and area $2\pi(l+1)$ of Example~\ref{ex kirillov su2}, and (3) is that example: the factor $j^{1\slash2}$ is $\frac{\sin(s\slash2)}{s\slash2}$, the ratio of the denominator $\rme^{\rmi s\slash2}-\rme^{-\rmi s\slash2}$ to its linearization. So $V_\lambda$ is attached to the orbit through $\lambda+\rho$, not through $\lambda$, and the function $\chi_\lambda\circ\exp$, multiplied by the square root of the Jacobian of $\exp$, is the Fourier transform of the Liouville measure of this orbit. The volumes in (2) give the volume of the group.
 
 \begin{cor}[Macdonald {{\cite{Macdonald}}}]\label{cor volume compact group}\index{Volume of a compact group}
     For a bi-invariant metric on $G$, with the normal homogeneous metric on $G\slash T$,
-    \[\operatorname{vol}(G\slash T)=\prod_{\alpha>0}\frac1{2\pi\langle\alpha,\rho\rangle},\qquad\operatorname{vol}(G)=\operatorname{vol}(T)\prod_{\alpha>0}\frac1{2\pi\langle\alpha,\rho\rangle}.\]
+    \[\operatorname{vol}(G\slash T)=\prod_{\alpha>0}\frac{2\pi}{\langle\alpha,\rho\rangle},\qquad\operatorname{vol}(G)=\operatorname{vol}(T)\prod_{\alpha>0}\frac{2\pi}{\langle\alpha,\rho\rangle}.\]
 \end{cor}
 \begin{proof}
-    Let $\mu$ be strictly dominant. By Proposition~\ref{prop adjoint orbits}(2), $gT\mapsto\Ad_gH_\mu$ is a diffeomorphism $G\slash T\to\calO_\mu$, and by the paragraph after Proposition~\ref{prop kahler orbits} it pulls the K\"ahler metric back to $\sum_{\alpha>0}\lvert\theta_\alpha(H_\mu)\rvert\langle A_\alpha,B_\alpha\rangle$, where $\theta_\alpha=2\pi\alpha$ by Proposition~\ref{prop root decomposition}(2). So the Riemannian volume form of the K\"ahler metric is $\prod_{\alpha>0}2\pi\langle\alpha,\mu\rangle$ times that of the normal metric. The Riemannian volume form of a K\"ahler metric is $\beta$: in an orthonormal basis $X_1,\sfJ X_1,\ldots,X_N,\sfJ X_N$ with the dual basis $\theta^1,\ldots,\theta^{2N}$, $\omega=\sum_k\theta^{2k-1}\wedge\theta^{2k}$ and $\omega^N\slash N!=\theta^1\wedge\cdots\wedge\theta^{2N}$. With Theorem~\ref{thm kirillov character formula}(2),
-    \[\prod_{\alpha>0}\frac{\langle\mu,\alpha\rangle}{\langle\rho,\alpha\rangle}=\prod_{\alpha>0}2\pi\langle\alpha,\mu\rangle\cdot\operatorname{vol}(G\slash T).\]
+    Let $\mu$ be strictly dominant. By Proposition~\ref{prop adjoint orbits}(2), $gT\mapsto\Ad_gH_\mu$ is a diffeomorphism $G\slash T\to\calO_\mu$, and by the paragraph after Proposition~\ref{prop kahler orbits} it pulls the K\"ahler metric back to $\sum_{\alpha>0}\lvert\theta_\alpha(H_\mu)\rvert\langle A_\alpha,B_\alpha\rangle$, where $\theta_\alpha=2\pi\alpha$ by Proposition~\ref{prop root decomposition}(2). So the Riemannian volume form of the K\"ahler metric is $\prod_{\alpha>0}\langle\alpha,\mu\rangle$ times that of the normal metric. The Riemannian volume form of a K\"ahler metric is $\beta$: in an orthonormal basis $X_1,\sfJ X_1,\ldots,X_N,\sfJ X_N$ with the dual basis $\theta^1,\ldots,\theta^{2N}$, $\omega=\sum_k\theta^{2k-1}\wedge\theta^{2k}$ and $\omega^N\slash N!=\theta^1\wedge\cdots\wedge\theta^{2N}$. With Theorem~\ref{thm kirillov character formula}(2),
+    \[(2\pi)^N\prod_{\alpha>0}\frac{\langle\mu,\alpha\rangle}{\langle\rho,\alpha\rangle}=\prod_{\alpha>0}\langle\alpha,\mu\rangle\cdot\operatorname{vol}(G\slash T).\]
     Finally, $\operatorname{vol}(G)=\operatorname{vol}(T)\operatorname{vol}(G\slash T)$, as in the proof of Theorem~\ref{thm weyl integration}.
 \end{proof}
 
@@ -8778,31 +8797,31 @@ The same orbits compute the eigenvalues of the Laplacian. By Example~\ref{ex lap
 
 \begin{thm}[{{\cite[Ch.~5, \S~3.6]{Kirillov}}}]\label{thm casimir eigenvalue}\index{Casimir eigenvalue}
     For a bi-invariant metric on $G$ with an orthonormal basis $A_1,\ldots,A_d$ of $\frakg$, the matrix elements of $V_\lambda$ are eigenfunctions of the Laplacian with the eigenvalue
-    \[c_\lambda=4\pi^2\left(\lVert\lambda+\rho\rVert^2-\lVert\rho\rVert^2\right)=4\pi^2\langle\lambda,\lambda+2\rho\rangle,\qquad\text{and}\qquad\sum_{i=1}^d\tr\left(\ad_{A_i}^2\right)=-96\pi^2\lVert\rho\rVert^2.\]
+    \[c_\lambda=\lVert\lambda+\rho\rVert^2-\lVert\rho\rVert^2=\langle\lambda,\lambda+2\rho\rangle,\qquad\text{and}\qquad\sum_{i=1}^d\tr\left(\ad_{A_i}^2\right)=-24\lVert\rho\rVert^2.\]
 \end{thm}
 \begin{proof}
-    Let $U$ be the set of $A\in\frakg$ whose $\ad_A$ has all eigenvalues of absolute value $<2\pi$, an $\Ad$-invariant neighborhood of $0$. On $U\cap\frakt$, all $\lvert\pi\alpha(H)\rvert<\pi$, so $j^{1\slash2}>0$ on $U$, and $j^{1\slash2}=\sqrt j$ is smooth there. By Theorem~\ref{thm kirillov character formula}(3), $\chi_\lambda\circ\exp=F\,j^{-1\slash2}$ on $U$, with $F(A)=\int_{\calO_{\lambda+\rho}}\rme^{2\pi\rmi\langle Z,A\rangle}\beta$ and $F(0)=\dim V_\lambda$. On $\frakt$, $\tr\left(\ad_H^2\right)=-8\pi^2\sum_{\alpha>0}\alpha(H)^2$, and
+    Let $U$ be the set of $A\in\frakg$ whose $\ad_A$ has all eigenvalues of absolute value $<2\pi$, an $\Ad$-invariant neighborhood of $0$. On $U\cap\frakt$, all $\lvert\pi\alpha(H)\rvert<\pi$, so $j^{1\slash2}>0$ on $U$, and $j^{1\slash2}=\sqrt j$ is smooth there. By Theorem~\ref{thm kirillov character formula}(3), $\chi_\lambda\circ\exp=F\,j^{-1\slash2}$ on $U$, with $F(A)=\frac1{(2\pi)^N}\int_{\calO_{\lambda+\rho}}\rme^{\rmi\langle Z,A\rangle}\beta$ and $F(0)=\dim V_\lambda$. On $\frakt$, $\tr\left(\ad_H^2\right)=-8\pi^2\sum_{\alpha>0}\alpha(H)^2$, and
     \[j^{-1\slash2}(H)=\prod_{\alpha>0}\frac{\pi\alpha(H)}{\sin(\pi\alpha(H))}=1+\frac{\pi^2}6\sum_{\alpha>0}\alpha(H)^2+O\left(\lVert H\rVert^4\right)=1+q(H)+O\left(\lVert H\rVert^4\right)\]
     with the quadratic form $q(A)=-\frac1{48}\tr\left(\ad_A^2\right)$.
     Both $j^{-1\slash2}$ and $q$ are $\Ad$-invariant, and every $A\in\frakg$ is conjugate to some $H\in\frakt$ with $\lVert H\rVert=\lVert A\rVert$, so $j^{-1\slash2}(A)=1+q(A)+O\left(\lVert A\rVert^4\right)$ on $\frakg$. In particular, $j^{-1\slash2}$ has zero gradient at $0$, so
-    \[\begin{aligned}\sum_i\partial_i^2\left(Fj^{-1\slash2}\right)(0)&=\sum_i\partial_i^2F(0)+F(0)\sum_i\partial_i^2q(0)\\&=-4\pi^2\int_{\calO_{\lambda+\rho}}\lVert Z\rVert^2\beta-\frac{\dim V_\lambda}{24}\sum_i\tr\left(\ad_{A_i}^2\right).\end{aligned}\]
+    \[\begin{aligned}\sum_i\partial_i^2\left(Fj^{-1\slash2}\right)(0)&=\sum_i\partial_i^2F(0)+F(0)\sum_i\partial_i^2q(0)\\&=-\frac1{(2\pi)^N}\int_{\calO_{\lambda+\rho}}\lVert Z\rVert^2\beta-\frac{\dim V_\lambda}{24}\sum_i\tr\left(\ad_{A_i}^2\right).\end{aligned}\]
     Since $\Ad$ is isometric, $\lVert Z\rVert=\lVert\lambda+\rho\rVert$ on $\calO_{\lambda+\rho}$. Dividing by $-\dim V_\lambda$,
-    \[c_\lambda=4\pi^2\lVert\lambda+\rho\rVert^2-\kappa,\qquad\kappa=-\frac1{24}\sum_i\tr\left(\ad_{A_i}^2\right).\]
-    The trivial representation $V_0$ has $c_0=0$, so $\kappa=4\pi^2\lVert\rho\rVert^2$.
+    \[c_\lambda=\lVert\lambda+\rho\rVert^2-\kappa,\qquad\kappa=-\frac1{24}\sum_i\tr\left(\ad_{A_i}^2\right).\]
+    The trivial representation $V_0$ has $c_0=0$, so $\kappa=\lVert\rho\rVert^2$.
 \end{proof}
 
 \begin{example}[Volumes and Casimir eigenvalues]\label{ex volume casimir}
     \begin{enumerate}
-        \item $G=\SU_2$ with the round metric of $\bbS^3$, $\langle A,B\rangle=-\frac12\tr(AB)$. For $H=\diag(2\pi\rmi h,-2\pi\rmi h)$, $\lVert H\rVert=2\pi\lvert h\rvert$, so $\lVert\varepsilon\rVert^2=\frac1{4\pi^2}$, $\operatorname{vol}(T)=2\pi$, and the positive root $2\varepsilon$ has $\langle2\varepsilon,\rho\rangle=\frac1{2\pi^2}$. Corollary~\ref{cor volume compact group} gives $\operatorname{vol}(\SU_2)=2\pi\cdot\pi=2\pi^2$, and Theorem~\ref{thm casimir eigenvalue} gives $c_{l\varepsilon}=l(l+2)$, as in Example~\ref{ex weyl law su2} and Proposition~\ref{prop su2 matrix coefficients harmonic}. For $\SO_3=\SU_2\slash\{\pm\rmI_2\}$ with the same metric, the roots are the same linear forms on $\frakt$, and the circle $T$ has half the length, so $\operatorname{vol}(\SO_3)=\pi^2$.
-        \item $G=\U_n$ with $\langle A,B\rangle=-\tr(AB)$. Then $\langle\varepsilon_j,\varepsilon_k\rangle=\frac{\delta_{jk}}{4\pi^2}$, $\operatorname{vol}(T)=(2\pi)^n$, and $\langle\varepsilon_j-\varepsilon_k,\rho\rangle=\frac{k-j}{4\pi^2}$ for $j<k$. So
+        \item $G=\SU_2$ with the round metric of $\bbS^3$, $\langle A,B\rangle=-\frac12\tr(AB)$. For $H=\diag(2\pi\rmi h,-2\pi\rmi h)$, $\lVert H\rVert=2\pi\lvert h\rvert$, so $H_\varepsilon=\diag(\rmi,-\rmi)$, $\lVert\varepsilon\rVert=1$, $\operatorname{vol}(T)=2\pi$, and the positive root $2\varepsilon$ has $\langle2\varepsilon,\rho\rangle=2$. Corollary~\ref{cor volume compact group} gives $\operatorname{vol}(\SU_2)=2\pi\cdot\pi=2\pi^2$, and Theorem~\ref{thm casimir eigenvalue} gives $c_{l\varepsilon}=l(l+2)$, as in Example~\ref{ex weyl law su2} and Proposition~\ref{prop su2 matrix coefficients harmonic}. For $\SO_3=\SU_2\slash\{\pm\rmI_2\}$ with the same metric, the roots are the same linear forms on $\frakt$, and the circle $T$ has half the length, so $\operatorname{vol}(\SO_3)=\pi^2$.
+        \item $G=\U_n$ with $\langle A,B\rangle=-\tr(AB)$. Then $\langle\varepsilon_j,\varepsilon_k\rangle=\delta_{jk}$, $\operatorname{vol}(T)=(2\pi)^n$, and $\langle\varepsilon_j-\varepsilon_k,\rho\rangle=k-j$ for $j<k$. So
         \[\operatorname{vol}(\U_n)=(2\pi)^n\prod_{j<k}\frac{2\pi}{k-j}=\frac{(2\pi)^{n(n+1)\slash2}}{1!\,2!\cdots(n-1)!},\qquad c_\lambda=\sum_{j=1}^n\lambda_j(\lambda_j+n+1-2j).\]
         For the defining representation, $\lambda=\varepsilon_1$ and $c_\lambda=n$, i.e., $\sum_iA_i^2=-n\rmI_n$; for $\det$, $\lambda=\varepsilon_1+\cdots+\varepsilon_n$, and again $c_\lambda=n$.
-        \item For semisimple $G$ and the inner product $\langle A,B\rangle=-\tr(\ad_A\ad_B)$, minus the Killing form, $\sum_i\tr\left(\ad_{A_i}^2\right)=-\dim G$, and the second formula of Theorem~\ref{thm casimir eigenvalue} is the \emph{strange formula} of Freudenthal and de Vries: $\lVert2\pi\rho\rVert^2=\frac{\dim G}{24}$. For $\SU_2$, $\tr\left(\ad_A^2\right)=-8\lVert A\rVert^2$ for the round metric, so the Killing metric is $8$ times the round one, $\lVert2\pi\rho\rVert^2=\frac1{8}$, and $\frac{\dim\SU_2}{24}=\frac18$.
+        \item For semisimple $G$ and the inner product $\langle A,B\rangle=-\tr(\ad_A\ad_B)$, minus the Killing form, $\sum_i\tr\left(\ad_{A_i}^2\right)=-\dim G$, and the second formula of Theorem~\ref{thm casimir eigenvalue} is the \emph{strange formula} of Freudenthal and de Vries: $\lVert\rho\rVert^2=\frac{\dim G}{24}$. For $\SU_2$, $\tr\left(\ad_A^2\right)=-8\lVert A\rVert^2$ for the round metric, so the Killing metric is $8$ times the round one, $\lVert\rho\rVert^2=\frac18$, and $\frac{\dim\SU_2}{24}=\frac18$.
     \end{enumerate}
 \end{example}
 
 \begin{rem}
-    Example~\ref{ex weyl law su2} found $\operatorname{vol}(\SU_2)$ from the spectrum through Weyl's law, and the multiplicity $(l+1)^2$ there was the squared area of an orbit. Theorems~\ref{thm kirillov character formula} and~\ref{thm casimir eigenvalue} show that this is the general picture: the eigenvalue $c_\lambda\approx4\pi^2\lVert\lambda+\rho\rVert^2$ of the Laplacian of $G$ has the multiplicity $(\dim V_\lambda)^2$, the squared symplectic volume of the orbit $\calO_{\lambda+\rho}$, which lies on the sphere of radius $\lVert\lambda+\rho\rVert$ in $\frakg^\ast$. So Weyl's law for $G$ counts the orbits through the points of $\rho+\varLambda^\ast$ in $C$, weighted by their squared volumes.
+    Example~\ref{ex weyl law su2} found $\operatorname{vol}(\SU_2)$ from the spectrum through Weyl's law, and the multiplicity $(l+1)^2$ there was the squared area of an orbit. Theorems~\ref{thm kirillov character formula} and~\ref{thm casimir eigenvalue} show that this is the general picture: the eigenvalue $c_\lambda\approx\lVert\lambda+\rho\rVert^2$ of the Laplacian of $G$ has the multiplicity $(\dim V_\lambda)^2$, the squared symplectic volume of the orbit $\calO_{\lambda+\rho}$ in units of $(2\pi)^N$, which lies on the sphere of radius $\lVert\lambda+\rho\rVert$ in $\frakg^\ast$. So Weyl's law for $G$ counts the orbits through the points of $\rho+\varLambda^\ast$ in $C$, weighted by their squared volumes.
 \end{rem}
 
 
@@ -8923,7 +8942,7 @@ is a well-defined smooth map, equivariant for $\varphi_\alpha$, whose image is t
 
 For $G=\SU_n$, $\varpi_k=\varepsilon_1+\cdots+\varepsilon_k$ restricted to $\frakt$, and $L_{-\varpi_k}$ is the pullback of $(\det S)^\ast$ from $\Gr_k(\bbC^n)$ (Example~\ref{ex borel-weil grassmannian}); for $\SU_2$, $\varpi_1=\varepsilon$, and the proposition is Corollary~\ref{cor picard projective space} for $\CP^1$. If $\frakz(\frakg)=0$, then $\pi_1(G)$ is finite by Corollary~\ref{cor pi1 coroots}(3), so the universal covering $\wt G$ is a compact Lie group, and $G\slash T=\wt G\slash\wt T$ for the preimage $\wt T$ of $T$; so the Picard group of every flag manifold $G\slash T$ is the lattice of weights of $\wt G$.
 
-The theorem closes the circle of the historical note after Example~\ref{ex coadjoint orbits so3}. For dominant $\lambda$, $X_\lambda\in\wb C$, and by Proposition~\ref{prop homogeneous line bundles}(1), $L_\lambda$ is a line bundle over $G\slash T$ whose Chern connection has the curvature $-\rmi$ times the pullback of the Kirillov-Kostant-Souriau form of the integral orbit $\calO_{X_\lambda}$; for strictly dominant $\lambda$ it is positive, by Proposition~\ref{prop homogeneous line bundles}(3), and $\calO_{X_\lambda}\cong G\slash T$. So the irreducible representations of $G$ are the quantizations of its integral coadjoint orbits through the dominant weights, a representation being the holomorphic sections of the prequantum line bundle. Kirillov's character formula (Theorem~\ref{thm kirillov character formula}) uses instead the orbit through $\lambda+\rho$, whose symplectic volume is $\dim V_\lambda$: for $\SU_2$ these are the orbits of radii $\frac l2$ and $\frac{l+1}2$ of the paragraph after Example~\ref{ex coadjoint orbits so3}.
+The theorem closes the circle of the historical note after Example~\ref{ex coadjoint orbits so3}. For dominant $\lambda$, $H_\lambda\in\wb C$, and by Proposition~\ref{prop homogeneous line bundles}(1), $L_\lambda$ is a line bundle over $G\slash T$ whose Chern connection has the curvature $-\rmi$ times the pullback of the Kirillov-Kostant-Souriau form of the integral orbit $\calO_{H_\lambda}$; for strictly dominant $\lambda$ it is positive, by Proposition~\ref{prop homogeneous line bundles}(3), and $\calO_{H_\lambda}\cong G\slash T$. So the irreducible representations of $G$ are the quantizations of its integral coadjoint orbits through the dominant weights, a representation being the holomorphic sections of the prequantum line bundle. Kirillov's character formula (Theorem~\ref{thm kirillov character formula}) uses instead the orbit through $\lambda+\rho$, whose symplectic volume is $(2\pi)^N\dim V_\lambda$: for $\SU_2$ these are the orbits of radii $\frac l2$ and $\frac{l+1}2$ of the paragraph after Example~\ref{ex coadjoint orbits so3}.
 
 \begin{rem}[Bott's theorem]\label{rem bott borel-weil}
     Bott computed all the Dolbeault cohomology of the $L_\lambda$ \cite{Bott57}: if $\lambda+\rho$ lies on a wall, then $\rmH^{0,q}(G\slash T;L_\lambda)=0$ for all $q$; otherwise, for the $w\in W$ with $w(\lambda+\rho)$ strictly dominant,
@@ -9008,11 +9027,11 @@ The Cartan $3$-form $\omega$ of Example~\ref{ex cartan 3-form} detects $\pi_3(G)
 \begin{proof}
     (1) Since $\omega$ is closed, this is the proof of Lemma~\ref{lem periods flag manifold}(3), with $\bbS^3$ in place of $\bbS^2$ and based maps and homotopies.
 
-    (2) Since $\varphi=\varphi_\alpha$ is a homomorphism, $\varphi\circ\rmL_h=\rmL_{\varphi(h)}\circ\varphi$, so $\varphi^\ast\omega$ is left-invariant, and it is determined by its value at $e$. In the proof of Theorem~\ref{thm rank one}(2), $\varphi_\ast\bf{u}_j=\frac2cE_j$ with $E_1,E_2,E_3$ orthonormal, $[E_2,E_3]=cE_1$ and $c=2\pi\lVert\alpha\rVert$, so
+    (2) Since $\varphi=\varphi_\alpha$ is a homomorphism, $\varphi\circ\rmL_h=\rmL_{\varphi(h)}\circ\varphi$, so $\varphi^\ast\omega$ is left-invariant, and it is determined by its value at $e$. In the proof of Theorem~\ref{thm rank one}(2), $\varphi_\ast\bf{u}_j=\frac2cE_j$ with $E_1,E_2,E_3$ orthonormal, $[E_2,E_3]=cE_1$ and $c=\lVert\alpha\rVert$, so
     \[(\varphi^\ast\omega)(\bf{u}_1,\bf{u}_2,\bf{u}_3)=\frac8{c^3}\langle E_1,[E_2,E_3]\rangle=\frac8{c^2}.\]
     The $\bf{u}_j$ are orthonormal for the inner product of Example~\ref{ex bi-invariant metrics}, for which $\SU_2$ is the unit sphere, and $[\bf{u}_2,\bf{u}_3]=2\bf{u}_1$, so the Cartan $3$-form $\omega_{\SU_2}$ of this metric has $\omega_{\SU_2}(\bf{u}_1,\bf{u}_2,\bf{u}_3)=2$. Hence $\varphi^\ast\omega=\frac4{c^2}\omega_{\SU_2}$, and by Example~\ref{ex cartan 3-form},
-    \[\mathrm{per}([\varphi_\alpha])=\frac4{c^2}\cdot4\pi^2=\frac4{\lVert\alpha\rVert^2}=\lVert\alpha^\vee\rVert^2,\]
-    since $\alpha^\vee=2H_\alpha\slash\lVert\alpha\rVert^2$ has length $2\slash\lVert\alpha\rVert$.
+    \[\mathrm{per}([\varphi_\alpha])=\frac4{c^2}\cdot4\pi^2=\frac{16\pi^2}{\lVert\alpha\rVert^2}=\lVert\alpha^\vee\rVert^2,\]
+    since $\alpha^\vee=4\pi H_\alpha\slash\lVert\alpha\rVert^2$ has length $4\pi\slash\lVert\alpha\rVert$.
 
     If $\omega=\dd\eta$, all periods vanish by Stokes, since $\partial\bbS^3=\emptyset$; but $G$ has roots if it is not abelian. For simple $\frakg$, $\pi_3(G)\cong\bbZ$ by Corollary~\ref{cor pi3 compact}, and a nonzero homomorphism $\bbZ\to\bbR$ is injective.
 \end{proof}
@@ -9030,7 +9049,7 @@ Its energy is $\frac12\lVert A\rVert^2=\frac{\pi^2}2\sum_jk_j^2\geq m\pi^2$, wit
 \[N_m=\left\{J\in\fraksu_{2m}\,\middle\vert\,J^2=-\rmI_{2m}\right\},\]
 the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop adjoint orbits}(1), it is an embedded submanifold of $\fraksu_{2m}$, diffeomorphic to $\SU_{2m}\slash\rmS(\U_m\times\U_m)$, and $J\mapsto\ker(J-\rmi)$ identifies it $\SU_{2m}$-equivariantly with $\Gr_m(\bbC^{2m})=\U_{2m}\slash(\U_m\times\U_m)$. For $m=1$, $\SU_2$ is the $3$-sphere of unit quaternions, and $N_1$ is its equatorial $2$-sphere of purely imaginary unit quaternions (Figure~\ref{fig bott su2}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
         \begin{scope}
@@ -9483,6 +9502,41 @@ Let $M$ be a connected manifold with a base point $m_0$, and let $\alpha$ be a c
 \[\varSigma(0,s)=\gamma_0(s),\qquad\varSigma(1,s)=\gamma_1(s),\qquad\varSigma(u,0)=m_0,\qquad\varSigma(u,1)=m,\]
 (Figure~\ref{fig path bundle}, left), and its \emph{area} is $\int_\varSigma\alpha=\int_{[0,1]^2}\varSigma^\ast\alpha$, the square being oriented by $\dd u\wedge\dd s$. If $M$ is simply connected, every such pair has a filling, since continuously homotopic smooth maps are smoothly homotopic relative to a closed set on which the homotopy is fixed, by the Whitney Approximation Theorem~\ref{thm whitney approx} in its relative form \cite[Thms.~6.26, 6.29]{Lee}. Two fillings of the same pair glue to a sphere, and the areas of spheres are the obstruction to choosing areas consistently.
 
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \fill[gray!20] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0) .. controls (3.6,-1.4) and (1.2,-1.4) .. (0,0);
+        \draw[thick] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0);
+        \draw[thick] (0,0) .. controls (1.2,-1.4) and (3.6,-1.4) .. (4.8,0);
+        \foreach \a in {1.3,0.65,0,-0.7}{\draw[densely dotted] (0,0) .. controls (1.2,\a) and (3.6,\a) .. (4.8,0);}
+        \fill (0,0) circle (1.6pt) node[left] {$m_0$};
+        \fill (4.8,0) circle (1.6pt) node[right] {$m$};
+        \node at (2.4,1.72) {$\gamma_1$};
+        \node at (2.4,-1.32) {$\gamma_0$};
+        \node at (3.15,0.65) {$\varSigma$};
+        \begin{scope}[xshift=6.2cm]
+            \draw[dashed] (3.3,0) circle (2);
+            \fill[gray!20] (3.3,0) -- (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0) -- cycle;
+            \draw[thick] (0,0) .. controls (1,0.9) and (2.2,-0.7) .. (3.3,0);
+            \draw (3.3,0) -- (4.05,-0.95);
+            \draw (3.3,0) -- (3.85,1.0);
+            \draw[densely dotted] (3.3,0) -- (4.33,-0.45);
+            \draw[densely dotted] (3.3,0) -- (4.37,0.2);
+            \draw[densely dotted] (3.3,0) -- (4.18,0.62);
+            \draw[thick,->] (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0);
+            \fill (0,0) circle (1.6pt) node[left] {$m_0$};
+            \fill (3.3,0) circle (1.6pt) node[left] {$m_U$};
+            \fill (4.05,-0.95) circle (1.4pt) node[below] {$c(0)$};
+            \fill (3.85,1.0) circle (1.4pt) node[above] {$c(1)$};
+            \node at (0.7,0.75) {$\gamma_U$};
+            \node at (4.75,0.05) {$c$};
+            \node at (3.3,-1.6) {$U$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Left: a filling $\varSigma$ (shaded) of two paths $\gamma_0,\gamma_1$ from $m_0$ to $m$ (solid), swept out by the paths $\varSigma(u,\cdot)$ (dotted). Right: the paths $\gamma^U_m=\gamma_U\cdot\ell_m$ (solid) in a chart domain $U$ (dashed), and the map $F(u,s)=\varGamma_U(s,c(u))$ along a path $c$ (solid, arrow); the radial segments $\ell_{c(u)}$ (dotted) sweep out the shaded region, whose area is $-\int_c\beta_U$ by \protect\eqref{eq path bundle local}.}
+    \label{fig path bundle}
+\end{figure}
+
 \begin{defn}[Spherical periods]\label{defn spherical periods}\index{Spherical periods}
     The spherical periods of a closed $2$-form $\alpha$ on $M$ are the integrals $\int_{\bbS^2}f^\ast\alpha$ over the smooth maps $f:\bbS^2\to M$.
 \end{defn}
@@ -9519,41 +9573,6 @@ and homotopic smooth maps are smoothly homotopic \cite[Thm.~6.29]{Lee}. The foll
 
     \emph{Step 4: a global section for $\varPi=\{0\}$.} Each fiber is then an affine line on which $\bbR$ acts by translations, so affine combinations of its points are well defined. For a partition of unity $(\rho_U)$ subordinate to a cover by chart domains as above, with local sections $s_U(m)=[\gamma^U_m,0]$, the affine combination $s=\sum_U\rho_Us_U$ is a smooth global section, and $\dd s^\ast\omega=s^\ast\pi^\ast\alpha=\alpha$.
 \end{proof}
-
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \fill[gray!20] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0) .. controls (3.6,-1.4) and (1.2,-1.4) .. (0,0);
-        \draw[thick] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0);
-        \draw[thick] (0,0) .. controls (1.2,-1.4) and (3.6,-1.4) .. (4.8,0);
-        \foreach \a in {1.3,0.65,0,-0.7}{\draw[densely dotted] (0,0) .. controls (1.2,\a) and (3.6,\a) .. (4.8,0);}
-        \fill (0,0) circle (1.6pt) node[left] {$m_0$};
-        \fill (4.8,0) circle (1.6pt) node[right] {$m$};
-        \node at (2.4,1.72) {$\gamma_1$};
-        \node at (2.4,-1.32) {$\gamma_0$};
-        \node at (3.15,0.65) {$\varSigma$};
-        \begin{scope}[xshift=6.2cm]
-            \draw[dashed] (3.3,0) circle (2);
-            \fill[gray!20] (3.3,0) -- (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0) -- cycle;
-            \draw[thick] (0,0) .. controls (1,0.9) and (2.2,-0.7) .. (3.3,0);
-            \draw (3.3,0) -- (4.05,-0.95);
-            \draw (3.3,0) -- (3.85,1.0);
-            \draw[densely dotted] (3.3,0) -- (4.33,-0.45);
-            \draw[densely dotted] (3.3,0) -- (4.37,0.2);
-            \draw[densely dotted] (3.3,0) -- (4.18,0.62);
-            \draw[thick,->] (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0);
-            \fill (0,0) circle (1.6pt) node[left] {$m_0$};
-            \fill (3.3,0) circle (1.6pt) node[left] {$m_U$};
-            \fill (4.05,-0.95) circle (1.4pt) node[below] {$c(0)$};
-            \fill (3.85,1.0) circle (1.4pt) node[above] {$c(1)$};
-            \node at (0.7,0.75) {$\gamma_U$};
-            \node at (4.75,0.05) {$c$};
-            \node at (3.3,-1.6) {$U$};
-        \end{scope}
-    \end{tikzpicture}
-    \caption{Left: a filling $\varSigma$ (shaded) of two paths $\gamma_0,\gamma_1$ from $m_0$ to $m$ (solid), swept out by the paths $\varSigma(u,\cdot)$ (dotted). Right: the paths $\gamma^U_m=\gamma_U\cdot\ell_m$ (solid) in a chart domain $U$ (dashed), and the map $F(u,s)=\varGamma_U(s,c(u))$ along a path $c$ (solid, arrow); the radial segments $\ell_{c(u)}$ (dotted) sweep out the shaded region, whose area is $-\int_c\beta_U$ by \protect\eqref{eq path bundle local}.}
-    \label{fig path bundle}
-\end{figure}
 
 \begin{cor}\label{cor closed two-forms exact}
     If $\pi_1(M)=\pi_2(M)=0$, then every closed $2$-form on $M$ is exact.

@@ -1610,7 +1610,7 @@ The most important source of metrics is linear algebra.
     The unit balls of these norms are the square, the round disk and the diamond (Figure~\ref{fig lp balls}). So the three metrics are genuinely different, and yet they clearly describe the same notion of ``nearness'': each of the three balls contains a shrunk copy of each of the others. We will make this observation precise in Example~\ref{example equivalent norms}.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.6,>=stealth]
         \draw[->,gray] (-1.4,0)--(1.5,0) node[right]{$x^1$};
@@ -1774,7 +1774,7 @@ For norms, however, the two notions of equivalence coincide: dilations turn loca
     On $C[0,1]$ we have $\lVert f\rVert_1\leq\lVert f\rVert_\infty$, so every set that is open for $\lVert\cdot\rVert_1$ is also open for $\lVert\cdot\rVert_\infty$. The converse fails. Consider the ``tent spikes'' $f_k(x)=\max(0,1-kx)$ (Figure~\ref{fig tent spikes}). They all have $\lVert f_k\rVert_\infty=1$, while $\lVert f_k\rVert_1=\frac{1}{2k}\to0$. Hence the ball $\{\lVert f\rVert_\infty<1\}$ is not open for $\lVert \cdot\rVert_1$: every $L^1$-ball around $0$ contains some $f_k$, which is not in it. In terms of sequences, $f_k\to 0$ in the $L^1$ norm but not uniformly. No constant $C$ can make $\lVert f\rVert_\infty\leq C\lVert f\rVert_1$ true, since a function can have a tall, thin spike of tiny area.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[xscale=6,yscale=2.2,>=stealth]
         \draw[->,gray] (0,0)--(1.08,0) node[right]{$x$};
@@ -1879,7 +1879,7 @@ A topology can therefore be equivalently described by the collection of its clos
 
 We have $\Int A\subset A\subset\wb{A}$, and taking complements interchanges interior and closure: $X\setminus\wb{A}=\Int(X\setminus A)$. Hence also $\partial A=\wb{A}\cap\wb{X\setminus A}$, so a set and its complement have the same boundary (Figure~\ref{fig int closure boundary}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.9,>=stealth]
         \begin{scope}
@@ -2039,7 +2039,7 @@ This is the reason why the inclusion $\bbQ\hookrightarrow\bbR$ is an epimorphism
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         \draw[very thick] (0,0)--(3.2,0);
@@ -2056,7 +2056,7 @@ This is the reason why the inclusion $\bbQ\hookrightarrow\bbR$ is an epimorphism
     \label{fig bijection not homeo}
 \end{figure}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.3,>=stealth]
         \draw[->,gray] (-2.6,0)--(2.9,0) node[right]{$\bbR^n$};
@@ -2173,7 +2173,7 @@ Continuous injective maps can fail to be embeddings for the same reason as in Ex
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.4,>=stealth]
         \draw[->,gray] (-1.4,0)--(1.4,0);
@@ -2247,7 +2247,7 @@ The square $[0,1]^2$ produces a whole zoo of spaces depending on how its sides a
 \end{itemize}
 The universal property immediately gives continuous bijections from the first and third of these quotients onto $\bbS^1\times[0,1]$ and $\bbT^2$. That they are homeomorphisms will follow from compactness (Example~\ref{example compact quotients}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         % cylinder
@@ -2350,7 +2350,7 @@ An especially important case is the gluing of \emph{open} pieces along open subs
     Now glue two copies of $\bbR$ along $\bbR\setminus\{0\}$ by the \emph{identity} map. The result looks like a line, except that it has two origins $0_1$ and $0_2$ (Figure~\ref{fig two origins}). Every neighborhood of $0_1$ contains an interval $(-\epsilon,0)\cup\{0_1\}\cup(0,\epsilon)$, and similarly for $0_2$, so any two neighborhoods of the two origins intersect. The two origins cannot be separated, and a sequence like $1/k$ converges to both of them. Locally, the space looks like $\bbR$ everywhere, but it is clearly not the kind of space we want to study. The separation axioms of \S\ref{Separation Axioms} are designed to exclude such behavior.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.3,>=stealth]
         \draw[thick] (-2.2,0)--(-0.07,0);
@@ -2479,7 +2479,7 @@ The converse of the proposition is false, and the standard counterexample shows 
     However, $T$ is not path-connected. Suppose $c(t)=(x(t),y(t))$ is a path in $T$ from $(0,0)$ to $(1,\sin1)$. Let $t_0$ be the last moment when $c$ is on the vertical segment, so that $x(t_0)=0$ and $x(t)>0$ for $t>t_0$. By the intermediate value theorem, for every $\delta>0$ the function $x(t)$ takes all values in $(0,x(t_0+\delta)]$ on $(t_0,t_0+\delta]$. Hence $y(t)=\sin\frac{1}{x(t)}$ takes both values $\pm1$ on every such interval, and cannot be continuous at $t_0$. The problem is that $\sin\frac1x$ has no limit as $x\to0$: the graph oscillates infinitely often while approaching the segment, and a path would have to traverse all of these oscillations in finite time.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[xscale=5,yscale=1.3,>=stealth]
         \draw[->,gray] (-0.05,0)--(1.1,0) node[right]{$x$};
@@ -2639,7 +2639,7 @@ The following consequence is the main practical tool for proving that two spaces
     Every point $(x,k)$ has a box neighborhood $U_k\times V_k\subset W$. Finitely many $V_{k_1},\ldots,V_{k_m}$ cover $K$; take $U=U_{k_1}\cap\ldots\cap U_{k_m}$.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[->,gray] (-0.2,0)--(4.4,0) node[right]{$X$};
@@ -2842,7 +2842,7 @@ Every convergent sequence is Cauchy, by the triangle inequality. The real line i
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \draw[gray] (-0.2,0)--(10.5,0);
@@ -3024,7 +3024,7 @@ Similarly, for a locally compact Hausdorff space $X$ and a metric space $Y$, the
 
 \section{Separation axioms} \label{Separation Axioms}
 
-Metric spaces have many properties that general topological spaces lack, and we have already met spaces, such as the line with two origins or the orbit space $\bbR/\bbQ$, which are too coarse to be useful. Such spaces arise naturally from quotient constructions, so we need criteria for excluding them. The \emph{separation axioms} measure how well open sets can tell points and closed sets apart.
+Metric spaces have many properties that general topological spaces lack, and we have already met spaces, such as the line with two origins or the orbit space $\bbR/\bbQ$, which are too coarse to be useful. Such spaces arise naturally from quotient constructions, so we need criteria for excluding them. The \emph{separation axioms} measure how well open sets can tell points and closed sets apart (Figure~\ref{fig separation axioms}).
 
 \begin{defn}[Separation axioms]\index{Separation axioms}\index{Kolmogorov space}\index{Regular space}\index{Normal space}
     A topological space $X$ is called
@@ -3038,7 +3038,7 @@ Metric spaces have many properties that general topological spaces lack, and we 
     (The separation properties of regular and normal spaces without the $T_1$ condition are often called $T_3$ and $T_4$.)
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.85,>=stealth]
         \begin{scope}
@@ -3132,7 +3132,7 @@ In Example~\ref{example sphere two charts}, the graph of the inversion $\bf{y}\m
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         \draw[->,gray] (-2.2,0)--(2.3,0);
@@ -3263,7 +3263,7 @@ Homotopy invariants are the invariants that do not distinguish homotopy equivale
 
 If $A$ is a deformation retract of $X$, then the inclusion $A\hookrightarrow X$ is a homotopy equivalence with homotopy inverse $r$. Every point of a space is a retract, but it is a deformation retract only if the space is contractible.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[very thick] (0,0) circle (1);
@@ -3292,7 +3292,7 @@ The last examples suggest a way to recognize homotopy equivalent spaces: find a 
     The \emph{mapping cylinder} of a map $f:X\to Y$ is the space $Z_f=\big((X\times[0,1])\sqcup Y\big)/\big((x,0)\sim f(x)\big)$, obtained by attaching the cylinder $X\times[0,1]$ to $Y$ along its end $X\times\{0\}$ via $f$ (Figure~\ref{fig mapping cylinder}).
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \fill[gray!15] (0,-1)--(3,-0.5)--(3,0.5)--(0,1)--cycle;
@@ -3331,7 +3331,7 @@ This seemingly obvious fact has a famous consequence.
     Suppose $f(\bf{x})\neq \bf{x}$ for all $\bf{x}$. Let $h(\bf{x})$ be the point where the ray from $f(\bf{x})$ through $\bf{x}$ leaves the ball (Figure~\ref{fig Brouwer}). Solving a quadratic equation for this point shows that $h$ is continuous, and $h(\bf{x})=\bf{x}$ for $\bf{x}\in\bbS^{n-1}$, so $h$ is a retraction of $\wb{B^n}$ onto its boundary sphere. Then $F(t,\bf{x})=h(t\bf{x})$, $\bf{x}\in\bbS^{n-1}$, is a homotopy from a constant map to $\id_{\bbS^{n-1}}$, so $\bbS^{n-1}$ is contractible. This contradicts Theorem~\ref{thm spheres not contractible} (for $n=1$, it contradicts the disconnectedness of $\bbS^0$).
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.4,>=stealth]
         \draw[thick] (0,0) circle (1);
@@ -3413,9 +3413,9 @@ Exercise.
 
 So far we have not computed a single nontrivial fundamental group. The simplest candidate is the circle, and the key to it is a very concrete object: the continuous choice of an angle. Let
 \[p:\bbR\to\bbS^1\subset\bbC,\quad p(x)=\rme^{2\pi\rmi x},\]
-so that $x$ measures the angle in full turns. Every point of $\bbS^1$ has infinitely many angles, differing by integers, and the whole difficulty is to choose them continuously along a path. Denote by $\mathrm{Arg}:\bbS^1\setminus\{-1\}\to(-\pi,\pi)$ the principal value of the argument; it is continuous, and $\rme^{\rmi\,\mathrm{Arg}(z)}=z$.
+so that $x$ measures the angle in full turns. Every point of $\bbS^1$ has infinitely many angles, differing by integers, and the whole difficulty is to choose them continuously along a path (Figure~\ref{fig: lifting to R}). Denote by $\mathrm{Arg}:\bbS^1\setminus\{-1\}\to(-\pi,\pi)$ the principal value of the argument; it is continuous, and $\rme^{\rmi\,\mathrm{Arg}(z)}=z$.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         % base circle
@@ -3693,7 +3693,7 @@ The following is a straightforward consequence of the Seifert-van~Kampen Theorem
 \begin{xca}[Crosscap]\index{Crosscap}\label{crosscap exercise}
     Show that the projective plane with a hole (also known as a \emph{crosscap}), constructed out of an annulus by identifying the antipodal points of the outer boundary, is homeomorphic to the M\"obius band, and therefore has fundamental group $\bbZ$.
 \end{xca}
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/crosscap}
     \caption{Construction of the projective plane out of a disk. Adding a hole to this surface creates a crosscap, which is homeomorphic to a M\"obius band, see Exercises~\ref{RP2 exercise} and \ref{crosscap exercise}.}
@@ -3797,7 +3797,7 @@ Manifolds are the spaces on which one can do calculus: near each point they look
 
 Manifolds arise naturally as configuration spaces of mechanical systems. The position of a planar double pendulum is determined by two angles $\theta_1,\theta_2$, each defined modulo $2\pi$. So its configuration space is the torus $\bbT^2=\bbS^1\times\bbS^1$, which we can draw as a square with opposite sides glued (Figure~\ref{fig double pendulum}). The positions of a rigid body with a fixed point are described by the rotation matrices $\SO_3\subset\Mat_3(\bbR)$. Near any given configuration, three real numbers are enough to describe all nearby configurations, but no single system of parameters works globally. Even for the pendulum, the angle $\theta_1$ must jump by $2\pi$ somewhere. Spaces that are only \emph{locally}\index{Configuration space} described by $n$ real parameters are called manifolds.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         % the pendulum
@@ -3871,7 +3871,7 @@ The closure of a regular coordinate ball $U$ is the compact set $\varphi'^{-1}\l
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[gray,->] (-0.3,0)--(4.4,0) node[right] {$\bbR^n$};
@@ -3891,7 +3891,7 @@ The closure of a regular coordinate ball $U$ is the compact set $\varphi'^{-1}\l
     \label{fig graph chart}
 \end{figure}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.3,>=stealth]
         \draw[gray,->] (-1.7,0)--(1.8,0) node[right] {\small $x^1$};
@@ -3922,7 +3922,7 @@ Not every space that looks like a ``nice surface'' is a manifold. The cut point 
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         \draw[thick] (0,1.5) ellipse (1.5 and 0.35);
@@ -3983,7 +3983,7 @@ Local finiteness is stronger than asking that every point lies in only finitely 
     (d) See the cited reference.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.0,>=stealth]
         \fill[gray!20,even odd rule] (0,0) ellipse (3.4 and 2.2) (0,0) ellipse (1.6 and 1.0);
@@ -4060,7 +4060,7 @@ Throughout the book, for an atlas as above we write $U_{\alpha\beta}=U_\alpha\ca
     between open subsets of $\bbR^n$ (Figure~\ref{fig atlas}). The atlas is \emph{smooth} (or of class $C^k$, or \emph{analytic}, i.e., of class $C^\omega$) if all of its transition maps are smooth (respectively, of class $C^k$, or real analytic) in the sense of multivariable calculus. Two charts are \emph{compatible}\index{Atlas!compatible} if the transition maps between them are smooth, and two smooth atlases are \emph{compatible} if their union is still a smooth atlas.
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         % the manifold
@@ -4231,7 +4231,7 @@ Thus, a smooth map with an everywhere invertible derivative is a \emph{local dif
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.9,>=stealth]
         \draw[gray,->] (-0.2,0)--(2.6,0) node[right] {$r$};
@@ -4255,7 +4255,7 @@ Thus, a smooth map with an everywhere invertible derivative is a \emph{local dif
 
 The implicit function theorem answers the following question: when does an equation $\varPhi(\bf{x},\bf{y})=\bf{c}$ define $\bf{y}$ as a function of $\bf{x}$? For the circle $x^2+y^2=1$, near a point $(a,b)$ with $b\neq0$ we can solve for $y=\pm\sqrt{1-x^2}$, but near $(\pm1,0)$ we cannot: there the circle is not a graph over the $x$-axis, though it is a graph $x=\pm\sqrt{1-y^2}$ over the $y$-axis (Figure~\ref{fig implicit circle}). The bad points are exactly those where $\partial\varPhi/\partial y=2y$ vanishes.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.4,>=stealth]
         \draw[gray,->] (-1.5,0)--(1.6,0) node[right] {$x$};
@@ -4337,7 +4337,7 @@ Many objects on a manifold are easy to construct in a single chart, and the prob
 \end{proof}
 All derivatives of $h$ vanish at $0$, so its Taylor series at $0$ is zero, although $h$ is not. This is exactly what an analytic function cannot do (Figure~\ref{fig bump functions}).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.0,>=stealth]
         \begin{scope}
@@ -4384,7 +4384,7 @@ The \emph{support} of a function $f:X\to\bbR$ is the closed set $\supp f=\wb{\{x
 \end{defn}
 By local finiteness, each point has a neighborhood on which all but finitely many $\chi_\alpha$ vanish, so the sum is finite there. A \gls{pou} is a way to break the constant function $1$ into pieces supported in the given open sets (Figure~\ref{fig partition of unity}). Any function $f$ can then be broken into the pieces $\chi_\alpha f$, and conversely, any functions $f_\alpha$ defined on $U_\alpha$ can be glued into the function $\sum_\alpha\chi_\alpha f_\alpha$ on all of $M$, where $\chi_\alpha f_\alpha$ is extended by zero outside $U_\alpha$.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[xscale=1.3,yscale=1.6,>=stealth]
         \draw[gray,->] (-0.4,0)--(6.4,0) node[right] {$\bbR$};
@@ -4510,7 +4510,7 @@ For example, the Cantor set is the zero set of a smooth function on $\bbR$. This
 
 For a surface in $\bbR^3$, the tangent plane at a point $m$ consists of the velocity vectors of all curves through $m$ (Figure~\ref{fig tangent plane}). An abstract manifold is not contained in any ambient space where such vectors could live, and on a manifold, unlike in $\bbR^n$, vectors at different points cannot be compared without additional structure. So we must attach a separate vector space to every point, and define it intrinsically. There are three standard ways to do this: through curves, through derivatives of functions, and through coordinates. All three are useful, and we will show that they agree.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.5,>=stealth]
         \draw[thick] (0,0) circle (1.4);
@@ -4696,7 +4696,7 @@ By the lemma, it suffices to check this for the charts of a single atlas, and by
 
 Smoothness is essential here: there are continuous surjections $[0,1]\to[0,1]^2$, called \emph{space-filling curves}\index{Space-filling curve}. One of them, due to Hilbert, is the uniform limit of the polygonal curves in Figure~\ref{fig Hilbert curve}: each curve consists of four copies of the previous one, scaled by $\frac12$, suitably rotated or reflected, placed in the four quarters of the square, and joined by three segments.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[gray] (0.0,0) rectangle (2.0,2);
@@ -4722,7 +4722,7 @@ Smoothness is essential here: there are continuous surjections $[0,1]\to[0,1]^2$
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.9,>=stealth]
         \draw[gray,->] (-2.4,0)--(2.6,0) node[right] {$x$};
@@ -4821,7 +4821,7 @@ Recall that $f$ is an embedding iff it is injective and $X$ carries the initial 
     A \emph{smooth embedding} is a smooth immersion that is a topological embedding.
 \end{defn}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[gray] (0,0) rectangle (2.4,2.4);
@@ -4852,7 +4852,7 @@ Recall that $f$ is an embedding iff it is injective and $X$ carries the initial 
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.2,>=stealth]
         \draw[gray,->] (-0.3,0)--(2.0,0);
@@ -4919,7 +4919,7 @@ We usually identify $S$ with the subset $i(S)\subset M$, with $i$ the inclusion.
     \end{enumerate}
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[xscale=3.2,yscale=1.0,>=stealth]
         \draw[->,gray] (-0.15,0)--(1.5,0) node[right]{$x$};
@@ -4953,7 +4953,7 @@ Embedded submanifolds have a simple local description: they look like coordinate
     If $S\emb M$, then by the rank theorem, near $p$ the inclusion has the local representative $\bf{x}\mapsto(\bf{x},0)$ in suitable charts $\psi$ of $S$ and $\varphi$ of $M$, defined on a small neighborhood $V$ of $p$ in $S$. Since $S$ carries the subspace topology, $V=S\cap W$ for an open set $W\subset M$, and shrinking the domain of $\varphi$ to the part of it inside $W$ whose image lies in $\psi(V)\times\bbR^{m-k}$ gives a slice chart. Conversely, the transition maps between restricted slice charts are restrictions of the smooth transition maps of $M$ to coordinate planes, hence smooth. In these charts, the inclusion is $\bf{x}\mapsto(\bf{x},0)$, an immersion, and $S$ carries the subspace topology by construction. Uniqueness is Theorem~\ref{thm 5.31 Lee} below.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         \draw[thick] plot[smooth cycle] coordinates {(-2.6,0.2) (-1.4,1.6) (0.6,1.5) (1.4,0.3) (0.4,-1.2) (-1.8,-1.1)};
@@ -5011,7 +5011,7 @@ The most important source of embedded submanifolds is the following theorem. It 
 
 Critical level sets can be singular, as in Figure~\ref{fig level sets}, or even arbitrary closed sets (Theorem~\ref{thm closed sets are zero sets}). By Sard's theorem, however, almost all level sets are regular.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=0.9,>=stealth]
         \clip (-2.3,-2.3) rectangle (2.3,2.3);
@@ -5143,7 +5143,7 @@ Recall from \S\ref{sec: classes of morphisms} that a split epimorphism is a morp
     If $\pi$ is a submersion, then by the rank theorem, in suitable charts centered at $m$ and $\pi(m)$ it is the projection onto the first $n$ coordinates, and $\bf{y}\mapsto(\bf{y},0)$ is a local section through $m$. Conversely, if $\sigma$ is a local section with $\sigma(q)=m$, then differentiating $\pi\circ\sigma=\id$ gives $\pi_{\ast m}\circ\sigma_{\ast q}=\id_{\T_qN}$, so $\pi_{\ast m}$ is surjective.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[scale=1.1,>=stealth]
         \draw[thick] (0,1)--(4.2,1)--(4.2,3.6)--(0,3.6)--cycle;
@@ -5228,7 +5228,7 @@ This table also indicates two possible directions a course in differential geome
 
 \clearpage
 
-\chapter{Covering spaces}
+\chapter{Covering spaces}\label{ch covering spaces}
 
 A very special type of a submersion is a covering map (which, as we will see, is a special case of a fiber bundle). It turns out that the smooth structure doesn't add much to the study of these objects, so we will mostly work in the category of topological spaces. The content of this section is borrowed from the excellent books \cite{Bredon} and  \cite{tomDieck}, however, we can also recommend \cite[Ch.~11]{LeeTop} for a quicker treatment of the case of topological manifolds.
 
@@ -5351,7 +5351,7 @@ execute at end picture={\draw [<-] ([xshift=-5mm,yshift=0mm]m-2-2.north) arc[sta
 \]
 Aside from homotopies, one can try to lift arbitrary mappings into the base space of a fibration. In general the existence of these liftings is difficult to establish. In the case of covering spaces, however, the answer is quite simple: a map from a space $W$ into $M$ can be lifted into the total space of $\pi:E\to M$ iff the images of all nontrivial loops in $W$ are among those loops in $M$ that can be lifted to $E$, and the lifting is unique. This is formalized in the following theorem.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,x=.0083cm,y=-.0083cm]
         % W: the "sin 1/x" curve x=90+90/s, s in [1,10], together with its limit segment and a loop closing it up
@@ -5459,7 +5459,7 @@ This implies that all simply connected covering spaces of a given base space $M$
 
 One can show that the existence of a simply connected covering space is equivalent to $M$ being locally relatively simply connected (see~\cite[Theorem~8.4]{Bredon}). Since we are mostly interested in manifolds, we will only prove the existence. Let us only work with connected, locally simply connected spaces (in particular, connected manifolds).
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         \def\ah#1#2#3{\fill[shift={#1},rotate=#2] (0,0) -- (-#3,.4*#3) -- (-.7*#3,0) -- (-#3,-.4*#3) -- cycle;}
@@ -5693,7 +5693,7 @@ From $(2)\Leftrightarrow(1)$ and the last part of the proof we have the followin
 
 In other words, normal subgroups of $\pi_1(M,x_0)$ correspond to regular connected covering spaces of $M$. A regular covering space is one whose fundamental group ``looks the same'' in terms of the generators of $\pi_1(M,x_0)$ regardless of the choice of the basepoint $p_0$ in the fiber. Such covering spaces have an inherent ``symmetry'' given by the quotient group $G/G_{p_0}$ (which exists because $G_{p_0}$ is normal). Obviously, any regular covering space that is not connected is a disjoint union of isomorphic connected regular covering spaces. Hence, it suffices to study only the connected ones. For an example of a connected non-regular covering space, see Figure~\ref{fig:threefold-cover}.
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         % the threefold cover of the figure eight: three sheets over the base point (on the vertical line) with the lifts of the loops a and b
@@ -5921,7 +5921,7 @@ Let $\pi:E\to B$ be a connected covering. The subgroup $\pi_\ast(\pi_1(E,p_0))\s
 \begin{example}[Universal covers of graphs]\label{ex universal covers of graphs}
     Let $M=\varGamma$ be a connected graph with $V$ vertices and $E$ edges, i.e., a topological space consisting of $E$ copies of the interval $[0,1]$ some of which are glued to each other at their ends. Such a graph always has a maximal tree, i.e., a subgraph of $\varGamma$ that is a tree and is not contained in any other sub-tree of $\varGamma$. One can show that a maximal tree must contain all vertices of $\varGamma$. Since every tree is a contractible topological space, by retracting a maximal tree of $\varGamma$ into one point we identify all vertices of $\varGamma$ into one point. This shows that $\varGamma$ is homotopy equivalent to the wedge sum of some number of circles, each corresponding to a cycle in the graph. Namely, the number $l$ of cycles in $\varGamma$ equals the number of edges in $\varGamma$ minus the number of edges in a maximal tree of $\varGamma$. This is also equal to $1-\chi(\varGamma)$, where $\chi(\varGamma)=V-E$ is the Euler characteristic. Then by Proposition~\ref{prop computing pi1}, $\pi_1(\varGamma)$  is a free group with $l$ generators. Finally, from the above results it is easy to see that $\wt{\varGamma}$ is the \href{https://en.wikipedia.org/wiki/Cayley_graph}{Cayley graph} of this free group, i.e., the graph whose vertices are all the elements of the group, and the edges incident to a vertex correspond to the generators of the group and their inverses. The vertex on the other end of an edge is the result of the multiplication of the current vertex by the edge's generator (say, from the right). In the case of a free group with $l$ generators, this is a regular tree whose root represents the identity element and each vertex has valency/degree (number of incident edges) equal to $l$. See Fig.~\ref{Fig. Cayley} for an example of a Cayley graph.
 \end{example}
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
         \begin{tikzpicture}[>=stealth]
             % edges of the Cayley graph of F(a,b): from (#1,#2) draw the edges of length #3 in all directions except #5, recursively #4 levels deep
@@ -5988,7 +5988,7 @@ We can now use the theory of covering spaces to prove a very important basic the
     (1) and (2), up to swapping $a$ and $b$, are all of the existing connected double covers (so there are three in total). (3) and (4) are the same covering space but with different basepoints, and one can see how the corresponding subgroups are conjugates of each other by an element that connects those two points, for example $b$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,lab/.style={font=\footnotesize}]
         \def\tip{\tikz\draw[-stealth,line width=.7pt] (0,0) -- (1pt,0);}
@@ -6021,7 +6021,7 @@ We can now use the theory of covering spaces to prove a very important basic the
     \label{fig:sixfold covering}
 \end{figure}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth,line width=.8pt,
             ar/.style={sloped,allow upside down,inner sep=0pt,pos=#1},ar/.default=.5,
@@ -6616,7 +6616,7 @@ The case of Hausdorff $X$ will suffice for our needs, so the above proof is comp
     A simple example of a pair $(X,A)$ with $A$ closed for which the \gls{hep} fails is the pair $(I,A)$ where $A=\left\{0,1,\frac12,\frac13,\frac14,\ldots\right\}$. There is no continuous retraction $I\times I\to (I\times\{0\})\cup (A\times I)$. The breakdown of homotopy extension here can be attributed to the bad structure of the pair near $0$.
 \end{example}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth]
         % the cylinder X x I over Y (left) and the mapping cylinder Z_f (right)
@@ -6663,7 +6663,7 @@ We also have the projection $q:Z_f\to Y$, $(x,t)\mapsto f(x)$, $y\mapsto y$.
 The images $j(X)$ and $s(Y)$ are homeomorphic to $X$ and $Y$ respectively. When $f$ is a homotopy equivalence, both of these subspaces of $Z_f$ can be shown to be deformation retracts of $Z_f$. Therefore two spaces $X,Y$ are homotopy equivalent iff they are homeomorphic to deformation retracts of some third space $Z$. See, e.g., \cite[Prop.~7.46]{LeeTop} for a proof. We will also provide a proof in Corollary~\ref{cor 0.21 Hatcher}.
 
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/hep_example}
     \caption{Mapping cylinder neighborhood from Example~\ref{example Z_f hep}.}
@@ -6816,7 +6816,7 @@ For homotopy theory of $CW$ complexes it turns out to be sufficient to work with
     \end{enumerate}
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \input{figures/cell_approx}
     \caption{Subdivision from the proof of Lemma~\ref{lem 4.10 hatcher}.}
@@ -7137,7 +7137,7 @@ The following proposition shows that instead of having to prepare spaces in the 
 \end{prop}
 \begin{proof}
     All we need is a reparametrization of $\bbD^{n+1}$ that transforms the ``initial disk'' $\bbD^n\times\{0\}$ into the union of that disk and the sides of the cylinder $\bbD^n\times I$. Indeed, there exists such a homeomorphism $k:(\bbD^n\times I,\bbD^n\times\{0\}\cup \bbS^{n-1}\times I)\to (\bbD^n\times I,\bbD^n\times\{0\})$ of pairs, shown in Figure~\ref{fig:homeomorphism of pairs}.
-    \begin{figure}[tp]
+    \begin{figure}[htbp]
         \centering
         \begin{tikzpicture}[>=stealth]
             % the homeomorphism of pairs (D^n x I, D^n x 0 u S^{n-1} x I) -> (D^n x I, D^n x 0): ellipses and lines fitted to the original figure
@@ -8186,7 +8186,7 @@ If $\varphi^i:\bbD^i\to P^i$ is the standard characteristic map for the $i$-cell
     The next statement is that the map of pairs
     \[H:\left(P^{n-1}\times\SO_{n-1},P^{n-2}\times\SO_{n-1}\right)\to \left(\SO_n,\SO_{n-1}\right),\;h(v,g)=\rho(v)g,\]
     is a homeomorphism from $(P^{n-1}\setminus P^{n-2})\times\SO_{n-1}$ onto $\SO_n\setminus\SO_{n-1}$. Here we view $\SO_{n-1}$ as the subgroup of $\SO_n$ fixing the vector $\bf{e}_n$. To construct an inverse to this homeomorphism, let $h\in\SO_n\setminus \SO_{n-1}$ be given. Then $h\cdot \bf{e}_n\neq \bf{e}_n$ so by the preceding paragraph there is a unique $v_h\in P^{n-1}\setminus P^{n-2}$ with $\rho(v_h)\cdot \bf{e}_n=h\cdot \bf{e}_n$, and $v_h$ depends continuously on $h$ since $h\cdot \bf{e}_n$ does. The composition $g_h=\rho(v_h)^{-1}h$ then fixes $h$, hence lies in $\SO_{n-1}$. Since $\rho(v_h)g_h=h$, the map $h\mapsto (v_h,g_h)$ is an inverse to $H$ on $\SO_n\setminus\SO_{n-1}$.
-    \begin{figure}[tp]
+    \begin{figure}[htbp]
         \centering
         \begin{tikzpicture}[>=stealth]
             \def\R{1.1}

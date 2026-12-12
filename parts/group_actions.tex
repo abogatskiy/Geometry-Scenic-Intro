@@ -559,6 +559,28 @@ In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic
     where on the right hand side we have the value of the constant vector field $\omega^{-1}(\xi(t))$ at the point $\wt\gamma(t)$. Since the developed curve is independent of the parametrization of $\gamma$, the geometric interpretation of development is that $G$ is being ``rolled without slipping'' on $M$: the velocity of the contact point between $M$ and $G$ is equal to the velocity of that point in $M$ as it follows $\gamma$ and in $G$ as it follows $\wt\gamma$. See Figure~\ref{fig:development}.
 \end{rem}
 
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[line width=.6pt,scale=.62]
+        % the surface M
+        \draw plot[smooth cycle,tension=.7] coordinates {(0,1.25) (.7,2.45) (2.6,3.05) (5,3.15) (7.6,3.2) (9.2,2.65) (9.5,1.45) (8.3,.45) (5.5,.12) (2.5,.18) (.6,.55)};
+        \draw (3.3,1.95) .. controls (3.9,1.45) and (5.1,1.45) .. (5.7,1.95);
+        \draw (3.6,1.72) .. controls (4.1,2.05) and (4.9,2.05) .. (5.4,1.72);
+        \node at (1.5,.95) {$M$};
+        % the path in M, rolled along by G
+        \draw[line width=1.3pt] (1.4,1.55) .. controls (2.4,1.65) and (2.9,2.35) .. (3.6,2.55) .. controls (4.4,2.8) and (5.4,2.6) .. (6,2.65);
+        \draw[line width=1.3pt,densely dotted] (6,2.65) .. controls (6.5,2.7) and (6.9,2.73) .. (7.2,2.75);
+        % G touching M
+        \filldraw[fill=gray!12] (7.2,3.95) circle (1.2);
+        \draw[densely dashed] (6,3.95) arc[start angle=180,end angle=360,x radius=1.2,y radius=.3];
+        \draw[line width=1.3pt,densely dashed] (7.2,2.75) .. controls (6.75,2.85) and (6.35,3.2) .. (6.2,3.6);
+        \fill (7.2,2.75) circle (1.8pt);
+        \node at (7.7,4.55) {$G$};
+    \end{tikzpicture}
+    \caption{Development of a path in $(M,\omega)$ to a path in $(G,\theta_G)$. As $G$ rolls without slipping along the path in $M$ (solid), the point of contact traces out the developed path in $G$ (dashed).}
+    \label{fig:development} 
+\end{figure}
+
 Thus, each such $1$-form produces a well-defined map from the fundamental group $\pi_1(M,x_0)$ to $G$ by $\hol([\gamma])=\wt{\gamma}(1)$. We immediately observe that the concatenation of loops in $M$ produces products of corresponding group elements in $G$: $\hol(\gamma_1\bullet \gamma_2)=(\wt{\gamma}_1\bullet\wt{\gamma}_2)(1)=\hol(\gamma_1)\wt{\gamma}_2(1)=\hol(\gamma_1)\hol(\gamma_2)$. Thus this is a homomorphism.
 
 \begin{defn}[Monodromy representation]\index{Monodromy representation}\label{defn monodromy representation}
@@ -717,28 +739,6 @@ Note that the Maurer-Cartan form is always complete because its constant vector 
 
 Before we prove this, we will need the following generalization of the Fundamental Theorem, which relies on the completeness property of $\eta$. We will only need it in the case of a simply connected $M$, although the general case is easy to state after replacing the monodromy representation with a ``monodromy map''.
 
-\begin{figure}[tp]
-    \centering
-    \begin{tikzpicture}[line width=.6pt,scale=.62]
-        % the surface M
-        \draw plot[smooth cycle,tension=.7] coordinates {(0,1.25) (.7,2.45) (2.6,3.05) (5,3.15) (7.6,3.2) (9.2,2.65) (9.5,1.45) (8.3,.45) (5.5,.12) (2.5,.18) (.6,.55)};
-        \draw (3.3,1.95) .. controls (3.9,1.45) and (5.1,1.45) .. (5.7,1.95);
-        \draw (3.6,1.72) .. controls (4.1,2.05) and (4.9,2.05) .. (5.4,1.72);
-        \node at (1.5,.95) {$M$};
-        % the path in M, rolled along by G
-        \draw[line width=1.3pt] (1.4,1.55) .. controls (2.4,1.65) and (2.9,2.35) .. (3.6,2.55) .. controls (4.4,2.8) and (5.4,2.6) .. (6,2.65);
-        \draw[line width=1.3pt,densely dotted] (6,2.65) .. controls (6.5,2.7) and (6.9,2.73) .. (7.2,2.75);
-        % G touching M
-        \filldraw[fill=gray!12] (7.2,3.95) circle (1.2);
-        \draw[densely dashed] (6,3.95) arc[start angle=180,end angle=360,x radius=1.2,y radius=.3];
-        \draw[line width=1.3pt,densely dashed] (7.2,2.75) .. controls (6.75,2.85) and (6.35,3.2) .. (6.2,3.6);
-        \fill (7.2,2.75) circle (1.8pt);
-        \node at (7.7,4.55) {$G$};
-    \end{tikzpicture}
-    \caption{Development of a path in $(M,\omega)$ to a path in $(G,\theta_G)$. As $G$ rolls without slipping along the path in $M$ (solid), the point of contact traces out the developed path in $G$ (dashed).}
-    \label{fig:development} 
-\end{figure}
-
 
 \begin{thm}[Generalized Fundamental Theorem]\label{prop generalization of fundamental thm}
     The Fundamental Theorem~\ref{thm 7.14 Sharpe fundamental global} continues to hold for maps $f:M\to G$ if $G$ is replaced with any connected manifold with a $1$-form $\eta$ satisfying all $3$ conditions in Theorem~\ref{thm 8.7 Sharpe}. Namely, let $M$ be connected and simply connected, let $\omega\in\Omega^1(M;\frakg)$, and $x_0\in M$. Then for each $g_0\in G$ there exists a unique smooth map $f:M\to G$ such that $f(x_0)=g_0$ and $f^\ast\eta=\omega$ iff $\omega$ satisfies the structure equation.
@@ -771,7 +771,7 @@ Before we prove this, we will need the following generalization of the Fundament
     \emph{Step 4:} construct $f$. Now take our $1$-form $\eta$ and define its primitive $f:M\to G$ subject to the condition $f(x_0)=g_0$ as follows. For each $x\in M$, we pick a path $\gamma:x_0\leadsto x$, develop $\gamma^\ast\eta$ to $\wt\gamma$ as above starting at $g_0$ and put $f(x)\coloneqq \wt\sigma(1)$. Since $M$ is simply connected, all choices of $\gamma$ are homotopic to each other, hence their piecewise smooth approximations are also homotopic, and $f(x)$ is independent of these choices. By the same argument as in Theorem~\ref{thm 7.14 Sharpe fundamental global}, locally near $x$, $f(x)$ has to coincide with the unique local primitive, and hence is smooth and $f^\ast\eta=\omega$. Global uniqueness follows from local uniqueness.
 \end{proof}
 
-\begin{figure}[tp]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[x=.75mm,y=.75mm]
         \begin{scope}
