@@ -1,6 +1,27 @@
 % !TEX root = ../geom_intro.tex
 
 
+\chapter{Classification of Principal Fiber Bundles \texorpdfstring{\ucmark}{}}\label{ch classification pfb}
+
+Planned content, following \cite[\S\S~3.3-3.6]{RS2} for the classification, \cite[Ch.~2, \S\S~1-5]{CohenBundles} and \cite[\S\S~3.2, 3.3]{MaximHomotopy} for universal bundles and Eilenberg-MacLane spaces, with \cite[Lectures~20-23]{BasuBundles} and \cite[\S~11.2.4]{Nakahara} as shorter accounts:
+\begin{itemize}
+    \item Nonabelian \v Cech cohomology in degrees $0$ and $1$. By Corollary~\ref{cor bundles and cocycles}, isomorphism classes of principal $G$-bundles over $M$ are the classes of $G$-valued cocycles (Definition~\ref{defn cocycles}) under the equivalence of Definition~\ref{defn equivalent cocycles}. Organize them into cochains with values in the sheaf $\underline{G}_\infty$ of smooth $G$-valued functions (define presheaves and sheaves on the spot, as functors on open sets with the gluing condition): $0$-cochains $(c_\alpha)$ on the $U_\alpha$, $1$-cochains $(c_{\alpha\beta})$ on the $U_{\alpha\beta}$, with $(\delta b)_{\alpha\beta}=b_\alpha b_\beta^{-1}$ and $(\delta c)_{\alpha\beta\gamma}=c_{\alpha\beta}c_{\beta\gamma}c_{\gamma\alpha}$, matching Definition~\ref{defn cocycles} and Theorem~\ref{bundle isomorphism thm}. Then $\check\rmH^0(M;\underline{G}_\infty)=C^\infty(M,G)$ by gluing, and $\check\rmH^1(\calU;\underline{G}_\infty)$ is the set of cocycles modulo $c_{\alpha\beta}\mapsto b_\alpha c_{\alpha\beta}b_\beta^{-1}$, a pointed set; for nonabelian $G$ there is no $\delta$ in higher degrees with $\delta^2=0$. Refinement maps do not depend on the choice of refinement function (the explicit homotopy of \cite[\S~10]{BottTu}, written for degree $1$), so $\check\rmH^1(M;\underline{G}_\infty)$ is the colimit over covers ordered by refinement, and it classifies principal $G$-bundles and, through associated bundles (\Chap~\ref{ch pfb}), fiber bundles with structure group $G$.
+    \item Vector groups: for $G=\bbR^n$, a partition of unity $(\psi_\gamma)$ gives $b_\alpha=\sum_\gamma\psi_\gamma c_{\alpha\gamma}$ with $c_{\alpha\beta}=b_\alpha-b_\beta$, so $\check\rmH^1(M;\underline{\bbR^n}_\infty)=0$ and every principal $\bbR^n$-bundle is trivial (likewise for $\bbC^n$). Contrast with discrete groups and with $\U_1$.
+    \item Discrete $G$: the cocycles are locally constant, principal $G$-bundles are principal $G$-coverings, and path lifting (Theorem~\ref{Path lifting property}) turns a cocycle into a monodromy representation. Hence $\check\rmH^1(M;G)\cong\Hom(\pi_1(M),G)\slash G$ (conjugation), which recovers the classification of coverings (Theorems~\ref{covering spaces category equivalence thm} and~\ref{thm classification of coverings iii}); for abelian $G$ this is the group $\Hom(\pi_1(M),G)$. Example: regular $p$-sheeted coverings with deck group $\bbZ_p$ are $\Hom(\pi_1(M),\bbZ_p)$. Flat principal bundles reduce to discrete structure group by their holonomy (Definition~\ref{defn monodromy flat}), so flat $G$-bundles up to isomorphism are $\Hom(\pi_1(M),G)\slash G$ \cite[Ch.~2, \S~5]{CohenBundles}.
+    \item Lifting along central extensions: for a central extension $1\to A\to\wh G\to G\to1$ with $A$ discrete, lift a cocycle $g_{\alpha\beta}$ on a good cover to $\wh g_{\alpha\beta}$; then $a_{\alpha\beta\gamma}=\wh g_{\alpha\beta}\wh g_{\beta\gamma}\wh g_{\gamma\alpha}\in A$ is an abelian \v Cech $2$-cocycle (define abelian \v Cech cochains in degree $2$ on the spot), and its class is the only obstruction to lifting the bundle to $\wh G$. Examples: $\SU_2\to\SO_3$ (Example~\ref{example universal covering groups of so3 and so4}), and square roots of line bundles along $\U_1\to\U_1$, $z\mapsto z^2$. This is how abelian cohomology in degree $2$ first appears.
+    \item Homotopy invariance of pullbacks over paracompact bases, extending Corollary~\ref{HLP cor} from smooth maps to continuous ones \cite[Thm.~3.3.1, Cors.~3.3.4, 3.3.5]{RS2}, \cite[Thm.~1.6]{HatcherVB}, \cite[Ch.~2, \S~1]{CohenBundles}.
+    \item Define universal bundles and classifying spaces (a principal $G$-bundle $E\to B$ such that $[X,B]\to\{\text{principal }G\text{-bundles over }X\}$, $f\mapsto f^\ast E$, is bijective for paracompact $X$), and $n$-universal bundles \cite[Def.~3.4.1]{RS2}. Uniqueness up to homotopy \cite[Prop.~3.4.3]{RS2}, the criterion $\pi_i(E)=0$ for all $i$ \cite[Thm.~3.4.6, Prop.~3.4.20]{RS2}, proved with the lifting of sections over $CW$-complexes \cite[Lem.~3.4.4, Cor.~3.4.5]{RS2}. Hence $\check\rmH^1(M;\underline{G}_\infty)\cong[M,\rmB G]$ \cite[Thm.~3.3.1]{MaximHomotopy}. For discrete $G$, $\rmB G=\rmK(G,1)$ of Definition~\ref{def: K(G,1)} with $\rmE G$ its universal covering, and this is the previous item: $[M,\rmK(G,1)]\cong\Hom(\pi_1(M),G)\slash G$.
+    \item The Stiefel bundles of \eqref{eq Stiefel pfb} are $n$-universal for $\calO_k$ in a range computed from Proposition~\ref{prop 10.9.6 Shastri} \cite[Thm.~3.4.10]{RS2}, and the infinite Stiefel bundle $\St_k(\bbK^\infty)\to\Gr_k(\bbK^\infty)$ is universal \cite[Thm.~3.4.16]{RS2}. Hence, with the tautological bundles of Definition~\ref{def tautological bundles}, $\mathrm{Vect}_k(M)\cong[M,\Gr_k(\bbC^\infty)]$ \cite[Thm.~1.16]{HatcherVB}, \cite[Thm.~3.6.8]{RS2}. A compact Lie group is a closed subgroup of some $\Or_N$ (Theorem~\ref{thm peter weyl}), which gives $\rmB G=\St_N(\bbR^\infty)\slash G$ \cite[Cor.~3.4.18]{RS2}; for arbitrary topological groups, Milnor's join construction \cite[Ch.~2, \S~4.1]{CohenBundles}, \cite[Thm.~3.3.4]{MaximHomotopy}. Define $\mathrm{BU}=\bigcup_k\Gr_k(\bbC^\infty)$, the union along $V\mapsto\bbC\oplus V$. Smooth bundles over manifolds are classified by the same homotopy classes \cite[Thms.~3.6.1, 3.6.6, 3.6.7]{RS2}, so the K-groups of \S\ref{sec: K-theory} are $\wt{\rmK}(M)\cong[M,\mathrm{BU}]$ for compact $M$, $\rmK(M)\cong[M,\bbZ\times\mathrm{BU}]$ for connected compact $M$ (use Theorem~\ref{every VB is summand of trivial VB} to stabilize). Example: over spheres this recovers Corollary~\ref{cor classification bundles spheres} and Proposition~\ref{prop K spheres}, via $\pi_n(\mathrm{BU})\cong\pi_{n-1}(\U)$.
+    \item Classifying spaces of gauge groups: $\rmB\calG(P)\simeq\mathrm{Map}_P(M,\rmB G)$, the component of the classifying map \cite[Ch.~2, \S~3]{CohenBundles}.
+    \item Cohomology in low degrees as homotopy classes: for discrete abelian $A$, $\check\rmH^1(M;A)\cong[M,\rmK(A,1)]$. Line bundles: $\RP^\infty=\Gr_1(\bbR^\infty)=\rmB\Or_1=\rmK(\bbZ_2,1)$, and $\CP^\infty=\rmB\U_1=\rmK(\bbZ,2)$ by the exact sequence of the fibration $\bbS^1\to\bbS^\infty\to\CP^\infty$ (Theorem~\ref{thm long exact sequence of serre fibration}), so complex line bundles are $[M,\rmK(\bbZ,2)]$ and the first Chern class is the pullback of a generator \cite[Thm.~3.3.6]{MaximHomotopy}. Define Eilenberg-MacLane spaces $\rmK(A,n)$ and prove their existence and uniqueness \cite[Thm.~1.9.6, Prop.~1.9.9]{MaximHomotopy}; that $[X,\rmK(A,n)]$ is the $n$-th cohomology of $X$ for all $n$ is the representability theorem of \Chap~\ref{ch cohomology of spaces}.
+\end{itemize}
+
+\begin{hrem*}
+    Bundles entered topology through characteristic classes. Stiefel (1935), studying fields of linearly independent vectors on manifolds, and Whitney (1935), studying sphere bundles, found the obstruction classes now named after them. Whitney (1937), Pontryagin (1942) and Steenrod (1944) showed that the bundles with a given group over a complex correspond to homotopy classes of maps into a Grassmannian, so that characteristic classes are pullbacks of the cohomology of the Grassmannian, and Chern (1946) did the same for complex vector bundles. Steenrod's \emph{The Topology of Fibre Bundles} (1951) organized the subject around transition functions and universal bundles, and Milnor (1956) constructed a universal bundle for every topological group.
+\end{hrem*}
+
+
+\clearpage
 \chapter{Homological Algebra I: Exactness}\label{ch homological algebra I}
 
 \section{Category theory II: limits and colimits}\label{Limits and colimits}
@@ -249,6 +270,10 @@ Here are the properties of this relation:
 \section{Abelian categories}
 
 Abelian categories are, roughly speaking, categories where objects and morphisms form abelian groups themselves, and where the First Isomorphism Theorem holds. Examples include $\mathsf{Ab}$, $\mathsf{Vect}_K$, $R-\mathsf{Mod}$ or $\mathsf{Mod}-R$, $\mathsf{SheafAb}$. Notably, $\mathsf{TopAb}$ is not abelian because the First Isomorphism Theorem generally doesn't hold for topological groups (instead, this category is \emph{pre-abelian}).
+
+\begin{hrem*}
+    Abelian categories were introduced by Buchsbaum (1955, under the name of exact categories) and by Grothendieck in his 1957 ``T\^ohoku paper'', \emph{Sur quelques points d'alg\`ebre homologique}. Grothendieck's aim was to build the cohomology of sheaves with the homological algebra that worked for modules, although sheaves of abelian groups are not modules over a ring: he found axioms on a category under which every object embeds in an injective one, and checked them for sheaves.
+\end{hrem*}
 
 \begin{defn}[Abelian categories]\index{Abelian category}
     A category $\calC$ is called abelian if:
@@ -943,6 +968,11 @@ Retracing the construction of the connecting homomorphism, we find that
     \[\rmH^1_{\rm dR}(\text{M\"obius band})=\rmH^1_{\rm dR}(\bbS^1)=\bbZ.\]
 \end{xca}
 
+\begin{hrem*}
+    Mayer (1929) computed the Betti numbers of a union of two complexes from those of the pieces and of their intersection, and Vietoris (1930) extended the computation to homology groups. Their results were formulas for ranks and groups. The language of exact sequences, in which the result takes the form above, came only in the 1940s (the word ``exact'' first appeared in print in a paper of Kelley and Pitcher of 1947, who took it from Eilenberg and Steenrod's plans for their book), and the sequence became standard with the axiomatic treatment of Eilenberg and Steenrod (1952).
+\end{hrem*}
+
+
 \section{De Rham cohomology with compact support}
 
 \begin{defn}[de Rham cohomology with compact support]\index{Cohomology!with compact support}
@@ -1060,7 +1090,7 @@ Note that $\lnot (a\leq b)$ here does not imply $b\leq a$. So, even though the r
     
 The set of all open coverings of $M$ is a directed set with the refinement relation, since any two covers have a common refinement. With this, we can restate the last corollary as follows.
 
-\begin{cor}
+\begin{cor}\label{cor good covers cofinal}
     The set of all good covers is cofinal in the set of all open coverings of $M$.
 \end{cor}
 
@@ -1091,9 +1121,97 @@ Planned content:
 \end{itemize}
 
 
+\begin{hrem*}
+    Using Cartan's reduction to invariant forms, Pontryagin and Brauer (1935) computed the Betti numbers of the classical groups; for instance, the Poincar\'e polynomial of $\SU_n$ is $(1+t^3)(1+t^5)\cdots(1+t^{2n-1})$. Hopf (1941) explained the product form by the algebra structure that the multiplication of $G$ induces on cohomology, the origin of the term \emph{Hopf algebra}.
+\end{hrem*}
+
 \section{Dolbeault cohomology}
 
 Planned content: restate in the language of this \chap\ the Dolbeault groups of \S\ref{sec: complex differential forms}, with the Dolbeault-Grothendieck Proposition~\ref{prop dolbeault grothendieck} as the analog of the Poincar\'e lemma and Example~\ref{ex dolbeault cp1} as the first computation; quote the harmonic representatives and the Hodge decomposition from \S\ref{sec: kahler hodge}, and Kodaira-Nakano vanishing from \S\ref{sec: kodaira vanishing}. Unlike de Rham cohomology, Dolbeault cohomology has no Mayer-Vietoris sequence built from bump functions, since multiplying by a bump function destroys $\wb\partial$-closedness.
+
+
+\chapter{\v Cech Cohomology \texorpdfstring{\ucmark}{}}\label{ch cech cohomology}
+
+\section{Orientability and cohomology}\label{sec: orientability cohomology}
+
+Planned content, following \cite[\S~11, Props.~11.2, 11.4]{BottTu}:
+\begin{itemize}
+    \item The signs $\operatorname{sign}\det t_{\alpha\beta}$ of the transition functions of $\T M$ (or of any real vector bundle) form a cocycle with values in $\bbZ_2$; by \Chap~\ref{ch classification pfb} its class in $\check\rmH^1(M;\bbZ_2)=\Hom(\pi_1(M),\bbZ_2)$ is the orientation double covering, and $M$ is orientable iff the class vanishes. Simply connected manifolds are orientable. Equivalently, the determinant line bundle is trivial.
+\end{itemize}
+
+\section{\v Cech cohomology and its applications}
+
+Planned content, following \cite[\S\S~8, 10, Prop.~10.6]{BottTu}:
+\begin{itemize}
+    \item Motivation: for a finite good cover, $\chi(M)=\sum_j(-1)^jn_j$ depends only on which sets of the cover meet (Example~\ref{ex euler spheres}). Ask whether the de Rham groups themselves are determined by this combinatorial pattern.
+    \item Define at first use: the \emph{nerve} of a cover; \v Cech $p$-cochains $C^p(\calU,\bbR)$ as locally constant functions on the $(p+1)$-fold intersections $U_{\alpha_0\cdots\alpha_p}$, the \v Cech differential $(\delta c)_{\alpha_0\cdots\alpha_{p+1}}=\sum_i(-1)^ic_{\alpha_0\cdots\wh{\alpha}_i\cdots\alpha_{p+1}}$, $\delta^2=0$, cocycles and coboundaries, as for the cochain complexes of \Chap~\ref{ch homology of spaces}. The direct limit over covers \cite[\S~10]{BottTu} reuses the refinement order and Corollary~\ref{cor good covers cofinal} of \S\ref{finite dim de rham}, and it preserves exactness by Proposition~\ref{prop direct limits preserve exactness}. Presheaves and sheaves are those of \Chap~\ref{ch classification pfb}; the \v Cech complex $\check C^q(\calU;\calS)=\prod_{\sigma}\calS(U_\sigma)$ makes sense for any presheaf of abelian groups $\calS$, and $\check\rmH^0(M;\calS)=\calS(M)$ for a sheaf.
+    \item The induction on the size of a good cover in \S\ref{finite dim de rham} already computes with the nerve: it peels off one set at a time and uses only the de Rham groups of the intersections. Restate it as the first appearance of \v Cech cochains.
+    \item For constant coefficients, $\check C^\ast(\calU;G)$ is the simplicial cochain complex of the nerve. Euler characteristics: $\chi$ of a finite complex is $\sum_k(-1)^k\dim C^k$, so $\chi(M)=\sum_q(-1)^q\lvert N_q(\calU)\rvert$ for a finite good cover, which is the inclusion-exclusion formula of Example~\ref{ex euler spheres}. The nerve of a good cover has the homotopy type of $M$ (Weil's nerve theorem; for $\pi_1$, \cite[Thm.~13.4]{BottTu}).
+    \item Examples: $\bbS^1$ covered by three arcs ($\rmH^1\cong\bbR$ from the single cocycle around the triangle); $\bbS^k$ covered by the $k+2$ open stars of the vertices of the boundary of a $(k+1)$-simplex, whose nerve is that boundary; the torus.
+    \item The nonabelian $\check\rmH^1$ of \Chap~\ref{ch classification pfb} is the degree-$1$ part of this complex when $G$ is abelian: then $\check\rmH^1(M;\underline{G}_\infty)$ is a group under pointwise multiplication of cocycles, i.e.\ under the tensor product for line bundles (compare the noncommutativity remark before Proposition~\ref{prop clutching curvature}). For $G=\bbC^\ast$ and holomorphic transition functions, $\rmH^1(M;\calO^\ast)=\operatorname{Pic}(M)$, and the exponential sequence $0\to\bbZ\to\calO\to\calO^\ast\to0$ gives $c_1$ (Definition~\ref{defn first chern class}, Proposition~\ref{prop first chern class}).
+\end{itemize}
+
+\begin{hrem*}
+    Alexandroff (1928) introduced the nerve of a cover, and \v Cech (1932) defined the homology of an arbitrary compact space as the limit of the homology of the nerves of its finite open covers. The theory needs no triangulation and gives sensible answers for spaces such as the solenoid, where singular homology does not. Its dual, \v Cech cohomology, came with the general recognition of cohomology in 1935-1938, and it is better behaved than \v Cech homology: limits over covers preserve exactness for cochains (Proposition~\ref{prop direct limits preserve exactness}) but not for chains.
+\end{hrem*}
+
+
+\section{\v Cech vs.\ de Rham cohomology}
+
+Planned content, following \cite[\S\S~8, 9, Prop.~8.5, Prop.~8.8, Thm.~8.9, Prop.~9.5, Prop.~9.8]{BottTu} and \cite[\S\S~5.10, 5.33]{Warner}:
+\begin{itemize}
+    \item The \v Cech-de Rham double complex $C^p(\calU,\Omega^q)$ with $D=\delta+(-1)^p\dd$ \cite[\S~8]{BottTu}. Its rows are exact by partitions of unity, as in Lemma~\ref{lem mayer-vietoris} (the generalized Mayer-Vietoris sequence, \cite[Prop.~8.5]{BottTu}); its columns are exact for a good cover by Lemma~\ref{lem de rham homotopy} (or Theorem~\ref{Poincare lem}). The isomorphism is the diagram chase of the double complex, by the snake lemma (Lemma~\ref{snake lemma}) applied row by row; the tic-tac-toe argument of \cite[\S~9]{BottTu} is the same chase. Hence $\rmH^\ast_{\rm dR}(M)\cong\check\rmH^\ast(\calU,\bbR)$ for a good cover \cite[Prop.~8.8, Thm.~8.9]{BottTu}.
+    \item The zig-zag, made explicit \cite[Props.~9.5, 9.8]{BottTu}: a closed $p$-form $\omega$ is $\dd\eta_\alpha$ on each $U_\alpha$, the differences $\eta_\beta-\eta_\alpha$ are closed on $U_{\alpha\beta}$, hence locally exact again, and after $p$ steps one reaches constants $c_{\alpha_0\cdots\alpha_p}$, a \v Cech cocycle. Worked case $p=1$: $\omega=\dd f_\alpha$, and $c_{\alpha\beta}=f_\beta-f_\alpha$ are the periods of $\omega$. For two sets, one step of the zig-zag is the connecting map of Exercise~\ref{xca mayer-vietoris}.
+    \item Fine sheaves: a sheaf with a partition of unity by endomorphisms $h_\alpha$ subordinate to any cover \cite[\S~5.10]{Warner}; sections of vector bundles, in particular $\Omega^p$, are fine. For a fine sheaf on a paracompact space, $\check\rmH^q(M;\calS)=0$ for $q\geq1$, by the homotopy operator $(\chi c)_{\sigma}=\sum_\alpha h_\alpha c_{\alpha\sigma}$ with $\delta\chi+\chi\delta=1$. This is the abstract form of the exact rows above.
+    \item Generalized de Rham theorem: if $0\to\calS\to\calS^0\to\calS^1\to\cdots$ is a resolution by fine sheaves and $\calU$ is $\calS$-good (the resolution stays exact on every $U_\sigma$), the same double complex gives $\check\rmH^q(\calU;\calS)\cong\rmH^q(\calS^\ast(M))$. Leray's theorem: if $\check\rmH^q(U_\sigma;\calS)=0$ for all $q\geq1$ and all $\sigma$, then $\check\rmH^\ast(\calU;\calS)\cong\check\rmH^\ast(M;\calS)$. For $\calS=\underline{\bbR}$ and the resolution by $\Omega^\ast$ this is the de Rham isomorphism of the first item; for locally constant sheaves, any good cover computes $\check\rmH^\ast(M;G)$.
+    \item The exponential sequence on a good cover: $0\to\bbZ\to\underline{\bbR}_\infty\to\underline{\U_1}_\infty\to0$, $t\mapsto\rme^{2\pi\rmi t}$, is exact on every contractible $U_\sigma$ (logarithms exist there), so it gives a short exact sequence of \v Cech complexes, and $\underline{\bbR}_\infty$ is fine. Hence $\check\rmH^1(M;\underline{\U_1}_\infty)\cong\check\rmH^2(M;\bbZ)$: line bundles are classified by an integral class in degree $2$, matching $[M,\rmK(\bbZ,2)]$ of \Chap~\ref{ch classification pfb}.
+\end{itemize}
+
+\begin{hrem*}
+    The proof of de Rham's theorem by the double complex of \v Cech cochains with values in differential forms is due to Weil (1952), who had sketched it in a letter to Henri Cartan in January 1947. Together with Leray's work it pointed Cartan's seminar towards sheaves and resolutions.
+\end{hrem*}
+
+
+\section{Transition functions and closed forms}\label{sec: transition functions closed forms}
+
+Planned content, following \cite[\S\S~6, 11, 13, 20]{BottTu} and \cite[\S\S~I.3, II.1, II.2, V.3, V.4]{Brylinski}:
+\begin{itemize}
+    \item Motivation: every vector bundle is built from transition functions on the intersections $U_{\alpha\beta}$, classified by the nonabelian $\check\rmH^1$ of \Chap~\ref{ch classification pfb}, and the de Rham groups are computed from the same intersections. The \v Cech complex makes the comparison precise. The forms themselves can be varied freely by partitions of unity: the sheaves $\Omega^p$ are fine, $\check\rmH^q(M;\Omega^p)=0$ for $q>0$ (the fine sheaves of the previous \sect), so the cohomology of $M$ lives only in the constraint $\dd\omega=0$ and in the locally constant functions on which the zig-zag ends. Each degree of de Rham cohomology then has a geometric meaning in terms of transition functions with values in $\bbR$ or $\U_1$.
+    \item Degree $1$: a closed $1$-form $\alpha$ gives the flat connection $\dd+\rmi\alpha$ on the trivial line bundle, whose monodromy (Definition~\ref{defn monodromy flat}) is $\gamma\mapsto\rme^{\rmi\int_\gamma\alpha}$. In the zig-zag, $\alpha=\dd f_\alpha$ locally, and the locally constant transition functions $\rme^{\rmi(f_\beta-f_\alpha)}$ define a flat line bundle; it is trivial as a flat bundle iff the periods of $\alpha$ lie in $2\pi\bbZ$. Hence flat $\U_1$-bundles are $\Hom(\pi_1(M),\U_1)$, with $\rmH^1_{\rm dR}(M)\slash\rmH^1(M;2\pi\bbZ)$ as the identity component (for $M$ compact). Example~\ref{ex line bundles tori} is the case of tori.
+    \item Degree $2$: a line bundle with $\U_1$-valued cocycle $g_{\alpha\beta}$ carries connection forms $A_\alpha$ with $A_\beta-A_\alpha=-\rmi\,\dd\log g_{\alpha\beta}$ (built by a partition of unity), and the curvature $F=\dd A_\alpha$ is a global closed $2$-form. Running the zig-zag of the previous \sect\ backwards from $F$ produces the integer \v Cech cocycle $\frac1{2\pi\rmi}\left(\log g_{\beta\gamma}-\log g_{\alpha\gamma}+\log g_{\alpha\beta}\right)$, i.e.\ the connecting map of the exponential sequence $0\to\bbZ\to\underline{\bbR}\to\underline{\U_1}\to0$ of sheaves of smooth functions. This identifies $\frac{1}{2\pi}[F]$ with the image of an integral class, and it is the isomorphism $\check\rmH^1(M;\underline{\U_1}_\infty)\cong\check\rmH^2(M;\bbZ)$ of the previous \sect. Reuse Proposition~\ref{prop clutching curvature} and Definition~\ref{defn first chern class}; the integrality condition is the prequantization condition of \S\ref{sec: prequantization}.
+    \item Degree $3$: the same zig-zag one step higher. A closed $3$-form with integral periods is the curvature of a gerbe, given by $\U_1$-valued functions $g_{\alpha\beta\gamma}$ on triple intersections with a \v Cech cocycle condition on quadruple ones \cite[\S~V.3]{Brylinski}; the Wess-Zumino-Witten form $\tr\left(g^{-1}\dd g\right)^3$ on $\SU_n$ is the standard example \cite[\S~V.4]{Brylinski}, and its class generates $\rmH^3_{\rm dR}(\SU_n)$ (\S\ref{sec: cohomology of Lie groups}).
+    \item Nonabelian structure groups: $\check\rmH^1(M;\underline{G})$ is only a pointed set, and the zig-zag stops after one step. What survives is the Chern-Weil construction of \Chap~\ref{ch chern-weil}: invariant polynomials in the curvature give closed forms whose classes depend only on the transition functions. For the orthonormal frame bundle of an even-dimensional oriented manifold the Pfaffian gives the Euler class, and its integral is the Chern-Gauss-Bonnet integrand $\calK_n$ of Theorem~\ref{thm chern-gauss-bonnet}.
+\end{itemize}
+
+
+\clearpage
+\chapter{Chern-Weil Theory \texorpdfstring{\ucmark}{}}\label{ch chern-weil}
+
+Planned content. This \chap\ continues \S\ref{sec: transition functions closed forms} to nonabelian structure groups: it needs only connections, invariant polynomials and closed forms, and it gives the characteristic classes concrete representatives before they are defined abstractly.
+
+\section{Invariant polynomials}
+
+\begin{itemize}
+    \item Invariant polynomials on $\frakg$; for compact $G$ they are the $W$-invariant polynomials on $\frakt$ (Corollary~\ref{cor class functions}, Example~\ref{ex invariant polynomials un}), and for $\fraku_n$ they are generated by $X\mapsto\tr\left((\rmi X)^k\right)$.
+\end{itemize}
+
+\section{The Chern-Weil homomorphism}
+
+\begin{itemize}
+    \item The Chern-Weil homomorphism: for a principal connection with curvature $\Omega$ and an invariant polynomial $f$, the form $f(\Omega)$ is closed by the Bianchi identity (Proposition~\ref{prop 2.1.13 RS2}), and its class modulo exact forms does not depend on the connection.
+\end{itemize}
+
+\section{First examples}
+
+\begin{itemize}
+    \item The first examples are already in the book and are restated here: the first Chern class of a line bundle (\S\ref{sec: holomorphic line bundles}), whose integrality and classification of line bundles over simply connected manifolds come from clutching and holonomy; the degree $\frac1{2\pi}\int_\varSigma\rmi F_L$ of a line bundle over a Riemann surface (\S\ref{sec: conformal complex structures}, Proposition~\ref{prop zeros degree}) is the first Chern class; the Gauss-Bonnet Theorem~\ref{thm gauss-bonnet} is the case of the tangent bundle; $\calO(1)$ has curvature $2\omega_{\mathrm{FS}}$ (Example~\ref{ex curvature O(1)}); and the positivity of \S\ref{sec: kodaira vanishing} is a condition on the first Chern form.
+\end{itemize}
+
+\section{The Euler form and transgression}
+
+\begin{itemize}
+    \item The Euler class: for an oriented vector bundle of even rank with a metric connection, $e(E)=\left[\operatorname{Pf}\left(\frac\Omega{2\pi}\right)\right]$ (Definition~\ref{defn pfaffian}, Proposition~\ref{prop pfaffian}), so that Theorem~\ref{thm chern-gauss-bonnet} is $\int_Se(\T S)=\chi(S)$ (Proposition~\ref{prop pfaffian curvature}, Remark~\ref{rem chern-gauss-bonnet characteristic classes}). Chern's intrinsic proof \cite{ChernGB}: define transgression (a primitive of the pullback of a characteristic form to the unit sphere bundle, built from the curvature and connection forms; for surfaces, the connection form $\omega$ of the proof of Theorem~\ref{thm poincare-hopf}) and construct it for $\operatorname{Pf}(\Omega)$.
+\end{itemize}
 
 
 \clearpage
@@ -1103,6 +1221,10 @@ Planned content: restate in the language of this \chap\ the Dolbeault groups of 
 \section{Simplicial homology}
 
 Simplicial homology is the simplest homology theory in that it can be formulated entirely within basic set theory, despite the fact that in the applications interesting to us the elements these sets will usually have a topological or geometric interpretation. More details on simplicial complexes can be found in \cite{tomDieck}.
+
+\begin{hrem*}
+    The historical note in \S\ref{sec: hodge theorem} follows the Betti numbers from Riemann's periods of integrals to Poincar\'e. Poincar\'e's first definition of homology in \emph{Analysis Situs} (1895) was geometric: a formal combination of closed submanifolds is homologous to zero if it bounds a submanifold of one dimension more. His motivation came from analysis, from the qualitative theory of the differential equations of celestial mechanics and from Picard's double integrals on algebraic surfaces. In 1898 Heegaard constructed a $3$-manifold for which the duality theorem, as Poincar\'e had stated it, failed. Poincar\'e answered in his first two complements (1899, 1900) by working with a triangulation: he wrote down the incidence matrices of the cells and found that their elementary divisors carry information beyond the Betti numbers, which he called the torsion coefficients. Combinatorial homology, whose modern form is this \sect, was born from this repair. In the fifth complement (1904) Poincar\'e built a $3$-manifold with the homology of $\bbS^3$ and a nontrivial fundamental group, and asked whether a closed $3$-manifold with trivial fundamental group must be a sphere.
+\end{hrem*}
 
 \begin{defn}[Simplicial complexes]\index{Simplex}\index{Complex!simplicial}
     Let $E$ be a set. A finite subset $s=\{ p_0,\ldots,p_n\}$ of $E$ is called an $n$-simplex (or an $n$-dimensional simplex). Subsets of $s$ are called its \emph{faces}. A \emph{simplicial complex} is a pair $K=(E,S)$ where $S$ is a collection of simplices in $E$ such that:
@@ -1329,6 +1451,10 @@ Note that there is no actual difference between chain and cochain complexes, sin
     Similarly, for a cochain complex $(C^{\smbullet },d)$, we have cocycles, coboundaries, and cohomologies:
     \[Z^n(C^{\smbullet },d)=\ker d_n,\quad\quad B^n(C^{\smbullet },d)=\im d^{n-1},\quad\quad \rmH^n(C^{\smbullet },d)=Z^n(C^{\smbullet },d)/B^n(C^{\smbullet },d).\]
 \end{defn}
+
+\begin{hrem*}
+    For Poincar\'e and his successors, homology consisted of numbers: the Betti numbers and torsion coefficients of the incidence matrices. Around 1926, Emmy Noether, attending the lectures of Alexandroff and Hopf in G\"ottingen, pointed out that these numbers are the invariants of finitely generated abelian groups (Theorem~\ref{thm classification of finitely generated abelian gr}), the quotients of cycles by boundaries, and that one should study the groups themselves and the homomorphisms induced by maps. Vietoris (1927) and Hopf (1928) were among the first to work with homology groups. Mayer, who had learned topology from Vietoris in Vienna, isolated in 1929 the definition above: a sequence of groups and homomorphisms with $d\circ d=0$, no longer tied to a space.
+\end{hrem*}
 
 \begin{defn}[Chain map]
     If $(\bm{B},\delta )$ and $(\bm{C},d)$ are two chain complexes, then a chain map $f:\bm{B}\to \bm{C}$ is a sequence of maps $f_n:B_n\to C_n$ such that $d_n\circ f_n=f_{n-1}\circ \delta_n$, i.e., such that the full diagram commutes:
@@ -1732,12 +1858,24 @@ Here we show that singular homology is homotopy invariant.
      The key is learning to subdivide the prism $\Delta^n\times I$ (where $I=[0,1]$) into simplices. If $\langle v_0,\ldots,v_n\rangle$ is the copy of $\Delta^n$ at the bottom of the prism and $\langle w_0,\ldots,w_n\rangle$ is the one at the top, then it is easy to check that the prism is triangulated by the $(n+1)$-simplices $\langle v_0,\ldots,v_i,w_i,\ldots,w_n\rangle$, each intersecting the next in an $n$-simplex face. The cases $n=1,2$ are shown in figure~\ref{Prism fig}.
      
      Given a homotopy $F:X\times I\to Y$ from $f$ to $g$ and a singular simplex $\sigma:\Delta^n\to X$, we form the composition $F\circ(\sigma\times \id):\Delta^n\times I\to X\times I\to Y$. Using this, we define the \emph{prism operators}
-     \[P:C_n(X)\to C_{n+1}(Y),\quad P(\sigma)=\sum_i(-1)^i F\circ (\sigma\times\id)\langle x_0,\ldots,v_i,w_i,\ldots,w_n\rangle.\]
-     We claim that $P$ is a homotopy operator between these two chain complexes, namely
-     \[g_\ast-f_\ast=\partial P+P\partial.\]
+     \[P:C_n(X)\to C_{n+1}(Y),\quad P(\sigma)=\sum_{i=0}^n(-1)^i\, \restr{F\circ (\sigma\times\id)}{\langle v_0,\ldots,v_i,w_i,\ldots,w_n\rangle}.\]
+     We claim that $P$ is a chain homotopy between the chain maps $f_\ast$ and $g_\ast$ (which send $\sigma$ to $f\circ\sigma$ and $g\circ\sigma$), namely
+     \[\partial P+P\partial=g_\ast-f_\ast.\]
      The geometric meaning of $\partial P=g_\ast-f_\ast-P\partial$ is that the boundary of the prism equals its top $\Delta^n\times\{1\}$, minus its bottom $\Delta^n\times\{0\}$, and plus the sides $\partial\Delta^n\times I$ (compare this with Cartan's magic formula and its cohomological meaning, which is nothing but a dual to this geometric statement, see Exercise~\ref{Lie derivative homotopy operator}).
-     
-     The verification of this identity follows easily by direct expansion and use of the definition of the homotopy $F$ and $g\circ\sigma=g_\ast(\sigma)$ (see \cite[Thm.~2.10]{Hatcher} for full details).
+
+     To verify it, abbreviate $\restr{F\circ(\sigma\times\id)}{\langle\cdots\rangle}$ to $\langle\cdots\rangle$. In the simplex $\langle v_0,\ldots,v_i,w_i,\ldots,w_n\rangle$ the vertex $v_j$ sits in position $j$ and $w_j$ in position $j+1$, so
+     \begin{align*}
+         \partial P(\sigma)={}&\sum_{j\leq i}(-1)^{i+j}\langle v_0,\ldots,\wh v_j,\ldots,v_i,w_i,\ldots,w_n\rangle\\
+         &+\sum_{j\geq i}(-1)^{i+j+1}\langle v_0,\ldots,v_i,w_i,\ldots,\wh w_j,\ldots,w_n\rangle.
+     \end{align*}
+     The terms with $j=i$ cancel in pairs: for $1\leq i\leq n$, the term $+\langle v_0,\ldots,v_{i-1},w_i,\ldots,w_n\rangle$ with $v_i$ removed from the $i$-th simplex cancels the same simplex with $w_{i-1}$ removed from the $(i-1)$-th one, which comes with the sign $(-1)^{2i}\cdot(-1)=-1$. Only two of them survive: $\langle w_0,\ldots,w_n\rangle=g\circ\sigma$ (remove $v_0$, $i=0$) and $-\langle v_0,\ldots,v_n\rangle=-f\circ\sigma$ (remove $w_n$, $i=n$). On the other hand, applying $P$ to the faces $\sigma|_{\langle v_0,\ldots,\wh v_j,\ldots,v_n\rangle}$ of $\sigma$, whose vertices after $v_j$ move one position down,
+     \begin{align*}
+         P\partial\sigma={}&\sum_{i<j}(-1)^{i+j}\langle v_0,\ldots,v_i,w_i,\ldots,\wh w_j,\ldots,w_n\rangle\\
+         &+\sum_{i>j}(-1)^{i-1+j}\langle v_0,\ldots,\wh v_j,\ldots,v_i,w_i,\ldots,w_n\rangle.
+     \end{align*}
+     These are exactly the terms of $\partial P(\sigma)$ with $j\neq i$, with opposite signs. Hence $\partial P(\sigma)=g\circ\sigma-f\circ\sigma-P\partial\sigma$.
+
+     Thus $f_\ast$ and $g_\ast$ are chain homotopic, and for a cycle $c$ we get $g_\ast c-f_\ast c=\partial Pc$, a boundary; so $f_\ast=g_\ast$ in homology. If $f:X\to Y$ is a homotopy equivalence with homotopy inverse $h$, then $h_\ast f_\ast=(h\circ f)_\ast=\id$ and $f_\ast h_\ast=\id$ in homology.
 \end{proof}
 \begin{cor}
     If $X$ is contractible, then $\wt{\rmH}_n(X)=0$ for any $n$.
@@ -1815,27 +1953,34 @@ For a space $X$, let $\calU=\{U_\alpha\}_\alpha$ be a collection of subspaces of
     \[\rmH_n^\calU(X)\cong \rmH_n(X),\quad n\geq 0.\]
 \end{prop}
 \begin{proof}
-     The proof is fairly tedious with multiple technical steps and we refer the reader to \cite[Thm. 2.21]{Hatcher} for all the details. The idea is to perform iterated barycentric subdivision of all simplices to construct a quasi-inverse (chain homotopy inverse) to $i$. 
-     
+     We construct a chain homotopy inverse of $i$ by iterated barycentric subdivision, in four steps.
      \begin{enumerate}
-         \item \emph{Barycenric subdivision of simplices.} Denote the barycenter of an $n$-simplex $\sigma=\langle v_0,\ldots,v_n\rangle$ by  $b=\sum_i v_i/(n+1)$. The barycentric subdivision consists of $n$-simplices $\langle b,w_0,\ldots,w_{n-1}
-         \rangle$ where iteratively $\langle w_0,\ldots,w_{n-1}\rangle$ is an $(n-1)$-simplex in the barycentric subdivision of a face $\langle v_0,\ldots,\wh{v}_i,\ldots,v_n\rangle$.
-         
-         To us it is important that the diameter of any simplex in the barycentric subdivision of $\sigma$ is bounded by $\frac{n}{n+1}\cdot \text{diam}(\sigma)$. Since $\frac{n}{n+1}<1$, iterating the subdivision creates simplices uniformly and arbitrarily small in size.
-         
-         \item \emph{Barycenric subdivision of linear chains.} For a convex set $Y$ in a Euclidean space, all linear maps $\Delta^n\to Y$ generate a subgroup of $C_n(Y)$ that we denote by $\rmL_n(Y)$, the linear chains. They form a chain complex with the same boundary operator. Each such linear simplex can be identified with a regular simplex in $Y$ itself.  For convenience we augment the complex with $\rmL_{-1}(Y)=\bbZ$ generated by the empty simplex $\langle \varnothing \rangle$ with $\partial \sigma=\langle \varnothing \rangle$ for all $\sigma\in \rmL_1(Y)$.
-         
-         Each point $b\in Y$ determines a homomorphism $b:\rmL_n(Y)\to L_{n+1}(Y)$ defined on simplices by $b(\langle w_0,\ldots,w_n\rangle)=\langle b,w_0,\ldots,w_n\rangle$ (a ``cone operator''). It is easy to check that $\partial b+b\partial =\id$, so $b$ is a chain homotopy between the identity and zero on the augmented chain complex $L_\bullet(Y)$.
-         
-         Define the subdivision homomorphism $S:\rmL_n(Y)\to \rmL_n(Y)$ by induction in the degree. Denoting by $b_\lambda$ the image of the barycenter in a linear singular simplex $\lambda:\Delta^n\to Y$. Then the inductive formula for $S$ is $S(\lambda)=b_\lambda(S\partial\lambda)$, where $b_\lambda$ was defined above.
-         
-         Then one checks that $\partial S=S\partial$ so that $S$ provides a chain map from $L_\bullet(Y)$ to itself. Next we build a chain homotopy $T:\rmL_n(Y)\to L_{n+1}(Y)$ between $S$ and the identity. It is defined inductively by $T_{n=-1}=0$ and $T(\lambda)=b_\lambda(\lambda-T\partial\lambda)$ for $n\geq 0$. The geometric interpretation of this formula is that we inductively subdivide $\Delta^n\times I$ by joining all simplices in the bottom and side faces of the prism to the barycenter of the top face, and $T$ takes the image of this subdivision under the projection $\Delta^n\times I\to \Delta^n$. Finally one verifies that $\partial T+T\partial=\id-S$.
-         
-         \item \emph{Barycentric subdivision of general chains.} Define $S:C_n(X)\to C_n(X)$ by setting $S\sigma=\sigma_\ast S(\Delta^n)$. It follows easily that it is a chain map, $\partial S=S\partial$. Then in a similar fashion we define $T:C_n(X)\to C_{n+1}(X)$ by $T(\sigma)=\sigma_\ast T(\Delta^n)$, and we also have $\partial T+T\partial =\id -S$.
-         
-         \item \emph{Iterated barycentric subdivision.} We can construct a chain homotopy between $\id$ and the iterated subdivision $\bbS^m$, given by $D_m=\sum _{0\leq i<m}T\bbS^i$ (easy check that $\partial D_m+D_m\partial=\id -\bbS^m$). 
-         
-         For any given simplex $\sigma$ there exists a number $m(\sigma)$ such that $\bbS^{m(\sigma)}(\sigma)$ lies in $C^\calU_n(X)$ (because the diameter of the simplices in $\bbS^m(\Delta^n)$ will be less than the strictly positive Lebesgue number (Lemma~\ref{Lebesque lemma}) of the cover of the compact metric space $\Delta^n$ by the open sets $\sigma^{-1}(\Int U_\alpha)$ for large $m$, and by definition a set of diameter less than the Lebesgue number is contained in one of the sets in the cover). Now we define $D:C_n(X)\to C_{n+1}(X)$ by  $D(\sigma)=D_{m(\sigma)}(\sigma)$. For this operator we need to find a chain map $\rho:C_n(X)\to C_n(X)$ such that $\partial D+D\partial=\id-\rho$. This formula itself hints that $\rho(\sigma)=\bbS^{m(\sigma)}(\sigma)+D_{m(\sigma)}(\partial\sigma)-D(\partial\sigma)$ does the job. Viewing $\rho$ as a map $C_n(X)\to C_n^\calU(X)$, we have $\partial D+D\partial=\id-i\circ\rho$. We also know $\rho\circ i=\id$ since $D$ is identically zero and $m(\sigma)=0$ on $C_n^\calU(X)$. Therefore $\rho$ is a chain homotopy inverse for $i$.
+         \item \emph{Linear chains.} For a convex set $Y$ in a Euclidean space, the linear maps $\Delta^n\to Y$ generate a subgroup $\rmL_n(Y)\subset C_n(Y)$, the \emph{linear chains}; a linear simplex is determined by the images $w_0,\ldots,w_n$ of the vertices, and we write it $\langle w_0,\ldots,w_n\rangle$. They form a subcomplex, which we augment by $\rmL_{-1}(Y)=\bbZ$, generated by the empty simplex $\langle\varnothing\rangle$, with $\partial\langle w_0\rangle=\langle\varnothing\rangle$. Each point $b\in Y$ gives the \emph{cone operator} $b:\rmL_n(Y)\to\rmL_{n+1}(Y)$, $b\langle w_0,\ldots,w_n\rangle=\langle b,w_0,\ldots,w_n\rangle$ (and $b\langle\varnothing\rangle=\langle b\rangle$). The boundary of a cone is its base minus the cone over the boundary of the base, so
+         \[\partial b+b\partial=\id\quad\text{on }\rmL_n(Y),\ n\geq-1.\]
+         \item \emph{Subdivision of linear chains.} For a linear simplex $\lambda$ let $b_\lambda$ be the image of the barycenter of $\Delta^n$. Define $S:\rmL_n(Y)\to\rmL_n(Y)$ and $T:\rmL_n(Y)\to\rmL_{n+1}(Y)$ inductively by $S=\id$, $T=0$ on $\rmL_{-1}(Y)$, and
+         \[S\lambda=b_\lambda(S\partial\lambda),\qquad T\lambda=b_\lambda(\lambda-T\partial\lambda),\quad n\geq0.\]
+         Geometrically, $S\lambda$ is the barycentric subdivision of $\lambda$, the cone from its barycenter over the subdivision of its boundary, and $T\lambda$ is the projection to $\lambda$ of a subdivision of the prism $\lambda\times[0,1]$ with $\lambda$ at the bottom and $S\lambda$ at the top. In degree $0$, $S\langle w_0\rangle=\langle w_0\rangle$. We claim
+         \[\partial S=S\partial,\qquad\partial T+T\partial=\id-S.\]
+         Both hold on $\rmL_{-1}$. If they hold in degrees below $n$, then by the cone identity
+         \[\partial S\lambda=S\partial\lambda-b_\lambda\partial S\partial\lambda=S\partial\lambda-b_\lambda S\partial\partial\lambda=S\partial\lambda,\]
+         and, since $\partial(\lambda-T\partial\lambda)=\partial\lambda-(\id-S-T\partial)\partial\lambda=S\partial\lambda$,
+         \[\partial T\lambda=\lambda-T\partial\lambda-b_\lambda S\partial\lambda=\lambda-T\partial\lambda-S\lambda.\]
+         Linear maps preserve barycenters and cones, so $S$ and $T$ commute with the maps $\rmL_\bullet(Y)\to\rmL_\bullet(Y')$ induced by affine maps $Y\to Y'$.
+
+         Every simplex of $S\lambda$ has diameter at most $\frac{n}{n+1}\operatorname{diam}\lambda$. Indeed, the diameter of a linear simplex is the largest distance between its vertices. A simplex of $S\lambda$ is $\langle b_\lambda,w_0,\ldots,w_{n-1}\rangle$ with $\langle w_0,\ldots,w_{n-1}\rangle$ a simplex of the subdivision of a face, so by induction $\lVert w_i-w_j\rVert\leq\frac{n-1}{n}\operatorname{diam}\lambda$. The function $\lVert b_\lambda-x\rVert$ is convex, so on $\lambda$ it is largest at a vertex, and for the vertices $v_0,\ldots,v_n$ of $\lambda$
+         \[\lVert b_\lambda-v_i\rVert=\left\lVert\sum_{j}\frac{v_j-v_i}{n+1}\right\rVert\leq\frac{n}{n+1}\operatorname{diam}\lambda.\]
+         \item \emph{Subdivision of singular chains.} Regard the identity of $\Delta^n$ as a linear simplex $\Delta^n\in\rmL_n(\Delta^n)$, and for a singular simplex $\sigma:\Delta^n\to X$, $n\geq0$, set
+         \[S\sigma=\sigma_\ast S(\Delta^n),\qquad T\sigma=\sigma_\ast T(\Delta^n).\]
+         The faces of $\Delta^n$ are affine maps $\Delta^{n-1}\to\Delta^n$, so by the naturality of step 2, $S\partial\Delta^n=\sum_i(-1)^i(\text{$i$-th face})_\ast S(\Delta^{n-1})$, and pushing forward by $\sigma$ gives $\partial S\sigma=\sigma_\ast\partial S(\Delta^n)=\sigma_\ast S(\partial\Delta^n)=S\partial\sigma$. In the same way $\partial T+T\partial=\id-S$ on $C_\bullet(X)$ (in degree $0$ both sides vanish). The simplices of $T\sigma$ map into $\sigma(\Delta^n)$.
+         \item \emph{Iterated subdivision.} Let $D_m=\sum_{0\leq i<m}TS^i$. Since $S$ is a chain map,
+         \[\partial D_m+D_m\partial=\sum_{0\leq i<m}(\partial T+T\partial)S^i=\sum_{0\leq i<m}(S^i-S^{i+1})=\id-S^m.\]
+         Call a chain \emph{$\calU$-small} if it lies in $C_\bullet^\calU(X)$. For a singular simplex $\sigma:\Delta^n\to X$, the open sets $\sigma^{-1}(\Int U_\alpha)$ cover the compact metric space $\Delta^n$; let $\varepsilon>0$ be a Lebesgue number of this cover (Lemma~\ref{Lebesque lemma}). By step 2 the simplices of $S^m(\Delta^n)$ have diameter at most $\left(\frac{n}{n+1}\right)^m\operatorname{diam}\Delta^n<\varepsilon$ for large $m$, so $S^m\sigma=\sigma_\ast S^m(\Delta^n)$ is $\calU$-small. Let $m(\sigma)$ be the least such $m$. Since the subdivision of a face is a face of the subdivision, $m(\tau)\leq m(\sigma)$ for every face $\tau$ of $\sigma$.
+
+         Define $D:C_n(X)\to C_{n+1}(X)$ by $D\sigma=D_{m(\sigma)}\sigma$, and $\rho=\id-\partial D-D\partial$. Then $\rho$ is a chain map, $\partial\rho=\partial-\partial D\partial=\rho\partial$, and
+         \[\rho(\sigma)=\sigma-\partial D_{m(\sigma)}\sigma-D\partial\sigma=S^{m(\sigma)}\sigma+\left(D_{m(\sigma)}-D\right)\partial\sigma.\]
+         The first term is $\calU$-small. Writing $\partial\sigma=\sum_j(-1)^j\tau_j$, the second is
+         \[\sum_j(-1)^j\sum_{m(\tau_j)\leq i<m(\sigma)}TS^i\tau_j,\]
+         and each $TS^i\tau_j$ is $\calU$-small because $S^i\tau_j$ is (the simplices of $T$ of a simplex map into its image). So $\rho$ is a chain map $C_\bullet(X)\to C^\calU_\bullet(X)$ with $\id-i\circ\rho=\partial D+D\partial$. If $\sigma$ is $\calU$-small, then so are its faces, $m(\sigma)=0$ and $D_0=0$, so $D\sigma=0$, $D\partial\sigma=0$ and $\rho(\sigma)=\sigma$; hence $\rho\circ i=\id$. Thus $\rho$ is a chain homotopy inverse of $i$.
      \end{enumerate}
 \end{proof}
 
@@ -1851,7 +1996,7 @@ For a space $X$, let $\calU=\{U_\alpha\}_\alpha$ be a collection of subspaces of
 \end{proof}
 \begin{cor}[Mayer-Vietoris Sequence]\label{cor MV sequence in singular homology}
     If $X=U\cup V$ where $U,V$ are open, then the Mayer-Vietoris sequence in singular homology is exact:
-    \[\cdots \to \rmH_n(U\cap V)\overset{j_{U\ast}\oplus j_{V\ast}}{\longrightarrow} \rmH_n(U)\oplus \rmH_n(V)\overset{i_{U\ast}-i_{V\ast}}{\longrightarrow} \rmH_n(X)\overset{\Delta_n}{\to} \rmH_{n-1}(A\cap V)\to \cdots .\]
+    \[\cdots \to \rmH_n(U\cap V)\overset{j_{U\ast}\oplus j_{V\ast}}{\longrightarrow} \rmH_n(U)\oplus \rmH_n(V)\overset{i_{U\ast}-i_{V\ast}}{\longrightarrow} \rmH_n(X)\overset{\Delta_n}{\to} \rmH_{n-1}(U\cap V)\to \cdots .\]
 \end{cor}
 \begin{proof}
     We have the commutative square of inclusions
@@ -1861,7 +2006,7 @@ For a space $X$, let $\calU=\{U_\alpha\}_\alpha$ be a collection of subspaces of
     \end{tikzcd}\]
     The naturality of the long exact sequence in homology w.r.t.\ morphisms of pairs implies the following commutative ladder with exact rows:
     \[\begin{tikzcd}[column sep=small]
-        ~\arrow[r]& \rmH_{n+1}(U,U\cap V)\arrow[r,"\delta_{n+1}"]\arrow[d,"\iota_\ast","\cong"'] & \rmH_n(U\cap V) \arrow[r,"j_{U\ast}"]\arrow[d,"j_{V\ast}"] & \rmH_n(U)\arrow[d,"i_{U\ast}"]\arrow[r] & \rmH_{n}(\U,U\cap V)\arrow[d,"\iota_\ast","\cong"']\arrow[r]&~ \\
+        ~\arrow[r]& \rmH_{n+1}(U,U\cap V)\arrow[r,"\delta_{n+1}"]\arrow[d,"\iota_\ast","\cong"'] & \rmH_n(U\cap V) \arrow[r,"j_{U\ast}"]\arrow[d,"j_{V\ast}"] & \rmH_n(U)\arrow[d,"i_{U\ast}"]\arrow[r] & \rmH_{n}(U,U\cap V)\arrow[d,"\iota_\ast","\cong"']\arrow[r]&~ \\
        ~\arrow[r] & \rmH_{n+1}(X,V)\arrow[r,"\delta_{n+1}'"] & \rmH_n(V)\arrow[r,"i_{V\ast}"] &\rmH_n(X) \arrow[r] &\rmH_{n}(X,V)\arrow[r]&~
     \end{tikzcd}\]
     Since we are in the situation of the Excision Theorem~\ref{thm excision homology}, all the induced maps $\iota_\ast$ are isomorphisms. Thus, if we denote by $\Delta_n:\rmH_n(X)\to \rmH_{n-1}(U\cap V)$ the homomorphism
@@ -1960,7 +2105,7 @@ The \gls{mv} sequence, and excision more generally, allows for inductive computa
 
 
 
-\section{Local homology, orientation}
+\section{Local homology, orientation}\label{sec: local homology}
 
 \begin{defn}[Local homology]\index{Homology!Local}
     For a topological space $X$ and a point $x\in X$, the local homology groups of $X$ at $x$ are defined to be $\rmH_n(X,X\setminus\{x\})$, also equal by excision to $\rmH_n(U_x,U_x\setminus\{x\})$ for any open neighborhood $U_x$ of $x$.
@@ -2078,7 +2223,7 @@ One can check that this is indeed a homomorphism, and we have the following gene
 
 
 
-\section{Singular vs.~simplicial homology}
+\section{Singular vs.~simplicial homology}\label{sec: singular vs simplicial}
 
 We show now that simplicial and singular homology groups of triangulable spaces are always isomorphic, including the relative case. Let $X$ be a triangulated space with $A\subset X$ a subcomplex, i.e., a union of simplices in $X$. Relative groups $\rmH^{\Delta}_n(X,A)$ are defined in the same way as for singular homology, via relative chains $C^\Delta_n(X)=C^\Delta_n(X)/C^\Delta_n(A)$, and we also have the same long exact sequence of the pair $(X,A)$. Now we shall show that there is a canonical isomorphism $H^\Delta_n(X,A)\to \rmH_n(X,A)$, induced by the chain map $C_n^\Delta(X,A)\to C_n(X,A)$ given by the triangulation embedding map of every simplex. 
 
@@ -2114,7 +2259,7 @@ This corollary is analogous to the theorem about the finite-dimensionality of de
 
 
 
-\section{Axioms for homology}
+\section{Axioms for homology}\label{sec: axioms for homology}
 
 Based on the properties of singular homology, one can formulate a reasonable list of ``axioms'' for a more general homology theory of topological spaces. These axioms are known as Eilenberg-Steenrod axioms.
 
@@ -2153,7 +2298,12 @@ The last axiom holds trivially for singular homology because singular simplices 
  This theorem implies, for example, that the singular and simplicial homologies of a simplicial complex coincide. It should be noted that some important ``homology theories'' do not satisfy even the first three axioms; ``\v Cech homology'' doesn't satisfy exactness, and ``bordism theories'' don't satisfy the dimension axiom.
 
 
-\section{Cellular homology}
+\begin{hrem*}
+    By the 1940s there were many homology theories: simplicial homology, singular homology (Lefschetz 1933, and in its modern form Eilenberg 1944), the theories of Vietoris and \v Cech built from small simplices and from open covers, and others, and comparing them was a large part of the subject. Eilenberg and Steenrod announced their axioms in 1945 and developed them in \emph{Foundations of Algebraic Topology} (1952). The axioms changed the question from how homology is constructed to which properties determine it, and they were among the first systematic uses of the language of categories and functors. Dropping the dimension axiom later admitted the extraordinary theories, K-theory (Atiyah and Hirzebruch, 1959) and cobordism.
+\end{hrem*}
+
+
+\section{Cellular homology}\label{sec: cellular homology}
 
 Let us now study singular homology of $CW$-complexes.
 
@@ -2351,6 +2501,21 @@ From now on we will drop the superscript in the name of the cellular boundary op
 \end{example}
 
 
+\begin{appl}[The surface code {{\cite{KitaevToric,DennisKitaevLandahlPreskill,GoogleThreshold}}}]\label{appl surface code}
+    Quantum states are destroyed by small errors, and a quantum computer must store each logical qubit redundantly in many physical ones. Kitaev's toric code does this with homology. Divide the torus into an $L\times L$ grid of squares, a $CW$-structure with $L^2$ vertices, $2L^2$ edges and $L^2$ faces, and consider its cellular chains with coefficients in $\bbZ_2$, i.e., sets of cells, with the boundary maps of Definition~\ref{defn cellular homology} taken modulo $2$:
+    \[C_2\overset{\partial_2}{\to}C_1\overset{\partial_1}{\to}C_0.\]
+    Place a qubit on each edge. A \emph{phase flip} error on some of the qubits is a chain $e\in C_1$, and the code is designed so that the measurements one can make without disturbing the stored information return exactly $\partial_1e$, the set of vertices where an odd number of error edges meet (the \emph{syndrome}), while errors that are boundaries, $e\in\im\partial_2$, do not change the stored state at all. An error that is a cycle but not a boundary is undetectable and changes the stored state: the logical operations correspond to $\rmH_1=\ker\partial_1\slash\im\partial_2\cong\bbZ_2^2$, so the code stores $2$ qubits in $2L^2$. Bit flips are handled in the same way on the dual grid.
+
+    To correct, one chooses a chain $e'$ with $\partial_1e'=\partial_1e$ of the smallest number of edges, a minimum-weight matching of the syndrome vertices, computed by Edmonds' algorithm, and applies it. The correction succeeds iff $e+e'$ is a boundary, i.e., is $0$ in $\rmH_1$ (Figure~\ref{fig surface code}). A nontrivial cycle has at least $L$ edges, so if each qubit fails independently with a probability $p$ below a threshold, of the order of $1\%$ for realistic noise, the probability of a logical error decreases exponentially with $L$. Planar versions of this code, square patches whose boundary edges are dropped so that the relevant cycles run from one side of the patch to the opposite one, are the leading candidates for quantum memory. In 2024, Google's group realized them on a superconducting processor with patches of sizes $L=3$, $5$, $7$, and each increase of $L$ by two halved the rate of logical errors.
+\end{appl}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/surface_code}
+    \caption{The toric code on a $6\times6$ grid (thin gray) on the torus; opposite sides of the square are identified as indicated by the single and double arrows. The thick path is an error chain $e$, and its endpoints (white dots) form the syndrome $\partial_1e$. The dashed loop is the boundary of the two shaded faces, a harmless error. The dotted loop is a cycle that is not a boundary: an undetectable logical error.}\label{fig surface code}
+\end{figure}
+
+
 
 
 
@@ -2384,21 +2549,25 @@ The following simple theorem shows that in finitely generated cases the Euler ch
 \end{thm}
 \begin{proof}
     Recall that we have two exact sequences for any complex (denoting the cycles by $Z_k$ and the boundaries by $B_k$)
-    \[0\to Z_k\to C_k\to B_k\to 0,\quad\quad 0\to B_k\to Z_k\to \rmH_k\to 0,\]
+    \[0\to Z_k\to C_k\to B_{k-1}\to 0,\quad\quad 0\to B_k\to Z_k\to \rmH_k\to 0,\]
     so by inserting $\sum_k (\rank B_k-\rank B_k)$ and using the preceding lemma twice we find
     \begin{multline}
-        \chi(X)=\sum_k(-1)^k(\rank B_k+\rank \rmH_k+\rank B_{k-1})=\\
+        \chi(\bm{C})=\sum_k(-1)^k(\rank B_k+\rank \rmH_k+\rank B_{k-1})=\\
         =\sum_k(-1)^k(\rank Z_k+\rank B_{k-1})=\sum_k (-1)^k\rank C_k.
     \end{multline}
 \end{proof}
 \begin{cor}[Euler-Poincar\'e]
     If $X$ is homotopy equivalent to a finite $CW$-complex (or simplicial complex), then
-    \[\chi(X)=\sum_{k=0}^\infty (-1)r_k,\]
+    \[\chi(X)=\sum_{k=0}^\infty (-1)^kr_k,\]
     where $r_k$ is the number of $k$-cells ($k$-simplices, respectively) in $X$.
 \end{cor}
 \begin{proof}
     This follows from the theorem above combined with the homotopy invariance of singular homology and the isomorphisms between singular, simplicial, and cellular homology groups.
 \end{proof}
+
+\begin{hrem*}
+    This proof, by ranks of groups instead of by reducing incidence matrices, is Hopf's (1928), and it was one of the first demonstrations of what Noether's point of view gains: with the traces of the maps induced by $f:X\to X$ on the chain groups and on the homology groups in place of ranks, the same argument proves the Lefschetz-Hopf fixed point formula.
+\end{hrem*}
 
 
 \begin{xca}
@@ -2452,6 +2621,10 @@ The maximally efficient construction of a $CW$-complex for a space that is homot
 \chapter{Homological Algebra III: Derived Functors}\label{ch derived functors}
 
 In this section we develop more advanced tools of homological algebra necessary for dealing with cohomology with coefficients. In the context of topology, this is where (co)homology starts to produce truly new topological invariants that can't be captured by homotopy groups.
+
+\begin{hrem*}
+    Cartan and Eilenberg's \emph{Homological Algebra} (1956) brought the cohomology theories of groups, Lie algebras and associative algebras, together with Tor and Ext, under one roof as derived functors of $\otimes$ and $\Hom$, computed from projective and injective resolutions. Grothendieck's T\^ohoku paper (1957) carried the construction over to abelian categories (\Chap~\ref{ch homological algebra I}), which made sheaf cohomology a derived functor too.
+\end{hrem*}
 
 \section{Injective and projective resolutions}
 
@@ -2943,6 +3116,10 @@ Recall that a module is called flat if the functor of the tensor product with it
 
 Unlike the Tor functor, which is entirely symmetric w.r.t.\ its two arguments, the two versions of the Ext functor will behave in very different (dual) ways. Here one can work equivalently with the category of left or right modules.
 
+\begin{hrem*}
+    Ext appeared in topology before homological algebra had a name. In the early 1940s Mac Lane lectured at the University of Michigan on group extensions, and Eilenberg saw at once that a group of extensions Mac Lane had computed, for a factor group involving a prime $p$, answered a question of Steenrod about the homology (``regular cycles'') of the $p$-adic solenoid. Their joint paper \emph{Group extensions and homology} (1942) introduced $\Ext(A,B)$ and proved the universal coefficient theorem, which expresses cohomology through homology by $\Hom$ and $\Ext$.
+\end{hrem*}
+
 \begin{defn}[Covariant Ext functor]
     Let $A$ be a left (or right) $R$-module and consider the left exact functor $\Hom_R(A,\_):R\mathsf{-Mod}\to \mathsf{Ab}$, and define
     \[\Ext_R^n(A,\_)=\rmR^n(\Hom_R(A,\_)).\]
@@ -3005,6 +3182,41 @@ which means that from now on we can simplify the notation by always writing $\Ex
     \[\bbZ\overset{0}{\to}\bbZ\overset{\cdot n}{\to}\bbZ\overset{0}{\to}\cdots.\]
     When $k>0$ is even, we have $\Ext_k^R(\bbZ,\bbZ)=\ker \delta^{k+1}\slash \im\delta^k=\bbZ_n$. When $k$ is odd, we get zero, and when $k=0$, we have $\Ext^R_k(\bbZ,\bbZ)=\ker \delta^1=\bbZ$. 
 \end{example}
+
+
+\chapter{Sheaf Cohomology \texorpdfstring{\ucmark}{}}\label{ch sheaf cohomology}
+\section{Presheaves}
+
+Planned content, following \cite[\S\S~5.1-5.8]{Warner}: presheaves and sheaves were defined in \Chap~\ref{ch classification pfb}; here they form a category, and the gluing condition is a limit condition (\S\ref{Limits and colimits}).
+\begin{itemize}
+    \item Stalks as direct limits over neighborhoods; germs (for $C^\infty$, the germ remembers all Taylor coefficients and more); examples where gluing fails: the constant presheaf, bounded functions.
+\end{itemize}
+
+\section{Sheaves}
+
+Planned content, following \cite[\S\S~5.1-5.8]{Warner}:
+\begin{itemize}
+    \item The \'etal\'e space of a presheaf, its sheaf of continuous sections, and sheafification $\calS\mapsto\bar\calS$ as a left adjoint to the inclusion of sheaves into presheaves (\Chap~\ref{ch category I}); $\bar\calS$ has the same stalks, and $\bar\calS=\calS$ for a sheaf.
+    \item Morphisms, kernels and images; sheaves of abelian groups form an abelian category (\S\ref{Limits and colimits} and the following \sect s), in which a sequence is exact iff it is exact on stalks (``locally exact''), not on global sections. Examples: $0\to\bbZ\to\underline{\bbR}_\infty\to\underline{\U_1}_\infty\to0$ and the de Rham sequence $0\to\underline{\bbR}\to\Omega^0\to\Omega^1\to\cdots$ (exact by the Poincar\'e lemma, Theorem~\ref{Poincare lem}).
+\end{itemize}
+
+\begin{hrem*}
+    Sheaves were invented by Jean Leray in the Austrian prisoner-of-war camp Oflag XVII-A, where he spent 1940-1945 and organized a university for the prisoners. An expert in fluid mechanics and partial differential equations, he chose to work on algebraic topology so as not to contribute anything of military use to his captors. His \emph{faisceaux} (1945-1946) attached coefficients to the closed subsets of a space. Henri Cartan's seminar (1948-1951) recast them on open sets, with Lazard's \'etal\'e space, and Serre's \emph{Faisceaux alg\'ebriques coh\'erents} (1955) carried them into algebraic geometry, where Grothendieck made them its foundation.
+\end{hrem*}
+
+
+\section{Resolutions of sheaves}
+
+Planned content, following \cite[\S\S~5.10-5.13, 5.19-5.20]{Warner}: fine, soft and flabby sheaves; every sheaf embeds in a flabby (and an injective) one, the sheaf of discontinuous sections; canonical resolutions.
+
+\section{Sheaf cohomology}
+
+Planned content, following \cite[\S\S~5.18-5.23, 5.33]{Warner} and \cite[Prop.~10.6]{BottTu}:
+\begin{itemize}
+    \item Sheaf cohomology as the right derived functors of global sections (\Chap~\ref{ch derived functors}); long exact sequences for short exact sequences of sheaves. Acyclic resolutions (fine, flabby) compute it, by the comparison of resolutions.
+    \item Relation to \v Cech cohomology (\Chap~\ref{ch cech cohomology}): on a paracompact space a short exact sequence of sheaves gives a long exact sequence in \v Cech cohomology, using that a presheaf and its sheafification have the same \v Cech cohomology, and $\check\rmH^\ast(M;\calS)\cong\rmH^\ast(M;\calS)$; the generalized de Rham theorem and Leray's theorem of \Chap~\ref{ch cech cohomology} are the special cases of fine resolutions and acyclic covers.
+    \item Other coefficients, where differential forms are not available: $\rmH^\ast(M;\bbZ)$ and torsion; holomorphic coefficients, $\rmH^q(M;\calO)\cong\rmH^{0,q}(M)$, with the Dolbeault-Grothendieck Proposition~\ref{prop dolbeault grothendieck} in the role of the Poincar\'e lemma; $\rmH^1(M;\calO^\ast)=\operatorname{Pic}(M)$.
+\end{itemize}
 
 
 \chapter{Homological Algebra IV: Applications \texorpdfstring{\ucmark}{}}\label{ch homological algebra IV}
@@ -3516,7 +3728,7 @@ This definition shows that this is the point where homology and cohomology reall
 
 
 
-\section{K\"unneth formula}
+\section{K\"unneth formula}\label{sec: kunneth formula}
 
 
 
@@ -3524,6 +3736,10 @@ This definition shows that this is the point where homology and cohomology reall
 \chapter{Homological Algebra V: Spectral Sequences \texorpdfstring{\ucmark}{}}\label{ch spectral sequences}
 
 % Use Meinrenken as guide, also Bott-Tu, etc. They will be used to prove the De Rham theorem.
+
+\begin{hrem*}
+    Leray introduced spectral sequences in the same years and the same camp as sheaves, to compute the cohomology of the total space of a fibration from the cohomology of the base with coefficients in the cohomology of the fibers. Koszul gave them their algebraic form (1947), and Serre's thesis (1951) applied the spectral sequence of a fibration to the fibration of paths by loops, which opened the computation of the homotopy groups of spheres.
+\end{hrem*}
 
 
 
@@ -3533,34 +3749,112 @@ This definition shows that this is the point where homology and cohomology reall
 
 \section{Eilenberg-Zilber maps}
 
-\section{Singular cohomology}
+\section{Singular cohomology}\label{sec: singular cohomology}
 
-\section{de Rham theorem}
+Planned content, following \cite[\S\S~V.1-V.8, VI.3-VI.5]{Bredon}:
+\begin{itemize}
+    \item Singular cochains $\Hom(C_\bullet(X),G)$; the axioms (homotopy, exactness, excision, dimension, additivity) by dualizing the proofs of \Chap~\ref{ch homology of spaces}; reduced and relative cohomology, $\wt\rmH^\ast(X\slash A)\cong\rmH^\ast(X,A)$ for good pairs. Universal coefficients (Proposition~\ref{prop 11.9.2 tomDieck}): $\rmH^n(X;\bbZ)\cong\operatorname{Free}\rmH_n\oplus\operatorname{Tor}\rmH_{n-1}$, and $\rmH^n(X;\varLambda)\cong\rmH_n(X;\varLambda)^\ast$ over a field.
+    \item Cup product $(\alpha\cup\beta)(\sigma)=\alpha(\sigma|_{[v_0,\ldots,v_k]})\,\beta(\sigma|_{[v_k,\ldots,v_{k+l}]})$, the Leibniz rule, graded commutativity, naturality, relative cup products; the cross product through the Eilenberg-Zilber maps, and the K\"unneth formula of \S\ref{sec: kunneth formula}. Cap product $\cap:\rmH^k\times\rmH_n\to\rmH_{n-k}$ with $\varepsilon(f\cap c)=\langle f,c\rangle$, $(f\cup g)\cap c=f\cap(g\cap c)$, the projection formula $f_\ast(f^\ast\alpha\cap c)=\alpha\cap f_\ast c$, and $\partial(f\cap c)$.
+\end{itemize}
+
+\begin{hrem*}
+    Cochains were recognized as a theory of their own only in the mid-1930s. At the international topology conference in Moscow in 1935, Alexander and Kolmogorov independently presented a product on the duals of the chain groups of a complex, which made the intersection ring of a manifold, defined by Lefschetz (1926) through intersections of cycles, available for all spaces. \v Cech and Whitney (1938) found the simple formula with front and back faces used above. In the same year 1935, Stiefel and Whitney found the first characteristic classes, as obstructions with values in cohomology.
+\end{hrem*}
+
+\section{de Rham theorem}\label{sec: de rham theorem}
+
+Planned content, following \cite[\S~V.9, Thm.~9.1, Lem.~9.5]{Bredon} and \cite[Thms.~18.7, 18.14]{Lee}:
+\begin{itemize}
+    \item The de Rham map $\rmH^p_{\rm dR}(M)\to\rmH^p(M;\bbR)$, $\omega\mapsto\left(\sigma\mapsto\int_\sigma\omega\right)$ on smooth singular simplices, is a chain map by Stokes' theorem, and smooth singular cohomology agrees with singular cohomology \cite[Thm.~18.7]{Lee}.
+    \item The bootstrap lemma \cite[Lem.~V.9.5]{Bredon}: let $P(U)$ be a statement about open subsets of $M$ such that (1) $P(U)$ holds for $U$ diffeomorphic to $\bbR^n$; (2) $P(U)$, $P(V)$, $P(U\cap V)$ imply $P(U\cup V)$; (3) $P$ of each of disjoint open sets implies $P$ of their union. Then $P(M)$. Prove it in one pass with the convex balls of a Riemannian metric (Definition~\ref{defn good cover}, Proposition~\ref{prop good cover}), as Bredon suggests: finite unions of convex balls by induction from (1), (2) and $(V_1\cup\cdots\cup V_k)\cap V_{k+1}=(V_1\cap V_{k+1})\cup\cdots\cup(V_k\cap V_{k+1})$; then, for an exhaustion function $f$ (Proposition~\ref{prop.exhaustion}), cover $f^{-1}[j,j+1]$ by a finite union $U_j$ of convex balls inside $f^{-1}\left(j-\frac12,j+\frac32\right)$, so that the even $U_j$ are disjoint, the odd $U_j$ are disjoint, and $\left(\bigcup U_{2j}\right)\cap\left(\bigcup U_{2j+1}\right)$ is a disjoint union of finite unions of convex sets. Compare the induction on good covers of \S\ref{finite dim de rham}, which is the finite case.
+    \item De Rham's theorem: $P(U)$ = ``the de Rham map of $U$ is an isomorphism''. (1) is the Poincar\'e lemma, (2) the Mayer-Vietoris sequences (Lemma~\ref{lem mayer-vietoris} and its singular version) with the $5$-lemma (Lemma~\ref{5-lemma}), (3) products. The de Rham map is a ring isomorphism: $\int_\sigma\omega\wedge\eta$ agrees with the cup product of the images in cohomology. The \v Cech route is in \Chap~\ref{ch cech cohomology}.
+\end{itemize}
+
+
+\begin{hrem*}
+    \'E.~Cartan conjectured the theorem in 1928, because he needed it to compute the Betti numbers of compact Lie groups and symmetric spaces from their invariant forms (Example~\ref{ex cohomology compact groups}), and de Rham proved it in his thesis (1931); see also the historical note in \S\ref{sec: hodge theorem}. De Rham stated it as two theorems about periods: there is a closed form with any prescribed periods on a basis of cycles, and a closed form all of whose periods vanish is exact.
+\end{hrem*}
+
+\section{\v Cech vs.\ singular cohomology}
+
+Planned content, following \cite[\S~5.33]{Warner} and \cite[\S~13]{BottTu}: for a good cover, $\check C^\ast(\calU;G)$ is the simplicial cochain complex of the nerve, whose realization has the homotopy type of $M$ (nerve theorem); with simplicial = singular (\S\ref{sec: singular vs simplicial}), $\check\rmH^\ast(M;G)\cong\rmH^\ast(M;G)$ for manifolds, and for locally contractible paracompact spaces in general.
 
 
 \section{de Rham currents}
+
+Planned content, following \cite[Ch.~3, \S~1, pp.~366-384]{GriffithsHarris} and \cite[\S\S~8-11, 14, 15, 18-20, 23]{deRham}:
+\begin{itemize}
+    \item Motivation: closed forms $\psi$ and cycles $c$ both pair with closed forms, by $\varphi\mapsto\int_M\psi\wedge\varphi$ and $\varphi\mapsto\int_c\varphi$, and the de Rham theorem of \S\ref{sec: de rham theorem} compares the two only through cohomology. Put both into one complex of functionals on forms.
+    \item Define at first use, on an oriented $n$-manifold: the $C^\infty$ topology on $\Omega^k_c(M)$ ($\varphi_j\to0$ if the supports lie in a fixed compact set and all derivatives converge uniformly in charts), \cite[\S\S~9, 10]{deRham}, \cite[p.~368]{GriffithsHarris}; a \emph{current of degree $q$} is a continuous linear functional on $\Omega^{n-q}_c(M)$, the space $\calD'^q(M)$; currents of degree $0$ on $\bbR^n$ are the distributions. State the convention explicitly: we grade by degree, as Griffiths-Harris do; de Rham also uses the dimension $n-q$, which is the grading of chains.
+    \item Examples \cite[pp.~368-369]{GriffithsHarris}: a locally integrable $q$-form $\psi$ gives $T_\psi(\varphi)=\int_M\psi\wedge\varphi$, and $\psi\mapsto T_\psi$ embeds $\Omega^q(M)$ in $\calD'^q(M)$; a compact oriented submanifold $S$ of dimension $n-q$, or a piecewise smooth singular chain, gives the integration current $[S](\varphi)=\int_S\varphi$, the \emph{$\delta$-function of $S$}; $\delta_0=[\{0\}]$. Support of a current; $\supp[S]=S$.
+    \item Operations \cite[\S\S~10, 11]{deRham}: the differential $(\dd T)(\varphi)=(-1)^{q+1}T(\dd\varphi)$, chosen so that $\dd T_\psi=T_{\dd\psi}$ by Stokes' theorem (Theorem~\ref{thm stokes-cartan}), and then $\dd[c]=(-1)^{q+1}[\partial c]$; the wedge product with smooth forms (in particular, multiplication by functions, so partitions of unity act on currents); restriction to open sets and the sheaf property; pushforward $f_\ast T(\varphi)=T(f^\ast\varphi)$ by proper maps, and pullback by diffeomorphisms; contraction $i_X$ and Lie derivative $L_X=\dd i_X+i_X\dd$ by duality.
+    \item Residues \cite[pp.~369-373]{GriffithsHarris}: if $\psi$ is smooth off a closed set $S$ and $\psi$, $\dd\psi$ are locally integrable, then $\dd T_\psi=T_{\dd\psi}+R(\psi)$ with $\supp R(\psi)\subset S$. Examples: the Heaviside function on $\bbR$, whose derivative is $\delta_0$; the normalized angular form $\sigma$ on $\bbR^n\setminus\{0\}$ (the pullback of the normalized volume form of $\bbS^{n-1}$ by $\bf{x}\mapsto\bf{x}\slash\lVert\bf{x}\rVert$), with $\dd T_\sigma=\delta_0$, checked against the sign convention above for $n=1$, where $\sigma=\frac12\operatorname{sign}(x)$. In $\bbC$ this is the Cauchy kernel, and it makes precise the formula \eqref{eq Sokhotski-Plemelj}; the Bochner-Martinelli kernel in $\bbC^n$ \cite[p.~372]{GriffithsHarris}.
+    \item Smoothing \cite[pp.~373-376]{GriffithsHarris}, \cite[\S\S~14, 15]{deRham}: on $\bbR^n$, convolution with a mollifier $\chi_\epsilon$ gives smooth forms $T_\epsilon\to T$ with $(\dd T)_\epsilon=\dd(T_\epsilon)$. Homotopy formula: with $\tau_{\bf{y}}$ the translation by $\bf{y}$ and $Y$ the constant vector field $\bf{y}$, $\tau_{\bf{y}}^\ast-\mathrm{id}=\dd h_{\bf{y}}+h_{\bf{y}}\dd$ with $h_{\bf{y}}=\int_0^1\tau_{t\bf{y}}^\ast i_Y\dd t$ (Cartan's formula), and averaging over $\bf{y}$ against $\chi_\epsilon$ gives $T_\epsilon-T=\dd A_\epsilon T+A_\epsilon\dd T$. Hence the Poincar\'e lemma for currents: a closed current on $\bbR^n$ differs by an exact current from the smooth closed form $T_\epsilon$, which is exact in positive degree (Theorem~\ref{Poincare lem}) and constant in degree $0$. De Rham globalizes the construction to regularizing operators on any manifold \cite[\S~15]{deRham}.
+    \item Theorem \cite[p.~382]{GriffithsHarris}, \cite[\S~18]{deRham}: the inclusion $\Omega^\ast(M)\to\calD'^\ast(M)$ induces isomorphisms in cohomology. Proof by the bootstrap lemma of \S\ref{sec: de rham theorem}, with $P(U)$ = ``the inclusion is a quasi-isomorphism over $U$'': (1) is the Poincar\'e lemma for currents; (2) the Mayer-Vietoris sequence $0\to\calD'(U\cup V)\to\calD'(U)\oplus\calD'(V)\to\calD'(U\cap V)\to0$ is exact by the partition of unity argument of Lemma~\ref{lem mayer-vietoris} (a current $\psi_UT$ with $\supp\psi_U\subset U$ extends by zero), with the $5$-lemma (Lemma~\ref{5-lemma}); (3) $\calD'\left(\bigsqcup_iU_i\right)=\prod_i\calD'(U_i)$, since a compactly supported form meets finitely many $U_i$. Griffiths-Harris give the sheaf version: the sheaves of currents are fine and resolve $\underline\bbR$ (\Chap~\ref{ch sheaf cohomology}).
+    \item Chains as currents \cite[\S\S~18, 20]{deRham}: $c\mapsto[c]$ is a chain map up to sign from smooth singular chains, so a smooth cycle $c$ of dimension $n-q$ satisfies $[c]=T_\psi+\dd R$ for a closed form $\psi$, unique up to exact forms. On a compact $M$, $\int_c\varphi=\int_M\psi\wedge\varphi$ for closed $\varphi$, so $\psi$ represents the Poincar\'e dual of $c$; this is how duality is used in \Chap~\ref{ch cohomology applications}, and \cite[\S~23]{deRham} treats duality on arbitrary manifolds in this setting. For a closed oriented submanifold $S$, the Thom forms of shrinking tubular neighborhoods (Theorem~\ref{thm tubular neighb}) converge to $[S]$ as currents \cite[Prop.~6.24]{BottTu}: the smooth $\delta_S$ of Bott and Tu is a smoothing of the current $[S]$.
+    \item The Kronecker index \cite[\S~20]{deRham}: currents cannot be multiplied in general, but for closed currents with disjoint singular supports, or after smoothing one factor, $\int T\wedge T'$ is defined and depends only on the classes. For transverse compact submanifolds of complementary dimensions it counts the intersection points with signs.
+    \item Regularity \cite[pp.~376-382]{GriffithsHarris}, \cite[\S~29]{deRham}: a current $T$ with $\Delta T=0$ is a smooth harmonic form (Weyl's lemma, via the mean value property and smoothing; compare Proposition~\ref{prop elliptic regularity} for weak solutions). Hence the Hodge decomposition (Theorem~\ref{thm hodge decomposition}) extends to currents, and every closed current is cohomologous to a unique harmonic form. On a complex manifold, $\wb\partial T=0$ for a distribution $T$ implies that $T$ is holomorphic, and currents of type $(p,q)$ compute Dolbeault cohomology, with the Dolbeault-Grothendieck Proposition~\ref{prop dolbeault grothendieck} replaced by a homotopy operator built from the Bochner-Martinelli kernel \cite[pp.~382-384]{GriffithsHarris}.
+\end{itemize}
+
+\begin{hrem*}
+    Schwartz's theory of distributions (1945-1950) gave a precise meaning to the $\delta$-function of the physicists, and de Rham, who had compared forms and chains through their periods since his thesis, extended it to forms: a current is to a differential form what a distribution is to a function. The name suggests the electric current along a wire, which acts on $1$-forms by integration along the wire. De Rham's \emph{Vari\'et\'es diff\'erentiables} (1955) built the theory of currents and used it for the de Rham theorems, duality and harmonic forms. Federer and Fleming (1960) introduced integral currents, the currents of integration over rough surfaces, and solved the Plateau problem in all dimensions with them.
+\end{hrem*}
 
 \section{Borsuk-Ulam theorem}
 
 % Follow Bredon.
 
+\clearpage
+\chapter{Classifying Spaces \texorpdfstring{\ucmark}{}}\label{ch classifying spaces}
+
+\section{Obstruction theory}\label{sec: obstruction theory}
+
+Planned content, following \cite[\S\S~7.1-7.6, 7.10, 7.11, Thms.~7.1, 7.6, 7.7, 7.12, 7.14, 7.16, 7.17, 7.37, Cor.~7.13]{DavisKirk} for the cellular theory, with \cite[\S\S~V.11, VII.14, Thms.~V.11.6, VII.14.1]{Bredon} and \cite[\S~3.D, Stiefel manifolds]{Hatcher}:
+\begin{itemize}
+    \item Motivation: obstructions have appeared in low degrees, as \v Cech cocycles. The signs of the transition functions give the obstruction to an orientation in degree $1$ (\S\ref{sec: orientability cohomology}), the cocycle $a_{\alpha\beta\gamma}$ of \Chap~\ref{ch classification pfb} the obstruction to lifting along a central extension in degree $2$, and the zeros of a vector field the Euler characteristic (Theorem~\ref{thm poincare-hopf}). Ask for the general pattern: build a section of a bundle over a $CW$-complex cell by cell, and measure the first failure. Manifolds have the homotopy type of $CW$-complexes (Theorem~\ref{thm morse cw}).
+    \item The extension problem \cite[Thms.~7.1, 7.6, 7.7]{DavisKirk}: for a relative $CW$-complex $(X,A)$ and a map $g:X^n\to Y$ to a path-connected space on which $\pi_1(Y)$ acts trivially on $\pi_n(Y)$ (define \emph{$n$-simple} at first use), the \emph{obstruction cochain} assigns to an $(n+1)$-cell the class in $\pi_n(Y)$ of $g$ composed with its attaching map. It is a cellular cocycle in the cellular cochain complex with coefficients in $\pi_n(Y)$ (\S\S\ref{sec: cellular homology} and~\ref{sec: singular cohomology}); it vanishes iff $g$ extends over $X^{n+1}$, and its class vanishes iff $g|_{X^{n-1}}$ extends over $X^{n+1}$. Difference cochains do the same for homotopies \cite[Thms.~7.12, 7.17]{DavisKirk}. Consequences: a map from an $n$-dimensional complex to an $n$-connected space is null-homotopic \cite[Cor.~7.13]{DavisKirk}; for $(n-1)$-connected $Y$ the first obstruction, the \emph{primary obstruction}, is a well-defined and natural class in $\rmH^{n+1}(X,A;\pi_nY)$ \cite[Thms.~7.14, 7.16]{DavisKirk}.
+    \item First example, Hopf's classification theorem \cite[Thm.~V.11.6]{Bredon}: for an $n$-dimensional $CW$-complex $K$, $[K,\bbS^n]\cong\rmH^n(K;\bbZ)$, $f\mapsto f^\ast[\bbS^n]$, since $\bbS^n$ is $(n-1)$-connected and all higher obstructions vanish for dimensional reasons. For $K=\bbS^n$ it classifies maps $\bbS^n\to\bbS^n$ by their degree.
+    \item Sections of fiber bundles \cite[\S~7.10, Thm.~7.37]{DavisKirk}, \cite[Thm.~VII.14.1]{Bredon}: a section over $X^n$ extends over $X^{n+1}$ after a change over $X^n$ rel $X^{n-1}$ iff a class in $\rmH^{n+1}(X;\pi_n(F))$ vanishes. In general the coefficients are twisted by the action of $\pi_1(X)$ on $\pi_n(F)$; restrict to the cases needed below, where the action is trivial: oriented sphere bundles, and coefficients $\bbZ_2$, which have no nontrivial automorphism.
+    \item Characteristic classes as primary obstructions \cite[\S~7.11]{DavisKirk}. For an oriented real vector bundle $E$ of rank $n$, the sphere bundle has fiber $\bbS^{n-1}$, and the primary obstruction to a nonvanishing section is a class in $\rmH^n(B;\bbZ)$, the obstruction-theoretic Euler class. For $k$-frames, the Stiefel bundle of $E$ has fiber $\St_k(\bbR^n)$ (Definition~\ref{def stiefel manifolds}), which is $(n-k-1)$-connected by the fibration $\Or_{n-k}\to\Or_n\to\St_k(\bbR^n)$ and Proposition~\ref{prop 10.9.6 Shastri}, with $\pi_{n-k}(\St_k(\bbR^n))\cong\bbZ$ if $n-k$ is even or $k=1$ and $\bbZ_2$ otherwise, from its cell structure \cite[\S~3.D]{Hatcher}. The mod $2$ reduction of the primary obstruction to $k$ independent sections is Stiefel's class $w_{n-k+1}(E)\in\rmH^{n-k+1}(B;\bbZ_2)$; for $k=n$ the fiber $\Or_n$ has two components and $w_1$ is the orientation class of \S\ref{sec: orientability cohomology}, and for $k=1$, $w_n$ is the mod $2$ reduction of the Euler class. For complex bundles, the fibration $\bbS^{2(n-k)+1}\to\St_k(\bbC^n)\to\St_{k-1}(\bbC^n)$ with a $2(n-k+1)$-connected base gives $\pi_{2(n-k)+1}(\St_k(\bbC^n))\cong\bbZ$, and the primary obstruction to $k$ independent complex sections is the Chern class $c_{n-k+1}(E)\in\rmH^{2(n-k+1)}(B;\bbZ)$, Chern's original definition. Naturality under pullbacks is built in; the comparison with the universal classes is in \Chap~\ref{ch characteristic classes}.
+\end{itemize}
+
+\begin{hrem*}
+    Stiefel's thesis (1935), written under Hopf, asked for $k$ linearly independent vector fields on a manifold. On a triangulation he extended frames simplex by simplex, using Hopf's degree theory on the boundary of each simplex, and found the first obstruction as a cohomology class; Whitney (1935-1937) found the same classes for sphere bundles. Chern (1946) defined his classes in the same way for complex bundles, and identified them with the classes of the Grassmannian and with curvature integrals. Eilenberg (1940) turned the method into a general theory of extending maps, Steenrod (1943) introduced the local coefficients that it needs in general, and Postnikov (1951) organized the successive obstructions into the towers of \S\ref{sec: postnikov towers}.
+\end{hrem*}
+
 \section{Fiber sequences}
 
-\section{Simplicial sets, classifying spaces}
+% Follow Miller
+
+\section{Simplicial sets and classifying spaces}
 
 % Yin's notes. Also May's book and Miller's notes.
+
+\section{Loop spaces of classifying spaces}
+
+Planned content, following \cite[\S~3.2]{RS2} and \cite[\S~1.2]{HatcherVB}, with the classifying spaces of \Chap~\ref{ch classification pfb}:
+\begin{itemize}
+    \item Loop spaces of classifying spaces: from the path-loop fibration of this \chap\ \cite[Thm.~3.2.11, Prop.~3.2.12]{RS2} and $\pi_i(\rmE G)=0$, a weak equivalence $G\to\Omega\rmB G$; for $\mathrm{BU}$ explicitly, via the clutching of Corollary~\ref{cor classification bundles spheres} in families. Hence $[\bbS^n,\rmB G]$ is $\pi_{n-1}(G)$ modulo the action of $\pi_0(G)$, which recovers Corollary~\ref{cor classification bundles spheres}: the clutching classification is the first computation with a fiber sequence.
+    % Omitted: K-theory as a cohomology theory is not used later (the index theorems follow the heat-kernel route).
+    %    \item Bott periodicity in the limit: the inclusions $\Gr_m(\bbC^{2m})\to\Omega(\SU_{2m};\rmI_{2m},-\rmI_{2m})$ of Theorem~\ref{thm bott unitary}, compatible with $m\to m+1$, give a weak equivalence $\bbZ\times\mathrm{BU}\to\Omega\U$ (homotopy groups by Theorem~\ref{thm bott periodicity unitary}; components by the trace, as in \cite[proof of Thm.~24.5]{Milnor}). With the previous item, $\Omega^2\mathrm{BU}\simeq\bbZ\times\mathrm{BU}$. Weak equivalences induce bijections on $[M,\cdot]$ for $M$ of $CW$ homotopy type (Theorem~\ref{thm whitehead} and its proof; compact manifolds by Theorem~\ref{thm morse cw}).
+    %    \item K-theory: for compact manifolds $M$, $\wt{\rmK}(\bbS^2\wedge M)\cong\wt{\rmK}(M)$ abstractly, recast for bundles over the manifold $M\times\bbS^2$ as the Fundamental Product Theorem of \S\ref{sec: K-theory}, $\rmK(M\times\bbS^2)\cong\rmK(M)\otimes\rmK(\bbS^2)$ \cite[Thms.~2.2, 2.11]{HatcherVB}. This needs the free mapping space $\mathrm{Map}(\bbS^2,\bbZ\times\mathrm{BU})$, which splits since $\bbZ\times\mathrm{BU}$ is an $H$-space under Whitney sum. Identifying the isomorphism with the external product by $H-1$ takes an extra argument; directly, Hatcher proves the product theorem by clutching functions \cite[\S~2.1]{HatcherVB}, which could be the alternative proof.
+\end{itemize}
 
 \section{Eilenberg-MacLane spaces}
 
 % Use May's book and Miller's notes, Fushida-Hardy notes.
 
-
-\section{Postnikov, Whitehead towers}
-
-
 \section{Representability of cohomology}
 
+Planned content, following \cite[\S~3.3, Thm.~3.3.6]{MaximHomotopy} and \cite[\S~4.3]{Hatcher}: for a $CW$-complex $X$ and abelian $A$, $[X,\rmK(A,n)]\to\rmH^n(X;A)$, $f\mapsto f^\ast\iota$, is a bijection, with $\iota$ the fundamental class. Davis and Kirk prove existence, uniqueness and representability with the obstruction theory of \S\ref{sec: obstruction theory} \cite[Thms.~7.20, 7.22, Cor.~7.24]{DavisKirk}, which also gives $[K,\bbS^n]\cong\rmH^n(K;\bbZ)$ for $\dim K\leq n$ as the shadow of $\bbS^n$ being $\rmK(\bbZ,n)$ up to dimension $n$. This completes the low-degree cases of \Chap~\ref{ch classification pfb}: $\rmK(A,1)$, $\rmK(\bbZ_2,1)=\RP^\infty$, $\rmK(\bbZ,2)=\CP^\infty$, so that $w_1$ and $c_1$ are pullbacks of universal classes.
 
+\begin{hrem*}
+    The first instance is Hopf's theorem (1933) that homotopy classes of maps from an $n$-dimensional complex to $\bbS^n$ correspond to $\rmH^n(X;\bbZ)$: up to dimension $n$, $\bbS^n$ behaves as $\rmK(\bbZ,n)$. Eilenberg and Mac Lane constructed the spaces $\rmK(A,n)$ and computed their cohomology in a series of papers (1950-1954). Brown (1962) proved that every functor on $CW$-complexes with the wedge and Mayer-Vietoris properties of cohomology is represented by a space, which explains at once this \sect\ and the classifying spaces of \Chap~\ref{ch classification pfb}; for instance, complex K-theory is represented by $\bbZ\times\rmB\U$.
+\end{hrem*}
+
+\section{Postnikov and Whitehead towers}\label{sec: postnikov towers}
+
+% Moore-Postnikov decompositions and the obstructions they organize: \cite[\S~VII.13, Thm.~VII.13.7]{Bredon}.
 
 
 
@@ -3864,7 +4158,7 @@ $\rmH^1(G,A)\cong \Der(G,A)\slash \{\text{principal crossed homs}\}$.
 
 It is non-canonically isomorphic to the following object.
 
-\begin{thm}[Hopf {{\cite[Thm.~9.63]{Rotman}}}]
+\begin{thm}[Hopf {{\cite[Thm.~9.63]{Rotman}}}]\label{thm hopf formula}
     Let the group $G$ have a given presentation, so that $G\cong F\slash R$, where $F$ is a free group and $R$ is a normal (free) subgroup generated by a set of relations. Then $\rmH_2(G,\bbZ)\cong (R\cap [F,F])\slash [R,F]$.
 \end{thm}
 \begin{proof}
@@ -3956,18 +4250,22 @@ whenever $A$ is $G$-trivial and $X\slash G$ is the orbit space of $X$. But isomo
 The next step is to exhibit a space $X$ satisfying all the conditions above. First we state, without proof for now, the existence of a space whose fundamental group is $G$ and all other homotopy groups vanish.
 
 \begin{defn}[Eilenberg-MacLane space]\index{Eilenberg-MacLane space}
-    Given a group $G$, there exists an Eilenberg-MacLane space $\rmK(G,1)$ that is path-connected, aspherical ($\pi_n(\rmK(G,1))=0$ for $n\geq 1$), and whose fundamental group is $\pi_1(\rmK(G,1))\cong G$.
+    Given a group $G$, there exists an Eilenberg-MacLane space $\rmK(G,1)$ that is path-connected, aspherical ($\pi_n(\rmK(G,1))=0$ for $n\geq 2$), and whose fundamental group is $\pi_1(\rmK(G,1))\cong G$.
 \end{defn}
 
 Moreover, the Eilenberg-MacLane space is unique up to homotopy equivalence. The desired space $X$ is then the following object.
 
 \begin{defn}[Classifying space]\label{defn classifying space}
-    The universal covering space of $\rmK(G,1)$ is called the classifying space of $G$, denoted $\bf{B}G$. It is acyclic, $G$ acts properly on $\bf{B}G$, and $\bf{B}G\slash G\cong \rmK(G,1)$.
+    The space $\rmK(G,1)$ is called the classifying space of $G$ and denoted $\rmB G$. Its universal covering space is denoted $\rmE G$: it is acyclic, $G$ acts on it properly by deck transformations, and $\rmE G\slash G\cong\rmB G$.
 \end{defn}
 
 It follows from \eqref{eq 2 rotman} that if $A$ is a $G$-trivial module, then
 \[\rmH^n(\rmK(G,1),A)\cong \rmH^n(G,A);\]
 the cohomology of an abstract group $G$ coincides with the cohomology of its first Eilenberg-MacLane space.
+
+\begin{hrem*}
+    This \sect\ retraces how group cohomology was found. Hurewicz proved in 1935-1936 that aspherical spaces with isomorphic fundamental groups are homotopy equivalent, so their homology is an invariant of the group alone. Hopf (1942) computed $\rmH_2$ of any space, modulo the classes of maps of spheres, from a presentation $F\slash R$ of $\pi_1$, by the formula of Theorem~\ref{thm hopf formula}; for finite groups, $(R\cap[F,F])\slash[R,F]$ turned out to be the multiplier that Schur had found in 1904 for projective representations. Between 1943 and 1947 Eilenberg and Mac Lane, and independently Hopf, Eckmann and Freudenthal, defined the (co)homology of a group algebraically and identified it with that of $\rmK(G,1)$. The low-degree cocycles turned out to be objects already in use in algebra: the crossed homomorphisms of Hilbert's Theorem~90 and the factor sets of Schreier's theory of extensions (1926).
+\end{hrem*}
 
 
 
@@ -3976,52 +4274,126 @@ the cohomology of an abstract group $G$ coincides with the cohomology of its fir
 
 %  Use Wiebel
 
-
-
-
-\chapter{Sheaf Cohomology \texorpdfstring{\ucmark}{}}\label{ch sheaf cohomology}
-\section{Presheaves}
-
-\section{Sheaves}
-
-\section{Resolutions of sheaves}
-
-\section{Sheaf cohomology}
-
-
-
-
-\chapter{\v Cech Cohomology \texorpdfstring{\ucmark}{}}\label{ch cech cohomology}
-
-\section{Orientability and cohomology}
-
-\section{\v Cech cohomology and its applications}
-
-\section{\v Cech  vs.\ sheaf vs.\ de Rham cohomology}
-
-\section{\v Cech vs.\ singular cohomology}
+\begin{hrem*}
+    Chevalley and Eilenberg (1948) defined the cohomology of a Lie algebra with coefficients in a representation, abstracting the complex of invariant forms that Cartan had used for compact groups: for a compact connected group $G$, the de Rham cohomology of $G$ is the cohomology of $\frakg$ (Example~\ref{ex cohomology compact groups}). The theory had appeared earlier in low degrees: the Whitehead lemmas (Theorem~\ref{thm whitehead lemmas}, 1936-1937), the vanishing of $\rmH^1$ and $\rmH^2$ for semisimple Lie algebras, were J.H.C.~Whitehead's algebraic route to Weyl's complete reducibility and Levi's theorem.
+\end{hrem*}
 
 
 
 
 \chapter{Applications \texorpdfstring{\ucmark}{}}\label{ch cohomology applications}
 
-\section{Poincar\'e duality}
+\section{Poincar\'e duality}\label{sec: poincare duality}
 
-\section{Thom isomorphism}
+Planned content, following \cite[\S\S~VI.7-VI.9, Lem.~7.9, Thms.~7.8, 8.3]{Bredon} for singular cohomology and \cite[\S~5, (5.4)]{BottTu} for de Rham cohomology:
+\begin{itemize}
+    \item Orientation by local homology (\S\ref{sec: local homology}): $\rmH_n(M,M\setminus\{x\};G)\cong G$; for a compact convex $A$ in a chart, $\rmH_n(M,M\setminus A)\to\rmH_n(M,M\setminus\{x\})$ is an isomorphism (excision, Theorem~\ref{thm excision homology}). The orientation covering $\varTheta\otimes G$ with fibers $\rmH_n(M,M\setminus\{x\};G)$; orientability as a section; equivalence with the smooth notions and with the $\bbZ_2$-class of \Chap~\ref{ch cech cohomology} \cite[Thm.~VI.7.15]{Bredon}.
+    \item The bootstrap lemma for compact and closed sets \cite[Lem.~VI.7.9]{Bredon}: $P(A)$ for compact convex $A$ in a chart; $P(A)$, $P(B)$, $P(A\cap B)$ imply $P(A\cup B)$; $P$ passes to decreasing intersections (cohomology and sections commute with the direct limits, Proposition~\ref{prop direct limits preserve exactness}); $P$ of each of a separated family implies $P$ of the union. The proof reuses the exhaustion argument of the open-set version in \S\ref{sec: de rham theorem}.
+    \item With it \cite[Thm.~VI.7.8]{Bredon}: for closed $A\subset M$, $\rmH_i(M,M\setminus A;G)=0$ for $i>n$ and $\rmH_n(M,M\setminus A;G)\cong\Gamma_c(A;\varTheta\otimes G)$. Corollaries: $\rmH_n(M;G)$ is $G$, ${}_2G$ or $0$ (compact orientable, compact nonorientable, noncompact); the torsion of $\rmH_{n-1}(M)$ is $\bbZ_2$ or $0$; the fundamental class $[M]$.
+    \item Poincar\'e duality: $\cap[M]:\rmH^p(M;G)\to\rmH_{n-p}(M;G)$ is an isomorphism, more generally $\rmH^p_c$ and relative versions \cite[Thm.~VI.8.3, Cor.~VI.8.4]{Bredon}, by the bootstrap lemma. Classical picture with dual cells. Over a field, the cup product pairing $\rmH^p\times\rmH^{n-p}\to\varLambda$ is perfect; intersection product of homology classes $D(a\cdot b)=D(b)\cup D(a)$.
+    \item De Rham version: the pairing $\rmH^p_{\rm dR}(M)\times\rmH^{n-p}_c(M)\to\bbR$, $(\omega,\eta)\mapsto\int_M\omega\wedge\eta$, is perfect for oriented $M$ \cite[(5.4)]{BottTu}, by the open-set bootstrap lemma with the Mayer-Vietoris sequences for $\Omega^\ast$ and $\Omega^\ast_c$ and the $5$-lemma.
+\end{itemize}
 
-\section{Intersection theory}
+\section{Thom isomorphism}\label{sec: thom isomorphism}
 
-% Use Bott \& Tu.
+Planned content, following \cite[\S~6, Props.~6.14-6.19, Thm.~6.17]{BottTu} and \cite[Thm.~VI.11.3]{Bredon}:
+\begin{itemize}
+    \item Forms with compact vertical support on an oriented vector bundle $E\to M$ of rank $k$; integration along the fiber $\pi_\ast$ commutes with $\dd$, satisfies the projection formula $\pi_\ast(\pi^\ast\tau\wedge\omega)=\tau\wedge\pi_\ast\omega$, and is an isomorphism $\rmH^j_{cv}(E)\to\rmH^{j-k}(M)$ (Thom isomorphism). Proof by the bootstrap lemma of \S\ref{sec: de rham theorem}, from the case of a trivial bundle over $\bbR^n$.
+    \item The Thom class $\varPhi(E)=\pi_\ast^{-1}(1)$, represented by a bump form of integral $1$ on each fiber; $\varPhi(f^\ast E)=f^\ast\varPhi(E)$, $\varPhi(E\oplus F)=\pi_1^\ast\varPhi(E)\wedge\pi_2^\ast\varPhi(F)$; $\int_E\pi^\ast\tau\wedge\varPhi(E)=\int_M\tau$. The singular version with $\bbZ$ coefficients.
+\end{itemize}
 
+\section{Intersection theory}\label{sec: intersection theory}
+
+Planned content, following \cite[\S\S~5, 6, (5.13), Props.~6.24, 6.25, (6.31)]{BottTu} and \cite[\S\S~VI.11, VI.12]{Bredon}:
+\begin{itemize}
+    \item The Poincar\'e dual $\delta_S$ of a closed oriented submanifold $S$: $\int_S\omega=\int_M\omega\wedge\delta_S$ \cite[(5.13)]{BottTu}. Localization: by the tubular neighborhood theorem (Theorem~\ref{thm tubular neighb}), $\delta_S$ is the Thom class of the normal bundle extended by zero \cite[Props.~6.24, 6.25]{BottTu}; it is supported in any neighborhood of $S$.
+    \item Transversal intersections: $N_{N\cap S}=N_N\oplus N_S$ along $N\cap S$, so $\delta_{N\cap S}=\delta_N\wedge\delta_S$ \cite[(6.31)]{BottTu}, and the intersection number $N\cdot S=\int_M\delta_N\wedge\delta_S$ is a signed count of points in complementary dimensions. Products: $\delta_{R_0\times R_1}=\pm\delta_{R_0}\times\delta_{R_1}$.
+    \item Homology classes of submanifolds and maps: $f_\ast[R]$ depends only on the cobordism class of $f:R\to M$, by Stokes' theorem.
+\end{itemize}
 
 \section{Thom class and degrees}
 
-\section{Euler class and Lefschetz numbers}
-
-Planned content:
+Planned content, following \cite[\S~4]{BottTu} and \cite[\S\S~5, 7]{MilnorTDV}:
 \begin{itemize}
+    \item The degree of a proper map of oriented manifolds of the same dimension, $\int_Mf^\ast\omega=\deg f\int_N\omega$ for compactly supported $\omega$. By Sard's theorem (Theorem~\ref{thm sard}) a regular value has finitely many preimages, and $\deg f=\sum_{f(m)=y}\operatorname{sign}\det\dd f_m$; non-surjective proper maps have degree $0$. This is the local degree formula of Proposition~\ref{prop local degree formula} in de Rham terms.
+    \item If $f=F|_{\partial W}$ for $F:W\to N$, then $\deg f=0$ (preimages of a regular value are arcs and circles), which gives homotopy invariance; $\deg(f\circ g)=\deg f\deg g$; the antipodal map of $\bbS^n$ has degree $(-1)^{n+1}$. Hopf's theorem: the degree classifies maps $\bbS^n\to\bbS^n$ up to homotopy \cite[\S~7]{MilnorTDV}.
+    \item The index of an isolated zero of a section of an oriented bundle of rank $\dim M$: the degree of $\sigma/\lVert\sigma\rVert$ on a small sphere; independent of the sphere; examples of indices $\pm1$ (source, sink, saddle).
+\end{itemize}
+
+\section{Euler class and Lefschetz numbers}\label{sec: euler class lefschetz}
+
+Planned content, following \cite[\S\S~6, 11, Prop.~6.41, Thm.~11.17, Lems.~11.22, 11.23, Prop.~11.24, Thm.~11.25]{BottTu} and \cite[\S~VI.12, Def.~12.1, Thms.~12.3, 12.4, 12.6, 12.9, 12.11, Cor.~12.5, Prop.~12.8]{Bredon}:
+\begin{itemize}
+    \item The Euler class $e(E)=s^\ast\varPhi(E)$ for the zero section $s$, so $\pi^\ast e\wedge\varPhi=\varPhi\wedge\varPhi$; naturality and $e(E\oplus F)=e(E)\wedge e(F)$; $e(E)=0$ for odd rank, since $\sigma\mapsto-\sigma$ reverses the orientation of the zero locus.
+    \item For a section $\sigma$ transversal to the zero section, $e(E)$ is the Poincar\'e dual of the zero locus, and $\int_Me(E)=\sum_x i_\sigma(x)$, the sum of the indices of the zeros \cite[Thm.~11.17]{BottTu}: compute $\int_M\sigma^\ast\varPhi$ on the complement of small balls around the zeros and let the radius go to $0$.
+    \item Poincar\'e-Hopf: the self-intersection of the diagonal $\varDelta\subset M\times M$, whose normal bundle is $\T M$ \cite[Lem.~11.23]{BottTu}, is $\int_Me(\T M)$; writing $\varPhi(N\varDelta)$ in dual bases of $\rmH^\ast(M)$ \cite[Lem.~11.22]{BottTu} gives $\int_Me(\T M)=\chi(M)$ \cite[Prop.~11.24]{BottTu}, so the sum of the indices of any vector field with isolated zeros is $\chi(M)$ \cite[Thm.~11.25]{BottTu}. For a Riemannian metric, $e(\T M)$ is represented by the Chern-Gauss-Bonnet integrand of Theorem~\ref{thm chern-gauss-bonnet}, which closes the circle with curvature.
+    \item The integral Euler class and the cap product \cite[Def.~VI.12.1, Thms.~VI.12.3, VI.12.4, Cor.~VI.12.5, Prop.~VI.12.8]{Bredon}: with the singular Thom class $u\in\rmH^k(E,E\setminus M;\bbZ)$ of \S\ref{sec: thom isomorphism}, $e(E)=s^\ast u\in\rmH^k(M;\bbZ)$; the de Rham map (\S\ref{sec: de rham theorem}) sends it to the de Rham Euler class, since both Thom classes restrict to the generator on each fiber. A nowhere-zero section deforms $s$ into $E\setminus M$, so $e(E)=0$: the Euler class is the obstruction to a nonvanishing section. For $\T M$, the normal bundle of $\varDelta$, over a field $e(\T M)=\sum_a(-1)^{\deg a}a^\circ\cup a$, with $a$ running over a basis of $\rmH^\ast(M)$ and $a^\circ$ the dual basis for the cup product pairing of Poincar\'e duality, so $\langle e(\T M),[M]\rangle=\chi(M)$, that is,
+    \[e(\T M)\cap[M]=\chi(M)\,[\mathrm{pt}]\in\rmH_0(M;\bbZ).\]
+    This is the Chern-Gauss-Bonnet theorem (Theorem~\ref{thm chern-gauss-bonnet}) restated through Poincar\'e duality: the curvature integral of Remark~\ref{rem chern-gauss-bonnet characteristic classes} evaluates an integral class on the fundamental class, which explains why it is an integer. More generally, $e(E)\cap[M]$ is the self-intersection class of the zero section, the homology class of the zero locus of a section transversal to the zero section \cite[Prop.~VI.12.8]{Bredon}. For a compact domain $D\subset\bbR^n$, the degree of the Gauss map $\partial D\to\bbS^{n-1}$ is $\chi(D)$ \cite[Thm.~VI.12.11]{Bredon}, Hopf's form of the hypersurface case.
+    \item The obstruction-theoretic Euler class of \S\ref{sec: obstruction theory} is this one \cite[Thm.~VII.14.3]{Bredon}: both are natural, and they agree on the universal example by comparing the Thom class with the degree on each fiber. Over an $n$-dimensional complex the primary obstruction is the only one \cite[Cor.~VII.14.4]{Bredon}, so with $\langle e(\T M),[M]\rangle=\chi(M)$: a closed connected orientable manifold has a nowhere vanishing vector field iff $\chi(M)=0$ (Hopf) \cite[Cor.~VII.14.5]{Bredon}, \cite[Cor.~7.39]{DavisKirk}. Application \cite[Thm.~VII.14.7, Cor.~VII.14.8]{Bredon}: there is no smooth embedding $\CP^2\subset\bbS^6$.
+    \item Lefschetz numbers: for $f:M\to M$ with graph $\varGamma_f$, $L(f)=\varGamma_f\cdot\varDelta=\sum_q(-1)^q\tr\left(f^\ast|_{\rmH^q}\right)$, and at a transversal fixed point the local index is $\operatorname{sign}\det(1-\dd f_m)$ \cite[Thms.~VI.12.6, VI.12.9]{Bredon}. Example: $z\mapsto z^n$ on $\CP^1$, with $L=1+n$ from $\rmH^0$ and $\rmH^2$, and $n+1$ fixed points ($0$, $\infty$ and the $(n-1)$-th roots of unity), each of index $+1$.
     \item For a compact connected Lie group $G$ with maximal torus $T$: $\chi(G\slash T)=\lvert W\rvert$, and Weyl's proof of the conjugacy of maximal tori (Theorem~\ref{thm maximal tori}) by the Lefschetz fixed point theorem: the Lefschetz number of $gT\mapsto xgT$ is $\chi(G\slash T)\neq0$, so this map has a fixed point, i.e., $x\in gTg^{-1}$.
+\end{itemize}
+
+
+\clearpage
+\chapter{Characteristic Classes \texorpdfstring{\ucmark}{}}\label{ch characteristic classes}
+
+Planned content, following \cite[Ch.~4]{RS2}.
+
+\section{Universal characteristic classes}
+
+\section{Cohomology of Grassmannians}
+
+\section{Stiefel-Whitney classes}
+
+\begin{itemize}
+    \item The universal Stiefel-Whitney classes agree with Stiefel's obstruction classes of \S\ref{sec: obstruction theory}: for a bundle $E''\oplus\varepsilon^{k-1}$ with $E''$ of rank $n-k+1$, $k-1$ sections exist and the obstruction to the $k$-th is the mod $2$ Euler class of $E''$, which is $w_{n-k+1}$; the general case reduces to the universal bundle by naturality, and its proof still needs a source (Milnor-Stasheff treat it in their section on obstruction theory). The same comparison for Chern classes. Then $w_2$ is the obstruction to a spin structure, matching the lifting along $\Spin_n\to\SO_n$ of \Chap~\ref{ch classification pfb}.
+\end{itemize}
+
+\section{Chern and Pontryagin classes}
+
+\section{Chern-Weil forms and universal classes}
+
+\section{The Chern character}
+
+\begin{itemize}
+    \item The Chern character of a complex vector bundle $E$ with a connection of curvature $F$ is the class of the Chern-Weil form
+    \[\operatorname{ch}(E)=\left[\tr\exp\left(\frac{\rmi}{2\pi}F\right)\right]\in\rmH^{\mathrm{even}}_{\rm dR}(M),\]
+    with the normalization of the first Chern class (\S\ref{sec: holomorphic line bundles}); for a line bundle, $\operatorname{ch}(L)=\rme^{c_1(L)}$. It is a ring homomorphism $\rmK(M)\to\rmH^{\mathrm{even}}_{\rm dR}(M)$ on the K-ring of \S\ref{sec: K-theory}, directly from Chern-Weil theory: the curvature of $E\oplus E'$ is block diagonal, so the traces add, and the curvature of $E\otimes E'$ is $F\otimes1+1\otimes F'$, a sum of commuting terms, so the exponential factors and the traces multiply. This additivity is why $\operatorname{ch}$, rather than the total Chern class, enters the index formulas: the index of a Dirac operator twisted by $E$ is additive in $E$ and equals $\int_M\hat A(M)\operatorname{ch}(E)$, and Hirzebruch-Riemann-Roch reads $\int_M\operatorname{Td}(M)\operatorname{ch}(L)$ (\Chap~\ref{ch index theorems}).
+\end{itemize}
+
+\section{Cohomology of \texorpdfstring{$\protect\rmB G$}{BG} and maximal tori}
+
+\section{Characteristic numbers}\label{sec: characteristic numbers}
+
+Planned content, following \cite[\S~18.7, Props.~18.7.2, 18.7.3, 18.7.7, and \S~19.8]{tomDieck} and \cite[Ex.~4.5.3]{RS2}:
+\begin{itemize}
+    \item Pontryagin numbers of a closed oriented $n$-manifold: for $i_1+\cdots+i_r=n\slash4$, $p_{i_1}\cdots p_{i_r}[M]=\int_Mp_{i_1}(\T M)\wedge\cdots\wedge p_{i_r}(\T M)$, with Chern-Weil representatives; likewise Chern numbers of almost complex manifolds, and the Euler number $\int_Me(\T M)=\chi(M)$ of \S\ref{sec: euler class lefschetz}. State the sign convention $p_k(E)=(-1)^kc_{2k}(E\otimes\bbC)$. Example \cite[Ex.~4.5.3]{RS2}: $\T\CP^n\oplus\bbC\cong(n+1)\calO(1)$ gives $c(\CP^n)=(1+x)^{n+1}$ and $p(\CP^n)=(1+x^2)^{n+1}$, so $p_1[\CP^2]=3$.
+    \item Pontryagin's theorem: if $M=\partial W$ for a compact oriented $W$, all Pontryagin numbers of $M$ vanish. Proof by Chern-Weil theory and Stokes: along $M$, $\T W|_M=\T M\oplus\varepsilon^1$ (the outward normal), so for a metric that is a product near the boundary the Pontryagin forms of $W$ restrict to those of $M$; a Pontryagin form $P$ of top degree $n$ on $W$ is closed, so $\int_Mi^\ast P=\int_W\dd P=0$. Hence $\CP^2$ is not the boundary of a compact oriented $5$-manifold.
+    \item The signature $\tau(M)$ of a closed oriented $4k$-manifold: the signature of the symmetric form $(\alpha,\beta)\mapsto\int_M\alpha\wedge\beta$ on $\rmH^{2k}_{\rm dR}(M)$, nondegenerate by Poincar\'e duality (\S\ref{sec: poincare duality}). The notation $\tau$ is the one of the historical note in \S\ref{sec: dimension four}. Properties: $\tau(\CP^{2k})=1$ \cite[Prop.~18.7.2]{tomDieck}; $\tau(-M)=-\tau(M)$, $\tau$ adds under disjoint unions, and $\tau(M\times N)=\tau(M)\tau(N)$ by the K\"unneth formula \cite[Prop.~18.7.3]{tomDieck}; $\tau(\partial W)=0$ \cite[Prop.~18.7.7]{tomDieck}: for closed forms $\alpha$, $\beta$ on $W$, $\int_{\partial W}i^\ast\alpha\wedge i^\ast\beta=\int_W\dd(\alpha\wedge\beta)=0$, so the image of $\rmH^{2k}(W)\to\rmH^{2k}(\partial W)$ is isotropic, and Poincar\'e-Lefschetz duality shows that it has half the dimension.
+    \item Hirzebruch's question: the signature and the Pontryagin numbers share all these properties, so is $\tau$ a combination of Pontryagin numbers? In dimension $4$ the only candidate is $\tau=\frac13p_1[M]$, by $\CP^2$. The answer is in \Chap~\ref{ch index theorems}.
+\end{itemize}
+
+\section{Bordism}\label{sec: bordism}
+
+Planned content, following \cite[\S\S~21.1, 21.2, 21.4, Props.~21.1.1, 21.1.2, 21.1.7, Lem.~21.2.1, Thms.~21.2.2, 21.2.5, 21.4.2, 21.4.3]{tomDieck}:
+\begin{itemize}
+    \item The invariants of \S\ref{sec: characteristic numbers} cannot tell $M$ from $M'$ when $M\sqcup(-M')$ bounds. Define at first use: closed oriented $n$-manifolds $M$, $M'$ are \emph{cobordant} if $M\sqcup(-M')=\partial W$ for a compact oriented $W$; this is an equivalence relation (glue along collars, Theorem~\ref{thm tubular neighb}) \cite[Prop.~21.1.1]{tomDieck}. The classes form the oriented bordism group $\Omega^{\SO}_n$ under disjoint union, with $-[M]=[-M]$, and the product makes $\Omega^{\SO}_\ast$ a graded commutative ring; the notation is standard and has nothing to do with differential forms. Without orientations, the group $\frakN_n$ has every element of order $2$ \cite[Prop.~21.1.2]{tomDieck}.
+    \item Examples: $\Omega^{\SO}_0\cong\bbZ$ by the signed count of points; $\Omega^{\SO}_1=0$, since a closed $1$-manifold is a union of circles, which bound discs; $\Omega^{\SO}_2=0$ by the classification of surfaces (\S\ref{sec: classification of surfaces}), since the surface of genus $g$ bounds the solid handlebody in $\bbR^3$. The Pontryagin numbers and the signature are ring homomorphisms $\Omega^{\SO}_\ast\to\bbZ$, by \S\ref{sec: characteristic numbers}, so $[\CP^{2k}]$ has infinite order.
+    \item Bordism homology: for a space $X$, $\Omega^{\SO}_n(X)$ consists of the classes of maps $f:M\to X$ from closed oriented $n$-manifolds, under bordisms $F:W\to X$. It is homotopy invariant and has Mayer-Vietoris sequences \cite[Prop.~21.1.7]{tomDieck}, but $\Omega^{\SO}_n(\mathrm{pt})=\Omega^{\SO}_n$ is not concentrated in degree $0$: it is a homology theory without the dimension axiom of \S\ref{sec: axioms for homology}. The map $\Omega^{\SO}_n(X)\to\rmH_n(X;\bbZ)$, $[M,f]\mapsto f_\ast[M]$, is well defined since $\partial[W]=[\partial W]$; this is the statement of \S\ref{sec: intersection theory} that homology classes of maps depend only on their bordism class.
+    \item The Pontryagin-Thom construction \cite[Lem.~21.2.1, Thms.~21.2.2, 21.2.5, \S~21.4]{tomDieck}, a classification theorem of the same shape as $[M,\rmB G]$: define at first use the Thom space $\mathrm{Th}(E)$ of a vector bundle (the disc bundle with the sphere bundle collapsed to a point), and $\mathrm{MSO}(k)=\mathrm{Th}(\gamma_k)$ for the universal oriented bundle $\gamma_k$ over $\rmB\SO_k$ (\Chap~\ref{ch classification pfb}). Embed $M\subset\bbS^{n+k}$ (Theorem~\ref{thm whitney embedding}); collapsing the complement of a tubular neighborhood (Theorem~\ref{thm tubular neighb}) and classifying the normal bundle give a map $\bbS^{n+k}\to\mathrm{MSO}(k)$. Conversely, a map made transversal to the zero section (Theorem~\ref{thm 6.30 Lee}) gives back a manifold as the preimage of the zero section. For $k>n+1$ this is an isomorphism $\Omega^{\SO}_n\cong\pi_{n+k}(\mathrm{MSO}(k))$. For a trivial normal bundle the Thom space is $\bbS^k$, and framed manifolds correspond to $\pi_{n+k}(\bbS^k)$, Pontryagin's original version.
+    \item Thom's rational computation, stated with a reference: the Pontryagin numbers detect $\Omega^{\SO}_\ast\otimes\bbQ$, and $\Omega^{\SO}_\ast\otimes\bbQ=\bbQ\left[[\CP^2],[\CP^4],\ldots\right]$ \cite[Thms.~21.4.2, 21.4.3]{tomDieck}; a proof is in \cite[\S~21.4]{tomDieck}.
+\end{itemize}
+
+\begin{hrem*}
+    Poincar\'e's first definition of homology (1895) was bordism: a relation among submanifolds, one of which bounds a combination of the others. Pontryagin (1938) related framed submanifolds of spheres to the homotopy groups of spheres, and showed (1947) that the characteristic numbers of a boundary vanish. Thom's \emph{Quelques propri\'et\'es globales des vari\'et\'es diff\'erentiables} (1954) introduced transversality and Thom spaces for this purpose and computed the unoriented bordism ring and the oriented one rationally, for which he received the Fields Medal in 1958. Rokhlin (1951-1952) showed that every closed orientable $3$-manifold bounds and that $\Omega^{\SO}_4\cong\bbZ$, detected by the signature. The names \emph{bordism} and \emph{cobordism} for the homology theory and its dual cohomology theory are due to Atiyah (1961).
+\end{hrem*}
+
+\section{Equivariant cohomology}
+
+\begin{itemize}
+    \item Equivariant cohomology as Chern-Weil theory: for a $G$-manifold $M$, the Borel construction $EG\times_GM$ is a bundle over $BG$, and a universal connection \cite[\S~3.8]{RS2} turns the Chern-Weil homomorphism into Cartan's model of equivariant forms, $\left(\bbC[\frakg]\otimes\Omega(M)\right)^G$ with the differential $\dd-\iota_{X_\ast}$ \cite[\S\S~7.1, 7.6]{Berline}. Remark only: the localization formula of Berline-Vergne \cite[\S~7.2]{Berline}, of which Duistermaat-Heckman (\S\ref{sec: momentum maps}) is a case.
 \end{itemize}
 
 

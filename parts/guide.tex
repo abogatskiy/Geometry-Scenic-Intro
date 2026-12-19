@@ -37,7 +37,7 @@ The diagrams below give shorter routes through the book, each focused on one top
 \end{tikzpicture}\par}\vspace{4pt}
 
 \section*{Homology and cohomology}
-Only the cohomology of differential forms needs the differential geometry.
+Only the cohomology of differential forms, the \v Cech cohomology built on it, and the classification of bundles need the differential geometry.
 \par\nopagebreak\vspace{4pt}\nopagebreak
 {\centering
 \begin{tikzpicture}[>=stealth]
@@ -49,7 +49,7 @@ Only the cohomology of differential forms needs the differential geometry.
     \node[need] (c29) at (2.55,-1.2) {\ref{ch homological algebra I}\\Homological algebra I};
     \node[occ] (c5) at (5.1,-1.2) {\ref{ch homotopy theory}\\Homotopy theory};
     \node[need] (c36) at (7.65,-1.2) {\ref{ch group cohomology}\\Group (co)homology};
-    \node[need, planned] (cpl) at (10.2,-1.2) {\ref{ch spectral sequences}, \ref{ch cohomology of spaces}, \ref{ch: Lie algebra cohomology}--\ref{ch cohomology applications}\\Further cohomology};
+    \node[need, planned] (cpl) at (10.2,-1.2) {\ref{ch classification pfb}, \ref{ch cech cohomology}, \ref{ch sheaf cohomology}, \ref{ch spectral sequences}--\ref{ch cohomology applications}\\Further cohomology};
     \node[need] (c10) at (2.55,-2.4) {\ref{ch: differential forms}\\Differential forms};
     \node[need] (c30) at (5.1,-2.4) {\ref{ch differential form cohomology}\\Cohomology of forms};
     \node[occ] (c23) at (7.65,-2.4) {\ref{ch riemannian geom}\\Riemannian geometry};
@@ -182,7 +182,7 @@ The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective cu
     \draw[->, dashed] (c25) -- (c26);
 \end{tikzpicture}\par}\vspace{4pt}
 
-\section*{Gauge theory}
+\section*{Index theory and gauge theory}
 \par\nopagebreak\vspace{4pt}\nopagebreak
 {\centering
 \begin{tikzpicture}[>=stealth]
@@ -190,19 +190,23 @@ The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective cu
     \node[need, planned] (c41) at (2.55,0) {\ref{ch chern-weil}\\Chern-Weil theory};
     \node[need, planned] (c44) at (5.1,0) {\ref{ch characteristic classes}\\Characteristic classes};
     \node[need, planned] (c46) at (7.65,0) {\ref{ch index theorems}\\Index theorems};
-    \node[occ] (c25) at (10.2,0) {\ref{ch riemann surfaces}\\Riemann surfaces};
+    \node[need, planned] (cym) at (10.2,0) {\ref{ch yang-mills}\\Yang-Mills theory};
     \node[need] (c5) at (0,-1.2) {\ref{ch homotopy theory}\\Homotopy theory};
-    \node[need, planned] (c42) at (2.55,-1.2) {\ref{ch fiber sequences}\\Fiber sequences};
-    \node[need, planned] (c43) at (5.1,-1.2) {\ref{ch classification pfb}\\Classification of bundles};
+    \node[need, planned] (c43) at (2.55,-1.2) {\ref{ch classification pfb}\\Classification of bundles};
+    \node[need, planned] (c42) at (5.1,-1.2) {\ref{ch classifying spaces}\\Classifying spaces};
     \node[need, planned] (c45) at (7.65,-1.2) {\ref{ch clifford dirac}\\Dirac operators};
-    \node[need] (cl) at (10.2,-1.2) {\ref{ch riemannian geom}, \ref{ch complex geom}\\Riemannian, complex};
-    \node[occ] (c27) at (5.1,-2.4) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \node[occ] (c25) at (10.2,-1.2) {\ref{ch riemann surfaces}\\Riemann surfaces};
+    \node[occ] (c27) at (2.55,-2.4) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \node[route] (hc) at (5.1,-2.4) {Homology and cohomology};
+    \node[need] (cl) at (7.65,-2.4) {\ref{ch riemannian geom}, \ref{ch complex geom}\\Riemannian, complex};
     \draw[->] (bc) -- (c41);
     \draw[->] (c41) -- (c44);
     \draw[->] (c44) -- (c46);
-    \draw[->] (c5) -- (c42);
-    \draw[->] (c42) -- (c43);
-    \draw[->] (c43) -- (c44);
+    \draw[->] (c46) -- (cym);
+    \draw[->] (c5) -- (c43);
+    \draw[->] (c43) -- (c42);
+    \draw[->] (c42) -- (c44);
+    \draw[->] (hc) -- (c42);
     \draw[->] (c45) -- (c46);
     \draw[->] (cl) -- (c45);
     \draw[->, dashed] (c25) -- (c46);

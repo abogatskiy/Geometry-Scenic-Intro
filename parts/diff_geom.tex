@@ -140,7 +140,7 @@ So far we have only given a purely topological (or geometric in the smooth case)
     If $H<G$ is a Lie subgroup and a given $G$-structure on $E$ contains an $H$-atlas, then a choice of an $H$-structure (which is a subset of the given $G$-structure) is called a \emph{reduction of the structure group}, or simply a \emph{bundle reduction}\index{Bundle reduction} from $G$ to $H$.
 \end{defn}    
 
-\begin{defn}[Cocycles]
+\begin{defn}[Cocycles]\label{defn cocycles}
     From the definition \eqref{eq transition functions} it is obvious that the group-valued bundle transition functions satisfy two important conditions:
     \[
     \begin{cases}
@@ -406,10 +406,10 @@ Two $G$-bundles $E$ and $E'$ over $M$ are isomorphic iff there exists a covering
 \begin{proof}
 Given two bundle atlases over $M$, we can always take all possible pairwise intersections of the sets of the two covers of $M$ to refine the atlases so that they are defined over the same covering of $M$. \gls{wlog}, any isomorphism of bundles over the same base can be assumed to be the identity on the base itself (e.g., because if the base map of the isomorphism is some diffeomorphism $f:M\to M$, we can replace one of the bundles by the isomorphic pullback bundle along $f$, see Definition~\ref{Pullback bundle}). Then from \eqref{eq transformation of hab} we see that any bundle isomorphism gives rise to the $\lambda_\alpha$'s, and vice versa, $\lambda_\alpha$'s completely describe the bundle isomorphism. 
 \end{proof}
-\begin{defn}[Equivalent cocycles]
+\begin{defn}[Equivalent cocycles]\label{defn equivalent cocycles}
     Two $G$-valued cocycles on $M$ that are related (after being brought over to a common set of charts $\{U_\alpha\}$) by the above formulas for some collection of maps $\lambda_\alpha:U_\alpha\to G$ are called \emph{$G$-equivalent}. The equivalence class $[\{t_{\beta\alpha}\}]$ itself is also called a cocycle.
 \end{defn}
-\begin{cor}
+\begin{cor}\label{cor bundles and cocycles}
     Given a manifold $M$ and a faithful smooth action $G\overset{\sigma}{\acts} F$, there is a bijective correspondence between isomorphism classes of $(G,\sigma)$-bundles over $M$ and ($G$-equivalence classes of) $G$-valued cocycles on $M$.
 \end{cor}
 This correspondence can actually be restated as an equivalence of the category $\FB^\sigma$ and a certain category of cocycles, see \cite{Vakar}.
@@ -484,8 +484,19 @@ The following example is a preview of the concept of connection, which will be t
 	
 	We have shown that bundles over $M$ with a totally disconnected structure group $G$ are precisely classified by the conjugacy classes of homomorphisms $\Hom(\pi_1(M),G)$. The conjugacy class of such homomorphisms corresponding to a bundle $E\overset{\pi}{\to}M$ is called the \emph{characteristic class}\index{Characteristic class} of the bundle. Therefore, for totally disconnected structure groups, a single characteristic class determines the isomorphism class of the bundle.
 	
-	The main goal for \Part s~\ref{Part Homology} and \ref{Part III} of these lectures will be to develop the machinery necessary for the full classification of \glspl{fb} with arbitrary topological structure groups, in particular by extending the theory of characteristic classes. The characteristic class we have just constructed (acting on one-dimensional cycles, i.e., closed loops) is only the first one in an infinite list of cohomology classes corresponding to a given bundle.
+	The main goal for \Part~\ref{Part Homology} of these lectures will be to develop the machinery necessary for the full classification of \glspl{fb} with arbitrary topological structure groups, in particular by extending the theory of characteristic classes. The characteristic class we have just constructed (acting on one-dimensional cycles, i.e., closed loops) is only the first one in an infinite list of cohomology classes corresponding to a given bundle.
 \end{example}
+
+
+\begin{appl}[Arbitrage {{\cite{Ilinski}}}]\label{appl arbitrage}
+    The constructions of this \sect\ make sense on a graph, a $1$-dimensional space in which every loop is a sequence of edges. Let $\varGamma$ be a connected graph and $G$ a group, and assign to each oriented edge $ij$ an element $g_{ij}\in G$, with $g_{ji}=g_{ij}^{-1}$: a flat $G$-bundle on $\varGamma$ given by constant transition functions. Elements $\lambda_i\in G$ at the vertices change it to $\lambda_ig_{ij}\lambda_j^{-1}$, and the holonomy $g_{i_0i_1}g_{i_1i_2}\cdots g_{i_{k-1}i_0}$ around a cycle changes by conjugation by $\lambda_{i_0}$. The cochain $g$ can be changed into the trivial one, $\lambda_ig_{ij}\lambda_j^{-1}=e$ for all edges, iff its holonomy around every cycle is $e$. Indeed, choose a spanning tree and a root $i_0$, put $\lambda_{i_0}=e$ and $\lambda_j=\lambda_ig_{ij}$ along the tree, moving away from the root. This makes $g$ trivial on the tree, and on any other edge $ij$, the new value $\lambda_ig_{ij}\lambda_j^{-1}$ is the holonomy of the cycle formed by $ij$ and the tree, conjugated by an element of $G$.
+
+    Take for $\varGamma$ the currencies of the world, with an edge for each traded pair, and for $g_{ij}\in(\bbR_{>0},\cdot)$ the exchange rate: one unit of currency $i$ buys $g_{ij}$ units of currency $j$. The holonomy around a cycle is the factor by which a sequence of trades around it multiplies one's money, and an \emph{arbitrage}, a riskless profit, is a cycle with holonomy $>1$. Reversing a cycle inverts its holonomy, so by the above, the market has no arbitrage iff $g_{ij}=p_i\slash p_j$ for some prices $p_i=\lambda_i^{-1}$ of the currencies in a common unit. In additive terms, $\log g_{ij}$ is a $1$-cochain on $\varGamma$, and it has no arbitrage iff it is a coboundary $\log p_i-\log p_j$: arbitrage is the curvature of a ``gauge theory of money''. Finding an arbitrage means finding a cycle with negative total weight $\sum-\log g_{ij}$, which the Bellman-Ford algorithm for shortest paths does in polynomial time.
+\end{appl}
+
+\begin{appl}[Synchronization: cryo-EM and robot mapping {{\cite{SingerSync,SESync}}}]\label{appl synchronization}
+    Many problems of data science have the same structure as Application~\ref{appl arbitrage}, with the nonabelian group $\SO_3$ or $\SE_3$. Each vertex $i$ of a graph carries an unknown rotation $R_i\in\SO_3$, for instance the orientation in which a camera took a photograph, or in which a molecule was frozen in an electron micrograph, and measurements give approximate relative rotations $g_{ij}\approx R_iR_j^{-1}$ for some pairs: by matching features of two photographs, or by finding the common line of the Fourier transforms of two micrographs. Exact measurements would form a cochain that is trivial in the sense of Application~\ref{appl arbitrage}, with $\lambda_i=R_i^{-1}$, determined by $g$ up to a global rotation. Noise produces holonomy around cycles, and the task, called \emph{synchronization}, is to find the $R_i$ minimizing a measure of the inconsistency, such as $\sum_{ij}\left\lVert g_{ij}-R_iR_j^{-1}\right\rVert^2$. Singer's eigenvector method, introduced for planar rotations and adapted to $\SO_3$ by Shkolnisky and Singer \cite{ShkolniskySinger}, rests on the observation that the exact data make the $3n\times3n$ matrix with the blocks $g_{ij}$ (and $\rmI_3$ on the diagonal) equal to $XX^\top$, where $X$ has the blocks $R_1,\ldots,R_n$. So this matrix has rank $3$, its top three eigenvectors recover the $R_i$, and for noisy data they still give a good estimate. In single-particle cryo-electron microscopy (Nobel Prize in Chemistry 2017), this is one of the methods that determine the orientations of the images of a molecule, before its $3$-dimensional shape is reconstructed from them. In robot mapping, the same problem for the poses $(\bf{x}_i,R_i)\in\SE_3$ of a robot along its path is pose-graph optimization; the SE-Sync algorithm of Rosen, Carlone, Bandeira and Leonard solves a convex relaxation of it and certifies that the solution found is the global optimum.
+\end{appl}
 
 
 
@@ -560,7 +571,7 @@ We've seen that bundles are, in categorical terms, pushouts (i.e., quotients of 
     A smooth section of a smooth \gls{fb} $E\overset{\pi}{\to}M$ is a smooth map $\sigma:M\to E$ such that $\pi\circ \sigma=\id_M$. The space of all sections, with the compact-open topology, is denoted $\Gamma^\infty_M(E)$. If $U\subset M$ is an open subset, or more generally an immersed submanifold, then a \emph{local section} over $U$ is a section of the restricted bundle $\restr{E}{U}$, and the space of all local sections over $U$ is denoted $\Gamma^\infty_U(E)=\Gamma^\infty(\restr{E}{U})$.
 \end{defn}
 \begin{rem}
-    It is not in general true that every local section can be realized as a restriction of a global section. For example, the two-fold cover of the circle $\bbS^1\to \bbS^1$ has no global sections at all. More broadly, the properties of bundles that prevent an extension of local structures to global ones are called \emph{obstructions}. The obstructions to the existence of global sections turn out to be of purely algebraic-topological nature and are described by cohomology, as we will see in Part~\ref{Part III}.
+    It is not in general true that every local section can be realized as a restriction of a global section. For example, the two-fold cover of the circle $\bbS^1\to \bbS^1$ has no global sections at all. More broadly, the properties of bundles that prevent an extension of local structures to global ones are called \emph{obstructions}. The obstructions to the existence of global sections turn out to be of purely algebraic-topological nature and are described by cohomology, as we will see in \Part~\ref{Part Homology}.
 \end{rem}
 
 
@@ -719,7 +730,7 @@ We've established that \glspl{fb} are, roughly speaking, classified by homotopy-
 The above corollary shows the importance of the computation of homotopy groups of at least the classical Lie groups. Interestingly, many of these groups can be computed \emph{using} certain \glspl{fb}. We will begin to do this in \S\ref{sec: flag manifolds}.
 \begin{equation*}
     \boxed{\begin{array}{c}
-        \text{Our ultimate goal for Part \ref{Part III} will be to extend \eqref{FB(G) and homotopy(G)}}\\
+        \text{Our ultimate goal for Part \ref{Part Homology} will be to extend \eqref{FB(G) and homotopy(G)}}\\
         \text{to arbitrary base manifolds using the theory of characteristic classes.}
     \end{array}}
 \end{equation*}
@@ -1887,9 +1898,9 @@ The above relation can be written as $H^2+1=2H$, and so $(H-1)^2=0$.
 
 The bulk of the proof of Bott periodicity for the K-functors then consists of showing that the maps 
 \[\mu:\rmK(M)\otimes \rmK(\bbS^2)\to \rmK(M\times \bbS^2),\quad \mu_{\Or}:\mathrm{KO}(M)\otimes \mathrm{KO}(\bbS^8)\to \mathrm{KO}(M\times\bbS^8),\]
-are isomorphisms. The following theorem is the main ingredient in complex Bott periodicity, which we state without proof. It can be proven via complex analytic methods, as in Hatcher, or via more general topological arguments, as we will do later. % TODO give this proof
+are isomorphisms. The main ingredient of complex Bott periodicity is the following theorem; \cite[\S~2.1]{HatcherVB} proves it with clutching functions.
 
-\begin{thm}[Fundamental Product Theorem]
+\begin{thm}[Fundamental Product Theorem {{\cite[Thm.~2.2]{HatcherVB}}}]
     The homomorphism $\rmK(M)\otimes \bbZ[H]\slash(H-1)^2\to \rmK(M\times\bbS^2)$ is an isomorphism.
 \end{thm}
 
@@ -2203,7 +2214,7 @@ Then $\psi$ is a diffeomorphism and $\varPhi\circ\psi:[0,1]\times\partial M\to \
     \label{fig:collars}
 \end{figure}
 
-\begin{defn}[Collar]
+\begin{defn}[Collar]\label{defn collar}
     The embedded submanifold $\varPhi(\mathcal{O}_p)$ of a manifold $M$ with a boundary constructed above is called a collar of $M$.
 \end{defn}
 
@@ -2230,11 +2241,11 @@ Clearly $\varPhi$  is a topological embedding with a closed image (it's surjecti
 
 Now let $\pi:M\sqcup N\to X$ be the quotient map on whose fibers $\varPhi$ is constant. Then $\varPhi$ descends to $\wt{\varPhi}:X\to [-1,1]\times\partial M$. $\varPhi$ is continuous and bijective, $\wt{\varPhi}(K)=\varPhi(\pi^{-1}(K))$ is closed for any compact $K$ (because $\varPhi$ is closed and $\pi$ is continuous), so $\wt{\varPhi}$ is closed too. Therefore, $\wt{\varPhi}$ is a homeomorphism and therefore, a diffeomorphism, and $X$ is a quotient manifold. Alternatively, this follows from the \emph{closed graph theorem}, which states that the graph of any continuous mapping into a Hausdorff space is closed.
 
-\begin{defn}[Gluing of manifolds]
+\begin{defn}[Gluing of manifolds]\label{defn gluing of manifolds}
     The construction described above is called the gluing of two manifolds with diffeomorphic boundaries, denoted by $M\cup_h N$. See Figure~\ref{fig:collars}.
 \end{defn}
 
-\begin{defn}[Connected sum]\index{Connected sum of manifolds}
+\begin{defn}[Connected sum]\label{defn connected sum}\index{Connected sum of manifolds}
     Let $M_i$, $i=1,2$ be two connected manifolds without boundaries and $M_i'=M_i\setminus U_i$, where $U_i$ is a coordinate ball. We can pick two diffeomorphisms $h_i:\partial M_i'\to \bbS^{n-1}$, $i=1,2$. Then we define the connected sum as the gluing along $h_1\circ h_2^{-1}$:
     \[M_1 \# M_2\coloneqq M_1'\cup_{h_1\circ h_2^{-1}}M_2'.\]
 \end{defn}
@@ -3414,7 +3425,7 @@ Note that any \emph{linear isomorphism} $f:V\to V'$ induces a map $\mathcal{O}(f
     Exercise.
 \end{proof}
 
-\begin{xca}
+\begin{xca}\label{xca mobius nonorientable}
 \begin{enumerate}
     \item Show that the M\"obius band is non-orientable as a line bundle over the circle.
     \item Show that the M\"obius band is non-orientable as a manifold.

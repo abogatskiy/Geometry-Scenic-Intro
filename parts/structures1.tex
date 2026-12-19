@@ -2910,6 +2910,20 @@ In particular, a first-order ODE $u_x=f(x,u)$ admitting a one-parameter symmetry
     which is a first-order Riccati equation \index{Equation!Riccati} for $w=v_x=u_x/u$. We have thus recovered the well-known correspondence between second-order linear ODEs and first-order Riccati equations. Note that this transformation is nonlocal since $u=\exp \left(\int w(x)\dd x\right)$.
 \end{example}
 
+\begin{appl}[Bicycle tracks and the hatchet planimeter {{\cite{Foote,LeviTabachnikov}}}]\label{appl bicycle}
+    Model a bicycle by a segment of length $\ell$, with the front wheel at $\bf{x}_f(t)=(x_f,y_f)$, steered at will, and the rear wheel at $\bf{x}_f-\ell(\cos\theta,\sin\theta)$. The rear wheel cannot skid, so its velocity is parallel to $(\cos\theta,\sin\theta)$, which gives $\ell\dot\theta=\dot y_f\cos\theta-\dot x_f\sin\theta$. In terms of $w=\tan\frac\theta2$ this is the Riccati equation
+    \[2\ell\dot w=\dot y_f-2\dot x_fw-\dot y_fw^2,\]
+    and, as in the last example, $w=u^1\slash u^2$ for the solutions of the linear system
+    \[\dot{\bf{u}}=\frac1{2\ell}\begin{pmatrix}-\dot x_f&\dot y_f\\\dot y_f&\dot x_f\end{pmatrix}\bf{u}.\]
+    Its matrix is traceless, so the map taking $\theta(0)$ to $\theta(T)$ is the action on the circle of directions $\RP^1$ of a matrix $M\in\SL_2(\bbR)$: a M\"obius transformation. When the front wheel returns to its starting point, $M$ is the \emph{monodromy} of its track. If $\lvert\tr M\rvert>2$, $M$ has two real eigenlines, so there are two closed rear tracks, one attracting the others and one repelling them; if $\lvert\tr M\rvert<2$, the rear track never closes up, unless $M$ has finite order (Figure~\ref{fig bicycle}). For a front track that is a circle of radius $R>\ell$, both closed rear tracks run along the concentric circle of radius $\sqrt{R^2-\ell^2}$, with the rear wheel following the front one at a constant angle, either behind it (the attracting track) or ahead of it (the repelling one). Menzin conjectured in 1906 that the monodromy is of the first kind whenever the front track encloses an area greater than $\pi\ell^2$, and Levi and Tabachnikov proved it for convex front tracks. For a small loop, $M$ is close to $\rmI_2$, and the rear wheel turns by the enclosed area divided by $\ell^2$, up to higher order: this is the \emph{hatchet planimeter} of Prytz (1875), a bent rod with a point and a blade, which measures areas by this rotation.
+\end{appl}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/bicycle}
+    \caption{Tracks of a bicycle of length $\ell=1$ whose front wheel (black dot) goes around a circle (thick), and of its rear wheel (white dot), starting in the position of the thick segment (Application~\ref{appl bicycle}). (a) $R=1.15$: the rear track tends to the circle of radius $\sqrt{R^2-\ell^2}$. (b) $R=\frac12$: the rear track turns forever, with cusps where the rear wheel reverses.}\label{fig bicycle}
+\end{figure}
+
 If a higher-order ODE admits several symmetries, then it may be reducible in order more than once. However, unless the symmetry group has additional structure, we may not be able to make a full reduction since the reduced equations may not inherit the full symmetry group of the original equation.
 
 \begin{thm}[{{\cite[Thm.~6.23]{OlverEquiv}}}]\label{thm 6.23 Olver}
@@ -4540,6 +4554,12 @@ Thus, barring algebraic complications, the normalization procedure provides a si
 \begin{example}
     Consider the joint action $(\bf x,\bf y)\mapsto (R\bf x+\bf a,R\bf y+\bf a)$ of the Euclidean group $(R,\bf a)\in\SE_2$ on pairs of vectors $(\bf x,\bf y)\in M=\bbR^2\times\bbR^2$. The action is free on $M\setminus \varDelta$, where $\varDelta=\{\bf x=\bf y\}$ is the diagonal. The lifted invariants are the components of $\bf z=R\bf x+\bf a$, $\bf w=R\bf y+\bf a$. We normalize $\bf z=0$ by setting $\bf a=-R\bf x$. The remaining normalized invariant now reduces to $\bf w=R(\bf y-\bf x)$. Away from the diagonal, we can further normalize the second component of $\bf w$ to be zero by specifying the rotation matrix $R$ to have angle $\phi=-\arg(\bf y-\bf x)$; this amounts to picking the slice $\varSigma=\{(0,0,d,0)\}$. The resulting normalizations specify the right moving frame for the joint Euclidean action. The first component of $\bf w$ then reduces to the distance $\lVert \bf x-\bf y\rVert$, which forms the fundamental joint invariant for the Euclidean group. A similar construction for the $n$-dimensional Euclidean group $\rmE_n$ provides a simple proof of an analytical version of a theorem by Weyl that the only joint Euclidean invariants are functions of the distances between points. Extensions to joint invariants for other transformation groups are straightforward.
 \end{example}
+
+\begin{appl}[Frames in AlphaFold {{\cite{AlphaFold}}}]\label{appl alphafold}
+    A protein is a chain of amino acids, and its shape is fixed, up to rigid motions, by the positions of three backbone atoms $\mathrm N$, $\mathrm C_\alpha$, $\mathrm C$ of each amino acid. The joint action of $\SE_3$ on triples $(\bf{x}_1,\bf{x}_2,\bf{x}_3)$ of points of $\bbR^3$ is free away from collinear triples, and normalization, as in the last example, gives a moving frame: translate $\bf{x}_2$ to $0$, then rotate $\bf{x}_3-\bf{x}_2$ onto the positive $x^1$-axis and $\bf{x}_1-\bf{x}_2$ into the half-plane $x^3=0$, $x^2>0$. Explicitly, the frame $T=(R,\bf{x}_2)\in\SE_3$ has the columns $\bf{e}_1,\bf{e}_2,\bf{e}_1\times\bf{e}_2$ of $R$ obtained by the Gram-Schmidt process from $\bf{x}_3-\bf{x}_2$ and $\bf{x}_1-\bf{x}_2$, and the right moving frame is $T^{-1}$. Every point $\bf{y}$ expressed in the frame, $T^{-1}\bf{y}=R^\top(\bf{y}-\bf{x}_2)$, is an invariant, and the relative frames $T_i^{-1}T_j$ of two amino acids are joint invariants.
+
+    AlphaFold~2, which predicts the shape of a protein from its sequence of amino acids, works with exactly these frames: it represents each amino acid by a frame $T_i$, starts with all frames at the origin, updates them step by step, and lets amino acids exchange information through quantities such as $\left\lVert T_i\bf{p}-T_j\bf{q}\right\rVert$ for points $\bf{p},\bf{q}$ given in local coordinates. These are joint invariants, so a rigid motion of the whole chain does not change anything the network computes except the final placement, and the network never has to learn the symmetry. Its training loss compares the predicted frames with the true ones, computed by the Gram-Schmidt construction above, again through joint invariants. For this work Hassabis and Jumper received half of the 2024 Nobel Prize in Chemistry.
+\end{appl}
 
 
 \section{Prolongation and differential invariants}\label{sec: prolongation of moving frames}
@@ -12399,11 +12419,11 @@ Since $\wt{Q}$ is a $\sfI$-symmetric quadratic form, it can be diagonalized by a
 
 \begin{defn}[Principal data]
     \begin{enumerate}
-        \item The eigenvalues $k_1\geq k_2$ of the shape operator $N_\ast$ at $p\in \varSigma$ are called the \emph{principal curvatures}.\index{Principal curvatures}
+        \item The eigenvalues $k_1\geq k_2$ of $-N_\ast$, the negative of the shape operator, at $p\in \varSigma$, i.e., of $\sfI^{-1}\circ\wt{Q}$, are called the \emph{principal curvatures}.\index{Principal curvatures}
         \item The unit eigenvectors $v_1,v_2$ of $\dd e_3$ are called the \emph{principal directions}.\index{Principal directions}
-        \item The \emph{Gauss curvature} of $\varSigma$ is $K\coloneqq \kappa_1\kappa_2$. It also satisfies the \emph{Gauss equation}\index{Gauss curvature}\index{Equation!Gauss}
-        \[K=\det\left(\sfI^{-1}\circ \wt{Q}\right)=\frac{LN-M^2}{EG-F^2}.\]
-        \item The \emph{mean curvature}\index{Mean curvature} of $\varSigma$ is $H\coloneqq \frac12(\kappa_1+\kappa_2)=\frac12\tr\left(\sfI^{-1}\circ \wt{Q}\right)$. Note that its sign depends on the orientation of the surface, so it is a \emph{pseudoscalar}. Surfaces with identically vanishing mean curvature are called \emph{minimal}. $\wt{Q}$ can be uniquely decomposed as
+        \item The \emph{Gauss curvature} of $\varSigma$ is $K\coloneqq k_1k_2$. It also satisfies the \emph{Gauss equation}\index{Gauss curvature}\index{Equation!Gauss}
+        \[K=\det\left(\sfI^{-1}\circ \wt{Q}\right)=\frac{eh-f^2}{EG-F^2}.\]
+        \item The \emph{mean curvature}\index{Mean curvature} of $\varSigma$ is $H\coloneqq \frac12(k_1+k_2)=\frac12\tr\left(\sfI^{-1}\circ \wt{Q}\right)$. Note that its sign depends on the orientation of the surface, so it is a \emph{pseudoscalar}. Surfaces with identically vanishing mean curvature are called \emph{minimal}. $\wt{Q}$ can be uniquely decomposed as
         \[\wt{Q}=Q+H\cdot \sfI,\]
         where $Q$ is the traceless part of $\wt{Q}$, called the \emph{Hopf differential}.\index{Hopf differential}
     \end{enumerate}
@@ -12789,6 +12809,10 @@ We are now ready to prove that $K$ is an intrisic quantity, i.e., it depends onl
     Finally, we check that $\alpha=\frake^\ast\omega_2^1$, so, by \eqref{eq 2.14 Ivey}, $\kappa=\frake^\ast K$.
 \end{proof}
 
+\begin{appl}[Shaping sheets by growth {{\cite{SharonBuckling,KleinEfratiSharon,Gladman4D}}}]\label{appl growing sheets}
+    A thin elastic sheet bends easily but resists stretching, so it takes a shape whose induced metric is close to the metric its material prefers. If a flat sheet grows or swells by a factor $\rme^u$ that varies from point to point, the preferred metric is $\rme^{2u}\left(\dd x^2+\dd y^2\right)$, with the Gauss curvature $K=-\rme^{-2u}(u_{xx}+u_{yy})$ by Example~\ref{ex Gauss curvature in orthogonal coords}. Where $K\neq0$, the sheet cannot remain flat, by Theorem~\ref{thm egregium}: it must bend into a curved surface. Excess growth near the edge, as in the leaves of lettuce or the petals of many flowers, gives $K<0$, and the edge buckles into waves, which repeat on smaller scales towards the edge, as on a torn plastic bag. Klein, Efrati and Sharon programmed this: they made gel discs that shrink, when heated, by a prescribed factor depending on the distance from the center, and obtained the domes, saddles and wavy discs predicted by the sign of $K$. In \emph{4D printing}, a printer deposits a hydrogel ink whose embedded fibers, aligned by the flow, make it swell more across the print path than along it; designed paths then make a flat print fold into a prescribed curved shape, such as an orchid, when placed in water.
+\end{appl}
+
 Having constructed $h$, we can finally define a natural orthonormal frame. Note that when the eigenvalues $k_1,k_2$ coincide, they may not be differentiable functions of the point of $\varSigma$. Such points, where $k_1=k_2$, are called \emph{umbilic}. For example, all points of the round sphere are umbilic. Away from umbilic points, $k_1$ and $k_2$ are smooth functions, and we may further adapt the frames by diagonalizing $h$. 
 
 \begin{xca}
@@ -12814,6 +12838,10 @@ Having constructed $h$, we can finally define a natural orthonormal frame. Note 
 \begin{proof}
     Away from umbilic points, local Darboux frames $(e_1,e_2)$ exist. The flows of these two vector fields generate local coordinates via $m=\Fl^{e_1}_x\circ \Fl^{e_2}_y(m_0)$, and by construction the coordinate lines are lines of curvature (i.e., their tangent directions are principal), so $\sfII$ is diagonalized. Since principal directions are orthogonal (because $\sfII$ is symmetric), the coordinate vector fields $\partial_u$ and $\partial_v$ are orthogonal, hence $\sfI$ is also diagonalized.
 \end{proof}
+
+\begin{appl}[Glass facades {{\cite{LiuPottmann,PottmannMultilayer}}}]\label{appl glass facades}
+    Freeform glass roofs are built from flat glass panels carried by steel beams, which are cut from flat plates and stand orthogonally to the surface. A beam along a curve $\gamma$ on $\varSigma$, with unit normal $N=e_3$, fills a strip of the ruled surface $\bf{y}(s,t)=\gamma(s)+tN(s)$, and it can be cut from a flat plate only if this strip is flat. Its tangent plane is spanned by $N$ and $\dot\gamma+t\dot N$, where $\dot\gamma$ and $\dot N$ are tangent to $\varSigma$. In a Darboux frame, the derivative of $e_3$ in the direction $e_i$ is $-k_ie_i$, since $h$ is diagonal; so $\dot N$ is parallel to $\dot\gamma$ exactly when $\gamma$ is a line of curvature, and away from umbilic points only then is the tangent plane of $\bf{y}$ constant along each ruling. In that case the Gauss map of $\bf{y}$ has rank $\leq1$, so $\bf{y}$ is flat. So the beams should run along the lines of curvature, the coordinate lines of Lemma~\ref{lem line of curvature coordinates}. Architectural geometry discretizes this: in the \emph{conical meshes} of Liu, Pottmann and their coauthors, the faces are planar quadrilaterals, the four face planes at each vertex touch a common cone of revolution, and the edges discretize the lines of curvature. Such meshes have offsets at a constant distance between corresponding faces, for multi-layer constructions, and support structures whose beams meet at each node along a common line, the axis of the cone. Optimization turns a designed surface into a mesh of this kind.
+\end{appl}
 
 Thus, Darboux frames provide the necessary unique lifting of $\varSigma$ into $\SE_3$, and $H,K$ become well-defined differential invariants. The main question now is: to what extent do the functions $H$ and $K$ determine the surface? That is, given an open subset $U\subset\bbR^2$ and functions $H,K\in C^\infty(U)$, does there exist (locally) a map $\bf{x}:U\to \bbE^3$ such that $H$ and $K$ are (the pullbacks of) the mean and Gauss curvatures of $\varSigma=\bf{x}(U)$? There are certain inequalities on admissible pairs of functions because $H,K$ are symmetric functions of the principal curvatures (so, e.g., $H=0$ implies $K\leq 0$). However, stronger compatibility conditions are uncovered when one differentiates and checks that mixed partials commute (in the spirit of the Frobenius Theorem). But first, consider the following two examples of surfaces which demonstrate that $H$ and $K$ don't uniquely determine an immersed surface even in the absence of umbilic points.
 
@@ -13043,7 +13071,7 @@ Note that the immersion $\bf{x}$ needs to be specified to claim uniqueness up to
 
 
 
-\section{\texorpdfstring{\gls{eds}}{EDS} for surfaces}
+\section{\texorpdfstring{\gls{eds}}{EDS} for surfaces}\label{sec: eds for surfaces}
 
 
 In this \sect\ we put the above discussion in terms of the theory of \glspl{eds} developed in the preceding \chap, and consider some related examples of geometric \glspl{eds}. First let us define the simple \emph{tautological} \gls{eds} for immersed surfaces in $\bbE^3$. This is the Pfaffian system on the orthonormal bundle $\SE_3$ generated by the single form $\theta^3$:
@@ -13505,6 +13533,14 @@ It is no accident that these examples can be derived from \gls{ma} equations. In
     \[\varPsi=\dd p\wedge \dd q-(1+p^2+q^2)^2\dd x\wedge \dd y.\]
     These conditions on the curvatures $H,K$ of a surface are examples of Weingarten equations, and are naturally modeled by an \gls{eds} on the coframe bundle (see below.)
 \end{example}
+
+\begin{appl}[Freeform lenses and designed caustics {{\cite{RiesMuschaweck,Schwartzburg}}}]\label{appl caustic design}
+    A lamp or a lens should often distribute light in a prescribed way, e.g., a street light should illuminate a rectangle of road evenly, and a headlamp should not dazzle oncoming drivers. Consider a thin lens of refractive index $n$, flat on one side and the graph of a function $h(x,y)$ with small slopes on the other, lit by a parallel beam with intensity $f(x,y)$. A ray through the point $\bf{x}=(x,y)$ leaves the lens deflected towards the thicker side by the angle $(n-1)\nabla h$, approximately, and reaches a screen at the distance $L$ at the point
+    \[T(\bf{x})=\bf{x}+L(n-1)\nabla h(\bf{x})=\nabla z(\bf{x}),\qquad z=\tfrac12\lVert\bf{x}\rVert^2+L(n-1)h.\]
+    The light arriving at the screen has the intensity $g$ there iff $f\,\dd x\wedge\dd y=T^\ast(g\,\dd x\wedge\dd y)$, i.e.,
+    \[g(z_x,z_y)\left(z_{xx}z_{yy}-z_{xy}^2\right)-f(x,y)=0,\]
+    a Monge-Amp\`ere equation \eqref{eq 7.18 Ivey} with $A=B=C=0$, $E=g(p,q)$, $D=-f$. Since $AC-B^2-DE=fg>0$, it is elliptic. When $f$ and $g$ have the same total mass, it has a convex solution, unique up to a constant (in a weak sense, by a theorem of Brenier), whose gradient $T$ moves the light distribution $f$ to $g$ with the least total squared displacement. Without the approximation, reflectors and lenses give Monge-Amp\`ere equations of the same type, and they are solved numerically in the design of freeform optics for lighting. Schwartzburg, Testuz, Tagliasacchi and Pauly used this to mill transparent plates whose caustics, on a wall behind them, form prescribed images, such as portraits.
+\end{appl}
 
 The characteristic systems for a \gls{ma} equation may be defined in a way similar to \S\ref{sec: hyperbolic EDS}. Namely, suppose $\calI$ is hyperbolic, i.e., there exist two decomposable $2$-forms in $\calI$ which are linearly independent modulo $\theta$, and such that $\calI=\<\theta,\omega_1\wedge\pi_1,\omega_2\wedge\pi_2\>_{\mathrm{alg}}$. Then their respective factors form the two characteristic systems 
 \[\calM_i=\<\theta,\omega_i,\pi_i\>.\]
@@ -14303,7 +14339,10 @@ The geometric source of a spectral parameter is a symmetry. For pseudospherical 
     (2) With $u'$ as in (1), $F(\lambda)$ is the frame of the pseudospherical surface of $u'$ in its asymptotic coordinates $(x',y')$, and by \eqref{eq 7.22 Ivey}, this surface $\bf{x}'$ satisfies
     \[\dd\bf{x}'=F(\lambda)(\cos u,-\sin u,0)\,\dd x'+F(\lambda)(\cos u,\sin u,0)\,\dd y'.\]
     On the other hand, differentiating $\eta=F^{-1}\dd F$ in $\lambda$ gives $\dd\left((\partial_\lambda F)F^{-1}\right)=F(\partial_\lambda\eta)F^{-1}$, and $FA_{\bf{a}}F^{-1}=A_{F\bf{a}}$ for $F\in\SO_3$. Here $\lambda\partial_\lambda\eta=-\lambda^{-1}U_1\dd x+\lambda V_1\dd y$, where $U_1$, $V_1$ are the parts of $U(1)$, $V(1)$ containing $\sin u$ and $\cos u$, with $U_1=A_{(\cos u,-\sin u,0)}$ and $V_1=A_{(-\cos u,-\sin u,0)}$. So
-    \[-\lambda\,\dd\left((\partial_\lambda F)F^{-1}\right)=A_{\bf{w}},\qquad\bf{w}=F(\cos u,-\sin u,0)\,\lambda^{-1}\dd x+F(\cos u,\sin u,0)\,\lambda\,\dd y=\dd\bf{x}',\]
+    \begin{gather*}
+        -\lambda\,\dd\left((\partial_\lambda F)F^{-1}\right)=A_{\bf{w}},\\
+        \bf{w}=F(\cos u,-\sin u,0)\,\lambda^{-1}\dd x+F(\cos u,\sin u,0)\,\lambda\,\dd y=\dd\bf{x}',
+    \end{gather*}
     and $\bf{x}_\lambda=\bf{x}'$ up to a translation.
 \end{proof}
 
@@ -14357,7 +14396,7 @@ In terms of the angle $\phi$ between $e_1$ and $\dot\gamma(t)$, we have
 \[\kappa_{\mathrm{g}}(t)=\omega(\dot\gamma(t))+\dot\phi(t).\]
 
 
-\begin{prop}
+\begin{prop}\label{prop gauss-bonnet disc}
     Let $(\varSigma,\sfg)$ be a compact oriented Riemannian surface, with connected boundary $\partial \varSigma$, diffeomorphic to a subset of $\bbR^2$. Let its Gaussian curvature be $K$ and its canonical area form $\sfv_\sfg$. Let $s$ be the arclength parameter along $\partial \varSigma$ and let $\kappa_{\mathrm{g}}$ be the signed geodesic curvature of $\partial \varSigma$ (on which the direction is induced by orientation). Then 
     \[\int_\varSigma K\sfv_\sfg=-\oint_{\partial \varSigma}\kappa_{\mathrm{g}}\dd s+2\pi.\]
 \end{prop}
@@ -14380,6 +14419,12 @@ In terms of the angle $\phi$ between $e_1$ and $\dot\gamma(t)$, we have
     \end{enumerate}
     So $\phi^0(1)-\phi^0(0)$ is the \emph{total curvature} of $\gamma$, which is  $2\pi$ by the \emph{Hopf Umlaufsatz}: indeed, curvature is the rate of rotation of the tangent to the curve in $\bbR^2$, and so the total curvature is the total change of that angle. But it is easy to see that replacing the tangent line with the line passing through two different points $\gamma(s_1),\gamma(s_2)$, $s_1\leq s_2$, on the curve gives a homotopy, where the original angle is the value along the diagonal $s_1=s_2$, and the total change from $(s_1,s_2)=(0,0)$ to $(1,1)$ is independent of the path taken within the triangle $0\leq s_1\leq s_2\leq 1$. On the other hand, if $s_1=0$ if fixed and $s_2$ increases to $1$, the change is obviously $\pi$ assuming $\gamma$ is a simple closed curve, and similarly for the segment from $(0,1)$ to $(1,1)$.
 \end{proof}
+
+\begin{appl}[Light in a coiled fiber {{\cite{TomitaChiao}}}]\label{appl coiled fiber}
+    Let $\varSigma$ be as in the proposition, $\gamma$ its boundary, and let $X$ be parallel along $\gamma$. Measured in the frame $(e_1,e_2)$ on $\varSigma$, the angle of $X$ changes by $-\oint_\gamma\omega=-\int_\varSigma\dd\omega=\int_\varSigma K\sfv_\sfg$ in one turn, by the parallel transport equation $\omega(\dot\gamma)+\dot\phi=0$. On the unit sphere, $K=1$: a vector parallel transported around a simple closed curve comes back rotated by the area it encloses.
+
+    Linearly polarized light travels through an optical fiber, which is coiled in space along a curve $\bf{c}(s)$ with unit tangent $\bf{t}(s)$. The polarization vector $\bf{p}$ stays orthogonal to $\bf{t}$, and it does not rotate around $\bf{t}$: $\dot{\bf{p}}$ is a multiple of $\bf{t}$. Regarding $\bf{p}$ as a tangent vector to the unit sphere at $\bf{t}(s)$, this says that $\bf{p}$ is parallel along the curve $\bf{t}(s)$ on $\bbS^2$, since the derivative of $\bf{p}$ along $\bf{t}(s)$ has no component tangent to the sphere. So if the fiber enters and leaves in the same direction, the polarization comes out rotated by the solid angle enclosed by the curve $\bf{t}(s)$ on $\bbS^2$, a quantity that depends on the shape of the coil but not on its size. Tomita and Chiao wound fibers into helices, whose tangents trace circles of latitude, and measured the predicted rotations.
+\end{appl}
 
 
 In the next theorem we consider a generalization of this result for \emph{piecewise smooth} curves. Namely, a \emph{polygon} in $\varSigma$ is a simple closed curve which is a smooth embedding on each interval $[t_i,t_{i+1}]$ of some partition $0=t_0<\cdots<t_{n+1}=1$. Thus, the one-sided derivatives $\dot\gamma(t_i\pm 0)$ exist but may not coincide. It is clear how to define the vertices and the edges of the polygon. At each vertex $\gamma(t_i)$ we also define the \emph{interior angle} $\iota_i$ as the oriented angle from $\dot\gamma(t_i+0)$ to $-\dot\gamma(t_i-0)$ (if they point in the same direction, then one defines the angle to be either $0$ or $2\pi$ based on the orientation of the nearby pairs $(\dot\gamma(t_i+\epsilon),-\dot\gamma(t_i-\epsilon))$ for small $\epsilon>0$).
@@ -14425,7 +14470,7 @@ One can prove directly that the quantity $V-E+F$ is independent of the triangula
 \end{proof}
 
 \begin{xca}\label{xca euler characteristic genus}
-    It turns out that $\chi(\varSigma)$ completely classifies closed oriented surface up to homeomorphism. Show that a surface of genus $g$ has $\chi=2-2g$.
+    It turns out that $\chi(\varSigma)$ completely classifies closed connected oriented surfaces up to diffeomorphism (Theorem~\ref{thm classification of surfaces}). Show, with a triangulation, that a sphere with $g$ handles has $\chi=2-2g$.
 \end{xca}
 
 The most immediate implications of this theorem are the connections between the bounds on the values of $K$ and the topology of $\varSigma$. For example, if $\varSigma$ admits a flat metric, then it must be (homeomorphic to) a torus, and if it admits a metric of everywhere positive curvature, then it must be a sphere. If $K$ is everywhere negative, then an upper bound on its values puts a lower bound on the genus $g>0$.
@@ -14482,6 +14527,22 @@ One can prove directly that $\ind X=\chi(\varSigma)$ for any admissible $X$, as 
     \[\ind X=\chi(\varSigma)=\int_\varSigma K\sfv_\sfg.\]
     The generalization of the equality $\ind X=\chi(M)$ to closed manifolds $M$ of arbitrary dimensionality was obtained by Hopf in 1921 and is known as the Poincar\'e-Hopf Theorem. \index{Theorem!Poincar\'e-Hopf} Meanwhile, the generalization of the Gauss-Bonnet Theorem to closed oriented manifolds of arbitrary even dimensionality was completed by Chern in 1944 and is known as the Chern-Gauss-Bonnet Theorem. We will prove both of these generalizations as part of our discussion of characteristic classes.
 \end{rem}
+
+\begin{appl}[Twelve pentagons {{\cite{CasparKlug,Bausch}}}]\label{appl twelve pentagons}
+    Suppose a sphere is divided into pentagons and hexagons, with three at each vertex, as a football, the carbon molecule $\mathrm C_{60}$, or the protein shell of many viruses. Subdividing each face into triangles from an interior point does not change $V-E+F$, so $V-E+F=\chi\left(\bbS^2\right)=2$ by Theorem~\ref{thm gauss-bonnet}. With $p$ pentagons and $h$ hexagons, $2E=3V=5p+6h$ and $F=p+h$, so
+    \[2=V-E+F=\frac{5p+6h}3-\frac{5p+6h}2+p+h=\frac p6:\]
+    there are exactly $12$ pentagons, whatever the number of hexagons. Dually, in a triangulation of the sphere, $2E=3F$ gives $\sum_v(6-\deg v)=6V-2E=6\chi=12$. Gauss-Bonnet makes this geometric: in a nearly regular triangular lattice the curvature concentrates at the vertices of degree $\neq6$, a vertex of degree $5$ being the tip of a cone with the angle defect $\frac\pi3$ (Figure~\ref{fig disclination}), and twelve of them supply the total curvature $4\pi$. Caspar and Klug explained the shells of icosahedral viruses in this way: they consist of $60T$ protein units, grouped into $12$ pentamers at the vertices of an icosahedron and $10(T-1)$ hexamers, with $T=a^2+ab+b^2$ for integers $a,b\geq0$. Physicists call a vertex of degree $6-q$ a \emph{disclination} of charge $q$. In crystals of colloidal particles on spherical droplets, the total charge is $12$ as it must be, but on large droplets the single disclinations are replaced by short chains of alternating charges $+1$ and $-1$, with net charge $+1$, the \emph{grain boundary scars} observed by Bausch and coauthors.
+\end{appl}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/disclination}
+    \caption{(a) The triangular lattice; removing the shaded sector of angle $\frac\pi3$ and gluing its two dashed edges produces (b) a cone with a vertex of degree five, here flattened by spreading the remaining five sectors over the full angle. The thick solid edges join the center to its neighbors.}\label{fig disclination}
+\end{figure}
+
+\begin{appl}[Why fusion reactors are tori {{\cite{Helander}}}]\label{appl tokamak}
+    A plasma at a hundred million degrees cannot touch any wall, but its charged particles spiral tightly around the lines of a magnetic field $\bf{B}$, so it can be held by a field whose lines stay inside a bounded region. In a magnetic bottle, the field lines lie on nested closed surfaces, the \emph{flux surfaces}, which are the level sets of a function with nonvanishing gradient, and $\bf{B}$ must not vanish on them, since near a zero of $\bf{B}$ the particles escape. So each flux surface is a connected closed surface, oriented by the gradient as its normal, with a nowhere vanishing tangent vector field. By Theorem~\ref{thm poincare-hopf}, its Euler characteristic is $0$, so by Exercise~\ref{xca euler characteristic genus} it is a torus: a spherical magnetic bottle is impossible, and the tokamaks and stellarators of fusion research are toroidal.
+\end{appl}
 
 
 

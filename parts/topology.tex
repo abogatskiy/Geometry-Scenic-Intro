@@ -1407,6 +1407,10 @@ This can be interpreted as saying that the embedding $\sigma_X$ looks the same r
     Formalize the statement that there \emph{is} a ``canonical'' isomorphism between a vector space with a metric (or any other non-degenerate pairing of vectors) and its dual. In other words, non-natural constructions can become natural in a properly ``enriched'' category, where objects have more structure\index{Enriched category}.
 \end{xca}
 %
+\begin{hrem*}
+    Categories, functors and natural transformations were introduced by Eilenberg and Mac Lane in ``General theory of natural equivalences'' (1945). In their work on group extensions and the cohomology of spaces they kept meeting isomorphisms that were ``natural'', i.e.\ independent of choices, and needed a precise meaning for the word; the double dual of the last example was their first illustration. Mac Lane later summarized the order of ideas: categories were defined in order to define functors, and functors in order to define natural transformations. For a decade the language was used mainly in algebraic topology and homological algebra, and it spread through the rest of mathematics with Grothendieck's work on sheaves and algebraic geometry in the late 1950s.
+\end{hrem*}
+%
 \begin{xca}[From \cite{Leinster}]
     Let $\mathsf{FinBij}$ be the category of finite sets and bijections. Given $X\in\mathsf{FinBij}$, let $\mathrm{Sym}(X)$ be the set of permutations on $X$ (the set of all bijections $\pi:X\to X$) and let $\mathrm{Ord}(X)$ be the set of all total orders on $X$ (which are essentially just strings $x_0\le x_1\le\cdots\le x_n$). Extend $\mathrm{Sym}$ and $\mathrm{Ord}$ to functors $\mathsf{FinBij}\to\mathsf{Set}$ (i.e., provide an arrow map, an object map has already been given) \emph{in a natural way} (it is important that $\mathsf{FinBij}$ is equipped with bijections only whereas $\mathsf{Set}$ is not). Exhibit isomorphisms $\mathrm{Sym}(X)\simeq\mathrm{Ord}(X)$ for every finite set $X$, but show that it is \emph{impossible} for there to exist a natural isomorphism (or indeed, any natural transformation at all!) $\alpha:\mathrm{Sym}\to\mathrm{Ord}$. \emph{Hint:} consider identity permutations.
 \end{xca}
@@ -4807,6 +4811,27 @@ This is the heart of the matter: near a critical point, $f$ squashes a small bal
     \end{enumerate}
 \end{rem}
 
+Even the easy case of Sard's theorem has global consequences. A noncompact manifold may need infinitely many connected chart domains, but a chart domain need not be connected, and then $n+1$ charts always suffice.
+
+\begin{thm}\label{thm n+1 charts}\index{Atlas!with $n+1$ charts}
+    Every smooth $n$-manifold $M$ has a smooth atlas consisting of $n+1$ charts.
+\end{thm}
+\begin{proof}
+    \emph{Sets with prescribed largest functions.} Let $\{(U_i,\varphi_i)\}_{i\in\bbN}$ be a countable smooth atlas, $\{\chi_i\}$ a \gls{pou} subordinate to $\{U_i\}$ (Theorem~\ref{prop 1.3.7 RS1}), and $\psi_i=c_i\chi_i$ for constants $c_i>0$ to be chosen. For a finite set $\sigma\subset\bbN$, let
+    \[W_\sigma=\left\{m\in M\;\Big\vert\;\min_{i\in\sigma}\psi_i(m)>\max_{j\notin\sigma}\psi_j(m)\right\},\]
+    the set where the $\psi_i$ with $i\in\sigma$ are the largest ones. Near every point only finitely many $\psi_j$ are nonzero, so $W_\sigma$ is open, and $W_\sigma\subset U_i$ for every $i\in\sigma$, since $\psi_i>0$ on $W_\sigma$. If $\sigma\neq\tau$ have the same number of elements, then $W_\sigma\cap W_\tau=\emptyset$: for $i\in\sigma\setminus\tau$ and $j\in\tau\setminus\sigma$, a point of both sets would have $\psi_i>\psi_j$ and $\psi_j>\psi_i$. A point $m$ lies in some $W_\sigma$ with at most $n+1$ elements unless the $n+2$ largest of the values $\psi_i(m)$ are equal; these values are then positive, since some $\chi_i(m)$ is.
+
+    \emph{No ties.} For a set $S\subset\bbN$ of $n+2$ indices, the constants $(c_i)_{i\in S}$ for which the $\psi_i$, $i\in S$, take a common value $\lambda>0$ at some point $m$ are $c_i=\lambda\slash\chi_i(m)$. They form the image of the smooth map
+    \[\{m\in M\mid\chi_i(m)>0\text{ for }i\in S\}\times(0,\infty)\to\bbR^S,\qquad(m,\lambda)\mapsto\left(\lambda\slash\chi_i(m)\right)_{i\in S},\]
+    which has measure zero by Proposition~\ref{prop mini Sard}, since the source has dimension $n+1$. To choose all the $c_i$ at once, take distinct $t_i\in(0,1)$ and put
+    \[c_i=\sum_{j=0}^{n+1}p_jt_i^j,\qquad p=(p_0,\ldots,p_{n+1})\in\bbR^{n+2}.\]
+    For each $S$, the linear map $p\mapsto(c_i)_{i\in S}$ is invertible, its matrix being a Vandermonde matrix, so the set of $p$ producing a tie on $S$ has measure zero. There are countably many sets $S$, so some $p$ with $\lvert p_0-1\rvert<\frac14$ and $\lvert p_j\rvert<\frac1{4(n+1)}$ for $j\geq1$ produces no tie at all; then $c_i\in\left(\frac12,\frac32\right)$ for all $i$. With these constants, the sets $V_k=\bigcup_{\lvert\sigma\rvert=k+1}W_\sigma$, $k=0,\ldots,n$, cover $M$.
+
+    \emph{Charts.} Each $V_k$ is the disjoint union of countably many open sets $W_\sigma$, each contained in a chart domain $U_i$, say for $i=\min\sigma$. Number these $W_\sigma$ by $l\in\bbN$, and map the $l$-th one into $\bbR^n$ by $\varphi_i$, followed by the diffeomorphism $\bf{y}\mapsto\bf{y}\big/\sqrt{1+\lVert\bf{y}\rVert^2}$ of $\bbR^n$ onto the unit ball and by the translation by $3l\bf{e}_1$. The images are disjoint open subsets of disjoint balls, so together these maps form a chart on $V_k$, smoothly compatible with the given atlas.
+\end{proof}
+
+For $\bbS^n$, two charts suffice, and the atlas of $\RP^n$ in Example~\ref{example smooth atlases} has exactly $n+1$ charts. The theorem also holds for topological manifolds, with a proof from dimension theory: every open cover of an $n$-manifold has a refinement consisting of $n+1$ families of pairwise disjoint open sets \cite{Ostrand}.
+
 
 \section{Immersions and embeddings}\label{sec immersions embeddings}
 
@@ -5077,6 +5102,20 @@ This gives an analytic proof of Theorem~\ref{thm spheres not contractible}, whic
     In a slice chart, take $\varPhi=(x^{m-k+1},\ldots,x^m)$.
 \end{proof}
 So, locally, every embedded submanifold is a regular level set. Globally this fails, as the core circle $C$ of the M\"obius band (Figure~\ref{fig square gluings}) shows. If $C=f^{-1}(0)$ for a function $f$ with $f_{\ast}\neq0$ on $C$, then $f$ takes both signs near every point of $C$, so the complement of $C$ would be the disjoint union of the nonempty open sets $\{f>0\}$ and $\{f<0\}$. But the complement of $C$ in the (open) M\"obius band is connected.
+
+Local defining functions turn the search for extrema on a submanifold into a computation in the ambient space. If $f$ has a local extremum on $S$ at $m$, then every smooth curve in $S$ through $m$ has a critical point there, so $f_{\ast m}$ vanishes on $\T_mS$; but it need not vanish on $\T_mM$.
+
+\begin{prop}[Lagrange multipliers {{\cite[Problem~11-11]{Lee}}}]\label{prop lagrange multipliers}\index{Lagrange multipliers}
+    Let $S\emb M$ be an embedded submanifold with a local defining function $\varPhi=(\varPhi^1,\ldots,\varPhi^k):U\to\bbR^k$ near $m\in S$, and let $f\in C^\infty(M)$. If $m$ is a critical point of $\restr{f}{S}$, in particular a local extremum of $f$ on $S$, then there are numbers $\lambda_1,\ldots,\lambda_k$, the \emph{Lagrange multipliers}, with
+    \[f_{\ast m}=\lambda_1\varPhi^1_{\ast m}+\cdots+\lambda_k\varPhi^k_{\ast m}.\]
+\end{prop}
+\begin{proof}
+    By the level set theorem, $\T_mS=\ker\varPhi_{\ast m}$, and $f_{\ast m}$ vanishes on it. A linear functional that vanishes on the kernel of the surjective linear map $\varPhi_{\ast m}:\T_mM\to\bbR^k$ factors through it: $f_{\ast m}=\lambda\circ\varPhi_{\ast m}$ for a linear $\lambda=(\lambda_1,\ldots,\lambda_k):\bbR^k\to\bbR$.
+\end{proof}
+
+\begin{example}[Rayleigh quotient]\label{example rayleigh}
+    Let $A$ be a real symmetric $n\times n$ matrix and $f(\bf{x})=\bf{x}^\top A\bf{x}$ on $\bbS^{n-1}=\varPhi^{-1}(1)$, $\varPhi(\bf{x})=\lVert\bf{x}\rVert^2$. Then $f_{\ast\bf{x}}(\bf{v})=2\bf{x}^\top A\bf{v}$ and $\varPhi_{\ast\bf{x}}(\bf{v})=2\bf{x}^\top\bf{v}$, so the critical points of $\restr{f}{\bbS^{n-1}}$ are the unit vectors with $A\bf{x}=\lambda\bf{x}$: the Lagrange multiplier is the eigenvalue, and the critical value $f(\bf{x})=\lambda$. Since the sphere is compact, $f$ attains its maximum, so $A$ has a real eigenvector $\bf{x}$. As $A$ preserves $\bf{x}^\perp$, induction on $n$ gives an orthonormal basis of eigenvectors, the spectral theorem for symmetric matrices, and the largest eigenvalue is $\max_{\lVert\bf{x}\rVert=1}\bf{x}^\top A\bf{x}$.
+\end{example}
 
 For an immersed submanifold $S<M$, sufficiently small neighborhoods of points \emph{in $S$} are embedded by Theorem~\ref{thm.local embedding}. However, $S\cap V$ need not be embedded for any neighborhood $V$ of a point in $M$: for the line of irrational slope, $S\cap V$ consists of infinitely many segments accumulating on each other.
 
@@ -8078,6 +8117,24 @@ Since we already know that $\GL_n(\bbK)$ is a smooth manifold, we can use the Le
     Using octonions one can construct in the same way a homeomorphism $\SO_8\cong \bbS^7\times \SO_7$. But in all other cases $\SO_n$ is only a `twisted product' of $\SO_{n-1}$ and $\bbS^{n-1}$, see \cite[Cor.~4D.3]{Hatcher}.
 \end{rem}
 
+\begin{appl}[Selective excitation in MRI {{\cite{PaulySLR}}}]\label{appl slr}
+    In a magnetic field $\bf{B}$, the magnetization $\bf{M}\in\bbR^3$ of the hydrogen nuclei in a small piece of tissue precesses according to the Bloch equation $\dot{\bf{M}}=\gamma\bf{M}\times\bf{B}$, so it moves by rotations. An MRI scanner holds a strong field along one axis; in the frame rotating with the precession it causes, what remains is a field $Gx$ along that axis, from a gradient coil, which depends on the position $x$ along the body, and a radio-frequency field in the transverse plane, which the engineer controls. A pulse is applied in $N$ short steps: at step $n$, a rotation through a small angle $\theta_n$ about the transverse axis at angle $\varphi_n$, followed by the precession through the angle $\psi=\gamma Gx\Delta t$ about the main axis. The task is to choose the $\theta_n,\varphi_n$ so that the magnetization is tipped in a thin slice of the body and nowhere else.
+
+    The double cover of Example~\ref{example universal covering groups of so3 and so4} turns this into a problem about polynomials. Put the main axis along $\bf{i}$, identify $\bbC$ with the span of $\bf{1}$ and $\bf{i}$, and write every quaternion as $q=\alpha+\beta\bf{j}$ with $\alpha,\beta\in\bbC$; by \eqref{46939}, $\alpha$ and $\beta$ are the entries $a,b$ of the corresponding matrix in $\SU_2$. Since $\bf{j}z=\wb z\bf{j}$ and $\bf{k}=\bf{i}\bf{j}$, the two kinds of steps lift to
+    \[\rme^{\bf{i}\psi\slash2}=\cos\tfrac\psi2+\bf{i}\sin\tfrac\psi2,\qquad \cos\tfrac{\theta_n}2+\sin\tfrac{\theta_n}2\left(\bf{j}\cos\varphi_n+\bf{k}\sin\varphi_n\right)=\cos\tfrac{\theta_n}2+\rme^{\bf{i}\varphi_n}\sin\tfrac{\theta_n}2\,\bf{j},\]
+    and products are computed by
+    \[(\alpha_1+\beta_1\bf{j})(\alpha_2+\beta_2\bf{j})=\left(\alpha_1\alpha_2-\beta_1\wb\beta_2\right)+\left(\alpha_1\beta_2+\beta_1\wb\alpha_2\right)\bf{j}.\]
+    By induction on $N$, the lift $q(x)=\alpha+\beta\bf{j}$ of the whole pulse has components $\alpha=z^k P(z)$, $\beta=z^l Q(z)$ for polynomials $P,Q$ of degree $N-1$ in $z=\rme^{\bf{i}\psi}$ and half-integers $k,l$. A direct computation gives
+    \[q\bf{i}\wb q=\left(\lvert\alpha\rvert^2-\lvert\beta\rvert^2\right)\bf{i}-2\bf{i}\alpha\beta\,\bf{j},\]
+    so the magnetization at position $x$, initially along the main axis, is tipped through the angle $\theta(x)$ with $\sin^2\frac{\theta(x)}2=\lvert\beta\rvert^2$. Designing a slice-selective pulse thus means designing a polynomial $Q$ whose modulus on the unit circle is $\sin\frac{\theta_0}2$ on an arc and nearly $0$ off it, a standard problem of digital filter design. Then a polynomial $P$ with $\lvert P\rvert^2+\lvert Q\rvert^2=1$ on the unit circle, the condition $q\in\SU_2$, is found by factoring the nonnegative trigonometric polynomial $1-\lvert Q\rvert^2$, and the pulse is recovered by peeling off one step at a time: the ratio of the extreme coefficients of $Q$ and $P$ determines the last step, and removing it lowers the degrees by one. This is the Shinnar-Le Roux algorithm, by which the excitation pulses of clinical scanners are designed.
+\end{appl}
+
+\begin{appl}[Pythagorean-hodograph curves {{\cite{FaroukiSakkalis,FaroukiPH}}}]\label{appl ph curves}
+    A milling machine moves its tool along a polynomial curve $\bf{r}(t)$, and to cut at constant speed its controller needs the arclength $s(t)=\int_0^t\lVert\dot{\bf{r}}\rVert$, which for a polynomial curve is usually not even an elementary function. In the plane, if $\dot{\bf{r}}=w^2$ for a complex polynomial $w(t)$, then $\lVert\dot{\bf{r}}\rVert=\lvert w\rvert^2$ is a polynomial, hence so is $s(t)$, while the unit normal $\rmi w^2\slash\lvert w\rvert^2$, and with it the offset curve traced by the edge of a cutter of radius $d$, are rational. In space, the double cover of Example~\ref{example universal covering groups of so3 and so4} gives the same construction: for a quaternion polynomial $\bf{a}(t)$, the curve with
+    \[\dot{\bf{r}}(t)=\bf{a}(t)\,\bf{i}\,\wb{\bf{a}(t)}\in\operatorname{span}(\bf{i},\bf{j},\bf{k})\cong\bbR^3\]
+    has $\lVert\dot{\bf{r}}\rVert=\lvert\bf{a}\rvert^2$, since $\bf{x}\mapsto\bf{a}\bf{x}\wb{\bf{a}}\slash\lvert\bf{a}\rvert^2$ is a rotation. Conversely, every polynomial curve with polynomial speed arises in this way, up to a real polynomial factor in $\dot{\bf{r}}$. These \emph{Pythagorean-hodograph curves} are used in real-time interpolators for computer-controlled machine tools.
+\end{appl}
+
 
 
 
@@ -8348,10 +8405,20 @@ It is easy to check that the product defined above is a valid group product, and
 
 \begin{example}[The Euclidean group]\index{Group!Euclidean}
     $\Or_n$ acts by automorphisms on the translation group $\bbR^n$. Their semidirect product is the Euclidean group $\rmE_n=\bbR^n\rtimes \Or_n$:
-    \[(b,A)(b',A')=(n+An',AA').\]
+    \[(b,A)(b',A')=(b+Ab',AA').\]
     It also acts on $\bbR^n$ via 
     \[(b,A)\cdot x=b+Ax.\]
 \end{example}
+
+\begin{appl}[Study's quadric and flight simulators {{\cite{Husty,Dietmaier}}}]\label{appl study quadric}
+    The motions in $\SE_3=\bbR^3\rtimes\SO_3$ can be given projective coordinates, in which mechanisms become systems of quadratic equations. By Example~\ref{example universal covering groups of so3 and so4}, a rotation is $\bf{x}\mapsto\bf{a}\bf{x}\wb{\bf{a}}\slash\lvert\bf{a}\rvert^2$ for a quaternion $\bf{a}\neq0$, unique up to a real factor, where $\bbR^3$ is identified with the imaginary quaternions. Assign to the motion $\bf{x}\mapsto\bf{a}\bf{x}\wb{\bf{a}}\slash\lvert\bf{a}\rvert^2+\bf{t}$ the point $[\bf{a}:\bf{p}]\in\RP^7$ with $\bf{p}=\frac12\bf{t}\bf{a}$. Since $\bf{t}$ is imaginary, $\operatorname{Re}(\bf{p}\wb{\bf{a}})=\frac12\lvert\bf{a}\rvert^2\operatorname{Re}\bf{t}=0$, i.e.,
+    \[a_0p_0+a_1p_1+a_2p_2+a_3p_3=0.\]
+    Conversely, a point $[\bf{a}:\bf{p}]$ of this quadric with $\bf{a}\neq0$ determines the motion with $\bf{t}=2\bf{p}\wb{\bf{a}}\slash\lvert\bf{a}\rvert^2$. So $\SE_3$ is the \emph{Study quadric} with the $3$-plane $\bf{a}=0$ removed.
+
+    A flight simulator stands on a Stewart-Gough platform: six legs of controlled lengths $l_i$ join points $\bf{x}_i$ of the moving platform to points $\bf{y}_i$ of the ground. Multiplying the vector inside the leg condition $\left\lVert\bf{a}\bf{x}_i\wb{\bf{a}}\slash\lvert\bf{a}\rvert^2+\bf{t}-\bf{y}_i\right\rVert=l_i$ by $\bf{a}$ on the right turns it into
+    \[\left\lVert\bf{a}\bf{x}_i+2\bf{p}-\bf{y}_i\bf{a}\right\rVert^2=l_i^2\lvert\bf{a}\rvert^2,\]
+    again a quadric in $\RP^7$. The positions of the platform with given leg lengths are therefore the intersection points of seven quadrics in $\RP^7$ off the $3$-plane $\bf{a}=0$. Over $\bbC$ there are $40$ of them for general data, and Husty found an elimination producing a polynomial of degree $40$ in one unknown; Dietmaier constructed a platform for which all $40$ positions are real.
+\end{appl}
 
 
 The following is a simple exercise.

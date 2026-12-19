@@ -284,6 +284,7 @@
 \providecommand{\propositionname}{Proposition}
 \providecommand{\remarkname}{Remark}
 \providecommand{\intuitionname}{Big Picture}
+\providecommand{\applicationname}{Application}
 \providecommand{\theoremname}{Theorem}
 
 % number equations within sections
@@ -304,6 +305,41 @@
 \newtheorem{example}[prop]{\protect\examplename}
 \newtheorem{defn}[prop]{\protect\definitionname}
 \newtheorem{xca}{\protect\exercisename}[section]
+\newtheorem{appl@inner}[prop]{\protect\applicationname}
+
+% Lists of Big Pictures and historical notes for the front matter: each block adds the section
+% (or chapter) it sits in, once per section, to the list file (.lbp, .lhn), formatted like the toc.
+\makeatletter
+\def\GSI@secnum{}\def\GSI@sectitle{}
+\AtBeginDocument{%
+  \let\GSI@chaptermark\chaptermark
+  \def\chaptermark#1{\xdef\GSI@secnum{\thechapter}\gdef\GSI@sectitle{#1}\GSI@chaptermark{#1}}%
+  \let\GSI@sectionmark\sectionmark
+  \def\sectionmark#1{\xdef\GSI@secnum{\thesection}\gdef\GSI@sectitle{#1}\GSI@sectionmark{#1}}}
+\newcommand\GSI@listentry[1]{% #1 = list file extension
+  \expandafter\ifx\csname GSI@last@#1\endcsname\GSI@secnum\else
+    \expandafter\global\expandafter\let\csname GSI@last@#1\endcsname\GSI@secnum
+    \phantomsection
+    \addcontentsline{#1}{section}{\protect\numberline{\GSI@secnum}\GSI@sectitle}%
+  \fi}
+\AtBeginEnvironment{intu*}{\GSI@listentry{lbp}}
+\AtBeginEnvironment{hrem*}{\GSI@listentry{lhn}}
+\newcommand\listofbigpictures{\chapter{Big Pictures}\@starttoc{lbp}}
+% Applications: numbered like propositions; each adds its title, with citations removed, to the
+% list file .lap. Usage: \begin{appl}[Title {{\cite[...]{key}}}] ... \end{appl}.
+\def\GSI@nocite{\@ifnextchar[{\GSI@nocite@opt}{\@gobble}}
+\def\GSI@nocite@opt[#1]{\GSI@nocite}
+\newenvironment{appl}[1][]{%
+  \if\relax\detokenize{#1}\relax\begin{appl@inner}\else\begin{appl@inner}[#1]%
+  \addcontentsline{lap}{section}{\protect\numberline{\theprop}#1}\fi}%
+  {\end{appl@inner}}
+\newcommand\listofapplications{\chapter{Applications}%
+  \begingroup\let\cite\GSI@nocite\let\cites\GSI@nocite
+  \def\l@section{\@dottedtocline{1}{0em}{4.2em}}% room for numbers like 33.11.13
+  \def\numberline##1{\hb@xt@4.2em{##1\hfil}}%
+  \@starttoc{lap}\endgroup}
+\newcommand\listofhistoricalnotes{\chapter{Historical notes}\@starttoc{lhn}}
+\makeatother
 
 
 \usepackage{tablefootnote}
@@ -325,6 +361,12 @@
   boxsep=1pt,left=4pt,right=4pt,
   top=2pt,bottom=2pt, colback=gray!10, sharp corners,enhanced,
   leftrule=1pt, rightrule=1pt, toprule=1pt, bottomrule=1pt,
+  breakable=true}
+\tcbwrap{appl}{
+  grow to left by=5pt,grow to right by=5pt,
+  boxsep=1pt,left=4pt,right=4pt,
+  top=3pt,bottom=3pt, colback=gray!6, arc=4pt, enhanced,
+  leftrule=0pt, rightrule=0pt, toprule=0.8pt, bottomrule=0.8pt,
   breakable=true}
 \tcbwrap{defn}{
     grow to left by=5pt,grow to right by=5pt,
@@ -368,6 +410,7 @@
 \AddToHook{env/defn/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
 \AddToHook{env/example/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
 \AddToHook{env/xca/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
+\AddToHook{env/appl/begin}{\parindent=0pt \parskip=0.3\baselineskip plus 2pt\relax}
 
 
 
@@ -469,7 +512,9 @@
 \newcommand{\bbS}{\mathbb{S}}
 
 \newcommand{\rmA}{\mathrm{A}}
-\newcommand{\rmB}{\mathrm{B}}
+% B G: the empty \mathopen cancels the space that \lop (\Or, \U, ...) leaves after an ordinary symbol
+\newcommand{\rmB}{\mathrm{B}\futurelet\rmBnexttoken\rmBfixspace}
+\newcommand{\rmBfixspace}{\ifx\rmBnexttoken:\else\ifx\rmBnexttoken=\else\mathopen{}\fi\fi}
 \newcommand{\rmC}{\mathrm{C}}
 \newcommand{\rmD}{\mathrm{D}}
 \newcommand{\rmE}{\mathrm{E}}
@@ -504,6 +549,7 @@
 \newcommand{\calH}{\mathcal{H}}
 \newcommand{\calI}{\mathcal{\altI}}
 \newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calK}{\mathcal{K}}
 \newcommand{\calL}{\mathcal{L}}
 \newcommand{\calM}{\mathcal{M}}
 \newcommand{\calO}{\mathcal{O}}
@@ -518,6 +564,7 @@
 \newcommand{\calVr}{\mathcal{V}_{\mathrm{r}}}
 \newcommand{\calW}{\mathcal{W}}
 \newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
 
 \newcommand{\pzcG}{\mathpzc{G}}
 

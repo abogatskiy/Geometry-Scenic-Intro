@@ -1131,7 +1131,7 @@ The following corollary will be useful in the proof of the Closed Subgroup Theor
 \end{proof}
 
 This gives us a new interpretation of the Lie bracket as the  commutator of infinitesimal flows of left-invariant vector fields (closely connected to formula \eqref{30071}).
-\begin{cor}
+\begin{cor}\label{cor group commutator}
     By a repeated application of the Taylor series obtained above,
     \[\rme^{tA}\rme^{tB}\rme^{-tA}=\rme^{tB+t^2[A,B]+\calO(t^3)}\]
     and
@@ -1142,6 +1142,12 @@ This gives us a new interpretation of the Lie bracket as the  commutator of infi
 \begin{rem}
     By continuing the Taylor expansion endlessly, we can obtain the full formal series for $\ln(\rme^A \rme^B)$ known as the \gls{bch}\index{Equation!Baker-Campbell-Hausdorff} formula. Its special property is that it can be written using only Lie brackets (or adjoints). We will derive it in the next \sect.
 \end{rem}
+
+\begin{appl}[Compiling quantum gates {{\cite{DawsonNielsen}}}]\label{appl solovay-kitaev}
+    A one-qubit gate of a quantum computer is an element of $\SU_2$, up to a phase. Error-corrected hardware offers only a finite set $S\subset\SU_2$ of gates, closed under inverses, that generates a dense subgroup (the standard choice is the Hadamard and $T$ gates), and every other gate must be approximated by words in $S$. By density and compactness, for every $\varepsilon_0>0$ there is a length $l_0$ such that words of length $l_0$ approximate every element of $\SU_2$ within $\varepsilon_0$; the question is how the length grows as the precision improves. The Solovay-Kitaev theorem says that precision $\varepsilon$ needs only words of length $\calO\left(\log^c(1\slash\varepsilon)\right)$ with $c=\log5\slash\log\frac32\approx3.97$, and the proof runs on Corollary~\ref{cor group commutator}, which says that group commutators of elements near $e$ are much nearer to $e$.
+
+    Suppose words of length $l$ approximate every element within $\varepsilon$, where $\varepsilon$ is small. Given $U$, take such an approximation $U'$, so that $\Delta=UU'^{-1}$ is within $\varepsilon$ of $e$. A computation in $\SU_2$, which the corollary makes plausible, writes $\Delta=VWV^{-1}W^{-1}$ with $V,W$ within $\calO(\sqrt\varepsilon)$ of $e$. Approximate $V$ and $W$ by words $V',W'$ of length $l$ within $\varepsilon$. The same second-order expansion shows that $V'W'V'^{-1}W'^{-1}$ is within $\calO\left(\varepsilon^{3\slash2}\right)$ of $\Delta$: the first-order errors cancel in a commutator. So $V'W'V'^{-1}W'^{-1}U'$ is a word of length $5l$ within $C\varepsilon^{3\slash2}$ of $U$. Iterating, the precision after $k$ steps satisfies $\log(1\slash\varepsilon_k)\sim\left(\frac32\right)^k$ while the length is $5^kl_0$, which gives the exponent $c$. The recursion is an efficient algorithm and works for any such gate set. For the Hadamard and $T$ gates, number-theoretic algorithms now give words of the optimal length $\calO(\log(1\slash\varepsilon))$ \cite{RossSelinger}.
+\end{appl}
 
 
 
@@ -1201,6 +1207,14 @@ This gives us a new interpretation of the Lie bracket as the  commutator of infi
 
     The exponential map is a local diffeomorphism from the ball $\lVert\bm{\omega}\rVert<2\pi$ onto $\SO_3(\bbR)$ which restricts to a two-fold covering from the punctured ball $0<\lVert\bm{\omega}\rVert<2\pi$ onto $\SO_3(\bbR)\setminus \{\rmI\}$. The ball $\lVert\bm{\omega}\rVert<\pi$ is the maximal open subset of $\frakso_3(\bbR)$ on which the exponential mapping is injective; it is mapped diffeomorphically onto the complement in $\SO_3(\bbR)$ of the conjugacy class $C_\pi$.
 \end{example}
+
+\begin{appl}[Attitude estimation {{\cite{MahonyHamelPflimlin}}}]\label{appl attitude}
+    A drone, a phone or a spacecraft keeps track of its orientation $R(t)\in\SO_3$, the rotation taking body coordinates to ground coordinates. Its gyroscopes measure the angular velocity $\bm{\Omega}$ in body coordinates, so that $\dot R=RA_{\bm{\Omega}}$ in the notation of Example~\ref{example su2 and so3}. Over each sampling interval the estimate is updated by $R\mapsto R\rme^{\Delta t A_{\bm{\Omega}}}$, computed by the formula $\rme^{A_{\bf{n}}}=R_{\bf{n}}$ of Example~\ref{ex exp so3}, which stays exactly in $\SO_3$, unlike a step of a general numerical method applied to the matrix entries. Gyroscopes drift, so the estimate $\wh R$ is corrected by directions known in ground coordinates, such as gravity and magnetic north: $\bf{y}_i$ in ground coordinates, measured as $\bf{v}_i=R^{-1}\bf{y}_i$ by the accelerometer and the magnetometer. The complementary filter of Mahony, Hamel and Pflimlin, versions of which run in many open-source flight controllers, is
+    \[\dot{\wh R}=\wh RA_{\bm{\Omega}+\bf{c}},\qquad \bf{c}=\sum_ik_i\,\bf{v}_i\times\wh R^{-1}\bf{y}_i,\quad k_i>0.\]
+    Its behavior does not depend on how the vehicle moves. Indeed, both $R$ and $\wh R$ satisfy left-invariant equations, so the error $E=\wh RR^{-1}$ satisfies $\dot E=\wh RA_{\bf{c}}R^{-1}=EA_{R\bf{c}}$, and since rotations preserve cross products,
+    \[\dot E=EA_{\bf{c}'},\qquad \bf{c}'=R\bf{c}=\sum_ik_i\,\bf{y}_i\times E^{-1}\bf{y}_i,\]
+    an equation for $E$ alone. Moreover, $f(E)=\sum_ik_i\langle\bf{y}_i,E^{-1}\bf{y}_i\rangle$ satisfies $\dot f=\lVert\bf{c}'\rVert^2\geq0$, by the identity $\langle\bf{y},A_{\bf{c}'}^\top E^{-1}\bf{y}\rangle=\langle\bf{c}',\bf{y}\times E^{-1}\bf{y}\rangle$. So $f$ increases along the error dynamics, which converge to the critical set $\bf{c}'=0$; when two of the $\bf{y}_i$ are independent, $E=\rmI_3$ is its only stable point.
+\end{appl}
 
 
 \begin{example}[Exponential map of $\SL_2(\bbC)$ and $\SU_2(\bbC)$]\label{ex exp of sl2}
@@ -2549,6 +2563,23 @@ When $k<n$, we can use the description of $\St_k(\bbR^n)$ as a coset space to in
     Let $V$ be a $2n$-dimensional real vector space and let $\scrJ(V)=\{\sfJ\in\End(V)\mid \sfJ^2=-\id_V\}$ be the space of all complex structures on $V$. The group $\GL(V)$ naturally acts on $\scrJ(V)$ via the formula $g\cdot \sfJ=g\sfJ g^{-1}$. Show that $\scrJ(V)$ is a manifold and that this action is transitive and almost effective (i.e., the kernel is discrete). The stabilizer of a point $\sfJ$ is $\GL_\bbC(V,\sfJ)\cong \GL_n(\bbC)$. For example, if $V=\bbR^{2n}$, then the stabilizer of the standard complex structure $\rmJ_n$ is $\GL_n(\bbC)\subset\GL_{2n}(\bbR)$. Conclude that
     \[\scrJ(V)\cong \GL_{2n}(\bbR)\slash \GL_n(\bbC).\]
 \end{xca}
+
+
+\begin{appl}[Crofton's formula: lengths by counting {{\cite{BaddeleyJensen}}}]\label{appl crofton}
+    The group $\SE_2=\bbR^2\rtimes\SO_2$ acts transitively on the lines in the plane. The stabilizer of the first axis consists of the translations along it and the rotation through $\pi$, so the space of lines is the homogeneous space $\SE_2\slash(\bbR\rtimes\bbZ_2)$. Write $\ell(\theta,p)=\{\bf{x}:\langle\bf{x},\bf{u}(\theta)\rangle=p\}$ with $\bf{u}(\theta)=(\cos\theta,\sin\theta)$, $\theta\in[0,\pi)$, $p\in\bbR$. A rotation shifts $\theta$ (changing the sign of $p$ when $\theta$ passes $\pi$), and a translation by $\bf{b}$ shifts $p$ by $\langle\bf{b},\bf{u}(\theta)\rangle$, so the measure $\dd p\,\dd\theta$ on the space of lines is invariant under $\SE_2$. Let $\gamma$ be a piecewise smooth curve of length $L$, and $n(\theta,p)$ the number of its intersection points with $\ell(\theta,p)$. \emph{Crofton's formula} says
+    \[\int_0^\pi\int_\bbR n(\theta,p)\,\dd p\,\dd\theta=2L.\]
+    Both sides are additive under subdivision of $\gamma$. For a segment of length $L$ in the direction $\varphi$, the lines with a given $\theta$ that meet it form an interval of values of $p$ of length $L\lvert\cos(\theta-\varphi)\rvert$, and $\int_0^\pi L\lvert\cos(\theta-\varphi)\rvert\,\dd\theta=2L$. The general case follows by approximating $\gamma$ by inscribed polygons.
+
+    Biologists and materials scientists use this in \emph{stereology}: the length of capillaries or nerve fibers in a tissue section, or of the grain boundaries in a polished metal, is estimated from the number of their intersections with randomly placed test lines. Image analysis software estimates the perimeters of objects in a digital image in the same way, by counting crossings with lines of a few directions; adding up the lengths of pixel edges would instead measure the length $\int\left(\lvert\dot x\rvert+\lvert\dot y\rvert\right)$, which is too large by the factor $\frac4\pi$ on average over the directions.
+\end{appl}
+
+\begin{appl}[Computed tomography {{\cite{Natterer}}}]\label{appl tomography}
+    A CT scanner sends X-rays through the body along many lines and measures their attenuation: a ray along $\ell$ comes out with the intensity $I_0\exp\left(-\int_\ell f\right)$, where $f$ is the attenuation coefficient of the tissue. So the scanner measures the \emph{Radon transform} $Rf(\theta,p)=\int_{\ell(\theta,p)}f$, a function on the space of lines of Application~\ref{appl crofton}, and the problem is to invert $R$. With the Fourier transforms $\wh f(\bm{\xi})=\int_{\bbR^2}f(\bf{x})\rme^{-\rmi\langle\bm{\xi},\bf{x}\rangle}\dd\bf{x}$ and $\wh{Rf}(\theta,s)=\int_\bbR Rf(\theta,p)\rme^{-\rmi sp}\dd p$, Fubini's theorem gives the \emph{Fourier slice theorem}
+    \[\wh{Rf}(\theta,s)=\wh f\left(s\bf{u}(\theta)\right),\]
+    since both sides equal $\int_{\bbR^2}f(\bf{x})\rme^{-\rmi s\langle\bf{x},\bf{u}(\theta)\rangle}\dd\bf{x}$. Fourier inversion in the polar coordinates $\bm{\xi}=s\bf{u}(\theta)$, $s\in\bbR$, $\theta\in[0,\pi)$, $\dd\bm{\xi}=\lvert s\rvert\,\dd s\,\dd\theta$, then gives
+    \[f(\bf{x})=\frac1{4\pi^2}\int_0^\pi\int_\bbR\lvert s\rvert\,\wh{Rf}(\theta,s)\,\rme^{\rmi s\langle\bf{x},\bf{u}(\theta)\rangle}\dd s\,\dd\theta.\]
+    The inner integral is the profile $Rf(\theta,\cdot)$, filtered by multiplying its Fourier transform by $\lvert s\rvert$ and evaluated at $p=\langle\bf{x},\bf{u}(\theta)\rangle$; the outer integral adds the filtered values over all the lines through $\bf{x}$. This \emph{filtered back projection} became the standard way to compute CT images in the 1970s. Hounsfield built the first scanner in 1971, independently of Cormack's earlier theoretical work, and the two shared the 1979 Nobel Prize in Medicine; the inversion formula had been found by Radon in 1917.
+\end{appl}
 
 
 
@@ -4903,6 +4934,16 @@ Since the natural projection $\rmN_G(H)\times G\to \varGamma_H\times (G\slash H)
         \item The family $\{\wh{M}_\sigma\}_\sigma$ establishes a disjoint decomposition of $\wh{M}$ into manifolds. This decomposition has several additional properties reflecting how these manifolds fit together. In fact, it is a so-called \emph{Whitney stratification}. A similar statement is true for $M$ and the family $\{M_\sigma\}_\sigma$. If the orbit space $M\slash G$ is connected, there exists an orbit type which is minimal in the sense that one (and hence any) of its representatives is conjugate  to a subgroup of the stabilizer of an arbitrary point. The corresponding orbit type subset of $M\slash G$ is open and dense in $M\slash G$ and connected. It is therefore referred to as the \emph{principal stratum} of $M\slash G$. Correspondingly, all the other strata are called \emph{secondary strata}.
     \end{enumerate}
 \end{rem}
+
+\begin{appl}[Spaces of chords {{\cite{Tymoczko,CallenderQuinnTymoczko}}}]\label{appl chords}
+    Music theory measures pitch logarithmically, in octaves, and identifies notes an octave apart, so a pitch class is a point of the circle $\bbR\slash\bbZ$; the twelve notes of the piano keyboard are the multiples of $\frac1{12}$. A chord of $n$ notes, up to octaves and the order of the voices, is a point of $\bbT^n\slash\rmS_n$, the orbit space of the finite group $\rmS_n$ permuting the coordinates, and its strata (Proposition~\ref{prop strata}) are the chords with prescribed coincidences among their notes. For $n=2$, every chord is $\{x,y\}$ with $x\leq y\leq x+1$ in $\bbR$, and two such pairs give the same chord iff they differ by a power of $\tau(x,y)=(y,x+1)$. So $\bbT^2\slash\rmS_2$ is the strip $\{x\leq y\leq x+1\}$ modulo the glide reflection $\tau$, which maps it to itself, exchanging its two edges, and $\tau^2$ is the translation by $(1,1)$: a M\"obius strip. Its boundary is the stratum of unisons $\{x,x\}$, and its core circle $y=x+\frac12$ consists of the tritones, which divide the octave in half (Figure~\ref{fig chords}). The chords of three notes form a triangular prism whose top and bottom faces are identified with a twist by a third of a turn, with the augmented triads, which divide the octave into equal thirds, along its central axis and the major and minor triads circling near them. Tymoczko and his coauthors showed that efficient voice leading, in which each voice moves by a small interval, is motion along short paths in these spaces, and used their geometry to analyze music from Renaissance counterpoint to Chopin and jazz.
+\end{appl}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/chords}
+    \caption{The two-note chords of the twelve-tone scale as points of the M\"obius strip $\bbT^2\slash\rmS_2$ (Application~\ref{appl chords}). The chord $\{x,y\}$, $x\leq y\leq x+1$, is drawn at $(x+y,y-x)$. The thick top and bottom edges consist of the unisons and form the boundary of the strip; the left and right edges are glued with a flip, as the arrows indicate; the dashed middle line is the circle of tritones. Moving one note by a semitone moves a chord diagonally to a neighboring one.}\label{fig chords}
+\end{figure}
 
 Part of the next proposition requires the definition of a Riemannian metric and uses Proposition~\ref{prop 4.4.2 RS1} showing their existence on any manifold.
 

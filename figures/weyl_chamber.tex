@@ -1,0 +1,29 @@
+% Weyl chamber of two-qubit gates (appl two-qubit gates), Zhang-Vala-Sastry-Whaley: tetrahedron
+% O=(0,0,0), A1=(pi,0,0), A2=(pi/2,pi/2,0), A3=(pi/2,pi/2,pi/2) in (c1,c2,c3), unit = pi/2.
+% Oblique projection (c1,c2,c3) -> (c1+0.55 c2, 0.42 c2 + c3), scaled by 2.6cm.
+\begin{tikzpicture}[>=stealth,x=2.6cm,y=2.6cm]
+    \coordinate (O) at (0,0);
+    \coordinate (A1) at (2,0);
+    \coordinate (A2) at (1.55,0.42);
+    \coordinate (A3) at (1.55,1.42);
+    \coordinate (C) at (1,0);
+    % axes
+    \draw[->,gray] (-0.15,0) -- (O);
+    \draw[->,gray] (A1) -- (2.45,0) node[right,black] {$c_1$};
+    \draw[->,gray] (O) -- (0.44,0.336) node[below right,black] {$c_2$};
+    \draw[->,gray] (O) -- (0,1.0) node[left,black] {$c_3$};
+    % base, shaded
+    \fill[gray!25] (O) -- (A1) -- (A2) -- cycle;
+    % hidden edges
+    \draw[dashed] (O) -- (A2) -- (A1);
+    \draw[dashed] (A2) -- (A3);
+    % visible edges
+    \draw[thick] (O) -- (A1) -- (A3) -- cycle;
+    % points
+    \foreach \p in {O,A1,A2,A3,C} \fill (\p) circle (1.5pt);
+    \node[below] at (O) {$\rmI$};
+    \node[below] at (A1) {$\rmI$};
+    \node[below] at (C) {CNOT};
+    \node[right] at (A2) {iSWAP};
+    \node[above] at (A3) {SWAP};
+\end{tikzpicture}

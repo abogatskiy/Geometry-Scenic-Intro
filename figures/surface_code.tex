@@ -1,0 +1,19 @@
+% Toric code (appl surface code): 6x6 grid on the torus, sides identified (single/double arrows).
+% Thick: an error chain with its syndrome (white dots); dashed: boundary of two shaded faces;
+% dotted: a nontrivial cycle (logical error).
+\begin{tikzpicture}[>=stealth,scale=0.8]
+    \fill[gray!25] (3,3) rectangle (5,4);
+    \draw[thin,gray] (0,0) grid (6,6);
+    \draw[thin] (0,0) rectangle (6,6);
+    % identifications
+    \draw[->] (0,2.7) -- (0,3.3); \draw[->] (6,2.7) -- (6,3.3);
+    \draw[->>] (2.7,0) -- (3.3,0); \draw[->>] (2.7,6) -- (3.3,6);
+    % error chain
+    \draw[line width=1.6pt] (1,1) -- (2,1) -- (2,2) -- (3,2) -- (4,2);
+    \filldraw[fill=white] (1,1) circle (2.5pt);
+    \filldraw[fill=white] (4,2) circle (2.5pt);
+    % boundary of two faces
+    \draw[line width=1.2pt,dashed] (3,3) rectangle (5,4);
+    % nontrivial cycle
+    \draw[line width=1.6pt,dotted] (0,5) -- (6,5);
+\end{tikzpicture}
