@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/abogatskiy/Geometry-Scenic-Intro/releases/latest/download/geom_intro.pdf">
-    <img src="assets/readme/banner.jpg" alt="Differential Geometry: an introduction by a scenic route" width="100%">
+    <img src="assets/readme/banner.jpg" alt="Differential Geometry: a scenic route" width="100%">
   </a>
 </p>
 

@@ -839,7 +839,7 @@ Finally, we can characterize when geodesics can be extended indefinitely.
     The model spaces $\bbE^n$, $\bbS^n$, $\bbH^n$ and flat tori are complete (Example~\ref{ex geodesics of models}), while $\bbE^2\setminus\{0\}$ and open balls in $\bbE^n$ are not. A complete manifold may contain non-minimizing geodesics between two points, and many minimizing ones (Figure~\ref{fig hopf-rinow failures}); the Hopf-Rinow theorem only guarantees the existence of one minimizer.
 \end{example}
 
-\begin{prop}[{{\cite[Problem~6-7]{LieRiem}}}]
+\begin{prop}[{{\cite[Problem~6-7]{LieRiem}}}]\label{prop homogeneous complete}
     Every homogeneous Riemannian manifold, i.e., one on which $\Isom(M,\sfg)$ acts transitively, is complete. In particular, every Lie group with a left-invariant metric is complete.
 \end{prop}
 \begin{proof}
@@ -5020,6 +5020,271 @@ For instance, a constant $w_-$ is a subsolution iff $F(\cdot,w_-)\geq0$.
 \end{rem}
 
 
+\section{(*) Ricci flow and geometrization}\label{sec: ricci flow}
+
+The closed oriented surfaces are the sphere and the connected sums $\varSigma_g$ of $g\geq1$ tori (\S\ref{sec: classification of surfaces}), and each of them carries a metric of constant curvature: the round sphere, a flat torus $\bbR^2\slash\bbZ^2$, and for $g\geq2$ a metric of curvature $-1$ (Theorem~\ref{thm constant curvature metric} in \Chap~\ref{ch riemann surfaces}). By the Gauss-Bonnet Theorem~\ref{thm gauss-bonnet}, the sign of the curvature is the sign of $\chi(\varSigma_g)=2-2g$, so the topology of a closed surface decides its geometry, and its universal cover is $\bbS^2$, $\bbE^2$ or $\bbH^2$.
+
+In dimension three, no single curvature condition fits all manifolds. The manifold $\bbS^2\times\bbS^1$ has the infinite fundamental group $\bbZ$, so it carries no metric with $\Ric>0$ (Theorem~\ref{thm bonnet-myers}), and $\pi_2(\bbS^2\times\bbS^1)\cong\pi_2(\bbS^2\times\bbR)\cong\pi_2(\bbS^2)\cong\bbZ$ (Corollary~\ref{cor homotopy groups of coverings} and Theorem~\ref{thm 6.4.7 tomDieck freudenthal}), so it carries no metric with $\sec\leq0$ (Corollary~\ref{cor cartan-hadamard topology}). Yet the product of a round sphere and a circle is as homogeneous as a metric can be: its isometries act transitively. Thurston proposed to replace constant curvature by local homogeneity, and to cut a $3$-manifold into pieces before looking for such metrics on them. A locally homogeneous metric lifts to a homogeneous metric on the universal cover, so the first task is to list the simply connected homogeneous spaces. One space can be homogeneous under several groups: $\bbS^3$ is homogeneous under $\SO_4$ and, as the group $\SU_2$, under its own left translations, and the second group preserves the Berger metrics of Example~\ref{ex milnor frames}(2) as well as the round one. We keep only the largest group.
+
+\begin{defn}[Model geometry]\label{defn model geometry}\index{Model geometry}
+    A model geometry $(X,G)$ is a connected, simply connected manifold $X$ with a Lie group $G$ of diffeomorphisms of $X$ such that
+    \begin{enumerate}
+        \item $G$ acts smoothly and transitively on $X$, with compact stabilizers;
+        \item $G$ is not contained in a larger group of diffeomorphisms of $X$ with compact stabilizers;
+        \item some discrete subgroup $\varGamma<G$ acts properly discontinuously on $X$ with compact quotient $\varGamma\bslash X$.
+    \end{enumerate}
+    Two model geometries $(X,G)$, $(X',G')$ are \emph{equivalent} if a diffeomorphism $X\to X'$ conjugates $G$ onto $G'$. A manifold $M$ is \emph{geometric}, modeled on $(X,G)$, if $M\cong\varGamma\bslash X$ for a discrete subgroup $\varGamma<G$ acting properly discontinuously on $X$.
+\end{defn}
+
+Since the stabilizer $G_x$ is compact, $X\cong G\slash G_x$ carries a $G$-invariant metric (Corollary~\ref{cor invariant riemannian metrics}), which is complete (Proposition~\ref{prop homogeneous complete}) and descends to every quotient $\varGamma\bslash X$, a manifold with universal cover $X$ and $\pi_1\cong\varGamma$ (Theorem~\ref{thm 6.8 Bredon}). So geometric manifolds carry complete locally homogeneous metrics. In the language of \S\ref{sec: uniformization of cartan}, a geometric manifold is a complete flat Cartan geometry modeled on the Klein geometry $(G,G_x)$, and conversely every complete flat Cartan geometry of this type is a quotient $\varGamma\bslash X$, by Corollary~\ref{cor uniformization of complete flat cartan}.
+
+The models $(\bbS^n,\Or_{n+1})$, $(\bbE^n,\rmE_n)$ and $(\bbH^n,\Or^+_{n,1})$ are model geometries. For maximality, let $G'\supset G$ be a group with compact stabilizers. A $G'$-invariant metric is $G$-invariant, hence a constant multiple of the standard metric, since the stabilizer $\Or_n$ acts irreducibly on $\bbR^n$ (Example~\ref{ex invariant metrics homogeneous}(1), (2)). So $G'$ consists of isometries of the model, and $G'=G$ by Corollary~\ref{cor isometry groups of models}. Compact quotients are $\bbS^n$ itself, the flat tori, and, for $n=2$, the surfaces $\varSigma_g$, $g\geq2$. In dimension three, the stabilizers already tell where further geometries can come from.
+
+\begin{prop}\label{prop isotropy three geometries}
+    Let $(X,G)$ be a model geometry of dimension $3$, $x\in X$, and $K$ the identity component of the stabilizer $G_x$. Then $K$ is isomorphic to $\SO_3$, to $\SO_2$, or trivial. If $K\cong\SO_3$, then $(X,G)$ is equivalent to $(\bbS^3,\Or_4)$, $(\bbE^3,\rmE_3)$ or $(\bbH^3,\Or^+_{3,1})$.
+\end{prop}
+\begin{proof}
+    Fix a $G$-invariant metric on $X$. The isotropy representation $k\mapsto k_{\ast x}$ is injective on $G_x$, since an isometry of the connected $X$ that fixes $x$ and has the identity differential there is the identity (Corollary~\ref{cor isometry determined by 1-jet}). So $K$ is isomorphic to its image, a compact connected subgroup of $\SO(\T_xX)\cong\SO_3$, which is determined by its Lie algebra, a subalgebra of $\frakso_3\cong(\bbR^3,\times)$ (Example~\ref{ex euler-arnold}). This subalgebra cannot be $2$-dimensional: if it is spanned by independent $\bf{a},\bf{b}$, then it contains $\bf{a}\times\bf{b}$, which is nonzero and orthogonal to both. So it is $0$, a line, or everything, and $K$ is trivial, a closed one-parameter group of rotations about an axis, which is a circle $\cong\SO_2$, or $\SO_3$.
+
+    If $K\cong\SO_3$, its image is all of $\SO(\T_xX)$, which acts transitively on the $2$-planes in $\T_xX$, since a plane is determined by its unit normal up to sign. So all sectional curvatures at $x$ are equal, and since $G$ acts transitively by isometries, $\sec$ is a constant $k$. The complete, simply connected $X$ is then, after rescaling the metric, isometric to $\bbS^3$, $\bbE^3$ or $\bbH^3$, by the Riemannian case of Theorem~\ref{thm uniformization of cartan space forms}. So $G$ is contained in the isometry group of the model, which has compact stabilizers, and the two are equal by maximality.
+\end{proof}
+
+The other two cases give five more geometries, and Thurston showed that this is the complete list.
+
+\begin{thm}[Thurston {{\cite[Thm.~5.1]{Scott}, \cite[Prop.~1.15]{ChowKnopf}, \cite[\S~3.12]{ThurstonDraft}}}]\label{thm eight geometries}\index{Theorem!Thurston's eight geometries}
+    Every model geometry of dimension $3$ is equivalent to $(X,\Isom X)$ for exactly one of the following Riemannian manifolds $X$, sorted by the identity component $K$ of the stabilizer:
+    \begin{enumerate}
+        \item $K\cong\SO_3$: $\bbS^3$, $\bbE^3$, $\bbH^3$;
+        \item $K\cong\SO_2$: $\bbS^2\times\bbR$, $\bbH^2\times\bbR$, $\mathrm{Nil}$, $\widetilde{\SL}_2(\bbR)$;
+        \item $K$ trivial: $\mathrm{Sol}$.
+    \end{enumerate}
+\end{thm}
+
+The two product geometries carry the product metrics. $\mathrm{Nil}$ is the Heisenberg group $\mathrm{H}_3$ of Example~\ref{ex heisenberg growth} with the left-invariant metric of Example~\ref{ex milnor frames}(3). $\widetilde{\SL}_2(\bbR)$ is the universal cover of $\SL_2(\bbR)$, with a left-invariant metric that is also invariant under right translations by the rotations $\SO_2$: the group $\PSL_2(\bbR)$ of orientation-preserving isometries of $\bbH^2$ acts freely and transitively on the unit tangent vectors of $\bbH^2$, so it is the unit tangent bundle of $\bbH^2$ and inherits a natural metric from it \cite[p.~464]{Scott}. $\mathrm{Sol}$ is $\bbR^3$ with the group law and the left-invariant metric
+\[(x,y,z)\cdot(x',y',z')=\left(x+\rme^{-z}x',\,y+\rme^zy',\,z+z'\right),\qquad\rme^{2z}\dd x^{\otimes2}+\rme^{-2z}\dd y^{\otimes2}+\dd z^{\otimes2},\]
+a semidirect product $\bbR^2\rtimes\bbR$ in which $z\in\bbR$ acts on the normal subgroup $\bbR^2=\{z=0\}$ by $\diag(\rme^{-z},\rme^z)$ \cite[p.~470]{Scott}. The four geometries with $K\cong\SO_2$ fiber over $2$-dimensional geometries, the fiber through $x$ being tangent to the axis of the rotations $K$: $\bbS^2\times\bbR\to\bbS^2$ and $\bbH^2\times\bbR\to\bbH^2$ are the projections, $\mathrm{Nil}\to\bbE^2$ is the quotient by the center, and $\widetilde{\SL}_2(\bbR)\to\PSL_2(\bbR)\to\bbH^2$ is the projection of the unit tangent bundle.
+
+\begin{example}[Compact geometric $3$-manifolds]\label{ex compact geometric 3-manifolds}
+    \begin{enumerate}
+        \item $\bbS^3$: the lens spaces of \S\ref{sec: comparison theorems} and Example~\ref{example Lens space bredon} and in general $\bbS^3\slash\varGamma$ for finite groups $\varGamma<\SO_4$ acting freely.
+        \item $\bbE^3$: the torus $\bbR^3\slash\bbZ^3$, and the other quotients of Corollary~\ref{cor complete flat riemannian}.
+        \item $\bbS^2\times\bbR$: $\bbS^2\times\bbS^1$. $\bbH^2\times\bbR$: $\varSigma_g\times\bbS^1$, $g\geq2$.
+        \item $\mathrm{Nil}$: the nilmanifold $\mathrm{H}_3(\bbZ)\bslash\mathrm{H}_3$ of Example~\ref{ex heisenberg growth}, a circle bundle over the torus $\bbR^2\slash\bbZ^2$.
+        \item $\widetilde{\SL}_2(\bbR)$: the unit tangent bundle $\varGamma\bslash\PSL_2(\bbR)$ of a hyperbolic surface $\varGamma\bslash\bbH^2$, $\varGamma\cong\pi_1(\varSigma_g)$, which is the quotient of $\widetilde{\SL}_2(\bbR)$ by the preimage of $\varGamma$.
+        \item $\mathrm{Sol}$: torus bundles over the circle with a hyperbolic monodromy. Let $A\in\SL_2(\bbZ)$ have eigenvalues $\rme^{\pm c}$, $c>0$, e.g., $A=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ with $\rme^c=\frac12(3+\sqrt5)$. In the coordinates $(x,y)$ of $\bbR^2$ along the eigenvectors of $A$ for $\rme^{-c}$ and $\rme^c$, $A=\diag(\rme^{-c},\rme^c)$, and the lattice $\varLambda$ corresponding to $\bbZ^2$ is $A$-invariant. The element $\tau=(0,0,c)$ of $\mathrm{Sol}$ acts on the normal subgroup $\bbR^2$ by conjugation as $A$, so the translations by $\varLambda$ and $\tau$ generate a discrete subgroup $\varGamma=\varLambda\rtimes\langle\tau\rangle$. Its quotient is a bundle over the circle $\bbR\slash c\bbZ$ (the coordinate $z$) with fiber the torus $\bbR^2\slash\varLambda$ and monodromy $A$.
+    \end{enumerate}
+    Compact hyperbolic $3$-manifolds exist as well, such as the Seifert-Weber dodecahedral space, glued from a regular hyperbolic dodecahedron with dihedral angles $\frac{2\pi}5$ \cite[Ex.~1.4.5, Fig.~1.23]{ThurstonDraft}.
+\end{example}
+
+Most closed $3$-manifolds are not geometric: no nontrivial connected sum except $\RP^3\#\RP^3$ is \cite[p.~403]{Scott}. The pieces of Thurston's picture come from two classical decompositions, along spheres and then along tori.
+
+\begin{defn}[Prime and irreducible $3$-manifolds]\label{defn prime 3-manifold}\index{Prime $3$-manifold}\index{Irreducible $3$-manifold}
+    A closed connected orientable $3$-manifold $M$ is prime if $M\not\cong\bbS^3$ and every decomposition $M\cong M_1\#M_2$ into a connected sum (Definition~\ref{defn connected sum}) has $M_1\cong\bbS^3$ or $M_2\cong\bbS^3$. It is \emph{irreducible} if every embedded $2$-sphere in $M$ bounds an embedded closed ball. An embedded torus $T\subset M$ is \emph{incompressible} if the inclusion induces an injection $\pi_1(T)\to\pi_1(M)$, and $M$ is \emph{Seifert fibered} if it has a foliation by circles (Definition~\ref{defn foliation}).
+\end{defn}
+
+\begin{thm}[Kneser, Milnor {{\cite[pp.~482--483]{Scott}, \cite[\S~1.1]{ChowKnopf}}}]\label{thm prime decomposition}\index{Theorem!prime decomposition}
+    Every closed connected orientable $3$-manifold $M\not\cong\bbS^3$ is a connected sum $M_1\#\cdots\#M_k$ of prime manifolds, which are unique up to order and orientation-preserving diffeomorphism. A prime orientable $3$-manifold is either irreducible or $\bbS^2\times\bbS^1$.
+\end{thm}
+
+\begin{thm}[Jaco-Shalen, Johannson {{\cite[p.~483]{Scott}, \cite[\S~1.1]{ChowKnopf}}}]\label{thm torus decomposition}\index{Theorem!torus decomposition}
+    A closed orientable irreducible $3$-manifold $M$ contains a finite collection of disjoint incompressible tori, unique up to isotopy if it is chosen minimal, such that each component of their complement is Seifert fibered or \emph{atoroidal}: every incompressible torus in it is isotopic to a boundary component.
+\end{thm}
+
+\begin{thm}[Geometrization; Thurston, Perelman {{\cite[\S~1.4]{Topping}, \cite[\S~1.1]{ChowKnopf}, \cite[\S~6]{Scott}}}]\label{thm geometrization}\index{Theorem!geometrization}
+    \begin{enumerate}
+        \item The interior of each piece of the torus decomposition of a closed orientable irreducible $3$-manifold is geometric, with finite volume, modeled on one of the eight geometries of Theorem~\ref{thm eight geometries}.
+        \item A closed orientable irreducible $3$-manifold $M$ satisfies exactly one of the following: $M\cong\bbS^3\slash\varGamma$ for a finite group $\varGamma<\SO_4$ acting freely; $\pi_1(M)$ contains a subgroup isomorphic to $\bbZ^2$; $M\cong\varGamma\bslash\bbH^3$ for a discrete group $\varGamma<\Or^+_{3,1}$ acting properly discontinuously.
+    \end{enumerate}
+\end{thm}
+
+The three cases in (2) exclude each other: the first one has a finite fundamental group, and the last one an infinite one without subgroups $\bbZ^2$, by Preissmann's Theorem~\ref{thm preissmann}. Seifert fibered pieces are modeled on the six geometries other than $\bbH^3$ and $\mathrm{Sol}$, and atoroidal pieces with infinite fundamental group on $\bbH^3$ \cite[\S\S~4, 6]{Scott}. The most famous consequence concerns the simplest case.
+
+\begin{cor}[Poincar\'e conjecture]\label{cor poincare conjecture}\index{Poincar\'e conjecture}
+    Every closed simply connected $3$-manifold is diffeomorphic to $\bbS^3$.
+\end{cor}
+\begin{proof}
+    Let $M$ be closed and simply connected. It is orientable, since its orientation bundle (Definition~\ref{def orientation bundle}) is a double cover of a simply connected space, hence trivial. For a closed $3$-manifold $N$ and an open ball $B\subset N$, $\pi_1(N\setminus B)\cong\pi_1(N)$, by the Seifert-van Kampen Theorem~\ref{thm seifert-van kampen} applied to $N\setminus B$ and a slightly larger ball, whose intersection is a thickened $2$-sphere, which is simply connected. In the same way, cutting $M_1\#M_2$ along a thickened gluing sphere gives $\pi_1(M_1\#M_2)\cong\pi_1(M_1)\ast\pi_1(M_2)$.
+
+    Suppose that $M\not\cong\bbS^3$, and let $M=M_1\#\cdots\#M_k$ be the prime decomposition of Theorem~\ref{thm prime decomposition}. Each factor of a free product is a subgroup of it, so every $M_i$ is simply connected. In particular $M_i\not\cong\bbS^2\times\bbS^1$, which has $\pi_1\cong\bbZ$, so $M_i$ is irreducible. By Theorem~\ref{thm geometrization}(2), $M_i$ is $\bbS^3\slash\varGamma$ or $\varGamma\bslash\bbH^3$ with $\varGamma\cong\pi_1(M_i)=1$; the second is impossible, since $\bbH^3$ is not compact, so $M_i\cong\bbS^3$, contradicting primality. Hence $M\cong\bbS^3$.
+\end{proof}
+
+How can one find the geometric metric on a given manifold? For surfaces, Theorem~\ref{thm constant curvature metric} solved an elliptic equation for a conformal factor. Hamilton proposed to deform an arbitrary metric by a heat equation, which should spread the curvature evenly, as heat spreads temperature. The metric is a symmetric $2$-tensor, and the natural symmetric $2$-tensor made of its second derivatives is the Ricci tensor.
+
+\begin{defn}[Ricci flow]\label{defn ricci flow}\index{Ricci flow}
+    A Ricci flow on a manifold $M$ is a smooth family $\sfg(t)$, $t\in[0,T)$, of Riemannian metrics on $M$ such that
+    \[\partial_t\sfg=-2\Ric(\sfg(t)).\]
+\end{defn}
+
+\begin{example}[Ricci flow on surfaces]\label{ex ricci flow surfaces}
+    Let $\sfg=\rme^{2u}\left(\dd x^{\otimes2}+\dd y^{\otimes2}\right)$ on an open set of $\bbR^2$. By the formula of Example~\ref{ex gauss curvature is sectional} with $E=G=\rme^{2u}$, its Gauss curvature is
+    \[K=-\frac1{2\rme^{2u}}\left((2u_x)_x+(2u_y)_y\right)=-\rme^{-2u}\left(u_{xx}+u_{yy}\right),\]
+    and $\Ric=K\sfg$, as for every metric on a surface (Corollary~\ref{cor constant curvature tensor}). So $\partial_t\sfg$ is a multiple of $\sfg$, a family $\rme^{2u(t,x,y)}\left(\dd x^{\otimes2}+\dd y^{\otimes2}\right)$ is a Ricci flow iff $2u_t\rme^{2u}=-2K\rme^{2u}$, i.e.,
+    \[\partial_tu=\rme^{-2u}\left(u_{xx}+u_{yy}\right),\]
+    the heat equation with the conductivity $\rme^{-2u}$. The conformal factor decreases where $K>0$ and increases where $K<0$: positively curved regions shrink, negatively curved regions expand.
+\end{example}
+
+\begin{example}[Einstein metrics and products]\label{ex ricci flow einstein}
+    For a constant $c>0$, the metric $c\sfg$ has the same Levi-Civita connection as $\sfg$, since both sides of the Koszul formula are multiplied by $c$; so it has the same curvature $\sfR(X,Y)Z$ and the same Ricci tensor, which is a trace of $\sfR$ not involving the metric. Hence if $\Ric(\sfg_0)=\lambda\sfg_0$, then
+    \[\sfg(t)=(1-2\lambda t)\sfg_0\]
+    is a Ricci flow: $\partial_t\sfg=-2\lambda\sfg_0=-2\Ric(\sfg_0)=-2\Ric(\sfg(t))$. The unit sphere $\bbS^n$ has $\Ric=(n-1)\sfg_0$, so it shrinks homothetically and becomes a point at $T=\frac1{2(n-1)}$; the hyperbolic space has $\Ric=-(n-1)\sfg_0$ and expands forever; flat metrics do not move. The Levi-Civita connection of a product metric is the product of the connections, so the Ricci tensor of a product is the sum of the Ricci tensors of the factors. On $\bbS^2\times\bbR$,
+    \[\sfg(t)=(1-2t)\mathring{\sfg}+\dd z^{\otimes2}:\]
+    the spheres shrink to points at $T=\frac12$ while the lines keep their lengths, and the same happens on $\bbS^2\times\bbS^1$, which collapses onto a circle. On $\bbH^2\times\bbR$, the first factor expands.
+\end{example}
+
+The Ricci tensor is natural, $\Ric(\varphi^\ast\sfg)=\varphi^\ast\Ric(\sfg)$ for diffeomorphisms $\varphi$ (Proposition~\ref{prop naturality LC}), so with $\sfg(t)$ every $\varphi^\ast\sfg(t)$ is a Ricci flow. This invariance makes the equation degenerate: its linearization vanishes on the infinitesimal changes of coordinates $\Lie_X\sfg$ in the highest order, so it is not a parabolic equation in the usual sense \cite[\S~5.1]{Topping}. DeTurck's trick removes the degeneracy by adding a term $\Lie_X\sfg$, with a vector field $X$ depending on $\sfg$, which makes the equation parabolic, and moves the solution back by the flow of $X$.
+
+\begin{thm}[Hamilton, DeTurck {{\cite[Thms.~5.2.1, 5.2.2, 5.3.1]{Topping}, \cite[Ch.~3]{ChowKnopf}}}]\label{thm ricci flow existence}\index{Theorem!short-time existence of Ricci flow}
+    Let $M$ be a closed manifold and $\sfg_0$ a metric on $M$. There is a unique Ricci flow $\sfg(t)$ with $\sfg(0)=\sfg_0$ on a maximal interval $[0,T)$, $0<T\leq\infty$, and if $T<\infty$, then $\max_M\lVert\sfR(\sfg(t))\rVert\to\infty$ as $t\to T$.
+\end{thm}
+
+On a compact quotient $\varGamma\bslash X$ of a model geometry, a homogeneous solution on $X$ that stays invariant under $\varGamma$ therefore is the Ricci flow. On a Lie group with a left-invariant metric, all quantities are constant in a left-invariant frame, and the Ricci flow becomes a system of ODEs. In dimension three, the frames of Example~\ref{ex milnor frames} make it diagonal.
+
+\begin{prop}[{{\cite[\S~1.4]{ChowKnopf}}}]\label{prop ricci flow milnor}
+    Let $\frakg$ be a $3$-dimensional Lie algebra with a basis $E_1,E_2,E_3$ such that
+    \[[E_2,E_3]=c_1E_1,\qquad[E_3,E_1]=c_2E_2,\qquad[E_1,E_2]=c_3E_3,\]
+    and let $x_1,x_2,x_3>0$ be functions of $t$. The left-invariant metrics $\sfg(t)$ on $G$ with $\langle E_i,E_j\rangle=x_i\delta_{ij}$ form a Ricci flow iff
+    \[x_1'=-\frac{c_1^2x_1^2-(c_2x_2-c_3x_3)^2}{x_2x_3}\]
+    and cyclically. For a discrete subgroup $\varGamma<G$ with $\varGamma\bslash G$ compact, the induced metrics on $\varGamma\bslash G$ are then its Ricci flow.
+\end{prop}
+\begin{proof}
+    Let $V=\sqrt{x_1x_2x_3}$. The basis $\bf{e}_i=E_i\slash\sqrt{x_i}$ is orthonormal, with $[\bf{e}_2,\bf{e}_3]=c_1E_1\slash\sqrt{x_2x_3}=\lambda_1\bf{e}_1$ for $\lambda_1=c_1x_1\slash V$, and cyclically. By Example~\ref{ex milnor frames}, the Ricci tensor is diagonal in this basis, with
+    \[\Ric(\bf{e}_1,\bf{e}_1)=2\mu_2\mu_3=\tfrac12\left(\lambda_1+\lambda_3-\lambda_2\right)\left(\lambda_1+\lambda_2-\lambda_3\right)=\tfrac12\left(\lambda_1^2-(\lambda_2-\lambda_3)^2\right).\]
+    So $\Ric(E_1,E_1)=x_1\Ric(\bf{e}_1,\bf{e}_1)=\frac{x_1}{2V^2}\left(c_1^2x_1^2-(c_2x_2-c_3x_3)^2\right)$, and $\partial_t\sfg=-2\Ric$ is the system of ODEs. Left translations by $\varGamma$ are isometries, so the metrics descend to $\varGamma\bslash G$, and since the Ricci tensor is computed locally, they form a Ricci flow there, which is the Ricci flow by the uniqueness in Theorem~\ref{thm ricci flow existence}.
+\end{proof}
+
+The three geometries $\bbS^3$, $\mathrm{Nil}$ and $\mathrm{Sol}$ are Lie groups of this kind, and the Ricci flow behaves very differently on them.
+
+\begin{prop}[{{\cite[Prop.~1.17]{ChowKnopf}}}]\label{prop ricci flow su2}
+    Let $\sfg(t)$, $t\in[0,T)$, be the Ricci flow of a left-invariant metric on $\SU_2$. Then $T<\infty$, the metrics $\sfg(t)$ are left-invariant and shrink to a point as $t\to T$, and they become round: rescaled to volume $1$, they converge to a bi-invariant metric.
+\end{prop}
+\begin{proof}
+    By Example~\ref{ex milnor frames}, $\fraksu_2$ has a basis $\bf{e}_i$ orthonormal for $\sfg(0)$ with $[\bf{e}_2,\bf{e}_3]=\lambda_1\bf{e}_1$ and cyclically. Since $\ad_{\bf{e}_1}$ maps $\bf{e}_2\mapsto\lambda_3\bf{e}_3$ and $\bf{e}_3\mapsto-\lambda_2\bf{e}_2$, the Killing form of Remark~\ref{rem killing form} is $\sfK(\bf{e}_1,\bf{e}_1)=\tr\ad_{\bf{e}_1}^2=-2\lambda_2\lambda_3$, and cyclically. It is negative definite on $\fraksu_2$ (Example~\ref{ex bi-invariant metrics}), so the $\lambda_i$ have the same sign, and replacing every $\bf{e}_i$ by $-\bf{e}_i$ if necessary, $\lambda_i>0$. Then $E_i=2\bf{e}_i\slash\sqrt{\lambda_j\lambda_k}$, for $\{i,j,k\}=\{1,2,3\}$, satisfy $[E_2,E_3]=2E_1$ and cyclically, and $\sfg(0)$ is diagonal in this basis. By Proposition~\ref{prop ricci flow milnor} with $c_i=2$, $\sfg(t)$ is diagonal as well, with
+    \[x_i'=-8+4\,\frac{x_j^2+x_k^2-x_i^2}{x_jx_k},\]
+    on the maximal interval of existence $[0,T')$ of this system; we show that $T'<\infty$ and that all $x_i\to0$ as $t\to T'$, so the flow cannot be continued as a family of metrics, and $T=T'$. The right-hand sides are symmetric in the indices, so we may assume $x_1\leq x_2\leq x_3$ at $t=0$. A short computation gives
+    \[(x_3-x_1)'=-4\,(x_3-x_1)\,\frac{(x_1+x_3-x_2)(x_1+x_2+x_3)}{x_1x_2x_3},\]
+    and similarly for the other differences, so each difference $x_j-x_i$ solves a linear ODE $y'=a(t)y$, and its sign never changes: $x_1\leq x_2\leq x_3$ for all $t$. Then
+    \[x_3'\leq-8+4\,\frac{x_1^2}{x_1x_2}\leq-4,\qquad x_2'\geq-8,\qquad r'=-8r\,\frac{x_1+x_3-x_2}{x_1x_2}\leq-\frac{8r}{x_2}\quad\text{for } r=\frac{x_3-x_1}{x_1},\]
+    using $x_2\leq x_3$ each time. The first inequality gives $T'\leq x_3(0)\slash4$, and the last one shows that $r$ decreases, so $x_3\leq(1+r(0))x_1$. Since $x_3$ decreases, it has a limit $L$ as $t\to T'$; if $L>0$, then $L\slash(1+r(0))\leq x_1\leq x_2\leq x_3\leq x_3(0)$ on $[0,T')$, a compact subset of the open octant, contradicting the Escape Lemma~\ref{lem escape}. So all $x_i\to0$, and by $x_2'\geq-8$, $x_2(t)\leq8(T-t)$. Hence $(\log r)'\leq-\frac1{T-t}$, so $r(t)\leq r(0)\frac{T-t}T\to0$, and all ratios $x_i\slash x_j$ tend to $1$. The volume of $\sfg(t)$ is a constant multiple of $\sqrt{x_1x_2x_3}$, so the rescaled metrics converge to the metric with $x_1=x_2=x_3$, for which every $\ad_{E_i}$ is skew-adjoint; it is bi-invariant (Example~\ref{ex bi-invariant metrics}).
+\end{proof}
+
+For the round sphere, $x_i(t)=x(0)-4t$, as in Example~\ref{ex ricci flow einstein}. For the Berger spheres $x_1=x_2=a$, $x_3=b$ of Example~\ref{ex milnor frames}(2), $(b\slash a)'=8b(a-b)\slash a^3$: the Hopf fibers shrink relative to the base when they are long and grow when they are short, so the flow undoes even a strongly collapsed Berger metric.
+
+\begin{example}[Ricci flow on $\mathrm{Nil}$ {{\cite[Prop.~1.21]{ChowKnopf}}}]\label{ex ricci flow nil}
+    For the Heisenberg algebra, $[E_1,E_2]=E_3$ with $E_3$ central, $c=(0,0,1)$ and
+    \[x_1'=\frac{x_3}{x_2},\qquad x_2'=\frac{x_3}{x_1},\qquad x_3'=-\frac{x_3^2}{x_1x_2}.\]
+    So $(x_1x_3)'=0=(x_2x_3)'$, and with the constant $k^2=x_1x_2x_3^2$, $x_3'=-x_3^4\slash k^2$, i.e., $(x_3^{-3})'=3\slash k^2$. The solution exists for all $t\geq0$:
+    \[x_3(t)=x_3(0)\left(1+\frac{3x_3(0)t}{x_1(0)x_2(0)}\right)^{-1\slash3},\qquad x_1=\frac{x_1(0)x_3(0)}{x_3},\qquad x_2=\frac{x_2(0)x_3(0)}{x_3}.\]
+    By Example~\ref{ex milnor frames}(3), the sectional curvatures are $-\frac34\lambda_3^2$ and $\frac14\lambda_3^2$ with $\lambda_3^2=\frac{x_3}{x_1x_2}$, which decays like $1\slash t$. On the nilmanifold $\mathrm{H}_3(\bbZ)\bslash\mathrm{H}_3$, the central circles have length $\sqrt{x_3}\sim t^{-1\slash6}$, while the base torus grows like $\sqrt{x_1},\sqrt{x_2}\sim t^{1\slash6}$. Relative to its size, the manifold collapses onto the base torus, and its curvature tends to $0$.
+\end{example}
+
+\begin{xca}[{{\cite[Prop.~1.23]{ChowKnopf}}}]\label{xca ricci flow sol}
+    The Lie algebra of $\mathrm{Sol}$ has a basis with $[E_2,E_3]=-2E_1$, $[E_3,E_1]=0$, $[E_1,E_2]=2E_3$. Show that $x_1x_3$ and $x_2(x_3-x_1)$ are constant along the Ricci flow, that $x_2'\geq16$, and that $x_1,x_3\to\sqrt{x_1(0)x_3(0)}$ as $t\to\infty$. So the torus bundles of Example~\ref{ex compact geometric 3-manifolds}(6) collapse onto their base circles.
+\end{xca}
+
+On $\SU_2$ the flow becomes extinct in finite time and makes the manifold round, while on $\mathrm{Nil}$ and $\mathrm{Sol}$ it runs forever and collapses the manifold onto a lower-dimensional one. Positive curvature is the reason for extinction, and to see it without symmetry we need the evolution of the curvature. In a family $\sfg(t)$ with $\partial_t\sfg=h$, the Levi-Civita connections differ by tensors, so $\Pi=\partial_t\nabla$ is a symmetric $\T M$-valued $2$-form, and all variations can be expressed through $h$ and its covariant derivatives. We use the divergence $\div h$ of Exercise~\ref{xca contracted bianchi}, the divergence of a $1$-form $\xi$, $\div\xi=\sum_k(\nabla_{\bf{e}_k}\xi)(\bf{e}_k)=\div\xi^\sharp$, and the trace $\tr h=\sum_kh(\bf{e}_k,\bf{e}_k)$, in an orthonormal frame; recall that $\Delta f=-\div\grad f$.
+
+\begin{prop}[{{\cite[Props.~2.3.1, 2.3.9, 2.3.12]{Topping}, \cite[\S~3.1]{ChowKnopf}}}]\label{prop variation scalar curvature}
+    Let $\sfg(t)$ be a smooth family of metrics with $\partial_t\sfg=h$. Then
+    \[\partial_t\mathsf{Sc}=-\langle h,\Ric\rangle+\div\div h+\Delta\tr h,\qquad\partial_t\sfv_\sfg=\tfrac12(\tr h)\sfv_\sfg.\]
+\end{prop}
+\begin{proof}
+    Differentiate the Koszul formula for $2\sfg(\nabla_XY,Z)$ in $t$, for fixed vector fields. The right-hand side becomes the same expression with $h$ in place of $\sfg$; expanding its derivative terms by the Leibniz rule $X(h(Y,Z))=(\nabla_Xh)(Y,Z)+h(\nabla_XY,Z)+h(Y,\nabla_XZ)$ and using that $\nabla$ is torsion-free, it equals $2h(\nabla_XY,Z)+(\nabla_Xh)(Y,Z)+(\nabla_Yh)(X,Z)-(\nabla_Zh)(X,Y)$. The left-hand side becomes $2h(\nabla_XY,Z)+2\sfg(\Pi(X,Y),Z)$, so
+    \[2\sfg(\Pi(X,Y),Z)=(\nabla_Xh)(Y,Z)+(\nabla_Yh)(X,Z)-(\nabla_Zh)(X,Y).\]
+    Differentiating $\sfR(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ and using $[X,Y]=\nabla_XY-\nabla_YX$ gives $\partial_t\sfR(X,Y)Z=(\nabla_X\Pi)(Y,Z)-(\nabla_Y\Pi)(X,Z)$. The Ricci tensor $\Ric(Y,Z)=\tr(X\mapsto\sfR(X,Y)Z)$ does not involve the metric, so
+    \[\partial_t\Ric(Y,Z)=\tr\left(X\mapsto(\nabla_X\Pi)(Y,Z)\right)-\tr\left(X\mapsto(\nabla_Y\Pi)(X,Z)\right).\]
+    The scalar curvature is $\mathsf{Sc}=\sfg^{ab}\Ric_{ab}$, and $\partial_t\sfg^{-1}=-\sfg^{-1}h\sfg^{-1}$, so $\partial_t\mathsf{Sc}=-\langle h,\Ric\rangle+\sum_k\partial_t\Ric(\bf{e}_k,\bf{e}_k)$. Covariant derivatives commute with traces, and by Proposition~\ref{prop d and codifferential frame} the trace of $\nabla W$ is $\div W$. The first term of $\partial_t\Ric$, summed over $Y=Z=\bf{e}_k$, is $\div W$ for $W=\sum_k\Pi(\bf{e}_k,\bf{e}_k)$, and by the formula for $\Pi$, $\langle W,Z\rangle=(\div h)(Z)-\frac12Z(\tr h)$. The second is $\div\xi$ for the $1$-form $\xi(Y)=\tr(X\mapsto\Pi(X,Y))=\sum_i\langle\Pi(\bf{e}_i,Y),\bf{e}_i\rangle=\frac12Y(\tr h)$, since the two terms with $\nabla_{\bf{e}_i}h$ cancel. With $\div\dd f=-\Delta f$,
+    \[\sum_k\partial_t\Ric(\bf{e}_k,\bf{e}_k)=\left(\div\div h+\tfrac12\Delta\tr h\right)+\tfrac12\Delta\tr h.\]
+    Finally, $\sfv_\sfg=\sqrt{\det(\sfg_{ij})}\,\dd x^1\wedge\cdots\wedge\dd x^n$ in coordinates, and $\partial_t\log\det(\sfg_{ij})=\tr\left(\sfg^{-1}h\right)=\tr h$.
+\end{proof}
+
+\begin{cor}[{{\cite[Prop.~2.5.4, (2.5.7)]{Topping}}}]\label{cor evolution scalar curvature}
+    Along a Ricci flow,
+    \[\partial_t\mathsf{Sc}=-\Delta\mathsf{Sc}+2\lVert\Ric\rVert^2,\qquad\partial_t\sfv_\sfg=-\mathsf{Sc}\,\sfv_\sfg.\]
+\end{cor}
+\begin{proof}
+    Put $h=-2\Ric$ in Proposition~\ref{prop variation scalar curvature}. By the contracted Bianchi identity $\div\Ric=\frac12\dd\mathsf{Sc}$ (Exercise~\ref{xca contracted bianchi}), $\div\div h=-\div\dd\mathsf{Sc}=\Delta\mathsf{Sc}$, while $\Delta\tr h=-2\Delta\mathsf{Sc}$ and $\tr h=-2\mathsf{Sc}$.
+\end{proof}
+
+Up to the sign convention $\Delta\geq0$, the scalar curvature satisfies the heat equation $\partial_t\mathsf{Sc}=-\Delta\mathsf{Sc}$ plus a nonnegative reaction term, so the maximum principle controls it from below. On $\SU_2$, where $\Delta\mathsf{Sc}=0$, the equation says that $\mathsf{Sc}$ increases, as it does while the sphere shrinks.
+
+\begin{prop}[{{\cite[Thm.~3.2.1, Cors.~3.2.2, 3.2.4]{Topping}}}]\label{prop scalar curvature maximum principle}
+    Let $\sfg(t)$, $t\in[0,T)$, be a Ricci flow on a closed manifold of dimension $n$ with $\mathsf{Sc}\geq\alpha$ at $t=0$. Then for all $t<T$ with $1-\frac{2\alpha}nt>0$,
+    \[\mathsf{Sc}(t)\geq\frac{\alpha}{1-\frac{2\alpha}nt}.\]
+    In particular, $\min_M\mathsf{Sc}(t)$ is nondecreasing, and if $\alpha>0$, then $T\leq\frac n{2\alpha}$.
+\end{prop}
+\begin{proof}
+    In an orthonormal basis diagonalizing $\Ric$, the Cauchy-Schwarz inequality gives $\lVert\Ric\rVert^2=\sum_i\Ric(\bf{e}_i,\bf{e}_i)^2\geq\frac1n\mathsf{Sc}^2$, so by Corollary~\ref{cor evolution scalar curvature}, $\partial_t\mathsf{Sc}\geq-\Delta\mathsf{Sc}+\frac2n\mathsf{Sc}^2$. The function $\varphi(t)=\alpha\slash\left(1-\frac{2\alpha}nt\right)$ solves $\varphi'=\frac2n\varphi^2$ with $\varphi(0)=\alpha$. Fix $t_1<T$ with $1-\frac{2\alpha}nt_1>0$. For small $\varepsilon>0$, the solution $\varphi_\varepsilon$ of $\varphi_\varepsilon'=\frac2n\varphi_\varepsilon^2-\varepsilon$, $\varphi_\varepsilon(0)=\alpha-\varepsilon$, exists on $[0,t_1]$ and converges to $\varphi$ uniformly there as $\varepsilon\to0$, so it suffices to show $\mathsf{Sc}>\varphi_\varepsilon$ on $M\times[0,t_1]$. This holds at $t=0$. Otherwise there is a first time $t_0\in(0,t_1]$ and a point $m$ with $\mathsf{Sc}(m,t_0)=\varphi_\varepsilon(t_0)=\min_M\mathsf{Sc}(t_0)$. Since $\mathsf{Sc}(m,t)>\varphi_\varepsilon(t)$ for $t<t_0$, $\partial_t\mathsf{Sc}(m,t_0)\leq\varphi_\varepsilon'(t_0)$, and since $m$ is a minimum of $\mathsf{Sc}(t_0)$, $\Delta\mathsf{Sc}(m,t_0)\leq0$ by Proposition~\ref{prop weak maximum principle}(1). Then
+    \[\varphi_\varepsilon'(t_0)\geq\partial_t\mathsf{Sc}(m,t_0)\geq\tfrac2n\varphi_\varepsilon(t_0)^2>\varphi_\varepsilon'(t_0),\]
+    a contradiction. For the monotonicity, apply this from a time $s$ with $\alpha=\min_M\mathsf{Sc}(s)$: the bound $\varphi(t-s)\geq\alpha$ holds for both signs of $\alpha$. If $\alpha>0$, then $\varphi$ blows up at $\frac n{2\alpha}$, while $\mathsf{Sc}$ is finite for $t<T$.
+\end{proof}
+
+For the unit sphere $\bbS^3$, $\mathsf{Sc}(t)=6\slash(1-4t)$, and the bound is an equality. On $\bbS^2\times\bbS^1$ (Example~\ref{ex ricci flow einstein}), $\mathsf{Sc}=2\slash(1-2t)$, while the bound only forces extinction by $T\leq\frac34$; the flow stops at $T=\frac12$, without shrinking the manifold to a point. In dimension three, Hamilton showed that positive Ricci curvature is preserved, and that it produces the behavior of $\SU_2$ in general.
+
+\begin{thm}[Hamilton {{\cite[Thm.~10.1.1, Cor.~10.1.2]{Topping}, \cite[Ch.~6]{ChowKnopf}}}]\label{thm hamilton positive ricci}\index{Theorem!Hamilton}
+    Let $M$ be a closed $3$-manifold with a metric $\sfg_0$ of positive Ricci curvature. The Ricci flow of $\sfg_0$ becomes extinct at a finite time $T$, and as $t\to T$, it becomes round: rescaled to a fixed volume, the metrics $\sfg(t)$ converge to a metric of constant positive curvature. In particular, $M\cong\bbS^3\slash\varGamma$ for a finite group $\varGamma<\SO_4$ acting freely.
+\end{thm}
+
+The finiteness of $T$ is Proposition~\ref{prop scalar curvature maximum principle}, since $\Ric>0$ gives $\mathsf{Sc}\geq\alpha>0$ on the compact $M$. Compare Bonnet-Myers, which concluded only that $\pi_1(M)$ is finite. In dimension two, the flow is the heat equation of Example~\ref{ex ricci flow surfaces}, and it uniformizes every closed surface: the normalized Ricci flow $\partial_t\sfg=(r-\mathsf{Sc})\sfg$, where $r$ is the average of $\mathsf{Sc}=2K$, which preserves the area, exists for all time and converges to a metric of constant curvature in the conformal class of $\sfg(0)$ \cite[Thm.~5.1]{ChowKnopf}.
+
+\begin{intu*}
+    On a general $3$-manifold, the flow develops singularities before it can become round. The model is a long thin neck $\bbS^2\times(-\ell,\ell)$ in a dumbbell-shaped $\bbS^3$ (Figure~\ref{fig neck pinch}): by Example~\ref{ex ricci flow einstein}, the $2$-spheres of the neck shrink faster than the rest, and the neck pinches off at a finite time while the two bells survive. Hamilton's program, completed by Perelman, is to stop the flow shortly before such a singularity, cut along the thin spheres, glue in balls, and restart the flow on each piece \cite[\S~1.5]{Topping}. Surgery along $2$-spheres is a connected sum decomposition in reverse, so the flow with surgery performs the prime decomposition of Theorem~\ref{thm prime decomposition}. Perelman showed that the regions of high curvature look like shrinking necks, capped necks, or round spherical space forms, that only finitely many surgeries happen in a finite time, and that on a simply connected manifold the flow with surgery becomes extinct in finite time, every piece disappearing round like $\SU_2$; this proves Corollary~\ref{cor poincare conjecture} \cite[p.~22]{Topping}. When the flow runs forever, the volume grows at most like that of an expanding hyperbolic manifold: if $\mathsf{Sc}\geq-6$ at $t=0$, then $\mathsf{Sc}(t)\geq-6\slash(1+4t)$ by Proposition~\ref{prop scalar curvature maximum principle}, so $\vol\sfg(t)\leq(1+4t)^{3\slash2}\vol\sfg(0)$ by Corollary~\ref{cor evolution scalar curvature}, with equality for hyperbolic metrics (Example~\ref{ex ricci flow einstein}). The manifold splits into a thick part, which becomes hyperbolic, and a thin part, which collapses like the $\mathrm{Nil}$ and $\mathrm{Sol}$ examples above onto lower-dimensional spaces and turns out to consist of Seifert fibered pieces glued along tori \cite[Rem.~3.2.8]{Topping}. This is the torus decomposition of Theorem~\ref{thm torus decomposition} with the geometry of each piece, i.e., Theorem~\ref{thm geometrization}.
+\end{intu*}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=0.75]
+        % profiles r(z) = sqrt(1-(z/2)^2) (w + (1-w) z^2/(z^2+0.3)) of rotationally symmetric 3-spheres, drawn as surfaces of revolution about the z-axis
+        \def\prof#1#2{sqrt(max(0,1-(#2/2)^2))*(#1+(1-#1)*(#2)^2/((#2)^2+0.3))}
+        % (a) neck of radius w=0.3
+        \begin{scope}
+            \def\outline{plot[smooth,domain=-2:2,samples=81,variable=\z] (\z,{\prof{0.3}{\z}}) -- plot[smooth,domain=2:-2,samples=81,variable=\z] (\z,{-\prof{0.3}{\z}}) -- cycle}
+            \begin{scope}
+                \clip \outline;
+                \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
+            \end{scope}
+            \draw \outline;
+            \draw[line width=0.5pt] (0,0.3) arc[start angle=90,end angle=270,x radius=0.07,y radius=0.3];
+            \draw[densely dashed,line width=0.4pt] (0,-0.3) arc[start angle=-90,end angle=90,x radius=0.07,y radius=0.3];
+            \node at (-2,1.2) {(a)};
+        \end{scope}
+        \draw[->] (2.2,0) -- (3.3,0) node[midway,above] {$t\to T$};
+        % (b) pinched, w=0
+        \begin{scope}[xshift=5.5cm]
+            \def\outline{plot[smooth,domain=-2:2,samples=161,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:-2,samples=161,variable=\z] (\z,{-\prof{0}{\z}}) -- cycle}
+            \begin{scope}
+                \clip \outline;
+                \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
+            \end{scope}
+            \draw \outline;
+            \node at (-2,1.2) {(b)};
+        \end{scope}
+        \draw[->] (7.7,0) -- (8.8,0) node[midway,above] {surgery};
+        % (c) the two halves, cut at |z|=0.6 and capped by half-ellipses
+        \begin{scope}[xshift=11.2cm]
+            \pgfmathsetmacro{\rc}{\prof{0}{0.6}}
+            \foreach \s/\sh in {-1/-0.25,1/0.25} {
+                \begin{scope}[xshift=\sh cm,xscale=\s]
+                    \def\outline{plot[smooth,domain=0.6:2,samples=61,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:0.6,samples=61,variable=\z] (\z,{-\prof{0}{\z}}) arc[start angle=-90,end angle=-270,x radius=0.6*\rc,y radius=\rc]}
+                    \begin{scope}
+                        \clip \outline;
+                        \shade[inner color=white,outer color=gray!45] ({-0.9*\s+0.9},0.4) circle (3.6);
+                    \end{scope}
+                    \draw \outline;
+                    \draw[densely dashed,line width=0.4pt] (0.6,{-\rc}) arc[start angle=-90,end angle=90,x radius=0.06,y radius=\rc];
+                \end{scope}
+            }
+            \node at (-2.3,1.2) {(c)};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{A neck pinch, drawn as a surface of revolution. (a) A metric on $\bbS^3$ with a thin neck; the ellipse (solid in front, dashed behind) is the $2$-sphere in the middle of the neck. (b) Under the Ricci flow the neck pinches at a finite time $T$. (c) Surgery cuts along two $2$-spheres near the pinch (dashed) and glues in balls (the caps), splitting off the two halves.}
+    \label{fig neck pinch}
+\end{figure}
+
+\begin{hrem*}
+    Poincar\'e asked in 1904 whether a closed $3$-manifold with trivial fundamental group must be $\bbS^3$. Kneser and Milnor established the prime decomposition, and Jaco, Shalen and Johannson the torus decomposition (1979). Thurston formulated the geometrization conjecture in 1982 and proved it for the large class of Haken manifolds, which contain an incompressible surface \cite{Thurston1982}. In the same year Hamilton introduced the Ricci flow and proved Theorem~\ref{thm hamilton positive ricci} \cite{Hamilton1982}, and DeTurck simplified his existence proof in 1983. Perelman's three preprints of 2002--2003 \cite{Perelman1,Perelman2,Perelman3} supplied the missing analysis of singularities and surgery, completing Hamilton's program and proving both conjectures. Perelman declined the Fields Medal in 2006 and the Clay Millennium Prize in 2010.
+\end{hrem*}
+
+
 \clearpage
 \chapter{Complex Geometry \texorpdfstring{\ucmark}{}}\label{ch complex geom}
 
@@ -9123,6 +9388,23 @@ By Lemma~\ref{lem root angles}, the Dynkin diagram determines the Cartan matrix:
 
 That every root system is the root system of a compact group, and that the root system determines the Lie algebra, are proved with Lie algebra methods in \cite[\S~5.6, Ch.~8]{Borcherds}.
 
+Root systems of rank greater than two cannot be drawn faithfully in the plane, but an element of the Weyl group singles out a plane on which a root system looks as symmetric as possible.
+
+\begin{defn}[Coxeter element]\label{defn coxeter element}\index{Coxeter element}\index{Coxeter number}
+    Let $s_1,\ldots,s_r$ be the simple reflections of a root system $\Phi$. A Coxeter element of $\Phi$ is a product $w=s_1s_2\cdots s_r$ of all of them, in some order, and the \emph{Coxeter number} $h$ is the order of $w$.
+\end{defn}
+
+Different orders give conjugate elements of $W(\Phi)$ \cite[Ch.~5, Exercise~13]{Borcherds}, so $h$ depends only on $\Phi$. The eigenvalues of the orthogonal map $w$ are $h$-th roots of unity. If $\lambda\neq\pm1$ is one of them, with an eigenvector $v=x+\rmi y$, then $\langle v,v\rangle=\langle wv,wv\rangle=\lambda^2\langle v,v\rangle$ for the complex bilinear extension of the inner product, so $\langle v,v\rangle=0$, i.e., $x\perp y$ and $\lVert x\rVert=\lVert y\rVert$, and $w$ acts on the plane spanned by $x$ and $y$ as the rotation by $\arg\lambda$. This plane is invariant under $w$, and so is its orthogonal complement, so the orthogonal projection to it commutes with $w$, and the projection of $\Phi$ is invariant under the rotation. For $\lambda=\rme^{2\pi\rmi\slash h}$ the plane is called a \emph{Coxeter plane}, and each orbit of $w$ projects to a regular $h$-gon, unless it projects to $0$. For the root systems of Figure~\ref{fig coxeter planes}, $\rme^{2\pi\rmi\slash h}$ is an eigenvalue of $w$, no root projects to $0$, and the roots form $r$ orbits of $h$ roots, so that $\lvert\Phi\rvert=rh$; this holds for every irreducible root system \cite[Ch.~5, Exercises~12, 13]{Borcherds}.
+
+\begin{figure}[p]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \input{figures/roots_coxeter_planes}
+    \end{tikzpicture}
+    \caption{The irreducible root systems of rank two, $A_4$, $B_4$, $C_4$, $D_4$ as samples of the four infinite families, and the exceptional $F_4$, $E_6$, $E_7$, $E_8$, projected to their Coxeter planes and scaled to a common size. Long roots are filled dots and short roots hollow ones; in $A_r$, $D_r$ and $E_r$ all roots have the same length. The thin polygons are the orbits of a Coxeter element $w$, which acts as the rotation by $\frac{2\pi}h$; there are $r$ of them, with $h$ roots each. In $D_4$ three roots project to each point of the inner hexagon, and in $E_6$ two roots to each point of the second and fourth rings from the outside; such dots carry two rings and one ring, respectively.}
+    \label{fig coxeter planes}
+\end{figure}
+
 
 \section{Fundamental groups, centers and alcoves}\label{sec: roots topology}
 
@@ -9229,7 +9511,7 @@ The Weyl group also shows that compact semisimple groups consist of commutators.
     Every element of a compact connected semisimple Lie group $G$ is a commutator $ghg^{-1}h^{-1}$.
 \end{thm}
 \begin{proof}
-    Let $w=s_1s_2\cdots s_r$ be the product of the simple reflections, a \emph{Coxeter element}. If $wX=X$ for $X\in\frakt$, then $s_1X-X=s_2\cdots s_rX-X$; the left side is $-\alpha_1(X)\alpha_1^\vee$, the right side lies in the span of $\alpha_2^\vee,\ldots,\alpha_r^\vee$, since each $s_j$ changes a vector by a multiple of $\alpha_j^\vee$, and the simple coroots are linearly independent (Proposition~\ref{prop simple roots}(3)). So $\alpha_1(X)=0$ and $s_2\cdots s_rX=X$, and by induction, $\alpha_i(X)=0$ for all $i$, i.e., $X\in\frakz(\frakg)=0$. So $\id-w$ is invertible on $\frakt$. Let $n\in\rmN_G(T)$ represent $w$. The map $T\to T$, $h\mapsto h\,nh^{-1}n^{-1}$, is a homomorphism, since $T$ is abelian, with the invertible differential $\id-w$, so its image is an open subgroup of the connected $T$, i.e., $T$. So every $t\in T$ is a commutator $hnh^{-1}n^{-1}$, and so is every element of $G$, being conjugate to an element of $T$.
+    Let $w=s_1s_2\cdots s_r$ be a Coxeter element. If $wX=X$ for $X\in\frakt$, then $s_1X-X=s_2\cdots s_rX-X$; the left side is $-\alpha_1(X)\alpha_1^\vee$, the right side lies in the span of $\alpha_2^\vee,\ldots,\alpha_r^\vee$, since each $s_j$ changes a vector by a multiple of $\alpha_j^\vee$, and the simple coroots are linearly independent (Proposition~\ref{prop simple roots}(3)). So $\alpha_1(X)=0$ and $s_2\cdots s_rX=X$, and by induction, $\alpha_i(X)=0$ for all $i$, i.e., $X\in\frakz(\frakg)=0$. So $\id-w$ is invertible on $\frakt$. Let $n\in\rmN_G(T)$ represent $w$. The map $T\to T$, $h\mapsto h\,nh^{-1}n^{-1}$, is a homomorphism, since $T$ is abelian, with the invertible differential $\id-w$, so its image is an open subgroup of the connected $T$, i.e., $T$. So every $t\in T$ is a commutator $hnh^{-1}n^{-1}$, and so is every element of $G$, being conjugate to an element of $T$.
 \end{proof}
 
 For a compact connected $G$, with $\rmZ(G)_0\times\wt S\to G$ as in Theorem~\ref{thm structure compact}(4), the commutators of $G$ are those of the compact semisimple subgroup $S$ generated by $\exp[\frakg,\frakg]$, since central factors cancel. So the commutator subgroup $[G,G]$ is $S$, a closed subgroup, and $G=\rmZ(G)_0\,[G,G]$. In noncompact groups single commutators do not suffice: in the universal covering group of $\SL_2(\bbR)$, which equals its commutator subgroup by Proposition~\ref{prop 11.2.4 HN}, central elements far from $e$ are not commutators \cite{EHN}, and the proof above fails because elements need not be conjugate into a torus.
@@ -9242,7 +9524,7 @@ Finally, the conjugacy classes. By Proposition~\ref{prop conjugacy classes weyl}
     The alcoves are the components of the complement of the affine walls.
 \end{defn}
 
-Since $s_{\alpha,n}=\tau_{n\alpha^\vee}\circ s_\alpha$, where $\tau_H$ is the translation by $H$, and $s_{\alpha,1}s_{\alpha,0}=\tau_{\alpha^\vee}$, $W_{\mathrm{aff}}$ is generated by $W$ and the translations by $\bbZ\Phi^\vee$; these form a normal subgroup, since $w\tau_Hw^{-1}=\tau_{wH}$, and meet $W$ trivially, so $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$. The affine walls are locally finite, and $s_{\alpha,n}$ maps $\{\beta=m\}$ to $\{s_\alpha\beta=m-n\beta(\alpha^\vee)\}$, so Lemma~\ref{lem reflection groups} applies. If $\frakz(\frakg)=0$, the alcoves are bounded, since each lies in a set $\{n_\alpha<\alpha<n_\alpha+1,\ \alpha\in\Phi\}$ and the roots span $\frakt^\ast$. The alcoves for $\SU_3$ are the triangles of Figure~\ref{fig alcoves}.
+Since $s_{\alpha,n}=\tau_{n\alpha^\vee}\circ s_\alpha$, where $\tau_H$ is the translation by $H$, and $s_{\alpha,1}s_{\alpha,0}=\tau_{\alpha^\vee}$, $W_{\mathrm{aff}}$ is generated by $W$ and the translations by $\bbZ\Phi^\vee$; these form a normal subgroup, since $w\tau_Hw^{-1}=\tau_{wH}$, and meet $W$ trivially, so $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$. The affine walls are locally finite, and $s_{\alpha,n}$ maps $\{\beta=m\}$ to $\{s_\alpha\beta=m-n\beta(\alpha^\vee)\}$, so Lemma~\ref{lem reflection groups} applies. If $\frakz(\frakg)=0$, the alcoves are bounded, since each lies in a set $\{n_\alpha<\alpha<n_\alpha+1,\ \alpha\in\Phi\}$ and the roots span $\frakt^\ast$. The alcoves for $\SU_3$ are the triangles of Figure~\ref{fig alcoves}, and those for $G_2$ (Example~\ref{ex rank two root systems}) the triangles of Figure~\ref{fig alcoves g2}.
 
 \begin{figure}[htbp]
     \centering
@@ -9251,6 +9533,15 @@ Since $s_{\alpha,n}=\tau_{n\alpha^\vee}\circ s_\alpha$, where $\tau_H$ is the tr
     \end{tikzpicture}
     \caption{The alcoves of $\SU_3$: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$, the walls) cut $\frakt$ into triangles, which $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$ permutes simply transitively. The black dots form the coroot lattice $\bbZ\Phi^\vee=\varLambda$, generated by the simple coroots $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows), and the hollow dots complete the coweight lattice $P^\vee$, the vertices of the alcoves. The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\omega_1$, $\omega_2$, the last two the fundamental coweights, and they map to the three central elements of $\SU_3$; its points parametrize the conjugacy classes, as in Figure~\ref{fig weyl group}(b). The walls of $A_0$ are $\ker\alpha_1$, $\ker\alpha_2$ and $\{\alpha_1+\alpha_2=1\}$, where $\alpha_1+\alpha_2$ is the highest root.}
     \label{fig alcoves}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+        \input{figures/roots_alcoves_g2}
+    \end{tikzpicture}
+    \caption{The alcoves of $G_2$, with $\alpha_1$ short and $\alpha_2$ long as in Figure~\ref{fig rank two}: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$) cut $\frakt$ into triangles with the angles $\frac\pi2$, $\frac\pi3$, $\frac\pi6$, the equilateral triangles spanned by the black dots, cut into six by their medians. The black dots form the coroot lattice $\bbZ\Phi^\vee$, generated by $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows); the Cartan matrix of $G_2$ has determinant $1$, so $P^\vee=\bbZ\Phi^\vee$, and the group $G_2$ is simply connected with trivial center (Proposition~\ref{prop center coweights}). The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\frac13\omega_1$, $\frac12\omega_2$, and its third wall is $\{3\alpha_1+2\alpha_2=1\}$, where $3\alpha_1+2\alpha_2$ is the highest root. This tiling, closed up on a flat torus in $\bbS^3$, is drawn on the cover of the book.}
+    \label{fig alcoves g2}
 \end{figure}
 
 The freeness of $W_{\mathrm{aff}}$ on the alcoves comes from topology, through the regular elements. Let

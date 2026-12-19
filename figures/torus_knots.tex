@@ -1,0 +1,24 @@
+% Figure fig torus knots: torus knots and the gluing of two solid tori; data in figures/torus_data.tex.
+\begin{tikzpicture}[>=stealth,line join=round,line cap=round,scale=0.85]
+    \input{figures/torus_data}
+    \begin{scope}
+        \torusbody\torusknotA\torusoutline
+        \node at (-2.25,1.75) {(a)};
+    \end{scope}
+    \begin{scope}[xshift=5.2cm]
+        \torusbody\torusknotB\torusoutline
+        \node at (-2.25,1.75) {(b)};
+    \end{scope}
+    \begin{scope}[yshift=-4.1cm]
+        \torusbody\torusknotC\torusoutline
+        \node at (-2.25,1.75) {(c)};
+        \node at (1.12,-1.15) {$\beta$};
+        \node at (1.62,1.0) {$\alpha$};
+        \node at (2.3,-1.4) {$V_1$};
+    \end{scope}
+    \begin{scope}[xshift=5.2cm,yshift=-4.1cm]
+        \torusbody\torusknotD\torusoutline
+        \node at (-2.25,1.75) {(d)};
+        \node at (2.3,-1.4) {$V_2$};
+    \end{scope}
+\end{tikzpicture}
