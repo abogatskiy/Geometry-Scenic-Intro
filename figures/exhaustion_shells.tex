@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1.0,>=stealth]
+    \fill[gray!20,even odd rule] (0,0) ellipse (3.4 and 2.2) (0,0) ellipse (1.6 and 1.0);
+    \draw (0,0) ellipse (0.8 and 0.5);
+    \draw[very thick] (0,0) ellipse (1.6 and 1.0);
+    \draw[very thick] (0,0) ellipse (2.5 and 1.6);
+    \draw (0,0) ellipse (3.4 and 2.2);
+    \foreach \a in {45,72,...,320} \draw[dashed] ({2.05*cos(\a)},{1.3*sin(\a)}) circle (0.45);
+    \node[right] at (4.1,1.50) {\small $\partial K_{i+2}$};
+    \draw[->] (4.15,1.50)--(3.002,1.033);
+    \node[right] at (4.1,0.60) {\small $\partial K_{i+1}$};
+    \draw[->] (4.15,0.60)--(2.445,0.333);
+    \node[right] at (4.1,-0.30) {\small $\partial K_i$};
+    \draw[->] (4.15,-0.30)--(1.591,-0.105);
+    \node[right] at (4.1,-1.20) {\small $\partial K_{i-1}$};
+    \draw[->] (4.15,-1.20)--(0.706,-0.235);
+\end{tikzpicture}

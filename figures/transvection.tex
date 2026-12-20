@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % a geodesic drawn as a gently curved arc; parameter u in [-1.5,4] maps to (1.6u, 0.25 sin(0.6u))
+    \draw[thick] plot[smooth,domain=-1.6:4.2,samples=40,variable=\u] ({1.6*\u},{0.3*sin(0.6*\u r)});
+    % u=0.7, t=3.4: points at -0.7, 0, 0.7, 1.7 (=t/2), 4.1 (=u+t)
+    \foreach \u/\lab/\pos in {0/{\gamma(0)}/below,1.7/{\gamma(\frac t2)}/above,-0.7/{\gamma(-u)}/below,0.7/{\gamma(u)}/below,4.1/{\gamma(u+t)}/above} {
+        \fill ({1.6*\u},{0.3*sin(0.6*\u r)}) circle (1.5pt) node[\pos] {$\lab$};
+    }
+    \draw[->,dashed] ({1.6*0.7},{0.3*sin(0.42 r)+0.15}) to[bend right=50] node[above] {$s_{\gamma(0)}$} ({1.6*-0.7},{0.3*sin(-0.42 r)+0.15});
+    \draw[->>,dashed] ({1.6*-0.7},{0.3*sin(-0.42 r)-0.55}) to[bend right=22] node[below] {$s_{\gamma(t\slash2)}$} ({1.6*4.1},{0.3*sin(2.46 r)-0.3});
+\end{tikzpicture}

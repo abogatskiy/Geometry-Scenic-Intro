@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,0);
+    \coordinate (C) at (2,3.46);
+    \coordinate (D) at (3,1.73);
+    \coordinate (E) at (1,1.73);
+    \coordinate (F) at (2,0);
+    \coordinate (P) at (2,1.155);
+    \fill[gray!15] (A) -- (B) -- (C) -- cycle;
+    \draw[dashed] (A) -- (D) (B) -- (E) (C) -- (F);
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \foreach \p in {A,B,C,D,E,F,P} \fill (\p) circle (1.8pt);
+    \node[below left] at (A) {$A\,(1,0,0)$};
+    \node[below right] at (B) {$B\,(0,1,0)$};
+    \node[above] at (C) {$C\,(0,0,1)$};
+    \node[right] at (D) {$D\,(0,\tfrac12,\tfrac12)$};
+    \node[left] at (E) {$E\,(\tfrac12,0,\tfrac12)$};
+    \node[below] at (F) {$F\,(\tfrac12,\tfrac12,0)$};
+    \node[right=3pt,fill=gray!15,inner sep=1pt] at (P) {$P\,(\tfrac13,\tfrac13,\tfrac13)$};
+\end{tikzpicture}

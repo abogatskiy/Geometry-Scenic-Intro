@@ -1,0 +1,192 @@
+\begin{tikzpicture}[>=stealth,line width=.8pt,
+        ar/.style={sloped,allow upside down,inner sep=0pt,pos=#1},ar/.default=.5,
+        l/.style={font=\scriptsize,inner sep=1pt}]
+    \def\tip{\tikz\draw[-stealth,line width=.8pt] (0,0) -- (1pt,0);}
+    \def\bp(#1){\fill (#1) circle (1.7pt);}
+    % tree edges from (#1,#2): length #3, #4 levels, skipping direction #5, directions rotated by #6 degrees
+    \def\cay#1#2#3#4#5#6{%
+        \ifnum#4>0
+            \foreach \d in {0,1,2,3}{%
+                \ifnum\d=#5\else
+                    \pgfmathsetmacro\nx{#1+#3*cos(90*\d+#6)}%
+                    \pgfmathsetmacro\ny{#2+#3*sin(90*\d+#6)}%
+                    \pgfmathsetmacro\nl{#3/2}%
+                    \pgfmathtruncatemacro\nb{mod(\d+2,4)}%
+                    \pgfmathtruncatemacro\nd{#4-1}%
+                    \draw[line width=.5pt] (#1,#2) -- (\nx,\ny);
+                    \edef\next{\noexpand\cay{\nx}{\ny}{\nl}{\nd}{\nb}{#6}}\next
+                \fi}%
+        \fi}
+    % table
+    \draw[gray!60,line width=.4pt] (-2.95,.875) rectangle (8.85,-11.375) (2.95,.875) -- (2.95,-11.375);
+    \foreach \r in {1,...,6} \draw[gray!60,line width=.4pt] (-2.95,.875-1.75*\r) -- (8.85,.875-1.75*\r);
+    \foreach \k in {1,...,14} {
+        \pgfmathsetmacro\px{mod(\k-1,2)*5.9-2.88}
+        \pgfmathsetmacro\py{.82-1.75*floor((\k-1)/2)}
+        \node[l,anchor=north west] at (\px,\py) {(\k)};
+    }
+    % (1)
+    \begin{scope}[shift={(0,0)}]
+        \coordinate (P) at (-1.5,0); \coordinate (Q) at (-.75,0);
+        \draw (P) to[out=120,in=90,looseness=1.3] node[ar=1]{\tip} (-2.2,0) to[out=-90,in=-120,looseness=1.3] (P);
+        \draw (Q) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (P);
+        \draw (P) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (Q);
+        \draw (Q) to[out=-60,in=-90,looseness=1.3] node[ar=1]{\tip} (-.05,0) to[out=90,in=60,looseness=1.3] (Q);
+        \bp(P)
+        \node[l] at (-2.36,0) {$a$}; \node[l] at (.11,0) {$a$};
+        \node[l] at (-.98,.42) {$b$}; \node[l] at (-1.27,-.42) {$b$};
+        \node[l] at (1.6,0) {$\langle a,b^2,bab^{-1}\rangle$};
+    \end{scope}
+    % (2)
+    \begin{scope}[shift={(5.9,0)}]
+        \coordinate (T) at (-1.1,.6); \coordinate (B) at (-1.1,-.6);
+        \draw (T) arc[start angle=90,end angle=270,radius=.6] node[ar]{\tip};
+        \draw (B) arc[start angle=-90,end angle=90,radius=.6] node[ar]{\tip};
+        \draw (T) to[bend right=35] node[ar]{\tip} (B);
+        \draw (B) to[bend right=35] node[ar]{\tip} (T);
+        \bp(B)
+        \node[l] at (-1.86,0) {$b$}; \node[l] at (-.34,0) {$b$};
+        \node[l] at (-1.08,.3) {$a$}; \node[l] at (-1.12,-.3) {$a$};
+        \node[l] at (1.6,0) {$\langle a^2,b^2,ab\rangle$};
+    \end{scope}
+    % (3) and (4)
+    \foreach \sx/\base/\gens in {0/V2/{$\langle a^2,b^2,aba^{-1},bab^{-1}\rangle$},5.9/V1/{$\langle a,b^2,ba^2b^{-1},baba^{-1}b^{-1}\rangle$}} {
+        \begin{scope}[shift={(\sx+1.4,-1.6)}]
+            \coordinate (V1) at (-2.05,0); \coordinate (V2) at (-1.4,0); \coordinate (V3) at (-.75,0);
+            \draw (V1) to[out=120,in=90,looseness=1.3] node[ar=1]{\tip} (-2.6,0) to[out=-90,in=-120,looseness=1.3] (V1);
+            \draw (V2) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (V1);
+            \draw (V1) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (V2);
+            \draw (V3) to[out=120,in=60,looseness=1.5] node[ar]{\tip} (V2);
+            \draw (V2) to[out=-60,in=-120,looseness=1.5] node[ar]{\tip} (V3);
+            \draw (V3) to[out=-60,in=-90,looseness=1.3] node[ar=1]{\tip} (-.2,0) to[out=90,in=60,looseness=1.3] (V3);
+            \bp(\base)
+            \node[l] at (-2.76,0) {$a$}; \node[l] at (-.04,0) {$b$};
+            \node[l] at (-1.58,.4) {$b$}; \node[l] at (-1.87,-.4) {$b$};
+            \node[l] at (-.93,.4) {$a$}; \node[l] at (-1.22,-.4) {$a$};
+            \node[l] at (-1.4,-.7) {\gens};
+        \end{scope}
+    }
+    % (5) and (6): b-triangle traversed counterclockwise resp. clockwise
+    \foreach \sx/\gens/\rev in {0/{$\langle a^3,b^3,ab^{-1},b^{-1}a\rangle$}/0,5.9/{$\langle a^3,b^3,ab,ba\rangle$}/1} {
+        \begin{scope}[shift={(\sx-1.75,-3.5)}]
+            \foreach \t in {30,150,270} {
+                \draw (\t:.62) arc[start angle=\t,end angle=\t+120,radius=.62] node[ar]{\tip};
+                \node[l] at (\t+60:.8) {$a$};
+                \ifnum\rev=0
+                    \draw (\t:.62) -- node[ar]{\tip} (\t+120:.62);
+                \else
+                    \draw (\t+120:.62) -- node[ar]{\tip} (\t:.62);
+                \fi
+                \node[l] at (\t+60:.47) {$b$};
+            }
+            \bp(270:.62)
+            \node[l] at (2.65,0) {\gens};
+        \end{scope}
+    }
+    % (7)
+    \begin{scope}[shift={(-1.75,-5.25)}]
+        \foreach \t in {0,90,180,270} {
+            \draw (\t:.62) arc[start angle=\t,end angle=\t+90,radius=.62] node[ar]{\tip};
+            \node[l] at (\t+45:.8) {$a$};
+            \draw (\t+90:.62) to[bend right=30] node[ar]{\tip} (\t:.62);
+            \node[l] at (\t+45:.47) {$b$};
+        }
+        \bp(270:.62)
+        \node[l] at (2.65,0) {$\langle a^4,b^4,ab,ba,a^2b^2\rangle$};
+    \end{scope}
+    % (8)
+    \begin{scope}[shift={(4.15,-5.25)}]
+        \foreach \t/\o/\i in {0/b/a,90/a/b,180/b/a,270/a/b} {
+            \draw (\t:.62) arc[start angle=\t,end angle=\t+90,radius=.62] node[ar]{\tip};
+            \node[l] at (\t+45:.8) {$\o$};
+            \draw (\t+90:.62) to[bend right=30] node[ar]{\tip} (\t:.62);
+            \node[l] at (\t+45:.47) {$\i$};
+        }
+        \bp(270:.62)
+        \node[l] at (2.75,0) {$\langle a^2,b^2,(ab)^2,(ba)^2,ab^2a\rangle$};
+    \end{scope}
+    % (9)
+    \begin{scope}[shift={(-.35,-6.92)},scale=.82]
+        \draw (-1.552,.459) arc[start angle=66.7,end angle=293.3,radius=.5] node[ar]{\tip};
+        \draw (-1.552,-.459) arc[start angle=-66.7,end angle=66.7,radius=.5] node[ar]{\tip};
+        \draw (-.548,.459) arc[start angle=42.4,end angle=137.6,radius=.68] node[ar]{\tip};
+        \draw (-1.552,.459) arc[start angle=137.6,end angle=222.4,radius=.68] node[ar]{\tip};
+        \draw (-1.552,-.459) arc[start angle=222.4,end angle=317.6,radius=.68] node[ar]{\tip};
+        \draw (-.548,-.459) arc[start angle=317.6,end angle=402.4,radius=.68] node[ar]{\tip};
+        \draw (-.548,.459) arc[start angle=113.3,end angle=246.7,radius=.5] node[ar]{\tip};
+        \draw (-.548,-.459) arc[start angle=246.7,end angle=473.3,radius=.5] node[ar]{\tip};
+        \bp(-1.552,-.459)
+        \node[l] at (-2.4,0) {$a$}; \node[l] at (-1.95,0) {$b$}; \node[l] at (-1.5,0) {$a$};
+        \node[l] at (-.6,0) {$a$}; \node[l] at (-.15,0) {$b$}; \node[l] at (.3,0) {$a$};
+        \node[l] at (-1.05,.52) {$b$}; \node[l] at (-1.05,-.52) {$b$};
+        \node[l,anchor=south east] at (3.85,-1.02) {$\langle a^2,b^4,ab,ba^2b^{-1},bab^{-2}\rangle$};
+    \end{scope}
+    % (10)
+    \begin{scope}[shift={(5.9,-6.85)}]
+        \draw (-1.75,0) -- (-1.43,0) (1.43,0) -- (1.75,0);
+        \node[l] at (-1.95,0) {$\cdots$}; \node[l] at (1.95,0) {$\cdots$};
+        \foreach \c in {-1.15,0,1.15} {
+            \draw (\c+.28,0) arc[start angle=0,end angle=180,radius=.28] node[ar]{\tip};
+            \draw (\c-.28,0) arc[start angle=180,end angle=360,radius=.28] node[ar]{\tip};
+            \draw (\c-.28,0) -- node[ar]{\tip} (\c+.28,0);
+            \node[l] at (\c,.42) {$a$}; \node[l] at (\c,-.42) {$a$}; \node[l] at (\c,.15) {$b$};
+        }
+        \foreach \x in {-.87,.28} {\draw (\x,0) -- node[ar]{\tip} node[l,above=1pt]{$b$} (\x+.59,0);}
+        \bp(-.28,0)
+        \node[l] at (0,-.68) {$\langle b^{2n}ab^{-2n-1},\,b^{2n+1}ab^{-2n}\mid n\in\bbZ\rangle$};
+    \end{scope}
+    % (11)
+    \begin{scope}[shift={(0,-8.8)}]
+        \foreach \x in {-2.1,-1.05,0,1.05} \draw (\x,0) -- node[ar]{\tip} node[l,above=1pt,pos=.4]{$b$} (\x+1.05,0);
+        \node[l] at (-2.3,0) {$\cdots$}; \node[l] at (2.3,0) {$\cdots$};
+        \foreach \x in {-1.05,0,1.05} {
+            \draw (\x,0) .. controls +(55:.95) and +(125:.95) .. node[ar]{\tip} (\x,0);
+            \node[l] at (\x,.72) {$a$};
+        }
+        \bp(0,0)
+        \node[l] at (0,-.42) {$\langle b^nab^{-n}\mid n\in\bbZ\rangle$};
+    \end{scope}
+    % (12)
+    \begin{scope}[shift={(5.9,-8.55)}]
+        \coordinate (X) at (-1.1,0);
+        \draw (X) .. controls +(55:.95) and +(125:.95) .. node[ar]{\tip} (X);
+        \node[l] at (-1.1,.72) {$a$};
+        \draw (-1.55,-.35) -- node[ar]{\tip} node[l,above left]{$b$} (X);
+        \draw (X) -- node[ar]{\tip} node[l,above right]{$b$} (-.65,-.35);
+        \cay{-1.55}{-.35}{.22}{3}{0}{45}
+        \cay{-.65}{-.35}{.22}{3}{1}{45}
+        \bp(X)
+        \node[l] at (1.6,0) {$\langle a\rangle$};
+    \end{scope}
+    % (13)
+    \begin{scope}[shift={(0,-10.5)}]
+        \coordinate (X) at (-1.5,0); \coordinate (Y) at (-.7,0);
+        \draw (Y) to[out=135,in=45] node[ar]{\tip} node[l,above]{$b$} (X);
+        \draw (X) to[out=-45,in=-135] node[ar]{\tip} node[l,below]{$a$} (Y);
+        \foreach \t/\s in {135/3,225/0} {
+            \draw[line width=.5pt] (X) -- ++(\t:.4);
+            \pgfmathsetmacro\cx{-1.5+.4*cos(\t)}\pgfmathsetmacro\cy{.4*sin(\t)}
+            \edef\next{\noexpand\cay{\cx}{\cy}{.2}{2}{\s}{45}}\next
+        }
+        \foreach \t/\s in {45/2,315/1} {
+            \draw[line width=.5pt] (Y) -- ++(\t:.4);
+            \pgfmathsetmacro\cx{-.7+.4*cos(\t)}\pgfmathsetmacro\cy{.4*sin(\t)}
+            \edef\next{\noexpand\cay{\cx}{\cy}{.2}{2}{\s}{45}}\next
+        }
+        \bp(X)
+        \node[l] at (1.6,0) {$\langle ab\rangle$};
+    \end{scope}
+    % (14)
+    \begin{scope}[shift={(5.9,-10.6)}]
+        \coordinate (L) at (-1.95,0); \coordinate (X) at (-1.3,0); \coordinate (Y) at (-.65,0); \coordinate (R) at (0,0);
+        \draw (L) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (X);
+        \draw (X) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (Y);
+        \draw (Y) -- node[ar]{\tip} node[l,below=1pt,pos=.5]{$b$} (R);
+        \foreach \c in {X,Y} \draw (\c) .. controls +(55:.9) and +(125:.9) .. node[ar]{\tip} (\c);
+        \node[l] at (-1.3,.68) {$a$}; \node[l] at (-.65,.68) {$a$};
+        \cay{-1.95}{0}{.3}{3}{0}{0}
+        \cay{0}{0}{.3}{3}{2}{0}
+        \bp(X)
+        \node[l] at (1.75,0) {$\langle a,bab^{-1}\rangle$};
+    \end{scope}
+\end{tikzpicture}

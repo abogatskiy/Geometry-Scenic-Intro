@@ -99,30 +99,7 @@ Here is a list of examples that will accompany us through this and the next chap
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % axis
-        \draw[gray,->] (0,-2.3) -- (0,2.5) node[above,black] {$z$};
-        % profile curve (right) and its mirror (left): r = 1.2+0.4cos(1.3 z) approx
-        \draw[thick] plot[smooth] coordinates {(1.6,-2) (1.25,-1.5) (0.95,-1) (0.85,-0.5) (0.95,0) (1.2,0.5) (1.45,1) (1.55,1.5) (1.5,2)};
-        \draw[thick] plot[smooth] coordinates {(-1.6,-2) (-1.25,-1.5) (-0.95,-1) (-0.85,-0.5) (-0.95,0) (-1.2,0.5) (-1.45,1) (-1.55,1.5) (-1.5,2)};
-        % top and bottom rims
-        \draw[thick] (0,2) ellipse (1.5 and 0.3);
-        \draw[thick] (-1.6,-2) arc (180:360:1.6 and 0.32);
-        \draw[thick,dashed] (1.6,-2) arc (0:180:1.6 and 0.32);
-        % parallels
-        \draw (-0.95,0) arc (180:360:0.95 and 0.2);
-        \draw[dashed] (0.95,0) arc (0:180:0.95 and 0.2);
-        \draw (-1.45,1) arc (180:360:1.45 and 0.28);
-        \draw[dashed] (1.45,1) arc (0:180:1.45 and 0.28);
-        \draw (-0.95,-1) arc (180:360:0.95 and 0.2);
-        \draw[dashed] (0.95,-1) arc (0:180:0.95 and 0.2);
-        % a meridian in front
-        \draw[very thick] plot[smooth] coordinates {(0.55,-2.3) (0.45,-1.69) (0.34,-1.19) (0.30,-0.68) (0.34,-0.19) (0.43,0.3) (0.52,0.75) (0.55,1.22) (0.53,1.72)};
-        \node[below] at (0.55,-2.3) {meridian};
-        \node[left] at (-1.45,1) {parallel};
-        % radius a(t) of the parallel at height -1
-        \draw[<->] (0,-1) -- (0.95,-1) node[right] {$a(t)$};
-    \end{tikzpicture}
+    \input{figures/surface_of_revolution}
     \caption{A surface of revolution with metric $\dd t^{\otimes 2}+a(t)^2\dd\varphi^{\otimes 2}$. Meridians (thick) are the rotated copies of the profile curve, parallels are circles of radius $a(t)$; dashed arcs are hidden.}
     \label{fig surface of revolution}
 \end{figure}
@@ -639,22 +616,7 @@ So at the single point $m$ the metric looks Euclidean to first order. Along the 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1.6]
-        % image of a polar grid under the conformal map z -> z + 0.2 z^2 (orthogonality is preserved)
-        \foreach \r in {0.5,1,1.5} {
-            \draw[dashed] plot[smooth cycle,domain=0:350,samples=36,variable=\t] ({\r*cos(\t)+0.2*\r*\r*cos(2*\t)},{\r*sin(\t)+0.2*\r*\r*sin(2*\t)});
-        }
-        \foreach \a in {20,110,155,...,335} {
-            \draw[thick] plot[smooth,domain=0:1.7,samples=15,variable=\r] ({\r*cos(\a)+0.2*\r*\r*cos(2*\a)},{\r*sin(\a)+0.2*\r*\r*sin(2*\a)});
-        }
-        % the ray at angle 65, with an arrowhead at r=1.25 (between two spheres) marking the direction of the radial field
-        \draw[thick,->] plot[smooth,domain=0:1.25,samples=12,variable=\r] ({\r*cos(65)+0.2*\r*\r*cos(130)},{\r*sin(65)+0.2*\r*\r*sin(130)});
-        \draw[thick] plot[smooth,domain=1.25:1.7,samples=6,variable=\r] ({\r*cos(65)+0.2*\r*\r*cos(130)},{\r*sin(65)+0.2*\r*\r*sin(130)});
-        \fill (0,0) circle (1.2pt);
-        \node[fill=white,inner sep=1pt] at (-0.22,-0.05) {$m$};
-        \node[right] at ({1.25*cos(65)+0.3125*cos(130)},{1.25*sin(65)+0.3125*sin(130)}) {$\partial_r$};
-        \draw ({1.5*cos(-20)+0.45*cos(-40)},{1.5*sin(-20)+0.45*sin(-40)}) -- (2.2,-1.3) node[right] {$r=\const$};
-    \end{tikzpicture}
+    \input{figures/gauss_lemma}
     \caption{Geodesic polar coordinates around $m$. Radial geodesics (solid) meet the geodesic spheres (dashed) orthogonally, and $\partial_r$ has unit length (the Gauss lemma).}
     \label{fig gauss lemma}
 \end{figure}
@@ -726,32 +688,7 @@ Combining both directions: \emph{a constant-speed curve is locally minimizing if
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % left panel: punctured plane
-        \begin{scope}
-            \draw[gray] (-2,-1.6) rectangle (2,1.6);
-            \fill (-1.3,0) circle (1.5pt) node[below] {$m$};
-            \fill (1.3,0) circle (1.5pt) node[below] {$m'$};
-            \draw[fill=white] (0,0) circle (2pt);
-            \node[below] at (0,-0.1) {$0$};
-            \draw[thick] (-1.3,0) .. controls (-0.5,1.1) and (0.5,1.1) .. (1.3,0);
-            \draw[thick] (-1.3,0) .. controls (-0.5,0.5) and (0.5,0.5) .. (1.3,0);
-            \draw[dashed] (-1.3,0) -- (1.3,0);
-            \node at (0,-1.25) {$\bbE^2\setminus\{0\}$};
-        \end{scope}
-        % right panel: sphere with antipodal points
-        \begin{scope}[xshift=5.5cm]
-            \draw[thick] (0,0) circle (1.5);
-            \draw (-1.5,0) arc (180:360:1.5 and 0.35);
-            \draw[dashed] (1.5,0) arc (0:180:1.5 and 0.35);
-            \fill (0,1.5) circle (1.5pt) node[above] {$m$};
-            \fill (0,-1.5) circle (1.5pt) node[below] {$m'=-m$};
-            \draw[very thick] (0,1.5) arc (90:270:0.6 and 1.5);
-            \draw[very thick] (0,1.5) arc (90:-90:0.6 and 1.5);
-            \draw[very thick] (0,1.5) -- (0,-1.5);
-            \node at (0,-2.15) {$\bbS^2$};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/hopf_rinow_failures}
     \caption{Left: in the punctured plane, curves from $m$ to $m'$ (solid) can be shortened towards the segment through the puncture (dashed), so no minimizing curve exists. Right: between antipodal points of $\bbS^2$, every meridian (thick) is minimizing.}
     \label{fig hopf-rinow failures}
 \end{figure}
@@ -993,30 +930,7 @@ be the surface swept out by the geodesics starting at $m$ in the directions of $
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1.3]
-        % the surface S_Pi below the plane: radial geodesics (r cos a, 0.35 r sin a - 0.2 r^2), r in [0,1.8]
-        \def\bowl#1{
-            \draw[#1] plot[smooth cycle,domain=0:350,samples=36,variable=\a] ({1.8*cos(\a)},{0.63*sin(\a)-0.648});
-            \foreach \a in {0,30,...,330} {
-                \draw[thick,#1] plot[smooth,domain=0:1.8,samples=10,variable=\r] ({\r*cos(\a)},{0.35*\r*sin(\a)-0.2*\r*\r});
-            }
-        }
-        \bowl{}
-        % tangent plane Pi at m, opaque light gray; the parts of S_Pi behind it are redrawn thin and dashed
-        \fill[gray!12] (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
-        \begin{scope}
-            \clip (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
-            \bowl{thin,dashed}
-        \end{scope}
-        \draw[gray] (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
-        \node at (2.45,0.45) {$\varPi$};
-        % tangent vectors X, Y in Pi
-        \draw[very thick,->] (0,0) -- (1.2,0) node[right] {$X$};
-        \draw[very thick,->] (0,0) -- (0.55,0.4) node[right] {$Y$};
-        \fill (0,0) circle (1.3pt);
-        \node[above left] at (-0.05,0) {$m$};
-        \node at (-2.3,-1.3) {$S_\varPi$};
-    \end{tikzpicture}
+    \input{figures/plane_section}
     \caption{The plane section $S_\varPi=\exp_m(\varPi\cap B_\varepsilon(0))$, swept out by the geodesics (thick) through $m$ tangent to the plane $\varPi$ (shaded). Its Gauss curvature at $m$ is the sectional curvature $\sec(\varPi)$.}
     \label{fig plane section}
 \end{figure}
@@ -1369,47 +1283,7 @@ The variation field is the infinitesimal displacement from $\gamma$ to the neigh
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % (a) variation through geodesics, gamma(t)=(t,0.35 sin(0.9t)) scaled by 1.6 in x
-        \begin{scope}[xshift=1cm,xscale=1.5,yscale=1.5]
-            \draw[very thick] plot[smooth,domain=0:6,samples=40,variable=\t] ({\t},{0.35*sin(0.9*\t r)});
-            \foreach \s in {1,2} \draw plot[smooth,domain=0:6,samples=40,variable=\t] ({\t},{0.35*sin(0.9*\t r)+0.55*\s*(0.2+0.2*\t-0.02*\t*\t)});
-            \foreach \t in {0.6,1.8,3,4.2,5.4} \draw[->,thick] ({\t},{0.35*sin(0.9*\t r)}) -- ({\t},{0.35*sin(0.9*\t r)+0.55*(0.2+0.2*\t-0.02*\t*\t)});
-            \fill (0,0) circle (1pt) node[below left] {$\gamma(a)$};
-            \fill (6,{0.35*sin(5.4 r)}) circle (1pt) node[below right] {$\gamma(b)$};
-            \node[below] at (3,{0.35*sin(2.7 r)-0.05}) {$\gamma=\varGamma(0,\cdot)$};
-            \node[right] at (6,{0.35*sin(5.4 r)+1.1*(0.2+1.2-0.72)}) {$\varGamma(s,\cdot)$};
-            \node[right] at (4.2,{0.35*sin(3.78 r)+0.2}) {$J(t)$};
-        \end{scope}
-        % (b) trivial Jacobi fields along gamma(u)=R(sin u, cos u - 1)+(R,0), R=3, u in [-1.15,0.05]; points at u=-1.15,-0.75,-0.35,0.05
-        \foreach \k/\lab/\xs in {0/{J=\dot\gamma}/0,1/{J=t\dot\gamma}/3.2} {
-            \begin{scope}[xshift=\xs cm,yshift=-3.0cm]
-                \draw plot[smooth,domain=-1.15:0.2,samples=25,variable=\u] ({3*sin(\u r)+2.75},{3*cos(\u r)-3});
-                \foreach \i in {0,1,2,3} {
-                    \pgfmathsetmacro{\u}{-1.15+0.4*\i}
-                    \pgfmathsetmacro{\L}{\k==0 ? 0.55 : 0.4*\i}
-                    \fill ({3*sin(\u r)+2.75},{3*cos(\u r)-3}) circle (1.4pt);
-                    \ifdim\L pt>0pt \draw[->,very thick] ({3*sin(\u r)+2.75},{3*cos(\u r)-3}) -- ++({\L*cos(\u r)},{-\L*sin(\u r)}); \fi
-                }
-                \node[right] at ({3*sin(-1.15 r)+2.75},{3*cos(-1.15 r)-3}) {$\gamma(0)$};
-                \node at (1.5,0.75) {$\lab$};
-            \end{scope}
-        }
-        \node at (-0.6,1.6) {(a)};
-        \node at (-0.6,-2.25) {(b)};
-        % (c) normal coordinates: gamma(t)=tv, v=(1,0.5); neighbor t(v+sw), s=0.4, w=(0.18,0.75); J(t)=s t w
-        \begin{scope}[xshift=9.4cm,yshift=-3.9cm]
-            \draw[gray] (-1.3,0) -- (1.3,0);
-            \draw[gray] (0,-1.1) -- (0,1.2);
-            \draw[very thick] (-1.3,-0.65) -- (1.3,0.65);
-            \node[above left] at (-1.3,-0.65) {$\gamma$};
-            \draw[dashed] (-1.2,-0.9) -- (1.2,0.9);
-            \draw[->,very thick] (0,0) -- (0.18,0.75) node[left] {$Y$};
-            \foreach \t in {-1.1,-0.55,0.55,1.1} \draw[->,thick] ({\t},{0.5*\t}) -- ({1.072*\t},{0.8*\t});
-            \node[right] at (1.2,0.9) {$J(t)$};
-            \node at (-1.6,1.65) {(c)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/jacobi_fields}
     \caption{Jacobi fields. (a) The variation field $J$ of a variation through geodesics $\varGamma(s,t)$ of $\gamma$. (b) The trivial Jacobi fields: $\dot\gamma$ has constant length, while $t\dot\gamma$ vanishes at $\gamma(0)$ and grows linearly. (c) In normal coordinates, the Jacobi field with $J(0)=0$, $J'(0)=Y$ is $J(t)=tY$, the variation field of the radial geodesics $t(X+sY)$ (Lemma~\ref{lem dexp jacobi}).}
     \label{fig jacobi fields}
 \end{figure}
@@ -1441,61 +1315,7 @@ So on $\dot\gamma^\perp$ the Jacobi operator is a symmetric matrix whose diagona
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % top row: geodesics from m on a cap (k>0), a plane (k=0), a saddle (k<0)
-        % cap: base ellipse rx 1.6 ry 0.35, dome height 1.25
-        \begin{scope}[yshift=2.9cm,xshift=1.6cm]
-            \draw[dashed] (1.6,0) arc (0:180:1.6 and 0.35);
-            \draw (-1.6,0) arc (180:360:1.6 and 0.35);
-            \draw (-1.6,0) arc (180:0:1.6 and 1.25);
-            \foreach \d in {0.75,0.3,-0.15,-0.6} {
-                \draw (-0.8,0.55) .. controls (-0.2,{0.55+\d}) and (0.6,{0.5+0.25*\d}) .. ({1.15},{0.5+0.04*\d});
-            }
-            \fill (-0.8,0.55) circle (1.5pt) node[left] {$m$};
-        \end{scope}
-        % plane: parallelogram, straight fan
-        \begin{scope}[yshift=2.9cm,xshift=5.7cm]
-            \draw (-1.6,-0.4) -- (1.2,-0.4) -- (1.6,1.1) -- (-1.2,1.1) -- cycle;
-            \foreach \a in {-12,-4,4,12} \draw (-1,0.3) -- ++(\a:2.3);
-            \fill (-1,0.3) circle (1.5pt) node[left] {$m$};
-        \end{scope}
-        % saddle z=0.35(x^2-y^2) over [-1,1]^2, projected (x,y,z) -> (1.5x+0.45y, 0.6y+z)
-        \begin{scope}[yshift=3.1cm,xshift=9.8cm]
-            \draw plot[smooth,domain=-1:1,samples=25,variable=\x] ({1.5*\x-0.45},{-0.6+0.35*(\x*\x-1)});
-            \draw plot[smooth,domain=-1:1,samples=25,variable=\x] ({1.5*\x+0.45},{0.6+0.35*(\x*\x-1)});
-            \draw plot[smooth,domain=-1:1,samples=25,variable=\y] ({-1.5+0.45*\y},{0.6*\y+0.35*(1-\y*\y)});
-            \draw plot[smooth,domain=-1:1,samples=25,variable=\y] ({1.5+0.45*\y},{0.6*\y+0.35*(1-\y*\y)});
-            % schematic fan from m: curves leave m nearly together and spread faster than linearly
-            \foreach \d in {0.32,0.11,-0.11,-0.32} {
-                \draw (-0.75,-0.15) .. controls (-0.15,{-0.15+0.08*\d}) and (0.5,{-0.15+0.3*\d}) .. (1.1,{-0.13+\d});
-            }
-            \fill (-0.75,-0.15) circle (1.5pt) node[left] {$m$};
-        \end{scope}
-        % bottom row: separations sn_k(t)
-        \begin{scope}[xshift=0.3cm]
-            \draw[very thick] (0,0) -- (3.5,0);
-            \foreach \c in {1,-1} \draw plot[smooth,domain=0:3.5,samples=40,variable=\t] ({\t},{\c*0.5*sin(\t r)});
-            \foreach \t in {0.8,1.6,2.4} \draw[->,thick] (\t,0) -- (\t,{0.5*sin(\t r)});
-            \fill (0,0) circle (1.5pt) node[left] {$m$};
-            \fill (pi,0) circle (1.5pt);
-            \draw (pi,-0.1) -- (2.7,-0.75) node[below] {$\gamma(\pi\slash\sqrt k)$};
-            \node at (1.6,-1.75) {$k>0$};
-        \end{scope}
-        \begin{scope}[xshift=4.4cm]
-            \draw[very thick] (0,0) -- (3.2,0);
-            \foreach \c in {1,-1} \draw (0,0) -- (3.2,{\c*0.4*3.2});
-            \foreach \t in {0.8,1.6,2.4} \draw[->,thick] (\t,0) -- (\t,{0.4*\t});
-            \fill (0,0) circle (1.5pt) node[left] {$m$};
-            \node at (1.6,-1.75) {$k=0$};
-        \end{scope}
-        \begin{scope}[xshift=8.6cm]
-            \draw[very thick] (0,0) -- (2.2,0);
-            \foreach \c in {1,-1} \draw plot[smooth,domain=0:2.2,samples=40,variable=\t] ({\t},{\c*0.4*sinh(\t)});
-            \foreach \t in {0.8,1.6} \draw[->,thick] (\t,0) -- (\t,{0.4*sinh(\t)});
-            \fill (0,0) circle (1.5pt) node[left] {$m$};
-            \node at (1.6,-1.75) {$k<0$};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/jacobi_curvature}
     \caption{Geodesics from $m$ converge in positive curvature and spread out in negative curvature. Below, the normal Jacobi fields $J(t)=\operatorname{sn}_k(t)E(t)$ with $J(0)=0$ and the same $J'(0)$ in constant curvature $k$ (Proposition~\ref{prop jacobi constant curvature}); for $k>0$ the geodesics refocus at the conjugate point $\gamma\left(\pi\slash\sqrt k\right)$.}
     \label{fig jacobi curvature}
 \end{figure}
@@ -1660,9 +1480,7 @@ So every geodesic from $m$ touches the caustic tangentially at its first conjuga
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,rays/.style={gray,line width=0.08pt}]
-        \input{figures/ellipsoid_caustic}
-    \end{tikzpicture}
+    \input{figures/ellipsoid_caustic}
     \caption{Geodesics leaving a point $m$ of the ellipsoid $x^2+y^2\slash 0.64+z^2\slash 0.36=1$, drawn as thin lines. (a) Near $m$ they spread out. (b) On the far side of the ellipsoid they crowd along their envelope, the first caustic of $m$, a curve with four cusps (Proposition~\ref{prop caustic envelope}).}
     \label{fig ellipsoid caustic}
 \end{figure}
@@ -1780,35 +1598,7 @@ Now the main geometric consequence. If $\gamma(c)$ is conjugate to $\gamma(a)$ w
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % (a) unit sphere of radius 1.6 seen from the side; the geodesic is the outline great circle, from m (th=90) counterclockwise past -m (th=270) to m' (th=324), length 1.3 pi
-        % varied curve cos(e f) C + sin(e f) N, N towards the viewer, e=0.7 rad=40.1 deg, f=sin(pi(th-90)/234); its projection has radius 1.6 cos(e f)
-        \begin{scope}
-            \draw (0,0) circle (1.6);
-            \draw[gray] (-1.6,0) arc (180:360:1.6 and 0.45);
-            \draw[gray,dashed] (1.6,0) arc (0:180:1.6 and 0.45);
-            \draw[very thick] (90:1.6) arc (90:324:1.6);
-            \draw[thick,dashed] plot[smooth,domain=90:324,samples=50,variable=\t] ({1.6*cos(40.1*sin(0.76923*(\t-90)))*cos(\t)},{1.6*cos(40.1*sin(0.76923*(\t-90)))*sin(\t)});
-            \fill (90:1.6) circle (1.5pt) node[above] {$m$};
-            \fill (270:1.6) circle (1.5pt) node[below] {$-m$};
-            \fill (324:1.6) circle (1.5pt) node[below right] {$m'$};
-            \node[left] at (180:1.6) {$\gamma$};
-            \node at (-1.9,1.75) {(a)};
-        \end{scope}
-        % (b) index function lambda(tau) of a unit-speed geodesic of CP^2; x: pi/2 -> 1.25cm, y: 1 -> 0.3cm
-        \begin{scope}[xshift=3.3cm,yshift=-1.5cm]
-            \draw[gray,->] (0,0) -- (6.4,0) node[below,black] {$\tau$};
-            \draw[gray,->] (0,0) -- (0,3.0) node[above,black] {$\lambda(\tau)$};
-            \foreach \k/\lab in {1/{\frac\pi2},2/{\pi},3/{\frac{3\pi}2},4/{2\pi}} \draw[gray] ({1.25*\k},0.06) -- ({1.25*\k},-0.06) node[below,black] {$\lab$};
-            \foreach \y in {1,4,5,8} \draw[gray] (0.06,{0.3*\y}) -- (-0.06,{0.3*\y}) node[left,black] {$\y$};
-            \foreach \k/\hi in {0/0,1/1,2/4,3/5,4/8} \draw[very thick] ({1.25*\k},{0.3*\hi}) -- ({1.25*(\k+1)},{0.3*\hi});
-            \foreach \k/\lo/\hi in {1/0/1,2/1/4,3/4/5,4/5/8} {
-                \fill ({1.25*\k},{0.3*\lo}) circle (1.5pt);
-                \draw[fill=white] ({1.25*\k},{0.3*\hi}) circle (1.5pt);
-            }
-            \node at (-0.8,3.25) {(b)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/index}
     \caption{(a) A great circle arc $\gamma$ (thick) of length $1.3\pi$ on $\bbS^2$ passes the point $-m$ conjugate to $m$, and the variation with field $\sin(\pi t\slash L)E$ pushes it to a shorter curve from $m$ to $m'$ (dashed; Example~\ref{ex index sphere}). (b) The index $\lambda(\tau)$ of $\restr{\gamma}{[0,\tau]}$ for a unit-speed geodesic of $\CP^2$ jumps by the multiplicity of each conjugate point, just after passing it (Example~\ref{ex index fubini-study}).}
     \label{fig index}
 \end{figure}
@@ -1957,40 +1747,7 @@ To pass from ``local diffeomorphism'' to a global statement we need a criterion 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % left: the universal cover R^2 of the flat torus, lifts of m on the lattice Z^2 (spacing 1.5cm), balls of radius 0.45
-        \begin{scope}
-            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {
-                \fill[gray!20] ({1.5*\i},{1.5*\j}) circle (0.45);
-                \draw[dashed] ({1.5*\i},{1.5*\j}) circle (0.45);
-                \fill ({1.5*\i},{1.5*\j}) circle (1.3pt);
-            }
-            \draw[very thick] (0,0) -- (3,1.5);
-            \node[anchor=north east] at (-0.33,-0.33) {$\wt m_\alpha$};
-            \node[anchor=south west] at (3.33,1.83) {$\wt m_\beta$};
-            \node[anchor=south] at (1.5,3.5) {$\wt U_\gamma$};
-            \node at (1.5,-0.85) {$\wt M=\bbR^2$};
-        \end{scope}
-        \draw[->] (3.9,1.5) -- node[above] {$\pi$} (5.3,1.5);
-        % right: the torus as a square with opposite sides identified, side 1.5cm, m at (0.75,0.75)
-        \begin{scope}[xshift=5.9cm,yshift=0.75cm]
-            \draw (0,0) -- (1.5,0) -- (1.5,1.5) -- (0,1.5) -- cycle;
-            \draw[->>] (0.6,0) -- (0.9,0);
-            \draw[->>] (0.6,1.5) -- (0.9,1.5);
-            \draw[->] (0,0.6) -- (0,0.9);
-            \draw[->] (1.5,0.6) -- (1.5,0.9);
-            \fill[gray!20] (0.75,0.75) circle (0.45);
-            \draw[dashed] (0.75,0.75) circle (0.45);
-            % the projected loop: slope 1/2, from (0.75,0.75) to (1.5,1.125), (0,1.125) to (1.5,1.875)->(1.5,1.5) wraps; draw as three segments
-            \draw[very thick] (0.75,0.75) -- (1.5,1.125);
-            \draw[very thick] (0,1.125) -- (0.75,1.5);
-            \draw[very thick] (0.75,0) -- (1.5,0.375);
-            \draw[very thick] (0,0.375) -- (0.75,0.75);
-            \fill (0.75,0.75) circle (1.3pt);
-            \node at (0.86,0.4) {$m$};
-            \node at (0.75,-0.85) {$M=\bbR^2\slash\bbZ^2$};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/local_isometry_covering}
     \caption{Lemma~\ref{lem local isometry covering} for the flat torus. The lifts $\tilde m_\alpha$ of $m$ have disjoint $\varepsilon$-balls $\tilde U_\alpha$ (shaded), because a geodesic from $\tilde m_\alpha$ to $\tilde m_\beta$ (thick) projects to a geodesic loop at $m$, which must leave the ball $U=B_\varepsilon(m)$ (shaded) and return.}
     \label{fig local isometry covering}
 \end{figure}
@@ -2598,21 +2355,7 @@ For a surface in $\bbE^3$ the focal set consists of the two \emph{focal surfaces
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1.5]
-        % ellipse c(t)=(2cos t,1.5 sin t); outward unit normal n=(1.5cos t,2 sin t)/q, q=sqrt(2.25cos^2 t+4 sin^2 t)
-        % normals: segments c(t)-s n(t), s from 0 to the radius of curvature q^3/3 plus 0.25, very thin gray
-        \foreach \t in {0,5,...,355} {
-            \pgfmathsetmacro{\q}{sqrt(2.25*cos(\t)^2+4*sin(\t)^2)}
-            \pgfmathsetmacro{\L}{\q^3/3+0.25}
-            \draw[gray,very thin] ({2*cos(\t)},{1.5*sin(\t)}) -- ({2*cos(\t)-\L*1.5*cos(\t)/\q},{1.5*sin(\t)-\L*2*sin(\t)/\q});
-        }
-        \draw[very thick] (0,0) ellipse (2 and 1.5);
-        % evolute: (1.75/2 cos^3 t, -1.75/1.5 sin^3 t)
-        \draw[thick,dashed] plot[smooth cycle,domain=0:355,samples=72,variable=\t] ({0.875*cos(\t)^3},{-1.1667*sin(\t)^3});
-        % parallel curves c - r n for r=0.7 (smooth) and r=1.45 (with cusps on the evolute)
-        \draw plot[smooth cycle,domain=0:358,samples=180,variable=\t] ({2*cos(\t)-0.7*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-0.7*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
-        \draw plot[domain=0:360,samples=360,variable=\t] ({2*cos(\t)-1.45*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-1.45*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
-    \end{tikzpicture}
+    \input{figures/evolute}
     \caption{The focal set of an ellipse. The normal lines of the ellipse (thick) are drawn as thin lines, each up to a little beyond its center of curvature. They envelope the evolute (dashed), the curve of centers of curvature, which is the focal set; its four cusps are the centers of curvature of the four vertices. The two solid curves inside are parallel curves at distances $0.7$ and $1.45$ from the ellipse: the first is smooth, the second reaches beyond the evolute and has cusps on it.}
     \label{fig evolute}
 \end{figure}
@@ -2665,25 +2408,7 @@ Three loci have now appeared: the caustic of a point, its cut locus, and the foc
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,rays/.style={gray!70,line width=0.08pt}]
-        % (a) the ellipse c(t)=(2cos t,1.5 sin t), scale 1.3: evolute (focal set) dashed, cut locus = segment |x|<=1.75/2 on the major axis
-        \begin{scope}[scale=1.3]
-            \draw[very thick] (0,0) ellipse (2 and 1.5);
-            \draw[thick,dashed] plot[smooth cycle,domain=0:355,samples=72,variable=\t] ({0.875*cos(\t)^3},{-1.1667*sin(\t)^3});
-            \draw[line width=1.8pt] (-0.875,0) -- (0.875,0);
-            % a cut point x=(0.4,0) and its two nearest points (2cos t,+-1.5 sin t), cos t = 2*0.4/1.75
-            \draw[thick] (0.4,0) -- (0.914,1.334);
-            \draw[thick] (0.4,0) -- (0.914,-1.334);
-            \fill (0.4,0) circle (1.4pt);
-            \node[above right] at (1.35,1.15) {$S$};
-            \node at (-2.05,1.55) {(a)};
-        \end{scope}
-        % (b) a point m on the ellipsoid (far side): conjugate locus dashed, cut locus thick
-        \begin{scope}[xshift=6.05cm]
-            \input{figures/caustic_cut}
-            \node at (-2.75,2.0) {(b)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/caustic_cut_focal}
     \caption{Cut loci versus focal sets and caustics. (a) For the ellipse $S$, $x^2\slash4+y^2\slash2.25=1$, the focal set is the evolute (dashed; Figure~\ref{fig evolute}), and the cut locus inside the ellipse is the segment of the major axis (thick) joining two cusps of the evolute. From a cut point, two normals of the same length (solid) reach the two nearest points of $S$. (b) For the point $m$ on the far side of the ellipsoid of Figure~\ref{fig ellipsoid caustic}: the first caustic (dashed) and the cut locus (thick), an arc joining two opposite cusps of the caustic. Two minimizing geodesics from $m$ (solid) meet at a cut point.}
     \label{fig caustic cut focal}
 \end{figure}
@@ -2748,49 +2473,7 @@ In fact, Morse functions form an open and dense subset of $C^\infty(M)$ for comp
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % (a) torus with radii 1.35, 0.65 standing on its rim, axis horizontal, seen obliquely and 20 degrees from above (patch data in
-        % figures/morse_torus.tex); the critical points at heights -2, -0.7, 0.7, 2 project to x=0, y=0.94*height; m_1, m_3 are on the hidden side;
-        % the dashed guides start just right of the outline (outline at x=0.69, 1.68, 1.51, 0.24 at these heights)
-        \begin{scope}[line join=round]
-            \input{figures/morse_torus}
-            \foreach \y/\l/\h/\x in {-1.88/{m_1}/1/0.77,-0.66/{m_2}/0/1.76,0.66/{m_3}/1/1.59,1.88/{m_4}/0/0.32} {
-                \draw[gray,dashed] (\x,\y) -- (2.0,\y);
-                \ifnum\h=1 \filldraw[fill=white] (0,\y) circle (1.5pt); \else \fill (0,\y) circle (1.5pt); \fi
-                \node[right] at (2.0,\y) {$\l$};
-            }
-            \node at (-2.1,-1.2) {$M^a$};
-            \node at (-2.1,2.3) {(a)};
-        \end{scope}
-        % (b) the Reeb graph of f, drawn at the same heights: a segment, a loop between the saddles, a segment; q(M^a) for a=0 thick
-        \begin{scope}
-            \draw (3.3,-0.66) .. controls (3.05,-0.6) and (2.95,-0.3) .. (2.95,0) .. controls (2.95,0.3) and (3.05,0.6) .. (3.3,0.66);
-            \draw (3.3,-0.66) .. controls (3.55,-0.6) and (3.65,-0.3) .. (3.65,0) .. controls (3.65,0.3) and (3.55,0.6) .. (3.3,0.66);
-            \draw (3.3,0.66) -- (3.3,1.88);
-            \draw[line width=1.4pt] (3.3,-1.88) -- (3.3,-0.66) .. controls (3.05,-0.6) and (2.95,-0.3) .. (2.95,0);
-            \draw[line width=1.4pt] (3.3,-0.66) .. controls (3.55,-0.6) and (3.65,-0.3) .. (3.65,0);
-            \foreach \y in {-1.88,-0.66,0.66,1.88} \fill (3.3,\y) circle (1.5pt);
-            \node at (3.3,2.3) {$\varGamma_f$};
-            \node at (2.75,2.3) {(b)};
-            \draw[->] (4.2,-2.1) -- (4.2,2.2) node[above] {$f$};
-        \end{scope}
-        % (c) local picture near a critical point of index 1 in the plane: f=c-u^2+v^2
-        \begin{scope}[xshift=7.4cm]
-            \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v) -- (2,1.6) -- (2,-1.6) -- cycle;
-            \fill[gray!25] plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({-sqrt(\v*\v+0.36)},\v) -- (-2,1.6) -- (-2,-1.6) -- cycle;
-            \draw plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({sqrt(\v*\v+0.36)},\v);
-            \draw plot[smooth,domain=-1.6:1.6,samples=30,variable=\v] ({-sqrt(\v*\v+0.36)},\v);
-            \draw[dashed] plot[smooth,domain=-1.6:1.6,samples=30,variable=\u] (\u,{sqrt(\u*\u+0.36)});
-            \draw[dashed] plot[smooth,domain=-1.6:1.6,samples=30,variable=\u] (\u,{-sqrt(\u*\u+0.36)});
-            \draw[gray] (-2,0) -- (2,0) node[right,black] {$x^1$};
-            \draw[gray] (0,-1.8) -- (0,1.8) node[above,black] {$x^2$};
-            \draw[line width=1.6pt] (-0.6,0) -- (0.6,0);
-            \node[below] at (0.3,0) {$e^1$};
-            \fill (0,0) circle (1.5pt);
-            \node at (1.5,-1.95) {$M^{c-\varepsilon}$};
-            \node at (-2.3,2.1) {(c)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/morse_torus}
     \caption{(a) The height function $f$ on a torus standing on its rim has critical points of indices $0,1,1,2$ (hollow ones on the hidden side); the thin curves are level sets of $f$, those through the saddles $m_2,m_3$ being figure eights; the sublevel set $M^a$ (darker) for $f(m_2)<a<f(m_3)$ is a cylinder, i.e., a point with a $1$-cell attached. (b) The Reeb graph of $f$ (Example~\ref{ex reeb graph}), with the vertices $q(m_1),\ldots,q(m_4)$ at the heights of $m_1,\ldots,m_4$ and the image $q(M^a)$ thick. (c) Near a critical point of index $1$, $f=c-(x^1)^2+(x^2)^2$: $M^{c-\varepsilon}$ is shaded (bounded by the solid hyperbolas), $f=c+\varepsilon$ is dashed, and $M^{c+\varepsilon}$ retracts onto $M^{c-\varepsilon}$ with the cell $e^1$ (thick) attached.}
     \label{fig morse torus}
 \end{figure}
@@ -3002,62 +2685,7 @@ By Lemma~\ref{lem holes in the sphere}, $S_b$ does not depend on the caps up to 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=0.9]
-        % (a) genus-2 surface standing upright, f the height; outline data in figures/surface_genus2.tex; the holes are
-        % lens-shaped, centred at (0,+-1.1) with half-length 0.65 and half-width 0.28; the critical points are at their tips
-        % and at the bottom and top; the level circles at the regular values -2.15, -1.1, 0, 1.1, 2.15 are ellipses spanning the
-        % surface (half-widths 0.847, 1.05) or a leg beside a hole (centre +-0.736, half-width 0.456)
-        \input{figures/surface_genus2}
-        \def\hole#1{plot[smooth,domain=-0.65:0.65,samples=15,variable=\t] ({0.28*cos(90*\t/0.65)},#1+\t)
-            -- plot[smooth,domain=0.65:-0.65,samples=15,variable=\t] ({-0.28*cos(90*\t/0.65)},#1+\t) -- cycle}
-        \begin{scope}
-            \clip \outline;
-            \shade[inner color=white,outer color=gray!45] (-0.6,1.0) circle (4.1);
-        \end{scope}
-        \foreach \c in {-1.1,1.1} \fill[white] \hole{\c};
-        \draw \outline;
-        \foreach \c in {-1.1,1.1} \draw \hole{\c};
-        \foreach \y/\cx/\rx/\w in {-2.15/0/0.847/0.5,-1.1/-0.736/0.456/0.5,0/0/1.05/0.5,1.1/-0.736/0.456/0.5,2.15/0/0.847/0.5,-1.1/0.736/0.456/1.4,1.1/0.736/0.456/1.4} {
-            \draw[line width=\w pt] (\cx-\rx,\y) arc[start angle=180,end angle=360,x radius=\rx,y radius=0.09];
-            \draw[line width=0.4pt,densely dashed] (\cx+\rx,\y) arc[start angle=0,end angle=180,x radius=\rx,y radius=0.09];
-        }
-        \foreach \y in {-2.5,-1.75,-0.45,0.45,1.75,2.5} \fill (0,\y) circle (1.4pt);
-        \node at (-1.5,2.6) {(a)};
-        % (b) the Reeb graph at the same heights; the edges outside the spanning tree dashed
-        \begin{scope}[xshift=2.5cm]
-            \draw (0,-2.5) -- (0,-1.75) (0,-0.45) -- (0,0.45) (0,1.75) -- (0,2.5);
-            \foreach \c in {-1.1,1.1} {
-                \draw (0,\c-0.65) .. controls (-0.45,\c-0.4) and (-0.45,\c+0.4) .. (0,\c+0.65);
-                \draw[densely dashed] (0,\c-0.65) .. controls (0.45,\c-0.4) and (0.45,\c+0.4) .. (0,\c+0.65);
-            }
-            \foreach \y in {-2.5,-1.75,-0.45,0.45,1.75,2.5} \fill (0,\y) circle (1.4pt);
-            \node at (-0.6,2.6) {(b)};
-            \draw[gray,->] (0.9,-2.7) -- (0.9,2.8) node[above,black] {$f$};
-        \end{scope}
-        % (c) two annuli joined by a band; (d) an annulus with a band attached to its outer circle
-        \begin{scope}[xshift=5.6cm,yshift=1.3cm]
-            \fill[gray!25] (-0.75,0) circle (0.55);
-            \fill[gray!25] (0.75,0) circle (0.55);
-            \fill[gray!25] (-0.3,-0.13) rectangle (0.3,0.13);
-            \fill[white] (-0.75,0) circle (0.25) (0.75,0) circle (0.25);
-            \draw (-0.75,0) circle (0.25) (0.75,0) circle (0.25);
-            \draw (-0.2,0.13) -- (0.2,0.13) (-0.2,-0.13) -- (0.2,-0.13);
-            \draw ({-0.75+0.55*cos(13.7)},{0.55*sin(13.7)}) arc[start angle=13.7,end angle=346.3,radius=0.55];
-            \draw ({0.75-0.55*cos(13.7)},{0.55*sin(13.7)}) arc[start angle=166.3,end angle=-166.3,radius=0.55];
-            \node at (-1.5,1.3) {(c)};
-        \end{scope}
-        \begin{scope}[xshift=5.6cm,yshift=-1.4cm]
-            \fill[gray!25] (0,0) circle (0.6);
-            \fill[gray!25] (25:0.55) -- (25:1.0) arc[start angle=25,end angle=155,radius=1.0] -- (155:0.55) -- (145:0.55) -- (145:0.75) arc[start angle=145,end angle=35,radius=0.75] -- (35:0.55) -- cycle;
-            \fill[white] (0,0) circle (0.3);
-            \draw (0,0) circle (0.3);
-            \draw (35:0.6) arc[start angle=35,end angle=145,radius=0.6];
-            \draw (155:0.6) arc[start angle=155,end angle=385,radius=0.6];
-            \draw (25:0.6) -- (25:1.0) arc[start angle=25,end angle=155,radius=1.0] -- (155:0.6);
-            \draw (35:0.6) -- (35:0.75) arc[start angle=35,end angle=145,radius=0.75] -- (145:0.6);
-            \node at (-1.5,1.3) {(d)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/classification_surfaces}
     \caption{(a) A surface of genus $2$, with the height $f$ as a Morse function: its six critical points (dots) are the bottom, the top and the tips of the holes, and the level circles at regular values between them (front halves solid, back halves dashed) cut it into two discs and four pairs of pants. Cutting it only along the two thick circles leaves a sphere with four holes. (b) The Reeb graph of $f$, with a vertex for each piece, drawn at the heights of the critical points ($f$ increases along the arrow); the solid edges form a spanning tree, and the two dashed edges correspond to the thick circles in (a). (c) Two annuli joined by a band and (d) an annulus with a band attached to its outer circle (shaded) are both discs with two holes, i.e., pairs of pants.}
     \label{fig classification surfaces}
 \end{figure}
@@ -3103,24 +2731,7 @@ The new ingredient is that a hole can travel once around a M\"obius band and com
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1.8]
-        % the fundamental domain [0,2]x[-1,1] of Mo; the sides x=0 and x=2 are glued by (0,y)~(2,-y)
-        \fill[gray!20] (0,-0.25) rectangle (2,0.25);
-        \draw (0,1) -- (2,1) (0,-1) -- (2,-1) (0,-1) -- (0,1) (2,-1) -- (2,1);
-        \draw[->>] (0,0.45) -- (0,0.65);
-        \draw[->>] (2,-0.45) -- (2,-0.65);
-        \draw[densely dashed] (0,0) -- (2,0);
-        % the disc D and its path: right along y=1/2, back in at y=-1/2, then up through the core
-        \draw[line width=0.8pt] (1,0.5) circle (0.125);
-        \draw[->] ({1+0.2*cos(20)},{0.5+0.2*sin(20)}) arc[start angle=20,end angle=130,radius=0.2];
-        \draw[densely dotted] (1,-0.5) circle (0.125);
-        \draw[->] ({1+0.2*cos(-20)},{-0.5+0.2*sin(-20)}) arc[start angle=-20,end angle=-130,radius=0.2];
-        \draw[->] (1.25,0.5) -- (1.98,0.5);
-        \draw[->] (0.02,-0.5) -- (0.75,-0.5);
-        \draw[->] (1,-0.35) -- (1,0.35);
-        \node[left] at (0.78,0.62) {$D$};
-        \node[left] at (0.78,-0.68) {$D^-$};
-    \end{tikzpicture}
+    \input{figures/crosscap_slide}
     \caption{The crosscap slide (Lemma~\ref{lem crosscap slide}) in the fundamental domain $[0,2]\times[-1,1]$ of the M\"obius band, whose sides are glued as the double arrows indicate. The disc $D$ (thick circle, with its orientation) moves to the right, comes back through the left side as the disc $D^-$ (dotted circle) with the opposite orientation, and moves up across the core circle (dashed) back to $D$. The shaded strip around the core is the M\"obius band of the proof of (1).}
     \label{fig crosscap slide}
 \end{figure}
@@ -3356,17 +2967,7 @@ By Theorem~\ref{thm path space homotopy equivalence}, the same holds for $\Omega
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        \draw (0,0) circle (1.8);
-        % m at 150 deg, m' at 30 deg, antipodes -m at 330, -m' at 210
-        \foreach \a/\l/\pos in {150/m/above left,30/m'/above right,330/{-m}/below right,210/{-m'}/below left} \fill (\a:1.8) circle (1.5pt) node[\pos] {$\l$};
-        \draw[very thick] (150:1.8) arc (150:30:1.8);
-        \node at (90:2.15) {$\gamma_0$};
-        \draw[thick,dashed,->] (150:1.45) arc (150:390:1.45);
-        \node at (270:1.1) {$\gamma_1$};
-        \draw[dotted,thick,->] (150:1.1) arc (150:-330:1.1);
-        \node at (90:0.75) {$\gamma_2$};
-    \end{tikzpicture}
+    \input{figures/sphere_path_space}
     \caption{Geodesics from $m$ to a point $m'$ not antipodal to $m$ on a great circle of $\bbS^n$: the short arc $\gamma_0$ (solid, index $0$), the long arc $\gamma_1$ through $-m$ (dashed, index $n-1$), and $\gamma_2$, which passes $m'$, $-m$ and $m$ before ending at $m'$ (dotted, index $2(n-1)$), drawn inside the circle for clarity.}
     \label{fig sphere path space}
 \end{figure}
@@ -3441,16 +3042,7 @@ By naturality (Proposition~\ref{prop naturality of exp}), $s_m(\exp_m X)=\exp_m(
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % a geodesic drawn as a gently curved arc; parameter u in [-1.5,4] maps to (1.6u, 0.25 sin(0.6u))
-        \draw[thick] plot[smooth,domain=-1.6:4.2,samples=40,variable=\u] ({1.6*\u},{0.3*sin(0.6*\u r)});
-        % u=0.7, t=3.4: points at -0.7, 0, 0.7, 1.7 (=t/2), 4.1 (=u+t)
-        \foreach \u/\lab/\pos in {0/{\gamma(0)}/below,1.7/{\gamma(\frac t2)}/above,-0.7/{\gamma(-u)}/below,0.7/{\gamma(u)}/below,4.1/{\gamma(u+t)}/above} {
-            \fill ({1.6*\u},{0.3*sin(0.6*\u r)}) circle (1.5pt) node[\pos] {$\lab$};
-        }
-        \draw[->,dashed] ({1.6*0.7},{0.3*sin(0.42 r)+0.15}) to[bend right=50] node[above] {$s_{\gamma(0)}$} ({1.6*-0.7},{0.3*sin(-0.42 r)+0.15});
-        \draw[->>,dashed] ({1.6*-0.7},{0.3*sin(-0.42 r)-0.55}) to[bend right=22] node[below] {$s_{\gamma(t\slash2)}$} ({1.6*4.1},{0.3*sin(2.46 r)-0.3});
-    \end{tikzpicture}
+    \input{figures/transvection}
     \caption{The symmetry $s_{\gamma(0)}$ (single arrow) reverses the geodesic $\gamma$ about $\gamma(0)$, and $s_{\gamma(t\slash2)}$ (double arrow) about $\gamma(t\slash2)$; their composition, the transvection $T_t$, translates $\gamma$ by $t$ (Proposition~\ref{prop symmetric space basics}).}
     \label{fig transvection}
 \end{figure}
@@ -3712,26 +3304,7 @@ In $\bbE^n$ this is an equality, and it fails on the unit sphere: for antipodal 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        % hyperbolic-looking triangle: sides bowed inwards
-        \begin{scope}
-            \coordinate (x) at (0,0); \coordinate (y) at (4,0); \coordinate (p) at (2.2,2.8); \coordinate (m) at (2,0.25);
-            \draw[thick] (x) .. controls (1.6,0.4) and (2.4,0.4) .. (y);
-            \draw[thick] (y) .. controls (2.9,0.9) and (2.4,1.6) .. (p);
-            \draw[thick] (p) .. controls (1.9,1.6) and (1.1,0.9) .. (x);
-            \draw[dashed] (m) .. controls (2.05,1.2) and (2.15,2) .. (p);
-            \foreach \P/\l/\pos in {x/{m_1}/below left,y/{m_2}/below right,p/{m'}/above,m/m/below} \fill (\P) circle (1.5pt) node[\pos] {$\l$};
-            \node at (2,-0.8) {$\sec\leq0$};
-        \end{scope}
-        % Euclidean comparison triangle
-        \begin{scope}[xshift=5.6cm]
-            \coordinate (x) at (0,0); \coordinate (y) at (4,0); \coordinate (p) at (2.2,2.8); \coordinate (m) at (2,0);
-            \draw[thick] (x) -- (y) -- (p) -- cycle;
-            \draw[dashed] (m) -- (p);
-            \foreach \P/\l/\pos in {x/{m_1}/below left,y/{m_2}/below right,p/{m'}/above,m/m/below} \fill (\P) circle (1.5pt) node[\pos] {$\l$};
-            \node at (2,-0.8) {$\bbE^2$};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/semi_parallelogram}
     \caption{In nonpositive curvature, geodesic triangles are thinner than Euclidean ones with the same side lengths: the median from $m'$ to the midpoint $m$ of $m_1m_2$ (dashed) is at most as long as in $\bbE^2$, where the parallelogram law holds with equality (Lemma~\ref{lem semi-parallelogram}).}
     \label{fig semi-parallelogram}
 \end{figure}
@@ -4135,16 +3708,7 @@ Indeed, $\partial_tq_t=q_t\left(-\frac n{2t}+\frac{\lVert\bf{x}\rVert^2}{4t^2}\r
 
 \begin{figure}[ht]
     \centering
-    \begin{tikzpicture}[>=stealth,xscale=1.2,yscale=2.5]
-        \draw[->,gray] (-4.2,0) -- (4.3,0) node[right,black] {$x$};
-        \draw[->,gray] (0,0) -- (0,1.45);
-        \draw[very thick] plot[smooth,domain=-1.4:1.4,samples=81] (\x,{exp(-\x*\x/0.2)/sqrt(0.2*pi)});
-        \draw[thick,dashed] plot[smooth,domain=-2.8:2.8,samples=81] (\x,{exp(-\x*\x/0.8)/sqrt(0.8*pi)});
-        \draw[thick,dotted] plot[smooth,domain=-4:4,samples=81] (\x,{exp(-\x*\x/4)/sqrt(4*pi)});
-        \node[right] at (0.45,1.05) {$t=0.05$};
-        \node[right] at (1.05,0.45) {$t=0.2$};
-        \node[above right] at (2.1,0.1) {$t=1$};
-    \end{tikzpicture}
+    \input{figures/heat_kernel_line}
     \caption{The heat kernel $q_t(x)=(4\pi t)^{-1\slash2}\rme^{-x^2\slash4t}$ of the line at $t=0.05$ (solid), $t=0.2$ (dashed) and $t=1$ (dotted). Each has total integral $1$; the width grows like $\sqrt t$ and the height decays like $t^{-1\slash2}$.}
     \label{fig heat kernel line}
 \end{figure}
@@ -4392,11 +3956,6 @@ Now let $M$ be oriented and $H=\Delta$ the Hodge Laplacian on $k$-forms, a symme
 \begin{proof}
     By Proposition~\ref{prop green operator}, $\alpha=\varPi\alpha+\Delta G\alpha=\varPi\alpha+\dd\left(\dd^\ast G\alpha\right)+\dd^\ast\left(\dd G\alpha\right)$, with $\varPi\alpha$ harmonic. The three spaces are orthogonal: $(\dd\beta,\dd^\ast\gamma)=(\dd\dd\beta,\gamma)=0$, and a harmonic form is closed and coclosed, hence orthogonal to $\dd\beta$ and $\dd^\ast\gamma$. If $\alpha$ is closed, its component $\dd^\ast\gamma$ satisfies $\lVert\dd^\ast\gamma\rVert_{L^2}^2=(\alpha,\dd^\ast\gamma)=(\dd\alpha,\gamma)=0$. Uniqueness: a harmonic form which is exact vanishes (Proposition~\ref{prop harmonic forms}).
 \end{proof}
-
-% Moved to the Morse theory section (before Theorem thm morse euler):
-% \begin{defn}[de Rham group]\label{defn de rham group}\index{de Rham group}\index{Betti numbers}
-%     The $k$-th de Rham group of a manifold $M$ is the vector space $\rmH^k_{\rm dR}(M)$ of closed $k$-forms modulo exact ones. If it is finite-dimensional, its dimension $b_k(M)$ is the $k$-th \emph{Betti number} of $M$.
-% \end{defn}
 
 Recall the de Rham groups $\rmH^k_{\rm dR}(M)$ and the Betti numbers $b_k(M)$ of Definition~\ref{defn de rham group}. The de Rham group does not involve the metric. It has a basis of classes of closed forms which are not exact in any combination. By Hodge's theorem, every class contains exactly one harmonic form, so $\rmH^k_{\rm dR}(M)\cong\calH^k(M)$: the de Rham groups of a compact oriented manifold are finite-dimensional, and their Betti numbers can be computed with any metric. Since $\star$ maps harmonic forms to harmonic forms (Proposition~\ref{prop harmonic forms}), $b_k(M)=b_{n-k}(M)$. For a connected $M$, $b_0=b_n=1$: the harmonic functions are the constants, and the harmonic $n$-forms are their Hodge duals, multiples of $\sfv_\sfg$.
 
@@ -4720,18 +4279,7 @@ Since $\frac{\pi^{n\slash2}}{\Gamma(n\slash2+1)}$ is the volume of the unit ball
 
 \begin{figure}[ht]
     \centering
-    \begin{tikzpicture}[>=stealth,xscale=0.2,yscale=0.085]
-        \draw[->,gray] (0,0) -- (46,0) node[right,black] {$\lambda$};
-        \draw[->,gray] (0,0) -- (0,52) node[above,black] {$N(\lambda)$};
-        \foreach \x in {10,20,30,40} \draw[gray] (\x,0) -- (\x,-1) node[below,black] {$\x$};
-        \foreach \y in {10,20,30,40} \draw[gray] (0,\y) -- (-0.5,\y) node[left,black] {$\y$};
-        \foreach \l in {0,...,5}
-            \draw[thick] ({\l*(\l+1)},{(\l+1)*(\l+1)}) -- ({(\l+1)*(\l+2)},{(\l+1)*(\l+1)});
-        \foreach \l in {0,...,4}
-            \draw[thick] ({(\l+1)*(\l+2)},{(\l+1)*(\l+1)}) -- ({(\l+1)*(\l+2)},{(\l+2)*(\l+2)});
-        \draw[thick] (42,36) -- (42,49) -- (45,49);
-        \draw[dashed] (0,0) -- (45,45);
-    \end{tikzpicture}
+    \input{figures/weyl_sphere}
     \caption{The counting function $N(\lambda)$ of the eigenvalues $l(l+1)$, with multiplicities $2l+1$, of the round sphere $\bbS^2$ (solid staircase), and Weyl's asymptotic $N(\lambda)\sim\lambda$ (dashed).}
     \label{fig weyl sphere}
 \end{figure}
@@ -4814,9 +4362,7 @@ Parallel transport around a closed curve need not return a vector to itself. On 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=1]
-        \input{figures/holonomy_triangle}
-    \end{tikzpicture}
+    \input{figures/holonomy_triangle}
     \caption{Parallel transport around the geodesic triangle with vertices $m$, $m_1$, $m_2$ (thick), one eighth of the unit sphere. A vector at $m$ tangent to the edge $mm_1$ (single arrow) stays tangent to that edge, then orthogonal to the edge $m_1m_2$ (arrows at $m_1$ and $m_2$), then tangent to the edge $m_2m$, and returns as the vector with the double arrow, rotated by $\frac\pi2$, the area of the triangle.}
     \label{fig holonomy triangle}
 \end{figure}
@@ -5232,50 +4778,7 @@ The finiteness of $T$ is Proposition~\ref{prop scalar curvature maximum principl
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=0.75]
-        % profiles r(z) = sqrt(1-(z/2)^2) (w + (1-w) z^2/(z^2+0.3)) of rotationally symmetric 3-spheres, drawn as surfaces of revolution about the z-axis
-        \def\prof#1#2{sqrt(max(0,1-(#2/2)^2))*(#1+(1-#1)*(#2)^2/((#2)^2+0.3))}
-        % (a) neck of radius w=0.3
-        \begin{scope}
-            \def\outline{plot[smooth,domain=-2:2,samples=81,variable=\z] (\z,{\prof{0.3}{\z}}) -- plot[smooth,domain=2:-2,samples=81,variable=\z] (\z,{-\prof{0.3}{\z}}) -- cycle}
-            \begin{scope}
-                \clip \outline;
-                \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
-            \end{scope}
-            \draw \outline;
-            \draw[line width=0.5pt] (0,0.3) arc[start angle=90,end angle=270,x radius=0.07,y radius=0.3];
-            \draw[densely dashed,line width=0.4pt] (0,-0.3) arc[start angle=-90,end angle=90,x radius=0.07,y radius=0.3];
-            \node at (-2,1.2) {(a)};
-        \end{scope}
-        \draw[->] (2.2,0) -- (3.3,0) node[midway,above] {$t\to T$};
-        % (b) pinched, w=0
-        \begin{scope}[xshift=5.5cm]
-            \def\outline{plot[smooth,domain=-2:2,samples=161,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:-2,samples=161,variable=\z] (\z,{-\prof{0}{\z}}) -- cycle}
-            \begin{scope}
-                \clip \outline;
-                \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
-            \end{scope}
-            \draw \outline;
-            \node at (-2,1.2) {(b)};
-        \end{scope}
-        \draw[->] (7.7,0) -- (8.8,0) node[midway,above] {surgery};
-        % (c) the two halves, cut at |z|=0.6 and capped by half-ellipses
-        \begin{scope}[xshift=11.2cm]
-            \pgfmathsetmacro{\rc}{\prof{0}{0.6}}
-            \foreach \s/\sh in {-1/-0.25,1/0.25} {
-                \begin{scope}[xshift=\sh cm,xscale=\s]
-                    \def\outline{plot[smooth,domain=0.6:2,samples=61,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:0.6,samples=61,variable=\z] (\z,{-\prof{0}{\z}}) arc[start angle=-90,end angle=-270,x radius=0.6*\rc,y radius=\rc]}
-                    \begin{scope}
-                        \clip \outline;
-                        \shade[inner color=white,outer color=gray!45] ({-0.9*\s+0.9},0.4) circle (3.6);
-                    \end{scope}
-                    \draw \outline;
-                    \draw[densely dashed,line width=0.4pt] (0.6,{-\rc}) arc[start angle=-90,end angle=90,x radius=0.06,y radius=\rc];
-                \end{scope}
-            }
-            \node at (-2.3,1.2) {(c)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/neck_pinch}
     \caption{A neck pinch, drawn as a surface of revolution. (a) A metric on $\bbS^3$ with a thin neck; the ellipse (solid in front, dashed behind) is the $2$-sphere in the middle of the neck. (b) Under the Ricci flow the neck pinches at a finite time $T$. (c) Surgery cuts along two $2$-spheres near the pinch (dashed) and glues in balls (the caps), splitting off the two halves.}
     \label{fig neck pinch}
 \end{figure}
@@ -6025,17 +5528,7 @@ The Hodge numbers are conveniently arranged in the \emph{Hodge diamond}\index{Ho
 
 \begin{figure}[ht]
     \centering
-    \begin{tikzpicture}[>=stealth,x=0.45cm,y=0.45cm,every node/.style={font=\small}]
-        \foreach \p/\q/\v in {0/0/1,1/0/0,0/1/0,2/0/0,1/1/1,0/2/0,2/1/0,1/2/0,2/2/1}
-            \node at ({\q-\p},{\p+\q}) {$\v$};
-        \foreach \p/\q/\v in {0/0/1,1/0/2,0/1/2,2/0/1,1/1/4,0/2/1,2/1/2,1/2/2,2/2/1}
-            \node at ({\q-\p+9},{\p+\q}) {$\v$};
-        \foreach \p/\q/\v in {0/0/1,1/0/g,0/1/g,1/1/1}
-            \node at ({\q-\p+18},{\p+\q+1}) {$\v$};
-        \node at (0,-1.5) {$\CP^2$};
-        \node at (9,-1.5) {$\bbC^2\slash\varLambda$};
-        \node at (18,-1.5) {genus $g$};
-    \end{tikzpicture}
+    \input{figures/hodge_diamonds}
     \caption{Hodge diamonds of $\CP^2$, of a complex $2$-torus, and of a compact Riemann surface of genus $g$: $h^{p,q}$ is placed at height $p+q$ and horizontal position $q-p$, so the rows add up to the Betti numbers.}
     \label{fig hodge diamonds}
 \end{figure}
@@ -6590,27 +6083,7 @@ The matrix $-\rmI_2$ acts trivially, so the effective group is $\PSL_2(\bbZ)$, a
 
 \begin{figure}[ht]
     \centering
-    \begin{tikzpicture}[>=stealth,scale=2.4]
-        \fill[gray!20] (-0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (0.5,2.2) -- (-0.5,2.2) -- cycle;
-        \draw[->,gray] (-1.75,0) -- (1.8,0) node[right,black] {$\Re\tau$};
-        \foreach \x in {-1,0,1} \draw[gray] (\x,0) -- (\x,-0.05) node[below,black] {$\x$};
-        \draw[thick] (-0.5,2.2) -- (-0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (0.5,2.2);
-        \draw[dashed] (0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (1.5,2.2);
-        \draw[dashed] (-0.5,0.866) arc[start angle=60,end angle=120,radius=1] -- (-1.5,2.2);
-        \draw[dashed] (-0.5,0.866) arc[start angle=60,end angle=0,radius=1];
-        \draw[dashed] (0.5,0.866) arc[start angle=120,end angle=180,radius=1];
-        \draw[dotted] (-1,0) arc[start angle=180,end angle=120,radius=1];
-        \draw[dotted] (1,0) arc[start angle=0,end angle=60,radius=1];
-        \fill (0,1) circle[radius=0.025] node[below] {$\rmi$};
-        \fill (-0.5,0.866) circle[radius=0.025];
-        \node at (-0.5,0.66) {$\rho$};
-        \fill (0.5,0.866) circle[radius=0.025];
-        \node at (0.5,0.62) {$\rho+1$};
-        \node at (0,1.6) {$F$};
-        \node at (1,1.6) {$TF$};
-        \node at (-1,1.6) {$T^{-1}F$};
-        \node at (0,0.55) {$SF$};
-    \end{tikzpicture}
+    \input{figures/fundamental_domain}
     \caption{The fundamental domain $F$ of $\SL_2(\bbZ)$ in $\bbC^+$ (shaded, solid boundary), and its images $TF$, $T^{-1}F$ and $SF$ (dashed boundaries); the dotted arcs complete the unit circle, and the dots mark $\rmi$ and the corners $\rho$ and $\rho+1$. $S$ maps the vertical sides of $F$ to the dashed arcs through $0$, and fixes $\rmi$.}
     \label{fig fundamental domain}
 \end{figure}
@@ -7591,9 +7064,7 @@ For connected $G$, the Casimir functions of the Lie-Poisson structure are the fu
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth]
-        \input{figures/rigid_body}
-    \end{tikzpicture}
+    \input{figures/rigid_body}
     \caption{The body angular momentum of a free rigid body with inertia tensor $\diag(1,2,3)$ moves on the intersections of a sphere $\lVert m\rVert=\mathrm{const}$ with the energy ellipsoids (solid on the visible side, dotted behind). They circle the shortest and the longest axis of the ellipsoid; the two curves through the middle axis (dashed) separate them.}\label{fig rigid body}
 \end{figure}
 
@@ -7659,9 +7130,7 @@ So the momentum of a symmetry is conserved when $X$ is an allowed velocity, and 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth]
-        \input{figures/chaplygin_sleigh}
-    \end{tikzpicture}
+    \input{figures/chaplygin_sleigh}
     \caption{The Chaplygin sleigh, seen from above. (a) The body (shaded) is supported at $\bf{x}$ by a blade (thick segment), which glides only along $\bf{e}$; the thick arrows are $\bf{e}$ and $\bf{n}$, the dot is the center of mass $\bf{x}+a\bf{e}$, the dashed line is horizontal, and the thin double arrow measures $a$. (b) A solution of the reduced equations of Example~\ref{ex chaplygin sleigh}, computed numerically for $m=a=I=1$ from $u=-1.5$, $\nu=0.9$, with the body shown at the times $0$, $2$, $3.2$, $5$ (left to right); the solid curve, with arrows in the direction of motion, is the path of the blade, which is tangent to the blade at all times. The sleigh first slides backwards while turning, stops at the cusp of the path, where $u=0$, and then glides forward, straightening out along a line.}
     \label{fig chaplygin sleigh}
 \end{figure}
@@ -8356,45 +7825,7 @@ A torus has dense proper subgroups, such as the lines of irrational slope in $\b
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        % (a) the Lie algebra t = R^2 with the lattice Lambda = Z^2 (unit 1cm); Y=(sqrt3-1,sqrt2-1)
-        \begin{scope}
-        \fill[gray!18] (0,0) rectangle (1,1);
-        \foreach \i in {0,...,4} \foreach \j in {0,...,2} \fill[gray] (\i,\j) circle (1pt);
-        \draw[line width=0.9pt] (0,0) -- (2.6,2.6);
-        \draw[line width=0.35pt] (0,0) -- (4.575,2.589);
-        \fill (0.000,0.000) circle (1.3pt);
-        \fill (0.732,0.414) circle (1.3pt);
-        \fill (1.464,0.828) circle (1.3pt);
-        \fill (2.196,1.243) circle (1.3pt);
-        \fill (2.928,1.657) circle (1.3pt);
-        \fill (3.660,2.071) circle (1.3pt);
-        \fill (4.392,2.485) circle (1.3pt);
-        \node[below left,inner sep=2pt] at (0,0) {\small $0$};
-        \node[below right,inner sep=1.5pt] at (0.732,0.414) {\small $Y$};
-        \node[below right,inner sep=1.5pt] at (1.464,0.828) {\small $2Y$};
-        \node[below right,inner sep=1.5pt] at (4.392,2.485) {\small $6Y$};
-        \node[above left,inner sep=2pt] at (2.6,2.6) {\small $\bbR Y'$};
-        \node[below,inner sep=3pt] at (3,0) {\small $\varLambda$};
-        \node at (0.5,2.45) {$\frakt$};
-        \node at (2.2,-1.1) {(a)};
-        \end{scope}
-        \draw[->] (4.95,1.25) -- node[above] {\small $\exp$} (5.75,1.25);
-        % (b) the torus T = t/Lambda; data in figures/maximal_torus.tex
-        \begin{scope}[xshift=8.45cm,yshift=1.25cm]
-        \input{figures/maximal_torus}
-        \fill (0.000,-1.452) circle (1.3pt);
-        \fill (-1.125,0.374) circle (1.3pt);
-        \filldraw[fill=white,line width=0.3pt] (0.468,0.685) circle (1.3pt);
-        \fill (1.682,0.234) circle (1.3pt);
-        \filldraw[fill=white,line width=0.3pt] (-0.590,-1.201) circle (1.3pt);
-        \filldraw[fill=white,line width=0.3pt] (-2.028,1.005) circle (1.3pt);
-        \fill (0.647,0.527) circle (1.3pt);
-        \node[below left,inner sep=2pt] at (0,-1.452) {\small $e$};
-        \node at (2.2,1.45) {$T$};
-        \node at (0,-2.35) {(b)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/maximal_torus}
     \caption{(a) The Lie algebra $\frakt$ of a torus $T$ of dimension $2$, with the lattice $\varLambda=\ker\exp$ (gray dots) and a fundamental square (shaded). (b) The torus $T=\frakt\slash\varLambda$, with $e$ in front; the parts of the curves on the hidden side are not drawn. The line $\bbR Y'$ through the lattice point $Y'=(1,1)$ (thick) maps to a closed one-parameter subgroup, a circle. For $Y=\left(\sqrt3-1,\sqrt2-1\right)$, the numbers $1$ and the coordinates of $Y$ are linearly independent over $\bbQ$, so $\exp Y$ is a topological generator of $T$ (Proposition~\ref{prop kronecker}); the points $kY$, $0\leq k\leq6$, and the powers $\exp(kY)$ are the black dots (hollow on the hidden side). The one-parameter subgroup $\exp(tY)$ (thin, shown for $0\leq t\leq6$) contains them, so it is dense in $T$, and if $T$ is a maximal torus, $Y$ is regular (Lemma~\ref{lem regular elements}).}
     \label{fig maximal torus}
 \end{figure}
@@ -8457,49 +7888,7 @@ By (1), the centralizer $\rmC_G(A)=\{g\mid\Ad_gA=A\}$ of an element $A\in\frakg$
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        % (a) t of U_2 in coordinates (theta_1,theta_2), fundamental square of side 2 pi = 3cm; point (0.72,0.27)2pi and its mirror image
-        \fill[gray!18] (0,0) -- (3.000,0) -- (3.000,3.000) -- cycle;
-        \draw[->,gray] (-0.7,0) -- (3.900,0) node[right,black] {$\theta_1$};
-        \draw[->,gray] (0,-0.7) -- (0,3.900) node[above,black] {$\theta_2$};
-        \draw[line width=0.4pt] (0,0) rectangle (3.000,3.000);
-        \draw[dashed,line width=0.6pt] (-0.6,-0.6) -- (3.700,3.700);
-        \fill[gray] (0.000,0.000) circle (1.6pt);
-        \fill[gray] (0.000,3.000) circle (1.6pt);
-        \fill[gray] (3.000,0.000) circle (1.6pt);
-        \fill[gray] (3.000,3.000) circle (1.6pt);
-        \draw[<->,line width=0.4pt] (2.070,0.900) -- (0.900,2.070);
-        \fill (2.160,0.810) circle (1.5pt) node[below,inner sep=4pt] {\scriptsize $(\theta_1,\theta_2)$};
-        \fill (0.810,2.160) circle (1.5pt) node[above,inner sep=4pt] {\scriptsize $(\theta_2,\theta_1)$};
-        \node at (1.500,-1.5) {(a)};
-        % (b) t of SU_3 = {theta_1+theta_2+theta_3=0}: theta/(2 pi) -> 2.7((theta_1-theta_2)/2, (theta_1+theta_2-2theta_3)/(2 sqrt 3)) + (8.5,1.5)
-        % hexagon = points closer to 0 than to any other lattice point; orbit of theta=2pi(0.27,0.02,-0.29)
-        \fill[gray!18] (8.500,1.500) -- (9.850,2.279) -- (8.500,3.059) -- cycle;
-        \draw[line width=0.4pt] (9.850,2.279) -- (8.500,3.059) -- (7.150,2.279) -- (7.150,0.721) -- (8.500,-0.059) -- (9.850,0.721) -- cycle;
-        \draw[dashed,line width=0.6pt] (6.422,0.300) -- (10.578,2.700);
-        \draw[dashed,line width=0.6pt] (8.500,-0.900) -- (8.500,3.900);
-        \draw[dashed,line width=0.6pt] (10.578,0.300) -- (6.422,2.700);
-        \fill[gray] (8.500,1.500) circle (1.6pt);
-        \fill[gray] (11.200,1.500) circle (1.6pt);
-        \fill[gray] (9.850,3.838) circle (1.6pt);
-        \fill[gray] (7.150,3.838) circle (1.6pt);
-        \fill[gray] (5.800,1.500) circle (1.6pt);
-        \fill[gray] (7.150,-0.838) circle (1.6pt);
-        \fill[gray] (9.850,-0.838) circle (1.6pt);
-        \fill (8.838,2.178) circle (1.5pt);
-        \node at (8.971,2.447) {\scriptsize $123$};
-        \fill (9.256,1.453) circle (1.5pt);
-        \node at (9.555,1.435) {\scriptsize $132$};
-        \fill (8.162,2.178) circle (1.5pt);
-        \node at (8.029,2.447) {\scriptsize $213$};
-        \fill (8.918,0.869) circle (1.5pt);
-        \node at (9.084,0.619) {\scriptsize $231$};
-        \fill (7.744,1.453) circle (1.5pt);
-        \node at (7.445,1.435) {\scriptsize $312$};
-        \fill (8.082,0.869) circle (1.5pt);
-        \node at (7.916,0.619) {\scriptsize $321$};
-        \node at (8.500,-1.5) {(b)};
-    \end{tikzpicture}
+    \input{figures/weyl_group}
     \caption{Weyl groups acting on the Lie algebra $\frakt$ of a maximal torus, with the lattice $\varLambda=\ker\exp$ (gray dots). (a) $G=\U_2$, with $\diag(\rmi\theta_1,\rmi\theta_2)\in\frakt$ drawn as the point $(\theta_1,\theta_2)$, and a fundamental square for $\varLambda$. The nontrivial element of $W=\rmS_2$ is the reflection in the line $\theta_1=\theta_2$ (dashed); every $W$-orbit in $T$ is the image of a point of the shaded triangle. (b) $G=\SU_3$, with $\frakt$ the plane $\theta_1+\theta_2+\theta_3=0$. The hexagon, the set of points at least as close to $0$ as to any other point of $\varLambda$, is a fundamental domain for $\varLambda$. $W=\rmS_3$ is generated by the reflections in the three lines $\theta_i=\theta_j$ (dashed), which consist of the elements of $\frakt$ that are not regular. The black dots are the $W$-orbit of a regular element; the label $ijk$ marks the point $(\theta_i,\theta_j,\theta_k)$. Ordering the eigenvalues shows that every conjugacy class of $\SU_3$ contains $\exp A$ for exactly one point $A$ of the closed shaded triangle, whose vertices map to the center of $\SU_3$.}
     \label{fig weyl group}
 \end{figure}
@@ -8722,63 +8111,7 @@ So the characters of $T$ are the points of the lattice $\varLambda^\ast$: the po
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth]
-        \begin{scope}
-        \clip (-2.688,-2.688) rectangle (2.688,2.688);
-        \draw[dashed,line width=0.4pt] (-1.553,-9.557) -- (-9.053,3.433);
-        \draw[dashed,line width=0.4pt] (-0.227,-8.792) -- (-7.727,4.199);
-        \draw[dashed,line width=0.4pt] (1.098,-8.026) -- (-6.402,4.964);
-        \draw[dashed,line width=0.4pt] (2.424,-7.261) -- (-5.076,5.730);
-        \draw[dashed,line width=0.4pt] (3.750,-6.495) -- (-3.750,6.495);
-        \draw[dashed,line width=0.4pt] (5.076,-5.730) -- (-2.424,7.261);
-        \draw[dashed,line width=0.4pt] (6.402,-4.964) -- (-1.098,8.026);
-        \draw[dashed,line width=0.4pt] (7.727,-4.199) -- (0.227,8.792);
-        \draw[dashed,line width=0.4pt] (9.053,-3.433) -- (1.553,9.557);
-        \end{scope}
-        \filldraw[fill=white,line width=0.4pt] (-2.652,-2.552) circle (1.5pt);
-        \fill (-2.652,-1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-2.652,-0.510) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-2.652,0.510) circle (1.5pt);
-        \fill (-2.652,1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-2.652,2.552) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-1.768,-2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-1.768,-1.021) circle (1.5pt);
-        \fill (-1.768,0.000) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-1.768,1.021) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-1.768,2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-0.884,-2.552) circle (1.5pt);
-        \fill (-0.884,-1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-0.884,-0.510) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-0.884,0.510) circle (1.5pt);
-        \fill (-0.884,1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (-0.884,2.552) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.000,-2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.000,-1.021) circle (1.5pt);
-        \fill (0.000,0.000) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.000,1.021) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.000,2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.884,-2.552) circle (1.5pt);
-        \fill (0.884,-1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.884,-0.510) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.884,0.510) circle (1.5pt);
-        \fill (0.884,1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (0.884,2.552) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (1.768,-2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (1.768,-1.021) circle (1.5pt);
-        \fill (1.768,0.000) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (1.768,1.021) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (1.768,2.041) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (2.652,-2.552) circle (1.5pt);
-        \fill (2.652,-1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (2.652,-0.510) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (2.652,0.510) circle (1.5pt);
-        \fill (2.652,1.531) circle (1.5pt);
-        \filldraw[fill=white,line width=0.4pt] (2.652,2.552) circle (1.5pt);
-        \draw[->,line width=0.9pt] (0,0) -- (1.768,0.000) node[anchor=north east,inner sep=3.5pt,font=\scriptsize] {$H_1$};
-        \draw[->,line width=0.9pt] (0,0) -- (-0.884,1.531) node[anchor=south west,inner sep=3.5pt,font=\scriptsize] {$H_2$};
-        \draw[->,line width=0.4pt] (0,0) -- (0.884,0.510) node[anchor=west,inner sep=3.5pt,font=\scriptsize] {$\varepsilon_1$};
-        \draw[->,line width=0.4pt] (0,0) -- (0.000,1.021) node[anchor=west,inner sep=3.5pt,font=\scriptsize] {$-\varepsilon_3$};
-    \end{tikzpicture}
+    \input{figures/dual_lattice_su3}
     \caption{The lattice $\varLambda$ of $\SU_3$ and its dual. The plane is $\frakt=\{\diag(2\pi\rmi h_1,2\pi\rmi h_2,2\pi\rmi h_3)\mid\sum_jh_j=0\}$, with the inner product $\bf{h}\cdot\bf{h}'$, which also identifies $\frakt^\ast$ with $\frakt$ (for this inner product, $\mu$ is drawn at $H_\mu\slash2\pi$, with $H_\mu$ as defined before Proposition~\ref{prop homogeneous line bundles}). Black dots: $\varLambda$, with the basis $H_1$, $H_2$ (thick arrows) given by $\bf{h}=(1,-1,0)$, $(0,1,-1)$. Black and hollow dots: $\varLambda^\ast$, with the dual basis $\varepsilon_1$, $-\varepsilon_3$ (thin arrows); each dual basis vector is orthogonal to the other basis vector. Dashed: the lines $\varepsilon_1=n$, $n\in\bbZ$, which contain all of $\varLambda$, so that $t^{\varepsilon_1}=\rme^{2\pi\rmi\varepsilon_1(H)}$ is well defined on $T=\frakt\slash\varLambda$.}
     \label{fig dual lattice su3}
 \end{figure}
@@ -8813,21 +8146,7 @@ The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \fill[gray!15] (0,0) ellipse[x radius=2.2,y radius=0.75];
-        \draw[line width=0.5pt] (0,0) ellipse[x radius=2.2,y radius=0.75];
-        \draw[->,line width=0.5pt] (0,-1.3) -- (0,1.7);
-        \node[font=\scriptsize,anchor=south,inner sep=2pt] at (0,1.7) {$\frakt=\bbR A_{\bf{e}_3}$};
-        \node[font=\scriptsize,anchor=east,inner sep=3pt] at (-2.2,0) {$\frakm=P_1$};
-        \draw[->,line width=1pt] (0,0) -- (1.905,-0.375);
-        \node[font=\scriptsize,anchor=north,inner sep=3pt] at (1.905,-0.375) {$A_{\bf{e}_1}$};
-        \draw[->,line width=1pt] (0,0) -- (1.1,0.65);
-        \node[font=\scriptsize,anchor=south west,inner sep=2pt] at (1.1,0.65) {$R_1A_{\bf{e}_1}=A_{\bf{e}_2}$};
-        \draw[->,line width=1pt,dashed] (0,0) -- (2.067,0.257);
-        \node[font=\scriptsize,anchor=west,inner sep=3pt] at (2.067,0.257) {$\Ad_{\exp H}A_{\bf{e}_1}$};
-        \draw[->,line width=0.5pt] (0.953,-0.188) arc[start angle=-30,end angle=20,x radius=1.1,y radius=0.375];
-        \node[font=\scriptsize,anchor=west,inner sep=1pt] at (1.24,-0.07) {$h$};
-    \end{tikzpicture}
+    \input{figures/torus_planes_so3}
     \caption{Example~\ref{ex torus planes so3}: the maximal torus of $\SO_3$ acting on $\frakso_3\cong\bbR^3$. The axis (thin arrow) is $\frakt$, and the shaded plane is $\frakm=P_1$. The generator $R_1$ of the rotations $\rme^{sR_1}$ turns the first basis vector of $P_1$ by a quarter turn into the second (thick arrows); the element $\exp H$ with $2\pi\alpha_1(H)=h$ rotates the plane by the angle $h$ (arc), mapping the first basis vector to the dashed arrow.}
     \label{fig torus planes so3}
 \end{figure}
@@ -8857,15 +8176,7 @@ The $\pm\alpha_k$ depend only on $\frakg$ and $\frakt$: the numbers $\pm2\pi\rmi
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/adjoint_orbit_so3}
-        \node[font=\scriptsize,anchor=south,inner sep=2pt] at (0,2.086) {$\frakt$};
-        \node[font=\scriptsize,anchor=west,inner sep=2pt] at (0.06,1.25) {$X$};
-        \node[font=\scriptsize,anchor=west,inner sep=3pt] at (1.05,1.236) {$\T_X\calO_X$};
-        \node[font=\scriptsize,anchor=south west,inner sep=1.5pt] at (0.03,-1.215) {$-X$};
-        \node[font=\scriptsize,anchor=west,inner sep=2pt] at (1.3,-0.3) {$\calO_X$};
-        \draw[->,line width=0.35pt] (-0.04,0.045) -- (0.06,0.045);
-    \end{tikzpicture}
+    \input{figures/adjoint_orbit_so3}
     \caption{Example~\ref{ex adjoint orbits so3}: the adjoint orbit $\calO_X$ of $X\neq0$ in $\frakt$ for $\SO_3$, a round sphere in $\frakso_3\cong\bbR^3$. The line $\frakt$ (thin arrow) meets it in $W\cdot X$: the pole $X$ (black dot) and $-X$ (hollow dot, on the hidden side). The shaded ellipse is the tangent plane at $X$, a translate of $\frakm$. The circles (solid) are orbits of $T$, which rotates $\calO_X$ about $\frakt$ in the direction of the small arrow and fixes only $\pm X$, so that $\rmC_G(X)=T$.}
     \label{fig adjoint orbit so3}
 \end{figure}
@@ -8968,47 +8279,7 @@ Now the topology. The proof of Theorem~\ref{thm maximal tori}(1) found the criti
 
 \begin{figure}[ht]
     \centering
-    \begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
-        \draw[dashed] (-0.736,2.126) -- (0.736,-2.126);
-        \node[font=\scriptsize,anchor=north] at (0.736,-2.126) {$\varepsilon_1=\varepsilon_2$};
-        \draw[dashed] (2.209,-0.425) -- (-2.209,0.425);
-        \node[font=\scriptsize,anchor=west] at (2.209,-0.425) {$\varepsilon_1=\varepsilon_3$};
-        \draw[dashed] (-1.473,-1.701) -- (1.473,1.701);
-        \node[font=\scriptsize,anchor=south] at (1.473,1.701) {$\varepsilon_2=\varepsilon_3$};
-        \draw[thick] (0.508,-1.466) -- (1.016,1.173) -- (-1.523,0.293) -- cycle;
-        \fill (0.508,-1.466) circle (1.7pt);
-        \node[inner sep=1pt] at (0.82,-1.64) {$0$};
-        \fill (1.016,1.173) circle (1.7pt);
-        \node[inner sep=1pt] at (0.80,1.45) {$4$};
-        \node[inner sep=1pt] at (1.32,1.08) {$X$};
-        \fill (-1.523,0.293) circle (1.7pt);
-        \node[inner sep=1pt] at (-1.806,0.195) {$2$};
-        \draw[->,thick] (0,0.0) -- (0,0.45) node[right,inner sep=2pt] {$Y$};
-        \node at (0,-3.35) {(a)};
-        \fill[black!10] (6.0,0.0) -- (4.298,-1.965) arc[start angle=-130.89,end angle=-70.89,radius=2.6] -- cycle;
-        \draw[dashed] (5.149,2.457) -- (6.851,-2.457);
-        \node[font=\scriptsize,anchor=north] at (6.851,-2.457) {$\varepsilon_1=\varepsilon_2$};
-        \draw[dashed] (8.553,-0.491) -- (3.447,0.491);
-        \node[font=\scriptsize,anchor=west] at (8.553,-0.491) {$\varepsilon_1=\varepsilon_3$};
-        \draw[dashed] (4.298,-1.965) -- (7.702,1.965);
-        \node[font=\scriptsize,anchor=south] at (7.702,1.965) {$\varepsilon_2=\varepsilon_3$};
-        \draw[thick] (4.196,-0.625) -- (5.639,-1.875) -- (7.443,-1.250) -- (7.804,0.625) -- (6.361,1.875) -- (4.557,1.250) -- cycle;
-        \fill (4.196,-0.625) circle (1.7pt);
-        \node[inner sep=1pt] at (3.913,-0.723) {$2$};
-        \fill (5.639,-1.875) circle (1.7pt);
-        \node[inner sep=1pt] at (5.583,-2.169) {$0$};
-        \fill (7.443,-1.250) circle (1.7pt);
-        \node[inner sep=1pt] at (7.670,-1.446) {$2$};
-        \fill (7.804,0.625) circle (1.7pt);
-        \node[inner sep=1pt] at (8.087,0.723) {$4$};
-        \fill (6.361,1.875) circle (1.7pt);
-        \node[inner sep=1pt] at (6.417,2.169) {$6$};
-        \fill (4.557,1.250) circle (1.7pt);
-        \node[inner sep=1pt] at (4.330,1.446) {$4$};
-        \draw[->,thick] (6.0,0.0) -- (6.0,0.6) node[right,inner sep=2pt] {$Y$};
-        \node[inner sep=1pt] at (5.72,-1.52) {$X$};
-        \node at (6.0,-3.35) {(b)};
-    \end{tikzpicture}
+    \input{figures/flag_polytopes}
     \caption{The orbits of $\U_3$ through $X=\diag(-\rmi,0,0)$ (a), which is $\CP^2$, and through $X=\diag(\rmi,0,-\rmi)$ (b), which is $\mathrm{Flag}_{(1,2)}(\bbC^3)$, projected orthogonally to $\frakt$ modulo the center, with $Y=\diag(0,\rmi,3\rmi)$ pointing up (arrow). Dashed: the lines $\alpha_{jk}=\varepsilon_j-\varepsilon_k=0$. Dots: the points of $W\cdot X$, the critical points of $\langle\cdot,Y\rangle$, placed at the heights of their critical values and labeled with their indices; by Theorem~\ref{thm height function orbits}(2), the index is twice the number of dashed lines that do not separate the point from $Y$. In (a), $X$ is singular and $W\cdot X$ lies on the dashed lines; in (b), $X$ is regular, and $W\cdot X$ has one point in each of the six regions. Solid: the boundary of the projection of the orbit, the convex hull of $W\cdot X$ (Remark~\ref{rem height momentum}). Gray: the region containing $X$; every regular $X'$ in it gives the same complex structure $\sfJ_{X'}=\sfJ_X$, and $L_\lambda$ is positive iff $H_\lambda$ lies in it (Proposition~\ref{prop homogeneous line bundles}(3)).}
     \label{fig flag polytopes}
 \end{figure}
@@ -9181,26 +8452,7 @@ Through $X\in\frakt$ passes the orbit $S_\alpha=\Ad(G_\alpha)X$. Write $X=X_0+\f
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \begin{scope}
-            \input{figures/roots_sphere}
-            \node at (0,-1.75) {(a)};
-        \end{scope}
-        \begin{scope}[xshift=5.2cm]
-            \draw[dashed,line width=0.5pt] (-1.5,-1.5) -- (1.5,1.5);
-            \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (1.5,1.5) {$\ker\alpha$};
-            \draw[line width=1.1pt] (-1.6,0.2) -- (0.2,-1.6);
-            \fill (-1.6,0.2) circle (1.6pt);
-            \fill (0.2,-1.6) circle (1.6pt);
-            \node[font=\scriptsize,anchor=east,inner sep=2pt] at (-1.6,0.2) {$X$};
-            \node[font=\scriptsize,anchor=north,inner sep=3pt] at (0.2,-1.6) {$s_\alpha X$};
-            \fill (0,0) circle (1.3pt);
-            \node[font=\scriptsize,anchor=east,inner sep=3pt] at (0,0.05) {$0$};
-            \draw[->,line width=0.6pt] (0,0) -- (0.8,-0.8);
-            \node[font=\scriptsize,anchor=north west,inner sep=1pt] at (0.8,-0.8) {$\alpha^\vee$};
-            \node at (0,-2.15) {(b)};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/rank_one}
     \caption{A root $\alpha$ and the orbit $S_\alpha=\Ad(G_\alpha)X$ of a regular $X\in\frakt$. (a) $S_\alpha$ is a round $2$-sphere in $X_0+\fraks_\alpha\cong\bbR^3$; its points in $\frakt$ are $X$ (hollow, on the hidden side) and $s_\alpha X$ (black). The circles (solid) are the orbits of $T$, which rotates $S_\alpha$ about the axis through $X$ and $s_\alpha X$, and the meridians (dashed) are the gradient lines of the height function $\langle\cdot,Y\rangle$ for $Y\in\frakt$ with $\alpha(Y)\neq0$; only the visible side is drawn. (b) The plane of $\frakt$ containing $X$ and $\alpha^\vee$ (arrow), with the wall $\ker\alpha$ (dashed): $s_\alpha$ is the reflection in the wall, and the orthogonal projection of $S_\alpha$ to $\frakt$ is the segment from $X$ to $s_\alpha X$ (thick), which is parallel to $\alpha^\vee$ and is bisected by the wall at $X_0$.}
     \label{fig rank one}
 \end{figure}
@@ -9311,9 +8563,7 @@ In the rank-two case, Proposition~\ref{prop simple roots} and Lemma~\ref{lem roo
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_rank_two}
-    \end{tikzpicture}
+    \input{figures/roots_rank_two}
     \caption{The root systems of rank two, with the roots as arrows (thick: the simple roots $\alpha_1$, $\alpha_2$), the walls dashed, and the fundamental chamber $C$ shaded; in $B_2$ and $G_2$ every wall is orthogonal to one root and contains another. In $A_1\times A_1$ the walls are orthogonal and the lengths of $\alpha_1$ and $\alpha_2$ are unrelated; in $A_2$, $B_2$, $G_2$ the angle between the walls of $C$ is $\frac\pi3$, $\frac\pi4$, $\frac\pi6$, and the ratio of the squared lengths of long and short roots is $1$, $2$, $3$.}
     \label{fig rank two}
 \end{figure}
@@ -9356,9 +8606,7 @@ By Lemma~\ref{lem root angles}, the Dynkin diagram determines the Cartan matrix:
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_dynkin}
-    \end{tikzpicture}
+    \input{figures/roots_dynkin}
     \caption{The Dynkin diagrams of the irreducible root systems. Each circle is a simple root; single, double and triple edges join simple roots at the angles $\frac{2\pi}3$, $\frac{3\pi}4$, $\frac{5\pi}6$, and the arrow on a double or triple edge points towards the shorter root. Dotted segments stand for chains of any length; $A_r$, $B_r$, $C_r$, $D_r$ have $r$ vertices.}
     \label{fig dynkin}
 \end{figure}
@@ -9398,9 +8646,7 @@ Different orders give conjugate elements of $W(\Phi)$ \cite[Ch.~5, Exercise~13]{
 
 \begin{figure}[p]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_coxeter_planes}
-    \end{tikzpicture}
+    \input{figures/roots_coxeter_planes}
     \caption{The irreducible root systems of rank two, $A_4$, $B_4$, $C_4$, $D_4$ as samples of the four infinite families, and the exceptional $F_4$, $E_6$, $E_7$, $E_8$, projected to their Coxeter planes and scaled to a common size. Long roots are filled dots and short roots hollow ones; in $A_r$, $D_r$ and $E_r$ all roots have the same length. The thin polygons are the orbits of a Coxeter element $w$, which acts as the rotation by $\frac{2\pi}h$; there are $r$ of them, with $h$ roots each. In $D_4$ three roots project to each point of the inner hexagon, and in $E_6$ two roots to each point of the second and fourth rings from the outside; such dots carry two rings and one ring, respectively.}
     \label{fig coxeter planes}
 \end{figure}
@@ -9440,9 +8686,7 @@ In Figure~\ref{fig flag polytopes}(b), the indices are twice the lengths of the 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_chambers}
-    \end{tikzpicture}
+    \input{figures/roots_chambers}
     \caption{The Weyl chambers of $A_2$ (a) and of $B_2$ (b), with the walls dashed and the fundamental chamber $C$ shaded. (a) The chamber $wC$ is labeled by $w$, written as a product of the simple reflections $s_1$, $s_2$ in the walls $\ker\alpha_1$, $\ker\alpha_2$ of $C$, and $w_0=s_1s_2s_1=s_2s_1s_2$ maps $C$ to $-C$. The segment (thick) from $Y\in C$ to $Y'\in w_0C$ crosses the walls $\ker\alpha_2$, $s_2\ker\alpha_1$, $s_2s_1\ker\alpha_2$ in this order, and passes through the chambers $C$, $s_2C$, $s_2s_1C$, $s_2s_1s_2C$, a gallery of length $\ell(w_0)=3$. (b) The chambers labeled by the lengths of the corresponding elements of $W$, the number of walls separating them from $C$; the dots are the orbit of a regular element, one in each chamber.}
     \label{fig chambers}
 \end{figure}
@@ -9498,9 +8742,7 @@ The basis $\omega_1,\ldots,\omega_r$ of $P^\vee$ dual to the simple roots, $\alp
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_su2_so3}
-    \end{tikzpicture}
+    \input{figures/roots_su2_so3}
     \caption{The Lie algebra $\frakt\cong\bbR$ of the maximal torus of $\SU_2$ and of $\SO_3$, normalized so that the root is the identity. The ticks are the affine walls $\alpha\in\bbZ$, i.e., the coweight lattice $P^\vee$; the interval between the walls $0$ and $1$ is shaded. The black dots form the coroot lattice $\bbZ\Phi^\vee=2\bbZ$, which is the lattice $\varLambda$ of $\SU_2$; the lattice of $\SO_3$ is $P^\vee=\bbZ$, which adds the hollow dots. So $\pi_1(\SO_3)\cong\varLambda\slash\bbZ\Phi^\vee\cong\bbZ_2$ and $\rmZ(\SU_2)\cong P^\vee\slash\varLambda\cong\bbZ_2$.}
     \label{fig su2 so3}
 \end{figure}
@@ -9528,18 +8770,14 @@ Since $s_{\alpha,n}=\tau_{n\alpha^\vee}\circ s_\alpha$, where $\tau_H$ is the tr
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_alcoves}
-    \end{tikzpicture}
+    \input{figures/roots_alcoves}
     \caption{The alcoves of $\SU_3$: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$, the walls) cut $\frakt$ into triangles, which $W_{\mathrm{aff}}=W\ltimes\bbZ\Phi^\vee$ permutes simply transitively. The black dots form the coroot lattice $\bbZ\Phi^\vee=\varLambda$, generated by the simple coroots $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows), and the hollow dots complete the coweight lattice $P^\vee$, the vertices of the alcoves. The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\omega_1$, $\omega_2$, the last two the fundamental coweights, and they map to the three central elements of $\SU_3$; its points parametrize the conjugacy classes, as in Figure~\ref{fig weyl group}(b). The walls of $A_0$ are $\ker\alpha_1$, $\ker\alpha_2$ and $\{\alpha_1+\alpha_2=1\}$, where $\alpha_1+\alpha_2$ is the highest root.}
     \label{fig alcoves}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \input{figures/roots_alcoves_g2}
-    \end{tikzpicture}
+    \input{figures/roots_alcoves_g2}
     \caption{The alcoves of $G_2$, with $\alpha_1$ short and $\alpha_2$ long as in Figure~\ref{fig rank two}: the affine walls $\{\alpha=n\}$ (solid; dashed for $n=0$) cut $\frakt$ into triangles with the angles $\frac\pi2$, $\frac\pi3$, $\frac\pi6$, the equilateral triangles spanned by the black dots, cut into six by their medians. The black dots form the coroot lattice $\bbZ\Phi^\vee$, generated by $\alpha_1^\vee$, $\alpha_2^\vee$ (arrows); the Cartan matrix of $G_2$ has determinant $1$, so $P^\vee=\bbZ\Phi^\vee$, and the group $G_2$ is simply connected with trivial center (Proposition~\ref{prop center coweights}). The fundamental alcove $A_0$ (shaded) has the vertices $0$, $\frac13\omega_1$, $\frac12\omega_2$, and its third wall is $\{3\alpha_1+2\alpha_2=1\}$, where $3\alpha_1+2\alpha_2$ is the highest root. This tiling, closed up on a flat torus in $\bbS^3$, is drawn on the cover of the book.}
     \label{fig alcoves g2}
 \end{figure}
@@ -9793,17 +9031,7 @@ For $\U_n$, multiplying by $\rme^{\pi\rmi(n-1)(h_1+\cdots+h_n)}$ turns $\varDelt
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \fill[gray!15] (0,0) -- (30:2.6) arc[start angle=30,end angle=90,radius=2.6] -- cycle;
-        \foreach \a in {30,90,150} \draw[dashed,line width=0.5pt] (\a:-2.6) -- (\a:2.6);
-        \node[font=\scriptsize] at (60:2.85) {$C$};
-        \foreach \a in {0,60,...,300} \fill (\a:1) circle (1.5pt);
-        \fill (0,0) circle (1.5pt);
-        \draw[line width=0.5pt] (0,0) circle (3.2pt);
-        \foreach \a in {0,60,...,300} \draw[line width=0.6pt,fill=white] (\a:2) circle (1.8pt);
-        \foreach \a/\s in {0/-,60/+,120/-,180/+,240/-,300/+} \node[font=\scriptsize] at (\a:2.35) {$\s$};
-        \node[font=\scriptsize,anchor=west,inner sep=2pt] at (60:1) {$\rho$};
-    \end{tikzpicture}
+    \input{figures/weyl_character_su3}
     \caption{The adjoint representation of $\SU_3$ in the plane $\frakt^\ast$, with the walls dashed and the fundamental chamber $C$ shaded. Black dots: the weights, the six roots and $0$ (circled, of multiplicity $2$); the highest weight is $\rho$. Hollow dots: the orbit $W\cdot2\rho$, labeled by the signs $\det(w)$ of the terms $\det(w)\rme^{2\pi\rmi(w\cdot2\rho)(H)}$ of $a_{2\rho}=\chi_\rho\varDelta$; the term in $C$ is $+$, and the signs alternate between adjacent chambers.}
     \label{fig weyl character su3}
 \end{figure}
@@ -10171,37 +9399,7 @@ the adjoint orbit of $J_0=\rmi\diag(\rmI_m,-\rmI_m)$. By Proposition~\ref{prop a
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \begin{scope}
-            \clip (0,0) circle (2);
-            \shade[inner color=white,outer color=gray!40] (-0.8,0.8) circle (3.2);
-        \end{scope}
-        \draw (0,0) circle (2);
-        \draw[thick] plot[smooth] coordinates {(2.00,0.00) (2.00,0.00)};
-        \draw[thick,dashed] plot[smooth] coordinates {(2.00,0.00) (1.97,0.11) (1.88,0.21) (1.73,0.31) (1.53,0.40) (1.29,0.47) (1.00,0.54) (0.68,0.58) (0.35,0.61) (0.00,0.62) (-0.35,0.61) (-0.68,0.58) (-1.00,0.54) (-1.29,0.47) (-1.53,0.40) (-1.73,0.31) (-1.88,0.21) (-1.97,0.11) (-2.00,0.00) (-2.00,0.00)};
-        \draw[thick] plot[smooth] coordinates {(-2.00,0.00) (-1.97,-0.11) (-1.88,-0.21) (-1.73,-0.31) (-1.53,-0.40) (-1.29,-0.47) (-1.00,-0.54) (-0.68,-0.58) (-0.35,-0.61) (-0.00,-0.62) (0.35,-0.61) (0.68,-0.58) (1.00,-0.54) (1.29,-0.47) (1.53,-0.40) (1.73,-0.31) (1.88,-0.21) (1.97,-0.11) (2.00,-0.00)};
-        \draw[] plot[smooth] coordinates {(-0.00,1.90) (-0.37,1.82) (-0.72,1.68) (-1.04,1.46) (-1.33,1.20) (-1.56,0.88) (-1.74,0.53) (-1.84,0.16) (-1.88,-0.21) (-1.84,-0.58) (-1.74,-0.92) (-1.56,-1.23) (-1.33,-1.49) (-1.29,-1.52)};
-        \draw[densely dotted] plot[smooth] coordinates {(-1.29,-1.52) (-1.04,-1.70) (-0.72,-1.84) (-0.37,-1.91) (-0.00,-1.90)};
-        \draw[] plot[smooth] coordinates {(-0.00,1.90) (-0.20,1.76) (-0.38,1.55) (-0.56,1.28) (-0.71,0.97) (-0.83,0.61) (-0.92,0.23) (-0.98,-0.15) (-1.00,-0.54) (-0.98,-0.90) (-0.92,-1.22) (-0.83,-1.50) (-0.71,-1.72) (-0.56,-1.88) (-0.38,-1.96) (-0.35,-1.97)};
-        \draw[densely dotted] plot[smooth] coordinates {(-0.35,-1.97) (-0.20,-1.97) (-0.00,-1.90)};
-        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.10,1.75) (0.20,1.53) (0.29,1.25) (0.37,0.92) (0.43,0.56) (0.48,0.18) (0.51,-0.21) (0.52,-0.60) (0.51,-0.96) (0.48,-1.28) (0.43,-1.55) (0.37,-1.77) (0.29,-1.91) (0.20,-1.99) (0.17,-1.99)};
-        \draw[densely dotted] plot[smooth] coordinates {(0.17,-1.99) (0.10,-1.98) (0.00,-1.90)};
-        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.34,1.81) (0.66,1.64) (0.96,1.41) (1.22,1.13) (1.44,0.80) (1.60,0.44) (1.70,0.07) (1.73,-0.31) (1.70,-0.67) (1.60,-1.01) (1.44,-1.31) (1.22,-1.56) (0.96,-1.75) (0.94,-1.76)};
-        \draw[densely dotted] plot[smooth] coordinates {(0.94,-1.76) (0.66,-1.88) (0.34,-1.93) (0.00,-1.90)};
-        \draw[] plot[smooth] coordinates {(0.00,1.90) (0.37,1.91) (0.72,1.84) (1.04,1.70) (1.29,1.52)};
-        \draw[densely dotted] plot[smooth] coordinates {(1.29,1.52) (1.33,1.49) (1.56,1.23) (1.74,0.92) (1.84,0.58) (1.88,0.21) (1.84,-0.16) (1.74,-0.53) (1.56,-0.88) (1.33,-1.20) (1.04,-1.46) (0.72,-1.68) (0.37,-1.82) (0.00,-1.90)};
-        \fill (-1.88,-0.21) circle (1.6pt);
-        \fill (-1.00,-0.54) circle (1.6pt);
-        \fill (0.52,-0.60) circle (1.6pt);
-        \fill (1.73,-0.31) circle (1.6pt);
-        \draw[fill=white] (1.88,0.21) circle (1.6pt);
-        \fill (0,1.90) circle (1.6pt);
-        \draw[fill=white] (0,-1.90) circle (1.6pt);
-        \node[above] at (0,1.95) {$\rmI_2$};
-        \node[below] at (0,-1.95) {$-\rmI_2$};
-        \node[right] at (2.0,-0.3) {$N_1\cong\CP^1$};
-        \node[above right] at (0.5,-0.6) {$J$};
-    \end{tikzpicture}
+    \input{figures/bott_su2}
     \caption{The case $m=1$, one dimension down: in $\SU_2\cong\bbS^3$, the minimal geodesics $\rme^{\pi tJ}$ from $\rmI_2$ to $-\rmI_2$ are half great circles (solid on the visible side, dotted behind), and their midpoints $J$ (dots) fill the equatorial sphere $N_1\cong\CP^1$ (thick; dashed behind).}
     \label{fig bott su2}
 \end{figure}
@@ -10667,35 +9865,7 @@ Let $M$ be a connected manifold with a base point $m_0$, and let $\alpha$ be a c
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=stealth,line join=round,line cap=round]
-        \fill[gray!20] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0) .. controls (3.6,-1.4) and (1.2,-1.4) .. (0,0);
-        \draw[thick] (0,0) .. controls (1.2,1.9) and (3.6,1.9) .. (4.8,0);
-        \draw[thick] (0,0) .. controls (1.2,-1.4) and (3.6,-1.4) .. (4.8,0);
-        \foreach \a in {1.3,0.65,0,-0.7}{\draw[densely dotted] (0,0) .. controls (1.2,\a) and (3.6,\a) .. (4.8,0);}
-        \fill (0,0) circle (1.6pt) node[left] {$m_0$};
-        \fill (4.8,0) circle (1.6pt) node[right] {$m$};
-        \node at (2.4,1.72) {$\gamma_1$};
-        \node at (2.4,-1.32) {$\gamma_0$};
-        \node at (3.15,0.65) {$\varSigma$};
-        \begin{scope}[xshift=6.2cm]
-            \draw[dashed] (3.3,0) circle (2);
-            \fill[gray!20] (3.3,0) -- (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0) -- cycle;
-            \draw[thick] (0,0) .. controls (1,0.9) and (2.2,-0.7) .. (3.3,0);
-            \draw (3.3,0) -- (4.05,-0.95);
-            \draw (3.3,0) -- (3.85,1.0);
-            \draw[densely dotted] (3.3,0) -- (4.33,-0.45);
-            \draw[densely dotted] (3.3,0) -- (4.37,0.2);
-            \draw[densely dotted] (3.3,0) -- (4.18,0.62);
-            \draw[thick,->] (4.05,-0.95) .. controls (4.5,-0.3) and (4.4,0.5) .. (3.85,1.0);
-            \fill (0,0) circle (1.6pt) node[left] {$m_0$};
-            \fill (3.3,0) circle (1.6pt) node[left] {$m_U$};
-            \fill (4.05,-0.95) circle (1.4pt) node[below] {$c(0)$};
-            \fill (3.85,1.0) circle (1.4pt) node[above] {$c(1)$};
-            \node at (0.7,0.75) {$\gamma_U$};
-            \node at (4.75,0.05) {$c$};
-            \node at (3.3,-1.6) {$U$};
-        \end{scope}
-    \end{tikzpicture}
+    \input{figures/path_bundle}
     \caption{Left: a filling $\varSigma$ (shaded) of two paths $\gamma_0,\gamma_1$ from $m_0$ to $m$ (solid), swept out by the paths $\varSigma(u,\cdot)$ (dotted). Right: the paths $\gamma^U_m=\gamma_U\cdot\ell_m$ (solid) in a chart domain $U$ (dashed), and the map $F(u,s)=\varGamma_U(s,c(u))$ along a path $c$ (solid, arrow); the radial segments $\ell_{c(u)}$ (dotted) sweep out the shaded region, whose area is $-\int_c\beta_U$ by \protect\eqref{eq path bundle local}.}
     \label{fig path bundle}
 \end{figure}

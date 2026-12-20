@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    \draw[thick] plot[smooth cycle] coordinates {(-2.6,0.2) (-1.4,1.6) (0.6,1.5) (1.4,0.3) (0.4,-1.2) (-1.8,-1.1)};
+    \node at (1.25,1.35) {$M$};
+    \draw[dashed] (-0.6,0.15) ellipse (0.95 and 0.75);
+    \node at (-1.45,-0.65) {$U$};
+    \draw[very thick] plot[smooth] coordinates {(-2.5,-0.3) (-1.6,0.35) (-0.6,0.15) (0.4,0.05) (1.3,0.4)};
+    \node[above] at (1.15,0.42) {$S$};
+    \fill (-0.6,0.15) circle (1.4pt);
+    \node[below] at (-0.6,0.12) {\small $p$};
+    \draw[->] (1.6,0.0)--(3.0,0.0) node[midway,above] {$\varphi$};
+    \begin{scope}[xshift=4.6cm]
+        \draw[gray,->] (-1.4,0)--(1.5,0) node[right] {\small $\bbR^k$};
+        \draw[gray,->] (0,-1.1)--(0,1.2) node[above] {\small $\bbR^{m-k}$};
+        \draw[dashed] (0,0) circle (0.9);
+        \draw[very thick] (-0.9,0)--(0.9,0);
+        \fill (0,0) circle (1.4pt);
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.9,>=stealth]
+    \draw[gray,->] (-2.4,0)--(2.6,0) node[right] {$x$};
+    \draw[gray,->] (0,-1.9)--(0,2.0);
+    \draw[very thick,domain=-2.15:2.15,samples=80] plot (\x,{0.5*(\x*\x*\x-3*\x)});
+    \draw[dotted] (-1,1)--(0,1) (1,-1)--(0,-1);
+    \fill (-1,1) circle (1.5pt); \fill (1,-1) circle (1.5pt);
+    \node[right] at (0,1.05) {\small $2$};
+    \node[left] at (0,-1.05) {\small $-2$};
+    \draw[dashed] (-2.4,0.45)--(2.4,0.45) node[right] {\small $c$};
+    \begin{scope}[xshift=5.6cm]
+        \draw[thick] (0,0) ellipse (1.1 and 1.9);
+        \draw[thick] (-0.05,-0.85) .. controls (-0.38,-0.35) and (-0.38,0.35) .. (-0.05,0.85);
+        \draw[thick] (-0.2,-0.6) .. controls (0.15,-0.25) and (0.15,0.25) .. (-0.2,0.6);
+        \foreach \y in {-1.9,-0.85,0.85,1.9} {
+            \fill (0,\y) circle (1.5pt);
+            \draw[dotted] (0,\y)--(2.0,\y);
+        }
+        \draw[gray,->] (2.0,-2.2)--(2.0,2.3) node[above] {\small $h$};
+        \node[right] at (2.0,-1.9) {\small min};
+        \node[right] at (2.0,-0.85) {\small saddle};
+        \node[right] at (2.0,0.85) {\small saddle};
+        \node[right] at (2.0,1.9) {\small max};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[line width=.6pt]
+    % a surface M of genus 2 and the model G/H; two charts of M, overlapping in M, are developed into G/H
+    \def\handle#1{\begin{scope}[shift={#1}]\draw (-.42,.04) .. controls (-.15,-.18) and (.15,-.18) .. (.42,.04); \draw (-.3,-.06) .. controls (-.1,.08) and (.1,.08) .. (.3,-.06);\end{scope}}
+    \draw plot[smooth cycle,tension=.7] coordinates {(-2.15,0) (-1.9,.58) (-1.1,.78) (-.45,.52) (0,.45) (.45,.52) (1.1,.78) (1.9,.58) (2.15,0) (1.9,-.58) (1.1,-.78) (.45,-.52) (0,-.45) (-.45,-.52) (-1.1,-.78) (-1.9,-.58)};
+    \handle{(-1.1,.02)} \handle{(1.1,.02)}
+    \filldraw[fill=gray!20] plot[smooth cycle] coordinates {(-.45,.2) (-.25,.42) (.05,.3) (.1,-.05) (-.15,-.25) (-.4,-.1)};
+    \filldraw[fill=gray!45,densely dashed] plot[smooth cycle] coordinates {(-.05,.25) (.2,.38) (.45,.22) (.4,-.15) (.1,-.28) (-.1,-.05)};
+    \node at (0,-1.05) {$M$};
+    \begin{scope}[xshift=3.5cm]
+        \draw (0,0) circle (.8);
+        \draw (-.8,0) arc[start angle=180,end angle=360,x radius=.8,y radius=.2];
+        \draw[densely dashed] (-.8,0) arc[start angle=180,end angle=0,x radius=.8,y radius=.2];
+        \filldraw[fill=gray!20] plot[smooth cycle] coordinates {(-.55,.25) (-.35,.5) (-.05,.4) (-.05,.05) (-.3,-.1) (-.55,0)};
+        \filldraw[fill=gray!45,densely dashed] plot[smooth cycle] coordinates {(.15,.05) (.4,.22) (.62,.08) (.58,-.28) (.3,-.38) (.12,-.2)};
+        \node at (0,-1.05) {$G\slash H$};
+    \end{scope}
+\end{tikzpicture}

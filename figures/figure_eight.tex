@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.4,>=stealth]
+    \draw[->,gray] (-1.4,0)--(1.4,0);
+    \draw[->,gray] (0,-1.2)--(0,1.25);
+    \draw[thick,domain=-176:176,samples=150,smooth,variable=\t] plot ({sin(2*\t)},{sin(\t)});
+    \fill (0,0) circle (1.4pt);
+    \node[right,fill=white,inner sep=1pt] at (0.42,0) {\small $\beta(0)$};
+    \draw[->,shorten >=2pt] (0.44,0)--(0.02,0);
+    \draw[->,thick] ({sin(2*150)},{sin(150)}) -- ({sin(2*160)},{sin(160)});
+    \node[left] at (-1.05,0.55) {$t\to\pi$};
+    \node[right] at (1.05,-0.55) {$t\to-\pi$};
+\end{tikzpicture}

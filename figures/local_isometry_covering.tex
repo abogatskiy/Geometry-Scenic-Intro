@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % left: the universal cover R^2 of the flat torus, lifts of m on the lattice Z^2 (spacing 1.5cm), balls of radius 0.45
+    \begin{scope}
+        \foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+            \fill[gray!20] ({1.5*\i},{1.5*\j}) circle (0.45);
+            \draw[dashed] ({1.5*\i},{1.5*\j}) circle (0.45);
+            \fill ({1.5*\i},{1.5*\j}) circle (1.3pt);
+        }
+        \draw[very thick] (0,0) -- (3,1.5);
+        \node[anchor=north east] at (-0.33,-0.33) {$\wt m_\alpha$};
+        \node[anchor=south west] at (3.33,1.83) {$\wt m_\beta$};
+        \node[anchor=south] at (1.5,3.5) {$\wt U_\gamma$};
+        \node at (1.5,-0.85) {$\wt M=\bbR^2$};
+    \end{scope}
+    \draw[->] (3.9,1.5) -- node[above] {$\pi$} (5.3,1.5);
+    % right: the torus as a square with opposite sides identified, side 1.5cm, m at (0.75,0.75)
+    \begin{scope}[xshift=5.9cm,yshift=0.75cm]
+        \draw (0,0) -- (1.5,0) -- (1.5,1.5) -- (0,1.5) -- cycle;
+        \draw[->>] (0.6,0) -- (0.9,0);
+        \draw[->>] (0.6,1.5) -- (0.9,1.5);
+        \draw[->] (0,0.6) -- (0,0.9);
+        \draw[->] (1.5,0.6) -- (1.5,0.9);
+        \fill[gray!20] (0.75,0.75) circle (0.45);
+        \draw[dashed] (0.75,0.75) circle (0.45);
+        % the projected loop: slope 1/2, from (0.75,0.75) to (1.5,1.125), (0,1.125) to (1.5,1.875)->(1.5,1.5) wraps; draw as three segments
+        \draw[very thick] (0.75,0.75) -- (1.5,1.125);
+        \draw[very thick] (0,1.125) -- (0.75,1.5);
+        \draw[very thick] (0.75,0) -- (1.5,0.375);
+        \draw[very thick] (0,0.375) -- (0.75,0.75);
+        \fill (0.75,0.75) circle (1.3pt);
+        \node at (0.86,0.4) {$m$};
+        \node at (0.75,-0.85) {$M=\bbR^2\slash\bbZ^2$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=stealth,x=.0083cm,y=-.0083cm]
+    % W: the "sin 1/x" curve x=90+90/s, s in [1,10], together with its limit segment and a loop closing it up
+    \draw[line width=.5pt] (90,210) -- (90,400);
+    \draw[line width=.4pt] plot[domain=1:10,samples=400] ({90+90/\x},{305-95*cos(180*\x)});
+    \draw (180,400) .. controls (200,415) and (230,420) .. (255,385) .. controls (285,330) and (280,210) .. (360,207)
+        .. controls (470,205) and (530,300) .. (522,420) .. controls (515,540) and (420,585) .. (290,585)
+        .. controls (150,585) and (90,560) .. (90,470) -- (90,400);
+    \draw[densely dashed] (62,183) rectangle (217,430);
+    \node[font=\footnotesize,below left] at (217,183) {$1$};
+    \node at (430,540) {$W$};
+    % S^1 and R
+    \draw (835,410) circle[radius=185];
+    \node at (905,520) {$\bbS^1$};
+    \draw (535,87) -- (1025,87);
+    \fill (835,87) circle (1.3pt) (835,225) circle (1.3pt);
+    \node[above] at (835,87) {$0$}; \node[above] at (975,87) {$\bbR$};
+    \draw[->] (835,95) -- node[right] {$\exp$} (835,220);
+    \node[below] at (835,225) {$1$};
+    \draw[->] (540,395) -- node[above] {$f$} (640,395);
+    \draw[->,dashed] (510,250) -- node[above left] {$g$} (800,105);
+\end{tikzpicture}

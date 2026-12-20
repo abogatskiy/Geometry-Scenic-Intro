@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % M: parallelogram patch; frame bundle: box of vertical fibers above it
+    \draw (0,0) -- (4.6,0) -- (5.6,1.8) -- (1,1.8) -- cycle;
+    \node at (0.85,0.3) {$M$};
+    \draw (0.8,2.3) rectangle (4.8,5.0);
+    \foreach \x in {1.2,4.4} \draw[thin] (\x,2.3) -- (\x,5.0);
+    \draw[thick] (2.6,2.3) -- (2.6,5.0);
+    \node[above] at (2.6,5.0) {$\Fr_m(\T M)$};
+    \node[left] at (0.8,4.7) {$\Fr(\T M)$};
+    \draw[->] (5.3,3.6) -- node[right] {$\pi$} (5.3,2.0);
+    % points u, u.g on the fiber; X and a vertical vector at u
+    \fill (2.6,3.0) circle (1.5pt) node[left] {$u$};
+    \fill (2.6,4.4) circle (1.5pt) node[left] {$u\cdot g$};
+    \draw[->,very thick] (2.6,3.0) -- (3.6,3.35) node[right] {$X$};
+    \draw[->,thick] (2.6,3.0) -- (2.6,3.7);
+    \node[right] at (2.65,3.85) {$\theta=0$};
+    % at m: frame u=(e_1,e_2), pi_* X = 1.2 e_1 + 0.9 e_2, e_1=(0.9,0.12), e_2=(0.15,0.55)
+    \fill (2.4,0.45) circle (1.5pt) node[below left] {$m$};
+    \draw[->,thick] (2.4,0.45) -- (3.3,0.57) node[below right] {$e_1$};
+    \draw[->,thick] (2.4,0.45) -- (2.55,1.0) node[left] {$e_2$};
+    \draw[dashed] (3.48,0.594) -- (3.615,1.089);
+    \draw[dashed] (2.535,0.945) -- (3.615,1.089);
+    \draw[->,very thick] (2.4,0.45) -- (3.615,1.089) node[right] {$\pi_\ast X$};
+    % V = R^2: coordinates of pi_* X in the frames u and u.g
+    \begin{scope}[xshift=7.0cm,yshift=0.8cm]
+        \draw[gray] (-0.3,0) -- (2.3,0);
+        \draw[gray] (0,-0.3) -- (0,2.2);
+        \draw[->,thick] (0,0) -- (1,0) node[below] {$\bf{e}_1$};
+        \draw[->,thick] (0,0) -- (0,1) node[left] {$\bf{e}_2$};
+        \draw[dashed] (1.2,0) -- (1.2,0.9) -- (0,0.9);
+        \draw[->,very thick] (0,0) -- (1.2,0.9) node[right] {$\theta_u(X)$};
+        \draw[->,very thick] (0,0) -- (0.47,1.43) node[above] {$\theta_{u\cdot g}(X)$};
+        \node at (1.9,2.3) {$V=\bbR^2$};
+    \end{scope}
+\end{tikzpicture}

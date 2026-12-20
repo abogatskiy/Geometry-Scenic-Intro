@@ -1,0 +1,13 @@
+\begin{tikzpicture}[xscale=6,yscale=2.2,>=stealth]
+    \draw[->,gray] (0,0)--(1.08,0) node[right]{$x$};
+    \draw[->,gray] (0,0)--(0,1.2);
+    \node[left] at (0,1) {$1$};
+    \node[below] at (1,0) {$1$};
+    \foreach \k in {1,2,4} {
+        \draw (0,1)--({1/\k},0);
+    }
+    \fill[gray!25] (0,0)--(0,1)--(1/8,0)--cycle;
+    \draw[very thick] (0,1)--(1/8,0);
+    \node[right] at (0.5,0.55) {$f_1$};
+    \node[right] at (0.13,0.18) {$f_8$};
+\end{tikzpicture}

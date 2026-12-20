@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % left: coordinate frame field; the two paths close up
+    \begin{scope}
+        \foreach \x in {0,1.2,2.4} {
+            \draw[->,thin] (\x,-0.5) -- ++(0.35,0);
+            \draw[->,thin] (\x,-0.5) -- ++(0,0.35);
+        }
+        \draw[very thick] (0.3,0.4) -- (1.9,0.4) -- (1.9,1.9);
+        \draw[very thick,dashed] (0.3,0.4) -- (0.3,1.9) -- (1.9,1.9);
+        \fill (0.3,0.4) circle (1.5pt);
+        \fill (1.9,1.9) circle (1.5pt);
+        \node at (1.3,-1.0) {$e_1=\partial_x$, $e_2=\partial_y$};
+    \end{scope}
+    % right: e_1 = d/dx, e_2 = d/dy + x d/dx; y displayed scaled by 2.5
+    \begin{scope}[xshift=4.6cm]
+        \foreach \x in {0,1.2,2.4} {
+            \draw[->,thin] (\x,-0.5) -- ++(0.35,0);
+            \draw[->,thin] (\x,-0.5) -- ++({0.35*\x/2.5},0.35);
+        }
+        % start (x,y)=(0.3,0); s=1.2, t=0.6; display (x, 0.4+2.5y)
+        \draw[very thick] (0.3,0.4) -- (1.5,0.4);
+        \draw[very thick] plot[smooth,domain=0:0.6,samples=15,variable=\t] ({1.5*exp(\t)},{0.4+2.5*\t});
+        \draw[very thick,dashed] plot[smooth,domain=0:0.6,samples=15,variable=\t] ({0.3*exp(\t)},{0.4+2.5*\t});
+        \draw[very thick,dashed] ({0.3*exp(0.6)},1.9) -- ({0.3*exp(0.6)+1.2},1.9);
+        \fill (0.3,0.4) circle (1.5pt);
+        \fill ({1.5*exp(0.6)},1.9) circle (1.5pt);
+        \fill ({0.3*exp(0.6)+1.2},1.9) circle (1.5pt);
+        \draw[<->] ({0.3*exp(0.6)+1.2},2.15) -- ({1.5*exp(0.6)},2.15);
+        \node[above] at ({0.9*exp(0.6)+0.6},2.15) {$\approx st\,[e_1,e_2]$};
+        \node at (1.4,-1.0) {$e_1=\partial_x$, $e_2=\partial_y+x\,\partial_x$};
+    \end{scope}
+\end{tikzpicture}

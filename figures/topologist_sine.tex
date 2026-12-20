@@ -1,0 +1,8 @@
+\begin{tikzpicture}[xscale=5,yscale=1.3,>=stealth]
+    \draw[->,gray] (-0.05,0)--(1.1,0) node[right]{$x$};
+    \draw[very thick] (0,-1)--(0,1);
+    \draw[domain=1:80,samples=1500,variable=\u] plot ({1/\u},{sin(\u r)});
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,-1) {$-1$};
+    \node[below] at (1,0) {$1$};
+\end{tikzpicture}

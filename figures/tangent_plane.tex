@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.5,>=stealth]
+    \draw[thick] (0,0) circle (1.4);
+    \draw (-1.4,0) arc[start angle=180,end angle=360,x radius=1.4,y radius=0.59];
+    \draw[dashed] (1.4,0) arc[start angle=0,end angle=180,x radius=1.4,y radius=0.59];
+    \fill[gray!20] (0.112,-0.191)--(1.084,0.000)--(0.780,1.054)--(-0.192,0.862)--cycle;
+    \draw (0.112,-0.191)--(1.084,0.000)--(0.780,1.054)--(-0.192,0.862)--cycle;
+    \draw[very thick] plot[smooth] coordinates {(0.589,-0.424) (0.572,-0.190) (0.536,0.050) (0.485,0.289) (0.453,0.405) (0.418,0.518) (0.339,0.732) (0.250,0.923) (0.153,1.087)};
+    \draw[very thick,dashed] plot[smooth] coordinates {(-0.453,0.405) (-0.278,0.378) (-0.093,0.364) (0.093,0.364) (0.278,0.378) (0.453,0.405) (0.615,0.444) (0.758,0.495) (0.879,0.556) (0.972,0.624) (1.036,0.698)};
+    \draw[->,line width=1.3pt] (0.453,0.405)--(0.244,1.129);
+    \draw[->>,line width=1.3pt] (0.453,0.405)--(1.036,0.520);
+    \fill (0.453,0.405) circle (1.4pt);
+    \node[below left] at (0.47,0.42) {\small $m$};
+    \node at (1.45,1.2) {$\T_m\bbS^2$};
+    \node at (-1.15,-1.2) {$\bbS^2$};
+\end{tikzpicture}

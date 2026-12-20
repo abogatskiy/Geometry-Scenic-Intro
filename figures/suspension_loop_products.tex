@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth,box/.style={draw,fill=white,minimum size=.42cm,inner sep=0pt}]
+    \def\s{1.5}
+    \foreach \k in {0,1,2} \filldraw[fill=gray!30] (2.3*\k,0) rectangle ++(\s,\s);
+    \draw (6.9,0) rectangle ++(\s,\s) (6.9+.5*\s,0) -- ++(0,\s);
+    \node[box] at (.47,.75) {$f$};   \node[box] at (1.03,.75) {$g$};
+    \node[box] at (3.05,1.03) {$f$}; \node[box] at (3.05,.47) {$g$};
+    \node[box] at (5.07,.75) {$g$};  \node[box] at (5.63,.75) {$f$};
+    \node at (6.9+.25*\s,.75) {$g$}; \node at (6.9+.75*\s,.75) {$f$};
+    \foreach \k in {0,1,2} \draw[->,thick] (2.3*\k+\s+.15,.75) -- ++(.5,0);
+\end{tikzpicture}

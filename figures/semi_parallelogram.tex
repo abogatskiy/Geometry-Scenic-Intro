@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % hyperbolic-looking triangle: sides bowed inwards
+    \begin{scope}
+        \coordinate (x) at (0,0); \coordinate (y) at (4,0); \coordinate (p) at (2.2,2.8); \coordinate (m) at (2,0.25);
+        \draw[thick] (x) .. controls (1.6,0.4) and (2.4,0.4) .. (y);
+        \draw[thick] (y) .. controls (2.9,0.9) and (2.4,1.6) .. (p);
+        \draw[thick] (p) .. controls (1.9,1.6) and (1.1,0.9) .. (x);
+        \draw[dashed] (m) .. controls (2.05,1.2) and (2.15,2) .. (p);
+        \foreach \P/\l/\pos in {x/{m_1}/below left,y/{m_2}/below right,p/{m'}/above,m/m/below} \fill (\P) circle (1.5pt) node[\pos] {$\l$};
+        \node at (2,-0.8) {$\sec\leq0$};
+    \end{scope}
+    % Euclidean comparison triangle
+    \begin{scope}[xshift=5.6cm]
+        \coordinate (x) at (0,0); \coordinate (y) at (4,0); \coordinate (p) at (2.2,2.8); \coordinate (m) at (2,0);
+        \draw[thick] (x) -- (y) -- (p) -- cycle;
+        \draw[dashed] (m) -- (p);
+        \foreach \P/\l/\pos in {x/{m_1}/below left,y/{m_2}/below right,p/{m'}/above,m/m/below} \fill (\P) circle (1.5pt) node[\pos] {$\l$};
+        \node at (2,-0.8) {$\bbE^2$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[xscale=1.3,yscale=1.6,>=stealth]
+    \draw[gray,->] (-0.4,0)--(6.4,0) node[right] {$\bbR$};
+    \draw[dotted] (-0.2,1)--(6.2,1) node[right] {\small $1$};
+    \begin{scope}
+        \clip (0,-0.05) rectangle (6,1.1);
+        \foreach \k in {1,3,5} \draw[very thick,domain={\k-1}:{\k+1},samples=50] plot (\x,{cos(90*(\x-\k))^2});
+        \foreach \k in {0,2,4,6} \draw[thick,dashed,domain={\k-1}:{\k+1},samples=50] plot (\x,{cos(90*(\x-\k))^2});
+    \end{scope}
+    \node at (-0.25,0.5) {$\cdots$}; \node at (6.25,0.5) {$\cdots$};
+    \foreach \k in {1,3,5} {
+        \draw ({\k-0.97},-0.14)--({\k+0.97},-0.14);
+        \node[below] at (\k,-0.14) {\small $U_\k$};
+    }
+    \foreach \k in {2,4} {
+        \draw[dashed] ({\k-0.97},-0.5)--({\k+0.97},-0.5);
+        \node[below] at (\k,-0.5) {\small $U_\k$};
+    }
+\end{tikzpicture}

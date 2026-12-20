@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.9,>=stealth]
+    \begin{scope}
+        \fill[gray!25] (0,0) circle (1);
+        \draw[thick] (1,0) arc (0:180:1);
+        \draw[thick,dashed] (-1,0) arc (180:360:1);
+        \node at (0,-1.45) {$A$};
+    \end{scope}
+    \begin{scope}[shift={(3.2,0)}]
+        \fill[gray!25] (0,0) circle (1);
+        \draw[thick,dashed] (0,0) circle (1);
+        \node at (0,-1.45) {$\Int A$};
+    \end{scope}
+    \begin{scope}[shift={(6.4,0)}]
+        \fill[gray!25] (0,0) circle (1);
+        \draw[thick] (0,0) circle (1);
+        \node at (0,-1.45) {$\wb{A}$};
+    \end{scope}
+    \begin{scope}[shift={(9.6,0)}]
+        \draw[very thick] (0,0) circle (1);
+        \node at (0,-1.45) {$\partial A$};
+    \end{scope}
+\end{tikzpicture}

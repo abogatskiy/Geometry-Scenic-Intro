@@ -1,0 +1,53 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    % cylinder
+    \begin{scope}
+        \fill[gray!15] (0,0) rectangle (1.5,1.5);
+        \draw (0,0)--(1.5,0) (0,1.5)--(1.5,1.5);
+        \draw[very thick] (0,0)--(0,1.5) (1.5,0)--(1.5,1.5);
+        \draw[very thick,->] (0,0.6)--(0,0.9);
+        \draw[very thick,->] (1.5,0.6)--(1.5,0.9);
+        \node at (0.75,-0.4) {cylinder};
+    \end{scope}
+    % Mobius
+    \begin{scope}[shift={(2.3,0)}]
+        \fill[gray!15] (0,0) rectangle (1.5,1.5);
+        \draw (0,0)--(1.5,0) (0,1.5)--(1.5,1.5);
+        \draw[very thick] (0,0)--(0,1.5) (1.5,0)--(1.5,1.5);
+        \draw[very thick,->] (0,0.6)--(0,0.9);
+        \draw[very thick,->] (1.5,0.9)--(1.5,0.6);
+        \node at (0.75,-0.4) {M\"obius band};
+    \end{scope}
+    % torus
+    \begin{scope}[shift={(4.6,0)}]
+        \fill[gray!15] (0,0) rectangle (1.5,1.5);
+        \draw[very thick] (0,0)--(0,1.5) (1.5,0)--(1.5,1.5);
+        \draw[very thick] (0,0)--(1.5,0) (0,1.5)--(1.5,1.5);
+        \draw[very thick,->] (0,0.6)--(0,0.9);
+        \draw[very thick,->] (1.5,0.6)--(1.5,0.9);
+        \draw[very thick,->>] (0.6,0)--(0.9,0);
+        \draw[very thick,->>] (0.6,1.5)--(0.9,1.5);
+        \node at (0.75,-0.4) {torus};
+    \end{scope}
+    % Klein
+    \begin{scope}[shift={(6.9,0)}]
+        \fill[gray!15] (0,0) rectangle (1.5,1.5);
+        \draw[very thick] (0,0)--(0,1.5) (1.5,0)--(1.5,1.5);
+        \draw[very thick] (0,0)--(1.5,0) (0,1.5)--(1.5,1.5);
+        \draw[very thick,->] (0,0.6)--(0,0.9);
+        \draw[very thick,->] (1.5,0.6)--(1.5,0.9);
+        \draw[very thick,->>] (0.6,0)--(0.9,0);
+        \draw[very thick,->>] (0.9,1.5)--(0.6,1.5);
+        \node at (0.75,-0.4) {Klein bottle};
+    \end{scope}
+    % RP2
+    \begin{scope}[shift={(9.2,0)}]
+        \fill[gray!15] (0,0) rectangle (1.5,1.5);
+        \draw[very thick] (0,0)--(0,1.5) (1.5,0)--(1.5,1.5);
+        \draw[very thick] (0,0)--(1.5,0) (0,1.5)--(1.5,1.5);
+        \draw[very thick,->] (0,0.6)--(0,0.9);
+        \draw[very thick,->] (1.5,0.9)--(1.5,0.6);
+        \draw[very thick,->>] (0.6,0)--(0.9,0);
+        \draw[very thick,->>] (0.9,1.5)--(0.6,1.5);
+        \node at (0.75,-0.4) {$\RP^2$};
+    \end{scope}
+\end{tikzpicture}

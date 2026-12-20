@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+    \fill[gray!15] (0,0) -- (30:2.6) arc[start angle=30,end angle=90,radius=2.6] -- cycle;
+    \foreach \a in {30,90,150} \draw[dashed,line width=0.5pt] (\a:-2.6) -- (\a:2.6);
+    \node[font=\scriptsize] at (60:2.85) {$C$};
+    \foreach \a in {0,60,...,300} \fill (\a:1) circle (1.5pt);
+    \fill (0,0) circle (1.5pt);
+    \draw[line width=0.5pt] (0,0) circle (3.2pt);
+    \foreach \a in {0,60,...,300} \draw[line width=0.6pt,fill=white] (\a:2) circle (1.8pt);
+    \foreach \a/\s in {0/-,60/+,120/-,180/+,240/-,300/+} \node[font=\scriptsize] at (\a:2.35) {$\s$};
+    \node[font=\scriptsize,anchor=west,inner sep=2pt] at (60:1) {$\rho$};
+\end{tikzpicture}

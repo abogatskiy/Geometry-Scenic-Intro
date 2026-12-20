@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth]
+    \coordinate (m0) at (0,0);
+    \coordinate (m1) at (3.6,-1.65);
+    \draw (m0) arc[start angle=-10,end angle=350,radius=1.1];
+    \draw[->] (-1.083,.191) ++(175:1.1) arc[start angle=175,end angle=190,radius=1.1];
+    \draw (m0) .. controls (1.2,-.3) and (.7,-2) .. (1.7,-1.95) .. controls (2.5,-1.9) and (2.7,-1.1) .. (m1);
+    \draw[->] (1.8,-1.947) -- (1.6,-1.95);
+    \fill (m0) circle (1.5pt) (m1) circle (1.5pt);
+    \node[left] at (m0) {$m_0$};
+    \node[below right] at (m1) {$m_1$};
+\end{tikzpicture}

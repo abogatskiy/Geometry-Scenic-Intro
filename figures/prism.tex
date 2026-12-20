@@ -1,0 +1,17 @@
+\begin{tikzpicture}[thick]
+    \draw (0,0) rectangle (1.6,1.6) (0,0) -- (1.6,1.6);
+    \node[below left=-1pt] at (0,0) {$v_0$};  \node[below right=-1pt] at (1.6,0) {$v_1$};
+    \node[above left=-1pt] at (0,1.6) {$w_0$}; \node[above right=-1pt] at (1.6,1.6) {$w_1$};
+    \begin{scope}[yshift=-3.6cm]
+        \coordinate (v0) at (0,0);   \coordinate (v1) at (1.75,0);   \coordinate (v2) at (1.22,.39);
+        \coordinate (w0) at (0,1.47); \coordinate (w1) at (1.75,1.47); \coordinate (w2) at (1.22,1.87);
+        % the lines behind the front face v0 v1 w1 w0 first, then its edge w0 w1 and diagonal v0 w1 over them
+        \draw (v0) -- (v1) -- (w1) (w0) -- (v0) (w0) -- (w2) -- (w1) (v0) -- (v2) -- (v1) (v2) -- (w2) (v0) -- (w2) -- (v1);
+        \draw[white,line width=3pt,shorten <=14pt,shorten >=8pt] (w0) -- (w1);
+        \draw[white,line width=3pt,shorten <=14pt,shorten >=8pt] (v0) -- (w1);
+        \draw (w0) -- (w1) (v0) -- (w1);
+        \node[below left=-1pt] at (v0) {$v_0$};  \node[below right=-1pt] at (v1) {$v_1$};
+        \node[anchor=south west,inner sep=.5pt] at (v2) {$v_2$};
+        \node[above left=-1pt] at (w0) {$w_0$}; \node[right] at (w1) {$w_1$}; \node[above] at (w2) {$w_2$};
+    \end{scope}
+\end{tikzpicture}

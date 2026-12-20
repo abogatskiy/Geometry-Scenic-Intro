@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=stealth,x=.0166cm,y=-.0166cm]
+    \def\tip{\tikz\draw[-stealth,line width=.7pt] (0,0) -- (1pt,0);}
+    % the square I x I with the subdivision
+    \draw (12,47) rectangle (248,275);
+    \foreach \x in {59.2,106.4,153.6,200.8} \draw[dashed] (\x,47) -- (\x,275);
+    \foreach \y in {92.6,138.2,183.8,229.4} \draw[dashed] (12,\y) -- (248,\y);
+    \foreach \x/\t in {35.6/a_{1n},83/\ldots,130/a_{in},177.2/\ldots,224.4/a_{nn}} \node[above] at (\x,47) {$\t$};
+    \foreach \x/\t in {35.6/a_{10},83/\ldots,130/a_{i0},177.2/\ldots,224.4/a_{n0}} \node[below] at (\x,275) {$\t$};
+    % the small square S_ij
+    \draw (106.4,183.8) -- node[sloped,allow upside down]{\tip} (153.6,183.8) -- node[sloped,allow upside down]{\tip} (153.6,138.2);
+    \draw (106.4,183.8) -- node[sloped,allow upside down]{\tip} (106.4,138.2) -- node[sloped,allow upside down]{\tip} (153.6,138.2);
+    \foreach \p in {(106.4,183.8),(153.6,183.8),(106.4,138.2),(153.6,138.2)} \fill \p circle (1.5pt);
+    \node at (131,162) {$S_{ij}$};
+    % the map H
+    \draw[->] (296,72) .. controls (316,52) and (340,52) .. (358,70) node[pos=.5,above] {$H$};
+    % the image
+    \draw plot[smooth cycle,tension=.8] coordinates {(336,209) (350,110) (390,42) (470,14) (630,24) (690,82) (660,170) (560,262) (450,302) (370,282)};
+    \coordinate (p) at (418,267); \coordinate (T) at (542,45); \coordinate (M) at (463,152);
+    \coordinate (Q) at (593,185); \coordinate (R) at (665,125);
+    \draw (p) .. controls (420,170) and (445,70) .. node[pos=.55,sloped,allow upside down]{\tip} (T);
+    \draw (T) .. controls (590,45) and (640,70) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.55,above right=-2pt]{$a_{ij}$} (R);
+    \draw (p) .. controls (430,215) and (445,180) .. node[pos=.5,sloped,allow upside down]{\tip} (M);
+    \draw (M) .. controls (490,125) and (510,95) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.6,below right=-2pt]{$b_{i-1,j}$} (T);
+    \draw (M) .. controls (505,150) and (550,158) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.55,above right=-1pt]{$a_{i,j-1}$} (Q);
+    \draw (Q) .. controls (600,150) and (615,130) .. node[pos=.5,sloped,allow upside down]{\tip} node[pos=.5,above left=-1pt]{$b_{ij}$} (R);
+    \draw (p) .. controls (470,215) and (530,195) .. node[pos=.5,sloped,allow upside down]{\tip} (Q);
+    \draw (p) .. controls (500,250) and (620,240) .. node[pos=.5,sloped,allow upside down]{\tip} (R);
+    \foreach \q in {p,T,M,Q,R} \fill (\q) circle (1.5pt);
+    \node[left] at (p) {$p$};
+\end{tikzpicture}

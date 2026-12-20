@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=stealth,scale=0.75]
+    % profiles r(z) = sqrt(1-(z/2)^2) (w + (1-w) z^2/(z^2+0.3)) of rotationally symmetric 3-spheres, drawn as surfaces of revolution about the z-axis
+    \def\prof#1#2{sqrt(max(0,1-(#2/2)^2))*(#1+(1-#1)*(#2)^2/((#2)^2+0.3))}
+    % (a) neck of radius w=0.3
+    \begin{scope}
+        \def\outline{plot[smooth,domain=-2:2,samples=81,variable=\z] (\z,{\prof{0.3}{\z}}) -- plot[smooth,domain=2:-2,samples=81,variable=\z] (\z,{-\prof{0.3}{\z}}) -- cycle}
+        \begin{scope}
+            \clip \outline;
+            \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
+        \end{scope}
+        \draw \outline;
+        \draw[line width=0.5pt] (0,0.3) arc[start angle=90,end angle=270,x radius=0.07,y radius=0.3];
+        \draw[densely dashed,line width=0.4pt] (0,-0.3) arc[start angle=-90,end angle=90,x radius=0.07,y radius=0.3];
+        \node at (-2,1.2) {(a)};
+    \end{scope}
+    \draw[->] (2.2,0) -- (3.3,0) node[midway,above] {$t\to T$};
+    % (b) pinched, w=0
+    \begin{scope}[xshift=5.5cm]
+        \def\outline{plot[smooth,domain=-2:2,samples=161,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:-2,samples=161,variable=\z] (\z,{-\prof{0}{\z}}) -- cycle}
+        \begin{scope}
+            \clip \outline;
+            \shade[inner color=white,outer color=gray!45] (-0.9,0.4) circle (3.6);
+        \end{scope}
+        \draw \outline;
+        \node at (-2,1.2) {(b)};
+    \end{scope}
+    \draw[->] (7.7,0) -- (8.8,0) node[midway,above] {surgery};
+    % (c) the two halves, cut at |z|=0.6 and capped by half-ellipses
+    \begin{scope}[xshift=11.2cm]
+        \pgfmathsetmacro{\rc}{\prof{0}{0.6}}
+        \foreach \s/\sh in {-1/-0.25,1/0.25} {
+            \begin{scope}[xshift=\sh cm,xscale=\s]
+                \def\outline{plot[smooth,domain=0.6:2,samples=61,variable=\z] (\z,{\prof{0}{\z}}) -- plot[smooth,domain=2:0.6,samples=61,variable=\z] (\z,{-\prof{0}{\z}}) arc[start angle=-90,end angle=-270,x radius=0.6*\rc,y radius=\rc]}
+                \begin{scope}
+                    \clip \outline;
+                    \shade[inner color=white,outer color=gray!45] ({-0.9*\s+0.9},0.4) circle (3.6);
+                \end{scope}
+                \draw \outline;
+                \draw[densely dashed,line width=0.4pt] (0.6,{-\rc}) arc[start angle=-90,end angle=90,x radius=0.06,y radius=\rc];
+            \end{scope}
+        }
+        \node at (-2.3,1.2) {(c)};
+    \end{scope}
+\end{tikzpicture}

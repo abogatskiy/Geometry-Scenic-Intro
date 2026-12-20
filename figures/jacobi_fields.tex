@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % (a) variation through geodesics, gamma(t)=(t,0.35 sin(0.9t)) scaled by 1.6 in x
+    \begin{scope}[xshift=1cm,xscale=1.5,yscale=1.5]
+        \draw[very thick] plot[smooth,domain=0:6,samples=40,variable=\t] ({\t},{0.35*sin(0.9*\t r)});
+        \foreach \s in {1,2} \draw plot[smooth,domain=0:6,samples=40,variable=\t] ({\t},{0.35*sin(0.9*\t r)+0.55*\s*(0.2+0.2*\t-0.02*\t*\t)});
+        \foreach \t in {0.6,1.8,3,4.2,5.4} \draw[->,thick] ({\t},{0.35*sin(0.9*\t r)}) -- ({\t},{0.35*sin(0.9*\t r)+0.55*(0.2+0.2*\t-0.02*\t*\t)});
+        \fill (0,0) circle (1pt) node[below left] {$\gamma(a)$};
+        \fill (6,{0.35*sin(5.4 r)}) circle (1pt) node[below right] {$\gamma(b)$};
+        \node[below] at (3,{0.35*sin(2.7 r)-0.05}) {$\gamma=\varGamma(0,\cdot)$};
+        \node[right] at (6,{0.35*sin(5.4 r)+1.1*(0.2+1.2-0.72)}) {$\varGamma(s,\cdot)$};
+        \node[right] at (4.2,{0.35*sin(3.78 r)+0.2}) {$J(t)$};
+    \end{scope}
+    % (b) trivial Jacobi fields along gamma(u)=R(sin u, cos u - 1)+(R,0), R=3, u in [-1.15,0.05]; points at u=-1.15,-0.75,-0.35,0.05
+    \foreach \k/\lab/\xs in {0/{J=\dot\gamma}/0,1/{J=t\dot\gamma}/3.2} {
+        \begin{scope}[xshift=\xs cm,yshift=-3.0cm]
+            \draw plot[smooth,domain=-1.15:0.2,samples=25,variable=\u] ({3*sin(\u r)+2.75},{3*cos(\u r)-3});
+            \foreach \i in {0,1,2,3} {
+                \pgfmathsetmacro{\u}{-1.15+0.4*\i}
+                \pgfmathsetmacro{\L}{\k==0 ? 0.55 : 0.4*\i}
+                \fill ({3*sin(\u r)+2.75},{3*cos(\u r)-3}) circle (1.4pt);
+                \ifdim\L pt>0pt \draw[->,very thick] ({3*sin(\u r)+2.75},{3*cos(\u r)-3}) -- ++({\L*cos(\u r)},{-\L*sin(\u r)}); \fi
+            }
+            \node[right] at ({3*sin(-1.15 r)+2.75},{3*cos(-1.15 r)-3}) {$\gamma(0)$};
+            \node at (1.5,0.75) {$\lab$};
+        \end{scope}
+    }
+    \node at (-0.6,1.6) {(a)};
+    \node at (-0.6,-2.25) {(b)};
+    % (c) normal coordinates: gamma(t)=tv, v=(1,0.5); neighbor t(v+sw), s=0.4, w=(0.18,0.75); J(t)=s t w
+    \begin{scope}[xshift=9.4cm,yshift=-3.9cm]
+        \draw[gray] (-1.3,0) -- (1.3,0);
+        \draw[gray] (0,-1.1) -- (0,1.2);
+        \draw[very thick] (-1.3,-0.65) -- (1.3,0.65);
+        \node[above left] at (-1.3,-0.65) {$\gamma$};
+        \draw[dashed] (-1.2,-0.9) -- (1.2,0.9);
+        \draw[->,very thick] (0,0) -- (0.18,0.75) node[left] {$Y$};
+        \foreach \t in {-1.1,-0.55,0.55,1.1} \draw[->,thick] ({\t},{0.5*\t}) -- ({1.072*\t},{0.8*\t});
+        \node[right] at (1.2,0.9) {$J(t)$};
+        \node at (-1.6,1.65) {(c)};
+    \end{scope}
+\end{tikzpicture}

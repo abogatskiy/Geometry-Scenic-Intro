@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1.4,>=stealth]
+    \draw[gray,->] (-1.5,0)--(1.6,0) node[right] {$x$};
+    \draw[gray,->] (0,-1.4)--(0,1.5) node[above] {$y$};
+    \draw (0,0) circle (1);
+    \draw[line width=1.8pt] (110:1) arc[start angle=110,end angle=60,radius=1];
+    \fill (80:1) circle (1.2pt);
+    \node[above] at (80:1) {\small $(a,b)$};
+    \draw[thick,dashed] ({cos(110)},0)--({cos(60)},0);
+    \draw[line width=1.8pt] (-28:1) arc[start angle=-28,end angle=28,radius=1];
+    \fill (1,0) circle (1.2pt);
+    \node[below right] at (1,0) {\small $(1,0)$};
+    \draw[thick,dashed] (0,{sin(-28)})--(0,{sin(28)});
+\end{tikzpicture}

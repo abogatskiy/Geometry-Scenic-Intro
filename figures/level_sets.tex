@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.9,>=stealth]
+    \clip (-2.3,-2.3) rectangle (2.3,2.3);
+    \draw[gray] (-2.2,-2.2) rectangle (2.2,2.2);
+    \draw[very thick] (-2.2,-2.2)--(2.2,2.2) (-2.2,2.2)--(2.2,-2.2);
+    \foreach \c in {0.5,1.5} {
+        \draw[thick,domain=-1.6:1.6,samples=40] plot ({sqrt(\c+\x*\x)},\x);
+        \draw[thick,domain=-1.6:1.6,samples=40] plot ({-sqrt(\c+\x*\x)},\x);
+        \draw[thick,dashed,domain=-1.6:1.6,samples=40] plot (\x,{sqrt(\c+\x*\x)});
+        \draw[thick,dashed,domain=-1.6:1.6,samples=40] plot (\x,{-sqrt(\c+\x*\x)});
+    }
+\end{tikzpicture}

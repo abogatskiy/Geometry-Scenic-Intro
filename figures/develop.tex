@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=.75mm,y=.75mm]
+    \begin{scope}
+        \clip (0,0) rectangle (82,73);
+        \draw[densely dashed,thin,gray] (13.117,2.872) circle[radius=35.272];
+        \draw[densely dashed,thin,gray] (14.076,36.318) circle[radius=24.843];
+    \end{scope}
+    \draw (12.688,2.744) -- (13.742,35.919) -- (43.927,57.960) -- (77.754,49.576);
+    \draw[very thick] (12.674,2.770) .. controls (12.893,29.601) and (18.128,64.286) .. (77.898,49.452);
+    \foreach \p in {(12.674,2.770),(13.735,36.061),(27.840,46.208),(43.921,57.901),(77.898,49.452)} \fill \p circle (1.5pt);
+    \node[below left=-1pt] at (13.735,36.061) {$g_i$};
+    \node[above left=-1pt] at (27.840,46.208) {$g_{i+1}$};
+    \node[left] at (20,41) {$\sigma_i$};
+    \node[below] at (50,50) {$\wt\gamma$};
+\end{tikzpicture}

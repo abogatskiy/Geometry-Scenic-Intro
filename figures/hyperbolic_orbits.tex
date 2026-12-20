@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    \draw[->,gray] (-2.2,0)--(2.3,0);
+    \draw[->,gray] (0,-2.2)--(0,2.3);
+    \draw[very thick] (0.08,0)--(2.2,0) (-0.08,0)--(-2.2,0) (0,0.08)--(0,2.2) (0,-0.08)--(0,-2.2);
+    \foreach \c in {0.08,0.3,0.8} {
+        \draw[domain={\c/2.1}:2.1,samples=60,smooth,variable=\x] plot (\x,{\c/\x});
+        \draw[domain={\c/2.1}:2.1,samples=60,smooth,variable=\x] plot (-\x,{-\c/\x});
+        \draw[domain={\c/2.1}:2.1,samples=60,smooth,variable=\x] plot (-\x,{\c/\x});
+        \draw[domain={\c/2.1}:2.1,samples=60,smooth,variable=\x] plot (\x,{-\c/\x});
+    }
+    \draw[fill=white] (0,0) circle (1.6pt);
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=stealth,scale=2.4]
+    \fill[gray!20] (-0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (0.5,2.2) -- (-0.5,2.2) -- cycle;
+    \draw[->,gray] (-1.75,0) -- (1.8,0) node[right,black] {$\Re\tau$};
+    \foreach \x in {-1,0,1} \draw[gray] (\x,0) -- (\x,-0.05) node[below,black] {$\x$};
+    \draw[thick] (-0.5,2.2) -- (-0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (0.5,2.2);
+    \draw[dashed] (0.5,0.866) arc[start angle=120,end angle=60,radius=1] -- (1.5,2.2);
+    \draw[dashed] (-0.5,0.866) arc[start angle=60,end angle=120,radius=1] -- (-1.5,2.2);
+    \draw[dashed] (-0.5,0.866) arc[start angle=60,end angle=0,radius=1];
+    \draw[dashed] (0.5,0.866) arc[start angle=120,end angle=180,radius=1];
+    \draw[dotted] (-1,0) arc[start angle=180,end angle=120,radius=1];
+    \draw[dotted] (1,0) arc[start angle=0,end angle=60,radius=1];
+    \fill (0,1) circle[radius=0.025] node[below] {$\rmi$};
+    \fill (-0.5,0.866) circle[radius=0.025];
+    \node at (-0.5,0.66) {$\rho$};
+    \fill (0.5,0.866) circle[radius=0.025];
+    \node at (0.5,0.62) {$\rho+1$};
+    \node at (0,1.6) {$F$};
+    \node at (1,1.6) {$TF$};
+    \node at (-1,1.6) {$T^{-1}F$};
+    \node at (0,0.55) {$SF$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,x=0.45cm,y=0.45cm,every node/.style={font=\small}]
+    \foreach \p/\q/\v in {0/0/1,1/0/0,0/1/0,2/0/0,1/1/1,0/2/0,2/1/0,1/2/0,2/2/1}
+        \node at ({\q-\p},{\p+\q}) {$\v$};
+    \foreach \p/\q/\v in {0/0/1,1/0/2,0/1/2,2/0/1,1/1/4,0/2/1,2/1/2,1/2/2,2/2/1}
+        \node at ({\q-\p+9},{\p+\q}) {$\v$};
+    \foreach \p/\q/\v in {0/0/1,1/0/g,0/1/g,1/1/1}
+        \node at ({\q-\p+18},{\p+\q+1}) {$\v$};
+    \node at (0,-1.5) {$\CP^2$};
+    \node at (9,-1.5) {$\bbC^2\slash\varLambda$};
+    \node at (18,-1.5) {genus $g$};
+\end{tikzpicture}

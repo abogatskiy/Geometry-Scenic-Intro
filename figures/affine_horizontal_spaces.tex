@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % P as a box of fibers over M (a line); two horizontal subspaces at p
+    \draw (-0.5,0) -- (6.6,0) node[right] {$M$};
+    \draw (-0.5,1) rectangle (6.6,4.6);
+    \node[left] at (-0.5,4.3) {$P$};
+    \draw[thick] (1.5,1) -- (1.5,4.6);
+    \node[above] at (1.5,4.6) {$\calV_pP$};
+    \draw (0.1,2.2-0.21) -- (4.2,2.2+0.405);
+    \node[left] at (0.1,2.2-0.21) {$\calH_1$};
+    \draw (0.1,2.2-0.7) -- (4.2,2.2+1.35);
+    \node[left] at (0.1,2.2-0.7) {$\calH_2$};
+    \fill (1.5,2.2) circle (1.5pt) node[above left] {$p$};
+    \draw[->,very thick] (1.5,2.2) -- (3.5,2.5);
+    \node[below] at (2.6,2.33) {$X_1$};
+    \draw[->,very thick] (1.5,2.2) -- (3.5,3.2) node[above left] {$X_2$};
+    \draw[->,thick] (3.5,2.5) -- (3.5,3.2);
+    \node[right] at (3.6,2.95) {$X_2-X_1=f(v)_\ast$};
+    \draw[->] (7.0,3) -- node[right] {$\pi$} (7.0,0.3);
+    \fill (1.5,0) circle (1.5pt) node[below] {$m$};
+    \draw[->,very thick] (1.5,0) -- (3.5,0);
+    \node[below right] at (3.5,0) {$\pi_\ast X_1=\pi_\ast X_2$};
+    \draw[dashed] (3.5,0) -- (3.5,2.4);
+\end{tikzpicture}

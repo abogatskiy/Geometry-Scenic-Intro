@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=stealth,xscale=0.2,yscale=0.085]
+    \draw[->,gray] (0,0) -- (46,0) node[right,black] {$\lambda$};
+    \draw[->,gray] (0,0) -- (0,52) node[above,black] {$N(\lambda)$};
+    \foreach \x in {10,20,30,40} \draw[gray] (\x,0) -- (\x,-1) node[below,black] {$\x$};
+    \foreach \y in {10,20,30,40} \draw[gray] (0,\y) -- (-0.5,\y) node[left,black] {$\y$};
+    \foreach \l in {0,...,5}
+        \draw[thick] ({\l*(\l+1)},{(\l+1)*(\l+1)}) -- ({(\l+1)*(\l+2)},{(\l+1)*(\l+1)});
+    \foreach \l in {0,...,4}
+        \draw[thick] ({(\l+1)*(\l+2)},{(\l+1)*(\l+1)}) -- ({(\l+1)*(\l+2)},{(\l+2)*(\l+2)});
+    \draw[thick] (42,36) -- (42,49) -- (45,49);
+    \draw[dashed] (0,0) -- (45,45);
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=stealth,scale=1.3]
+    % the surface S_Pi below the plane: radial geodesics (r cos a, 0.35 r sin a - 0.2 r^2), r in [0,1.8]
+    \def\bowl#1{
+        \draw[#1] plot[smooth cycle,domain=0:350,samples=36,variable=\a] ({1.8*cos(\a)},{0.63*sin(\a)-0.648});
+        \foreach \a in {0,30,...,330} {
+            \draw[thick,#1] plot[smooth,domain=0:1.8,samples=10,variable=\r] ({\r*cos(\a)},{0.35*\r*sin(\a)-0.2*\r*\r});
+        }
+    }
+    \bowl{}
+    % tangent plane Pi at m, opaque light gray; the parts of S_Pi behind it are redrawn thin and dashed
+    \fill[gray!12] (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
+    \begin{scope}
+        \clip (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
+        \bowl{thin,dashed}
+    \end{scope}
+    \draw[gray] (-2.9,-0.6) -- (2.0,-0.6) -- (2.9,0.7) -- (-2.0,0.7) -- cycle;
+    \node at (2.45,0.45) {$\varPi$};
+    % tangent vectors X, Y in Pi
+    \draw[very thick,->] (0,0) -- (1.2,0) node[right] {$X$};
+    \draw[very thick,->] (0,0) -- (0.55,0.4) node[right] {$Y$};
+    \fill (0,0) circle (1.3pt);
+    \node[above left] at (-0.05,0) {$m$};
+    \node at (-2.3,-1.3) {$S_\varPi$};
+\end{tikzpicture}

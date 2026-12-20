@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.2,>=stealth]
+    \draw[->,gray] (-0.2,0)--(4.4,0) node[right]{$X$};
+    \draw (0.1,0.3)--(-0.05,0.3)--(-0.05,2.3)--(0.1,2.3);
+    \node[left] at (-0.05,1.3) {$K$};
+    \fill[gray!20] (1.6,0.3) rectangle (2.4,2.3);
+    \draw[dashed] (1.6,0.3) rectangle (2.4,2.3);
+    \draw[very thick] (2,0.3)--(2,2.3);
+    \draw[gray] (0.1,2.3)--(4.2,2.3) (0.1,0.3)--(4.2,0.3);
+    \node[right] at (4.2,1.3) {$X\times K$};
+    \draw (1.1,0.3)--(2.95,0.3) plot[smooth] coordinates {(2.95,0.3) (3.1,1.0) (2.6,1.6) (2.8,2.3)} -- (1.2,2.3) plot[smooth] coordinates {(1.2,2.3) (1.45,1.4) (0.9,0.8) (1.1,0.3)};
+    \node at (2.78,1.0) {$W$};
+    \node[below] at (2,-0.05) {$x$};
+    \draw (1.6,-0.08)--(1.6,0.08) (2.4,-0.08)--(2.4,0.08);
+    \node[below] at (1.62,0.0) {\small $($};
+    \node[below] at (2.38,0.0) {\small $)$};
+    \node at (2.0,-0.65) {$U$};
+\end{tikzpicture}

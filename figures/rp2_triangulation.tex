@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.012cm,y=-.012cm,lab/.style={fill=white,inner sep=1pt}]
+    \coordinate (a1) at (105,40);  \coordinate (a2) at (272,40);  \coordinate (a3) at (357,180);
+    \coordinate (b1) at (272,318); \coordinate (b2) at (105,318); \coordinate (b3) at (37,180);
+    \coordinate (v4) at (150,245); \coordinate (v5) at (150,113); \coordinate (v6) at (272,180);
+    \draw[thick] (a1) -- (a2) -- (a3) -- (b1) -- (b2) -- (b3) -- cycle;
+    \draw (a1) -- (v5) -- (a2) -- (v6) -- (b1) -- (v4) -- (b2)
+          (b3) -- (v5) -- (v4) -- (b3)
+          (v5) -- (v6) -- (v4)
+          (v6) -- (a3);
+    \foreach \p in {a1,a2,a3,b1,b2,b3,v4,v5,v6} \fill (\p) circle (1.3pt);
+    \node[above left] at (a1) {$1$};  \node[above right] at (a2) {$2$}; \node[right] at (a3) {$3$};
+    \node[below right] at (b1) {$1$}; \node[below left] at (b2) {$2$};  \node[left] at (b3) {$3$};
+    \node[lab,above right=1pt] at (v4) {$4$};
+    \node[lab,below right=1pt] at (v5) {$5$};
+    \node[lab,above left=1pt] at (v6) {$6$};
+\end{tikzpicture}

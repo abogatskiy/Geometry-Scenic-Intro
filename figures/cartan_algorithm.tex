@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=stealth,font=\footnotesize,
+        box/.style={draw,align=center,inner sep=4pt}]
+    % diamond decision node: \decision{x}{y}{half width}{half height}{text}
+    \def\decision#1#2#3#4#5{%
+        \draw (#1-#3,#2) -- (#1,#2+#4) -- (#1+#3,#2) -- (#1,#2-#4) -- cycle;
+        \node[align=center] at (#1,#2) {#5};}
+    \node[box,minimum height=1.05cm] (ren) at (1.5,-1.3) {Rename $M'$ as $M$};
+    \node[box,double,double distance=1.2pt] (in) at (5.5,-1.15) {\textbf{Input}:\\ linear Pfaffian system\\ $(I,J)$ on $M$;\\ calculate $\dd I\bmod I$};
+    \node[box] (pro) at (9.6,-1.15) {Prolong to a component\\ of $\calV^n(\calI,\sfv)$,\\ rename component as $M$,\\ canonical system\\ becomes $(I,J)$};
+    \decision{1.5}{-3.75}{1.05}{.62}{Is $M'$ empty?}
+    \decision{5.5}{-3.75}{1.05}{.62}{Is $[T]=0$?}
+    \decision{9.6}{-3.75}{1.25}{.82}{Is tableau\\ involutive?}
+    \node[box] (d1) at (1.5,-5.8) {\textbf{Done}:\\ there are no\\ integral manifolds};
+    \node[box] (res) at (5.5,-5.55) {Restrict to $M'\subset M$\\ defined by $[T]=0$\\ and $\sfv|_{M'}\neq 0$};
+    \node[box] (d2) at (9.6,-5.8) {\textbf{Done}:\\ local existence of\\ integral manifolds};
+    \draw[->] (ren.east) -- (ren.east -| in.west);
+    \draw[->] (pro.west) -- (pro.west -| in.east);
+    \draw[->] (in) -- (5.5,-3.13);
+    \draw[->] (6.55,-3.75) -- node[pos=.1,above] {Y} (8.35,-3.75);
+    \draw[->] (5.5,-4.37) -- node[pos=.35,right] {N} (res);
+    \draw[->] (res.west) -- (2.1,-4.12);
+    \draw[->] (1.5,-3.13) -- node[pos=.25,right] {N} (ren);
+    \draw[->] (1.5,-4.37) -- node[pos=.35,right] {Y} (d1);
+    \draw[->] (9.6,-2.93) -- node[pos=.3,right] {N} (pro);
+    \draw[->] (9.6,-4.57) -- node[pos=.3,right] {Y} (d2);
+\end{tikzpicture}

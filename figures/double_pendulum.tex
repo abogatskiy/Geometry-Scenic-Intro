@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    % the pendulum
+    \draw[thick] (-0.5,3)--(0.5,3);
+    \foreach \x in {-0.4,-0.2,...,0.4} \draw (\x,3)--(\x+0.12,3.15);
+    \draw[dashed] (0,3)--(0,1.4);
+    \draw[very thick] (0,3)--(0.9,1.8);
+    \fill (0.9,1.8) circle (2.2pt);
+    \draw[dashed] (0.9,1.8)--(0.9,0.6);
+    \draw[very thick] (0.9,1.8)--(0.2,0.8);
+    \fill (0.2,0.8) circle (2.2pt);
+    \draw (0,2.4) arc[start angle=-90,end angle=-53.1,radius=0.6];
+    \node at (0.22,2.15) {\small $\theta_1$};
+    \draw (0.9,1.3) arc[start angle=-90,end angle=-124.99,radius=0.5];
+    \node at (0.62,1.05) {\small $\theta_2$};
+    % the torus as a square
+    \begin{scope}[xshift=3.2cm,yshift=0.4cm]
+        \draw[thick,->] (0,0)--(1.3,0); \draw[thick] (1.2,0)--(2.6,0);
+        \draw[thick,->] (0,2.6)--(1.3,2.6); \draw[thick] (1.2,2.6)--(2.6,2.6);
+        \draw[thick,->>] (0,0)--(0,1.3); \draw[thick] (0,1.2)--(0,2.6);
+        \draw[thick,->>] (2.6,0)--(2.6,1.3); \draw[thick] (2.6,1.2)--(2.6,2.6);
+        \node[below] at (0,0) {\small $0$}; \node[below] at (2.6,0) {\small $2\pi$};
+        \node[left] at (0,2.6) {\small $2\pi$};
+        \node[below] at (1.3,-0.25) {$\theta_1$}; \node[left] at (-0.25,1.3) {$\theta_2$};
+        \fill (0.92,1.62) circle (1.8pt);
+        \node[right] at (0.92,1.62) {\small $(\theta_1,\theta_2)$};
+    \end{scope}
+\end{tikzpicture}

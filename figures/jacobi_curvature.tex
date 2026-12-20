@@ -1,0 +1,55 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % top row: geodesics from m on a cap (k>0), a plane (k=0), a saddle (k<0)
+    % cap: base ellipse rx 1.6 ry 0.35, dome height 1.25
+    \begin{scope}[yshift=2.9cm,xshift=1.6cm]
+        \draw[dashed] (1.6,0) arc (0:180:1.6 and 0.35);
+        \draw (-1.6,0) arc (180:360:1.6 and 0.35);
+        \draw (-1.6,0) arc (180:0:1.6 and 1.25);
+        \foreach \d in {0.75,0.3,-0.15,-0.6} {
+            \draw (-0.8,0.55) .. controls (-0.2,{0.55+\d}) and (0.6,{0.5+0.25*\d}) .. ({1.15},{0.5+0.04*\d});
+        }
+        \fill (-0.8,0.55) circle (1.5pt) node[left] {$m$};
+    \end{scope}
+    % plane: parallelogram, straight fan
+    \begin{scope}[yshift=2.9cm,xshift=5.7cm]
+        \draw (-1.6,-0.4) -- (1.2,-0.4) -- (1.6,1.1) -- (-1.2,1.1) -- cycle;
+        \foreach \a in {-12,-4,4,12} \draw (-1,0.3) -- ++(\a:2.3);
+        \fill (-1,0.3) circle (1.5pt) node[left] {$m$};
+    \end{scope}
+    % saddle z=0.35(x^2-y^2) over [-1,1]^2, projected (x,y,z) -> (1.5x+0.45y, 0.6y+z)
+    \begin{scope}[yshift=3.1cm,xshift=9.8cm]
+        \draw plot[smooth,domain=-1:1,samples=25,variable=\x] ({1.5*\x-0.45},{-0.6+0.35*(\x*\x-1)});
+        \draw plot[smooth,domain=-1:1,samples=25,variable=\x] ({1.5*\x+0.45},{0.6+0.35*(\x*\x-1)});
+        \draw plot[smooth,domain=-1:1,samples=25,variable=\y] ({-1.5+0.45*\y},{0.6*\y+0.35*(1-\y*\y)});
+        \draw plot[smooth,domain=-1:1,samples=25,variable=\y] ({1.5+0.45*\y},{0.6*\y+0.35*(1-\y*\y)});
+        % schematic fan from m: curves leave m nearly together and spread faster than linearly
+        \foreach \d in {0.32,0.11,-0.11,-0.32} {
+            \draw (-0.75,-0.15) .. controls (-0.15,{-0.15+0.08*\d}) and (0.5,{-0.15+0.3*\d}) .. (1.1,{-0.13+\d});
+        }
+        \fill (-0.75,-0.15) circle (1.5pt) node[left] {$m$};
+    \end{scope}
+    % bottom row: separations sn_k(t)
+    \begin{scope}[xshift=0.3cm]
+        \draw[very thick] (0,0) -- (3.5,0);
+        \foreach \c in {1,-1} \draw plot[smooth,domain=0:3.5,samples=40,variable=\t] ({\t},{\c*0.5*sin(\t r)});
+        \foreach \t in {0.8,1.6,2.4} \draw[->,thick] (\t,0) -- (\t,{0.5*sin(\t r)});
+        \fill (0,0) circle (1.5pt) node[left] {$m$};
+        \fill (pi,0) circle (1.5pt);
+        \draw (pi,-0.1) -- (2.7,-0.75) node[below] {$\gamma(\pi\slash\sqrt k)$};
+        \node at (1.6,-1.75) {$k>0$};
+    \end{scope}
+    \begin{scope}[xshift=4.4cm]
+        \draw[very thick] (0,0) -- (3.2,0);
+        \foreach \c in {1,-1} \draw (0,0) -- (3.2,{\c*0.4*3.2});
+        \foreach \t in {0.8,1.6,2.4} \draw[->,thick] (\t,0) -- (\t,{0.4*\t});
+        \fill (0,0) circle (1.5pt) node[left] {$m$};
+        \node at (1.6,-1.75) {$k=0$};
+    \end{scope}
+    \begin{scope}[xshift=8.6cm]
+        \draw[very thick] (0,0) -- (2.2,0);
+        \foreach \c in {1,-1} \draw plot[smooth,domain=0:2.2,samples=40,variable=\t] ({\t},{\c*0.4*sinh(\t)});
+        \foreach \t in {0.8,1.6} \draw[->,thick] (\t,0) -- (\t,{0.4*sinh(\t)});
+        \fill (0,0) circle (1.5pt) node[left] {$m$};
+        \node at (1.6,-1.75) {$k<0$};
+    \end{scope}
+\end{tikzpicture}

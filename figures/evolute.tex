@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=stealth,scale=1.5]
+    % ellipse c(t)=(2cos t,1.5 sin t); outward unit normal n=(1.5cos t,2 sin t)/q, q=sqrt(2.25cos^2 t+4 sin^2 t)
+    % normals: segments c(t)-s n(t), s from 0 to the radius of curvature q^3/3 plus 0.25, very thin gray
+    \foreach \t in {0,5,...,355} {
+        \pgfmathsetmacro{\q}{sqrt(2.25*cos(\t)^2+4*sin(\t)^2)}
+        \pgfmathsetmacro{\L}{\q^3/3+0.25}
+        \draw[gray,very thin] ({2*cos(\t)},{1.5*sin(\t)}) -- ({2*cos(\t)-\L*1.5*cos(\t)/\q},{1.5*sin(\t)-\L*2*sin(\t)/\q});
+    }
+    \draw[very thick] (0,0) ellipse (2 and 1.5);
+    % evolute: (1.75/2 cos^3 t, -1.75/1.5 sin^3 t)
+    \draw[thick,dashed] plot[smooth cycle,domain=0:355,samples=72,variable=\t] ({0.875*cos(\t)^3},{-1.1667*sin(\t)^3});
+    % parallel curves c - r n for r=0.7 (smooth) and r=1.45 (with cusps on the evolute)
+    \draw plot[smooth cycle,domain=0:358,samples=180,variable=\t] ({2*cos(\t)-0.7*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-0.7*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
+    \draw plot[domain=0:360,samples=360,variable=\t] ({2*cos(\t)-1.45*1.5*cos(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)},{1.5*sin(\t)-1.45*2*sin(\t)/sqrt(2.25*cos(\t)^2+4*sin(\t)^2)});
+\end{tikzpicture}

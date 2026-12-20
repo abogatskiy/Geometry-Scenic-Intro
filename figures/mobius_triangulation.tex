@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=stealth,x=1.5cm,y=1.5cm]
+    \draw[thick] (0,0) rectangle (3,1);
+    \foreach \k in {0,1,2} {
+        \draw[thick] (\k,0) -- (\k+1,1);
+        \draw[thick] (\k,0) -- (\k,1);
+        \draw[->] (\k+.33,.67) ++(-60:.2) arc[start angle=-60,end angle=230,radius=.2];
+        \draw[->] (\k+.67,.33) ++(-60:.2) arc[start angle=-60,end angle=230,radius=.2];
+    }
+    \draw[very thick,->] (0,1) -- (0,.45);
+    \draw[very thick,->] (3,0) -- (3,.55);
+    \foreach \x/\l in {0/0,1/2,2/3,3/1} \node[above] at (\x,1) {$p_\l$};
+    \foreach \x/\l in {0/1,1/4,2/5,3/0} \node[below] at (\x,0) {$p_\l$};
+\end{tikzpicture}

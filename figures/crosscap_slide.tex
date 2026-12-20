@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=stealth,scale=1.8]
+    % the fundamental domain [0,2]x[-1,1] of Mo; the sides x=0 and x=2 are glued by (0,y)~(2,-y)
+    \fill[gray!20] (0,-0.25) rectangle (2,0.25);
+    \draw (0,1) -- (2,1) (0,-1) -- (2,-1) (0,-1) -- (0,1) (2,-1) -- (2,1);
+    \draw[->>] (0,0.45) -- (0,0.65);
+    \draw[->>] (2,-0.45) -- (2,-0.65);
+    \draw[densely dashed] (0,0) -- (2,0);
+    % the disc D and its path: right along y=1/2, back in at y=-1/2, then up through the core
+    \draw[line width=0.8pt] (1,0.5) circle (0.125);
+    \draw[->] ({1+0.2*cos(20)},{0.5+0.2*sin(20)}) arc[start angle=20,end angle=130,radius=0.2];
+    \draw[densely dotted] (1,-0.5) circle (0.125);
+    \draw[->] ({1+0.2*cos(-20)},{-0.5+0.2*sin(-20)}) arc[start angle=-20,end angle=-130,radius=0.2];
+    \draw[->] (1.25,0.5) -- (1.98,0.5);
+    \draw[->] (0.02,-0.5) -- (0.75,-0.5);
+    \draw[->] (1,-0.35) -- (1,0.35);
+    \node[left] at (0.78,0.62) {$D$};
+    \node[left] at (0.78,-0.68) {$D^-$};
+\end{tikzpicture}

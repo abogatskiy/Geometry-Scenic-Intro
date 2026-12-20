@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=1.2,>=stealth]
+    \draw[very thick] (0,0) circle (1);
+    \foreach \a in {0,45,...,315} {
+        \draw[->] ({1.9*cos(\a)},{1.9*sin(\a)})--({1.12*cos(\a)},{1.12*sin(\a)});
+        \draw[->] ({0.22*cos(\a)},{0.22*sin(\a)})--({0.88*cos(\a)},{0.88*sin(\a)});
+    }
+    \draw[fill=white] (0,0) circle (1.8pt);
+\end{tikzpicture}

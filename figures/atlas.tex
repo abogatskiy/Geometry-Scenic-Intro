@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    % the manifold
+    \begin{scope}
+        \clip plot[smooth cycle] coordinates {(-2.3,3.1) (-1.3,3.8) (0.3,3.5) (0.4,2.8) (-0.9,2.5)};
+        \fill[gray!20] plot[smooth cycle] coordinates {(-0.6,3.3) (0.6,3.9) (1.9,3.5) (1.7,2.6) (0.1,2.5)};
+    \end{scope}
+    \draw[thick] plot[smooth cycle] coordinates {(-3,3.2) (-1.5,4.3) (1,4.2) (3,3.6) (2.6,2.2) (0.2,2.1) (-2.2,2.0)};
+    \node at (2.9,4.2) {$M$};
+    \draw plot[smooth cycle] coordinates {(-2.3,3.1) (-1.3,3.8) (0.3,3.5) (0.4,2.8) (-0.9,2.5)};
+    \draw[dashed] plot[smooth cycle] coordinates {(-0.6,3.3) (0.6,3.9) (1.9,3.5) (1.7,2.6) (0.1,2.5)};
+    \node at (-1.6,3.15) {$U_\alpha$};
+    \node at (1.3,3.15) {$U_\beta$};
+    % the images
+    \draw[gray] (-3.2,-0.6) rectangle (-0.7,1.0);
+    \draw[gray] (0.7,-0.6) rectangle (3.2,1.0);
+    \fill[gray!20] (-1.55,0.2) ellipse (0.38 and 0.36);
+    \fill[gray!20] (1.55,0.2) ellipse (0.36 and 0.4);
+    \draw (-1.95,0.2) circle (0.75);
+    \draw[dashed] (1.95,0.2) circle (0.75);
+    \node at (-2.3,0.2) {$\wh U_\alpha$};
+    \node at (2.3,0.2) {$\wh U_\beta$};
+    \node[below] at (-1.95,-0.6) {$\bbR^n$};
+    \node[below] at (1.95,-0.6) {$\bbR^n$};
+    \draw[->] (-1.4,2.4)--(-1.8,1.1) node[midway,left] {$\varphi_\alpha$};
+    \draw[->] (1.0,2.4)--(1.6,1.1) node[midway,right] {$\varphi_\beta$};
+    \draw[->,dashed] (-1.2,0.35) to[bend left=30] node[midway,above] {$\varphi_{\beta\alpha}$} (1.2,0.35);
+\end{tikzpicture}

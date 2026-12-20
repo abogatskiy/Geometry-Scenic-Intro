@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.1,>=stealth]
+    \draw[thick] (0,1.5) ellipse (1.5 and 0.35);
+    \draw[thick] (-1.5,1.5)--(1.5,-1.5) (1.5,1.5)--(-1.5,-1.5);
+    \draw[thick] (-1.5,-1.5) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.35];
+    \draw[thick,dashed] (1.5,-1.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.35];
+    \fill (0,0) circle (1.8pt);
+    \node[right] at (0.15,0) {apex};
+    \begin{scope}[xshift=4.3cm]
+        \draw[thick] (0,1.5) ellipse (1.5 and 0.35);
+        \draw[thick] (-1.5,1.5)--(0,0)--(1.5,1.5);
+        \fill (0,0) circle (1.8pt);
+        \node[right] at (0.15,0) {$\Gamma_f$, $f=\sqrt{x^2+y^2}$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.9,>=stealth]
+    \draw[gray,->] (-0.2,0)--(2.6,0) node[right] {$r$};
+    \draw[gray,->] (0,-0.2)--(0,4.6) node[above] {$\theta$};
+    \fill[gray!20] (0.5,0)--(2.2,0)--(2.2,1.57)--(0.5,1.57)--cycle;
+    \foreach \r in {0.5,1.0,1.5,2.0} \draw (\r,0)--(\r,4.4);
+    \foreach \t in {0,0.785,1.571,2.356,3.142,3.927} \draw (0.3,\t)--(2.3,\t);
+    \node[left] at (0,1.571) {\small $\frac\pi2$};
+    \node[left] at (0,3.142) {\small $\pi$};
+    \draw[->] (2.9,2.2)--(4.1,2.2) node[midway,above] {$P$};
+    \begin{scope}[xshift=6.6cm,yshift=2.2cm]
+        \fill[gray!20] (0.5,0) arc[start angle=0,end angle=90,radius=0.5]--(0,2.2) arc[start angle=90,end angle=0,radius=2.2]--cycle;
+        \foreach \r in {0.5,1.0,1.5,2.0} \draw (0,0) circle (\r);
+        \foreach \a in {0,45,...,315} \draw (\a:0.3)--(\a:2.3);
+        \fill (0,0) circle (1.2pt);
+    \end{scope}
+\end{tikzpicture}

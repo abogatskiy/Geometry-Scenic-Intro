@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=stealth]
+    % the cylinder X x I over Y (left) and the mapping cylinder Z_f (right)
+    \begin{scope}[line width=.8pt]
+    \draw (1.66,1.62) ellipse[x radius=0.64,y radius=0.18];
+    \draw (1.02,1.62) -- (0.99,0.99) (2.30,1.62) -- (2.30,0.99);
+    \draw (0.99,0.99) arc[start angle=180,end angle=360,x radius=0.65,y radius=0.17];
+    \draw[densely dashed] (2.30,0.99) arc[start angle=0,end angle=180,x radius=0.65,y radius=0.17];
+    \draw (1.65,0.46) ellipse[x radius=0.90,y radius=0.25];
+    \draw (1.45,0.37) .. controls (1.45,0.42) and (1.58,0.39) .. (1.58,0.44) .. controls (1.57,0.49) and (1.48,0.46) .. (1.43,0.46) .. controls (1.39,0.46) and (1.32,0.45) .. (1.27,0.45) .. controls (1.22,0.46) and (1.13,0.44) .. (1.12,0.49) .. controls (1.12,0.54) and (1.20,0.55) .. (1.25,0.56) .. controls (1.29,0.57) and (1.35,0.58) .. (1.41,0.58) .. controls (1.46,0.59) and (1.51,0.59) .. (1.57,0.59) .. controls (1.62,0.59) and (1.68,0.59) .. (1.74,0.59) .. controls (1.79,0.59) and (1.85,0.58) .. (1.90,0.58) .. controls (1.95,0.57) and (2.01,0.56) .. (2.06,0.55) .. controls (2.11,0.54) and (2.17,0.52) .. (2.18,0.47) .. controls (2.19,0.42) and (2.11,0.40) .. (2.07,0.38) .. controls (2.02,0.37) and (1.96,0.35) .. (1.91,0.35) .. controls (1.86,0.34) and (1.81,0.33) .. (1.75,0.33) .. controls (1.70,0.33) and (1.64,0.32) .. (1.59,0.33) .. controls (1.54,0.33) and (1.45,0.33) .. cycle;
+    \draw[->,preaction={draw=white,line width=3pt}] (2.62,0.81) -- (2.20,0.53);
+    \draw (4.63,0.54) ellipse[x radius=0.90,y radius=0.25];
+    \draw[densely dashed] (5.11,0.65) arc[start angle=8,end angle=172,x radius=0.48,y radius=0.03];
+    \draw[preaction={draw=white,line width=3pt}] (4.41,0.55) .. controls (4.31,0.54) and (4.19,0.52) .. (4.10,0.55) .. controls (4.07,0.88) and (4.03,1.21) .. (4.01,1.54) .. controls (4.17,1.67) and (4.40,1.69) .. (4.62,1.69) .. controls (4.85,1.69) and (5.08,1.67) .. (5.24,1.54) .. controls (5.22,1.20) and (5.19,0.86) .. (5.16,0.53) .. controls (5.06,0.45) and (4.93,0.43) .. (4.81,0.41) .. controls (4.68,0.40) and (4.54,0.40) .. (4.42,0.44);
+    \draw (5.24,1.47) .. controls (5.06,1.37) and (4.84,1.35) .. (4.62,1.35) .. controls (4.40,1.35) and (4.19,1.37) .. (4.01,1.47);
+    \draw[preaction={draw=white,line width=3pt}] (4.50,1.03) -- (4.43,0.44);
+    \draw[densely dashed] (4.50,0.92) -- (4.56,0.56) .. controls (4.56,0.51) and (4.53,0.49) .. (4.48,0.49);
+    \end{scope}
+    \draw[line width=.6pt] (5.74,1.74) .. controls (5.91,1.74) and (5.82,1.02) .. (5.95,1.00) .. controls (5.82,0.99) and (5.91,0.28) .. (5.74,0.28);
+    \node[font=\small] at (0.46,1.27) {$X\times I$};
+    \node[font=\small] at (2.92,0.99) {$f(X)$};
+    \node[font=\small] at (0.57,0.51) {$Y$};
+    \node[font=\small] at (3.77,1.51) {$X$};
+    \node[font=\small] at (3.56,0.57) {$Y$};
+    \node[font=\small] at (6.20,0.95) {$Z_f$};
+\end{tikzpicture}

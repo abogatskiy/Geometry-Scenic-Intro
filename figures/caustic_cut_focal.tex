@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=stealth,rays/.style={gray!70,line width=0.08pt}]
+    % (a) the ellipse c(t)=(2cos t,1.5 sin t), scale 1.3: evolute (focal set) dashed, cut locus = segment |x|<=1.75/2 on the major axis
+    \begin{scope}[scale=1.3]
+        \draw[very thick] (0,0) ellipse (2 and 1.5);
+        \draw[thick,dashed] plot[smooth cycle,domain=0:355,samples=72,variable=\t] ({0.875*cos(\t)^3},{-1.1667*sin(\t)^3});
+        \draw[line width=1.8pt] (-0.875,0) -- (0.875,0);
+        % a cut point x=(0.4,0) and its two nearest points (2cos t,+-1.5 sin t), cos t = 2*0.4/1.75
+        \draw[thick] (0.4,0) -- (0.914,1.334);
+        \draw[thick] (0.4,0) -- (0.914,-1.334);
+        \fill (0.4,0) circle (1.4pt);
+        \node[above right] at (1.35,1.15) {$S$};
+        \node at (-2.05,1.55) {(a)};
+    \end{scope}
+    % (b) a point m on the ellipsoid (far side): conjugate locus dashed, cut locus thick
+    \begin{scope}[xshift=6.05cm]
+        \input{figures/caustic_cut}
+        \node at (-2.75,2.0) {(b)};
+    \end{scope}
+\end{tikzpicture}

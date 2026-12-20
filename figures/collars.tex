@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=stealth,x=.0095cm,y=-.0095cm,line width=.6pt]
+    % a handle drawn as a pair of curves, centred at #1 and rotated by #2
+    \def\handle#1#2{\begin{scope}[shift={#1},rotate=#2]\draw (-26,0) .. controls (-10,13) and (10,13) .. (26,0); \draw (-17,6) .. controls (-6,-4) and (6,-4) .. (17,6);\end{scope}}
+    % a collar: a cylinder from x=#1 to x=#2 between heights #3 and #4 (y pointing down), with #5 rulings
+    \def\collar#1#2#3#4#5#6{%
+        \pgfmathsetmacro\rr{(#4-#3)/2}\pgfmathsetmacro\cy{(#3+#4)/2}
+        \draw[#6] (#1,#3) -- (#2,#3) (#1,#4) -- (#2,#4);
+        \draw[#6] (#1,#3) arc[start angle=-90,end angle=90,x radius=13,y radius=\rr];
+        \draw[#6,densely dotted] (#1,#3) arc[start angle=-90,end angle=-270,x radius=13,y radius=\rr];
+        \draw[#6] (#2,#3) arc[start angle=-90,end angle=90,x radius=13,y radius=\rr];
+        \draw[#6,densely dotted] (#2,#3) arc[start angle=-90,end angle=-270,x radius=13,y radius=\rr];
+        \foreach \k in {1,...,#5} {\pgfmathsetmacro\yy{#3+(#4-#3)*\k/(#5+1)}\pgfmathsetmacro\xo{13*sqrt(1-((\yy-\cy)/\rr)^2)}\draw[line width=.3pt] (#1+\xo,\yy) -- (#2+\xo,\yy);}}
+    % the first manifold, with a collar at its boundary
+    \draw (250,107) .. controls (200,100) and (165,85) .. (130,55) .. controls (95,25) and (55,0) .. (25,25) .. controls (0,50) and (5,110) .. (25,150)
+        .. controls (40,180) and (15,230) .. (40,270) .. controls (65,300) and (110,295) .. (140,255) .. controls (165,220) and (200,195) .. (250,195);
+    \handle{(72,95)}{-70} \handle{(80,225)}{-35}
+    \collar{250}{320}{107}{195}{5}{line width=.9pt}
+    % the second manifold, with a collar at the boundary to be glued and its other boundary component
+    \collar{418}{488}{107}{195}{5}{line width=.9pt}
+    \draw (488,107) .. controls (540,107) and (575,105) .. (610,82) .. controls (640,62) and (690,90) .. (770,136);
+    \draw (488,195) .. controls (560,195) and (590,180) .. (630,193) .. controls (680,210) and (720,240) .. (770,246);
+    \handle{(645,152)}{10}
+    \collar{770}{850}{136}{246}{6}{line width=.4pt}
+    \draw[line width=.4pt] (850,191) ellipse[x radius=13,y radius=55];
+    \foreach \y in {107,151,195} \draw[<->,densely dotted] (348,\y) -- (395,\y);
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    % Horizontal lift of the square [0,a]^2, a=1.8, from the origin.
+    % ker dz: z = 0. ker(dz - (x dy - y dx)/2): dz = (x dy - y dx)/2, so z rises by a^2/2 along x=a and along y=a.
+    % projection (x,y,z) -> (x+0.6y, 0.45y+0.55z) (z drawn at scale 0.55); a^2 = 3.24.
+    % plane patches at corners and midpoints: spanned by u=(1,0,-k y/2), w=(0,1,k x/2), half-size 0.27
+    \foreach \panel/\k in {0/0,1/1} {
+        \begin{scope}[xshift=\panel*5.6cm]
+            \pgfmathsetmacro{\h}{\k*0.55*3.24}
+            \draw[dashed] (0,0) -- (1.8,0) -- (2.88,0.81) -- (1.08,0.81) -- cycle;
+            % points (x, y, z/a^2)
+            \foreach \px/\py/\pz in {0/0/0,0.9/0/0,1.8/0/0,1.8/0.9/0.25,1.8/1.8/0.5,0.9/1.8/0.75,0/1.8/1,0/0.9/1} {
+                \pgfmathsetmacro{\cx}{\px+0.6*\py}
+                \pgfmathsetmacro{\cy}{0.45*\py+\pz*\h}
+                \pgfmathsetmacro{\uy}{0.27*0.55*(-\k*\py/2)}
+                \pgfmathsetmacro{\wy}{0.27*(0.45+0.55*\k*\px/2)}
+                \filldraw[fill=gray!15] ({\cx-0.27-0.162},{\cy-\uy-\wy}) -- ({\cx+0.27-0.162},{\cy+\uy-\wy}) -- ({\cx+0.27+0.162},{\cy+\uy+\wy}) -- ({\cx-0.27+0.162},{\cy-\uy+\wy}) -- cycle;
+            }
+            \draw[dashed] (2.88,0.81) -- (2.88,{0.81+\h/2});
+            \draw[dashed] (1.08,0.81) -- (1.08,{0.81+\h});
+            \draw[->,very thick] (0,0) -- (1.8,0) -- (2.88,{0.81+\h/2}) -- (1.08,{0.81+\h}) -- (0,{\h});
+            \fill (0,0) circle (1.5pt);
+        \end{scope}
+    }
+    \draw[<->] (5.6-0.4,0) -- node[left] {$a^2$} (5.6-0.4,{0.55*3.24});
+    \draw[->,gray] (-1.2,2.2) -- (-0.6,2.2) node[right] {$x$};
+    \draw[->,gray] (-1.2,2.2) -- (-0.84,2.47) node[above right] {$y$};
+    \draw[->,gray] (-1.2,2.2) -- (-1.2,2.8) node[above] {$z$};
+    \node at (1.4,-0.7) {$\ker\dd z$};
+    \node at (7.0,-0.7) {$\ker\left(\dd z-\frac12(x\,\dd y-y\,\dd x)\right)$};
+\end{tikzpicture}

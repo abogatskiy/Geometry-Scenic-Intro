@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=stealth,line join=round,line cap=round]
+    \begin{scope}
+        \input{figures/roots_sphere}
+        \node at (0,-1.75) {(a)};
+    \end{scope}
+    \begin{scope}[xshift=5.2cm]
+        \draw[dashed,line width=0.5pt] (-1.5,-1.5) -- (1.5,1.5);
+        \node[font=\scriptsize,anchor=south west,inner sep=1pt] at (1.5,1.5) {$\ker\alpha$};
+        \draw[line width=1.1pt] (-1.6,0.2) -- (0.2,-1.6);
+        \fill (-1.6,0.2) circle (1.6pt);
+        \fill (0.2,-1.6) circle (1.6pt);
+        \node[font=\scriptsize,anchor=east,inner sep=2pt] at (-1.6,0.2) {$X$};
+        \node[font=\scriptsize,anchor=north,inner sep=3pt] at (0.2,-1.6) {$s_\alpha X$};
+        \fill (0,0) circle (1.3pt);
+        \node[font=\scriptsize,anchor=east,inner sep=3pt] at (0,0.05) {$0$};
+        \draw[->,line width=0.6pt] (0,0) -- (0.8,-0.8);
+        \node[font=\scriptsize,anchor=north west,inner sep=1pt] at (0.8,-0.8) {$\alpha^\vee$};
+        \node at (0,-2.15) {(b)};
+    \end{scope}
+\end{tikzpicture}

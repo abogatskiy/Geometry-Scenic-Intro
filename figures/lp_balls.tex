@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.6,>=stealth]
+    \draw[->,gray] (-1.4,0)--(1.5,0) node[right]{$x^1$};
+    \draw[->,gray] (0,-1.4)--(0,1.5) node[above]{$x^2$};
+    \draw (-1,-1) rectangle (1,1);
+    \draw[line width=1.2pt] (0,0) circle (1);
+    \draw[thick,dashed] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+    \draw[dotted,thick] (-0.5,-0.5) rectangle (0.5,0.5);
+    \begin{scope}[shift={(1.9,0.5)}]
+        \draw (0,0)--(0.35,0) node[right]{$\lVert \bf{x}\rVert_\infty=1$};
+        \draw[line width=1.2pt] (0,-0.35)--(0.35,-0.35) node[right]{$\lVert \bf{x}\rVert_2=1$};
+        \draw[thick,dashed] (0,-0.7)--(0.35,-0.7) node[right]{$\lVert \bf{x}\rVert_1=1$};
+        \draw[dotted,thick] (0,-1.05)--(0.35,-1.05) node[right]{$\lVert \bf{x}\rVert_\infty=\tfrac12$};
+    \end{scope}
+\end{tikzpicture}

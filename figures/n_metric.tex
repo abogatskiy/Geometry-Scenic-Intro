@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth]
+    \draw[gray] (-0.2,0)--(10.5,0);
+    \foreach \n in {1,...,60} { \fill ({10/\n},0) circle (0.9pt); }
+    \foreach \n in {1,2,3,4,5} { \node[below] at ({10/\n},-0.08) {\small $\n$}; }
+    \draw[fill=white] (0,0) circle (1.6pt);
+    \node[below] at (0,-0.08) {\small $\infty$};
+    \draw[thick] (0.12,0.45)--(5,0.45) node[right]{\small $C_2$};
+    \draw[thick] (0.12,0.8)--(2.5,0.8) node[right]{\small $C_4$};
+    \draw[thick] (0.12,1.15)--(1.25,1.15) node[right]{\small $C_8$};
+\end{tikzpicture}

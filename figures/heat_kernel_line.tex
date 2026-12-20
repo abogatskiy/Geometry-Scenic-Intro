@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth,xscale=1.2,yscale=2.5]
+    \draw[->,gray] (-4.2,0) -- (4.3,0) node[right,black] {$x$};
+    \draw[->,gray] (0,0) -- (0,1.45);
+    \draw[very thick] plot[smooth,domain=-1.4:1.4,samples=81] (\x,{exp(-\x*\x/0.2)/sqrt(0.2*pi)});
+    \draw[thick,dashed] plot[smooth,domain=-2.8:2.8,samples=81] (\x,{exp(-\x*\x/0.8)/sqrt(0.8*pi)});
+    \draw[thick,dotted] plot[smooth,domain=-4:4,samples=81] (\x,{exp(-\x*\x/4)/sqrt(4*pi)});
+    \node[right] at (0.45,1.05) {$t=0.05$};
+    \node[right] at (1.05,0.45) {$t=0.2$};
+    \node[above right] at (2.1,0.1) {$t=1$};
+\end{tikzpicture}

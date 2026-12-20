@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,scale=1]
+    \draw (0,0) circle (1.8);
+    % m at 150 deg, m' at 30 deg, antipodes -m at 330, -m' at 210
+    \foreach \a/\l/\pos in {150/m/above left,30/m'/above right,330/{-m}/below right,210/{-m'}/below left} \fill (\a:1.8) circle (1.5pt) node[\pos] {$\l$};
+    \draw[very thick] (150:1.8) arc (150:30:1.8);
+    \node at (90:2.15) {$\gamma_0$};
+    \draw[thick,dashed,->] (150:1.45) arc (150:390:1.45);
+    \node at (270:1.1) {$\gamma_1$};
+    \draw[dotted,thick,->] (150:1.1) arc (150:-330:1.1);
+    \node at (90:0.75) {$\gamma_2$};
+\end{tikzpicture}

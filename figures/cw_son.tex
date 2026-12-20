@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=stealth]
+    \def\R{1.1}
+    \draw[thick] (0,0) circle (\R);
+    \draw (0,\R) -- (0,-\R);
+    \draw (122:\R) -- (-58:\R);
+    \draw (0,0) -- (-26:\R);
+    \node[above] at (0,\R) {$\bf{e}_n$};
+    \node[below] at (0,-\R) {$-\bf{e}_n$};
+    \node[below right=-1pt] at (-58:\R) {$v$};
+    \node[right] at (-26:\R) {$p(v)$};
+    \node at (106:.55) {$\theta$};
+    \node at (-74:.55) {$\theta$};
+    \node at (-42:.62) {$\theta$};
+\end{tikzpicture}

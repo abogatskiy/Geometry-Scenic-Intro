@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=1.2,>=stealth]
+    \draw[gray,->] (-0.3,0)--(2.0,0);
+    \draw[gray,->] (0,-1.5)--(0,1.6);
+    \draw[very thick,domain=-1.15:1.15,samples=80] plot ({\x*\x},{\x*\x*\x});
+    \fill (0,0) circle (1.4pt);
+    \begin{scope}[xshift=4cm]
+        \draw[gray,->] (-1.6,0)--(1.7,0);
+        \draw[gray,->] (0,-0.3)--(0,1.6);
+        \draw[very thick] (-1.4,1.4)--(0,0)--(1.4,1.4);
+        \fill (0,0) circle (1.4pt);
+    \end{scope}
+\end{tikzpicture}

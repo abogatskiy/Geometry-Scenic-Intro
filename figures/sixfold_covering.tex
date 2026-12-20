@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=stealth,lab/.style={font=\footnotesize}]
+    \def\tip{\tikz\draw[-stealth,line width=.7pt] (0,0) -- (1pt,0);}
+    \tikzset{ar/.style={sloped,allow upside down,inner sep=0pt,pos=.5}}
+    \def\R{1.75}\def\r{.6}
+    \foreach \a in {90,210,330} {
+        % outer circle, traversed clockwise
+        \draw (\a:\R) arc[start angle=\a,end angle=\a-120,radius=\R] node[ar,pos=.5]{\tip};
+        \node[lab] at (\a-60:\R+.25) {$\alpha$};
+        % lens of two beta-edges
+        \draw (\a:\R) to[bend left=35] node[ar]{\tip} (\a:\r);
+        \draw (\a:\r) to[bend left=35] node[ar]{\tip} (\a:\R);
+        \node[lab] at ([shift={(\a+90:.45)}]\a:{(\R+\r)/2}) {$\beta$};
+        \node[lab] at ([shift={(\a-90:.45)}]\a:{(\R+\r)/2}) {$\beta$};
+        % inner triangle, traversed counterclockwise
+        \draw (\a:\r) to[bend right=15] node[ar]{\tip} (\a+120:\r);
+        \node[lab] at (\a+60:\r*.5+.23) {$\alpha$};
+        \fill (\a:\R) circle (1.3pt) (\a:\r) circle (1.3pt);
+    }
+    \draw[->] (2.2,0) -- (3.1,0);
+    \begin{scope}[xshift=4.75cm]
+        \draw (0,0) arc[start angle=0,end angle=-360,x radius=.65,y radius=.3] node[ar,pos=.25]{\tip};
+        \draw (0,0) arc[start angle=180,end angle=540,x radius=.65,y radius=.3] node[ar,pos=.25]{\tip};
+        \fill (0,0) circle (1.3pt);
+        \node[lab] at (-.65,-.5) {$\alpha$};
+        \node[lab] at (.65,-.5) {$\beta$};
+    \end{scope}
+\end{tikzpicture}

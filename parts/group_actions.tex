@@ -561,22 +561,7 @@ In particular, the adjoint representation $\Ad:G\to \GL(\frakg)$ has logarithmic
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[line width=.6pt,scale=.62]
-        % the surface M
-        \draw plot[smooth cycle,tension=.7] coordinates {(0,1.25) (.7,2.45) (2.6,3.05) (5,3.15) (7.6,3.2) (9.2,2.65) (9.5,1.45) (8.3,.45) (5.5,.12) (2.5,.18) (.6,.55)};
-        \draw (3.3,1.95) .. controls (3.9,1.45) and (5.1,1.45) .. (5.7,1.95);
-        \draw (3.6,1.72) .. controls (4.1,2.05) and (4.9,2.05) .. (5.4,1.72);
-        \node at (1.5,.95) {$M$};
-        % the path in M, rolled along by G
-        \draw[line width=1.3pt] (1.4,1.55) .. controls (2.4,1.65) and (2.9,2.35) .. (3.6,2.55) .. controls (4.4,2.8) and (5.4,2.6) .. (6,2.65);
-        \draw[line width=1.3pt,densely dotted] (6,2.65) .. controls (6.5,2.7) and (6.9,2.73) .. (7.2,2.75);
-        % G touching M
-        \filldraw[fill=gray!12] (7.2,3.95) circle (1.2);
-        \draw[densely dashed] (6,3.95) arc[start angle=180,end angle=360,x radius=1.2,y radius=.3];
-        \draw[line width=1.3pt,densely dashed] (7.2,2.75) .. controls (6.75,2.85) and (6.35,3.2) .. (6.2,3.6);
-        \fill (7.2,2.75) circle (1.8pt);
-        \node at (7.7,4.55) {$G$};
-    \end{tikzpicture}
+    \input{figures/development}
     \caption{Development of a path in $(M,\omega)$ to a path in $(G,\theta_G)$. As $G$ rolls without slipping along the path in $M$ (solid), the point of contact traces out the developed path in $G$ (dashed).}
     \label{fig:development} 
 \end{figure}
@@ -773,20 +758,7 @@ Before we prove this, we will need the following generalization of the Fundament
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[x=.75mm,y=.75mm]
-        \begin{scope}
-            \clip (0,0) rectangle (82,73);
-            \draw[densely dashed,thin,gray] (13.117,2.872) circle[radius=35.272];
-            \draw[densely dashed,thin,gray] (14.076,36.318) circle[radius=24.843];
-        \end{scope}
-        \draw (12.688,2.744) -- (13.742,35.919) -- (43.927,57.960) -- (77.754,49.576);
-        \draw[very thick] (12.674,2.770) .. controls (12.893,29.601) and (18.128,64.286) .. (77.898,49.452);
-        \foreach \p in {(12.674,2.770),(13.735,36.061),(27.840,46.208),(43.921,57.901),(77.898,49.452)} \fill \p circle (1.5pt);
-        \node[below left=-1pt] at (13.735,36.061) {$g_i$};
-        \node[above left=-1pt] at (27.840,46.208) {$g_{i+1}$};
-        \node[left] at (20,41) {$\sigma_i$};
-        \node[below] at (50,50) {$\wt\gamma$};
-    \end{tikzpicture}
+    \input{figures/develop}
     \caption{Piecewise-linear approximations to a development.\label{fig:develop}}
 \end{figure}
 
