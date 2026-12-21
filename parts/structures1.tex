@@ -1637,7 +1637,7 @@ The Cartan distribution $\calC$ on $\rmJ^r E$ is \emph{not} integrable since, fo
 \[\left[\frac{\partial}{\partial p^j_{I+1_i}},D_i^p\right]=\frac{\partial}{\partial p^j_I}\]
 is not of the form \eqref{eq 3.2.5 Kras}. Consequently, maximal integral manifolds of $\calC$ are of dimension less than $\rank \calC$. If we hope to obtain a completely integrable distribution, we must restrict $\calC$ to a submanifold of that dimension or lower. We shall study the $n$-dimensional integral manifolds of Cartan distributions after the following few remarks.
 
-\begin{rem}
+\begin{rem}[Infinite jets]\label{rem infinite jets}
     The above discussion shows that the Cartan distribution is spanned by all possible vectors $D_i^p$ parametrized by all $(r+1)$-jets $p$. As the order $r$ increases, the rank of the distribution grows. However, the commutator above fails to vanish only because the vectors $\partial/\partial p^j_{I+1_i}$ get in the way. The situation is radically different on the infinite jet bundle $\rmJ^\infty E$, defined as the \emph{projective (codirected) limit} 
     \[
     \begin{tikzcd}
@@ -2689,12 +2689,12 @@ thus defining invariant differential operators $\calD_1,\ldots,\calD_n$.
 
 Now write $\omega^i=\sum_j J^i_j \dd x^j$, $i=1,\ldots,n$. Since this is an $n$-coframe, the $n\times n$ matrix $\bf{J}=(J^i_j)$ is invertible. The associated invariant differential operators are $\calD_j=\sum_i K^i_j D_i$, $j=1,\ldots,n$, where $\bf{K}=\bf{J}^{-\top}$ is the inverse transpose of $\bf{J}$. In particular, if the $\omega^i=\rmD I_i$ are obtained from $n$ independent differential invariants $I_1,\ldots,I_n$, then $\bf{J}=(D_j I_i)$ is their total Jacobian matrix, and the invariant differential operators are given by 
 \[\calD_j J=\frac{D(I_1,\ldots,I_{j-1},J,I_{j+1},\ldots,I_n)}{D(I_1,\ldots,I_n)},\quad j=1,\ldots,n,\]
-where $D(I_1,\ldots,I_n)=\det (D_i I_j)$ denotes the total Jacobian determinant. For a proof that these operators suffice to generate all differential invariants from a set of fundamental ones, see \cite[Thm.~5.48]{OlverEquiv}. In particular, it turns out that the fundamental differential invariants can be chosen to be of order $r+2$, where $r$ is the order of stabilization of $G$. Moreover, if the stable orbit dimension $s_r$ satisfies $\dim G=s_r\leq \dim \rmJ^r E$, so there are at least $n$ independent invariants $I_1,\ldots,I_n$ of order $r$, then the contact-invariant coframe $\rmD I_1,\ldots,\rmD I_n$ lives on $\rmJ^{r+1}E$, so the fundamental invariants have order at most $r+1$.
+where $D(I_1,\ldots,I_n)=\det (D_i I_j)$ denotes the total Jacobian determinant. For a proof that these operators suffice to generate all differential invariants from a set of fundamental ones, see \cite[Thm.~5.48]{OlverEquiv}. In particular, it turns out that the fundamental differential invariants can be chosen to be of order at most $r+1$, where $r$ is the order of stabilization of $G$. % Moreover, if the stable orbit dimension $s_r$ satisfies $\dim G=s_r\leq \dim \rmJ^r E$, so there are at least $n$ independent invariants $I_1,\ldots,I_n$ of order $r$, then the contact-invariant coframe $\rmD I_1,\ldots,\rmD I_n$ lives on $\rmJ^{r+1}E$, so the fundamental invariants have order at most $r+1$.
 
 \begin{example}[{{\cite[Ex.~5.50]{OlverEquiv}}}]\label{ex 5.50 OlverEquiv}
     Consider the group $\SO_n$ acting on $\bbR^n\times\bbR=E\to M=\bbR^n$ by rotating the independent variables. There are two ordinary invariants: the radius $r=\lVert \bf{x}\rVert$ and the dependent variable $u$ itself. Their total differentials 
     \[\frac12\dd(r^2)=\bf{x}\cdot\dd\bf{x},\quad \rmD u=\bf{p}\cdot\dd \bf{x}\]
-    provide contact-invariant $1$-forms. In the $2$-dimensional case $n=2$, these two forms provide a differential invariant coframe, leading to the two invariant differential operators $-yD_x+xD_y$ and $-p_yD_x+p_x D_y$ (here, $\bf{x}=(x,y)$ and $\bf{p}=(p_x,p_y)$, and we have omitted the determinantal factor $xp_y-yp_x$ since it is also an invariant). Another invariant operator is the scaling operator $xD_x+yD_y$ which can be found by using the invariant $1$-form $y\dd x-x\dd y$ instead of $\rmD u$. A complete system of first-order invariants is then provided by $r,u$, $-yp_x+xp_y$, $xp_x+yp_y$. For example, we can write the norm of the gradient in terms of these basic invariants: $p_x^2+p_y^2=r^{-2}\left[(-yp_x+xp_y)^2+(xp_x+yp_y)^2\right]$. In this case, the orbit dimension has already stabilized at order $0$, and, moreover, $s_0=1\leq k^{(1)}=2$.  Hence, all second-order differential invariants are found by differentiating the first-order ones, and we can take 
+    provide contact-invariant $1$-forms. In the $2$-dimensional case $n=2$, these two forms provide a differential invariant coframe, leading to the two invariant differential operators $-yD_x+xD_y$ and $-p_yD_x+p_x D_y$ (here, $\bf{x}=(x,y)$ and $\bf{p}=(p_x,p_y)$, and we have omitted the determinantal factor $xp_y-yp_x$ since it is also an invariant). Another invariant operator is the scaling operator $xD_x+yD_y$ which can be found by using the invariant $1$-form $y\dd x-x\dd y$ instead of $\rmD u$. A complete system of first-order invariants is then provided by $r,u$, $-yp_x+xp_y$, $xp_x+yp_y$. For example, we can write the norm of the gradient in terms of these basic invariants: $p_x^2+p_y^2=r^{-2}\left[(-yp_x+xp_y)^2+(xp_x+yp_y)^2\right]$. In this case, the orbit dimension has already stabilized at order $0$. Hence, all second-order differential invariants are found by differentiating the first-order ones, and we can take 
     \[\begin{split}
         U & =x^2p_{xx}+2xyp_{xy}+y^2p_{yy},\\
         V&= -xyp_{xx}+(x^2-y^2)p_{xy}+xyp_{yy},\\
@@ -3669,22 +3669,54 @@ The extension of the Cartan form to multi-dimensional variational problems is no
 \end{intu*}
 
 
-In \S\ref{sec topological manifolds}, we have defined differential geometry as the study of functors on categories of manifolds (with geometric structures on them). That definition, while valid, is probably too broad to capture the essence of classic differential geometry, which is the focus of this book, since it includes many constructions that are fundamentally of purely topological or algebraic nature. Now that we have a much more narrow definition of geometric structures in the language of Lie group actions, we can correspondingly hone the definition of geometry itself. Starting with his seminal 1908 paper on subgroups of groups of transformations, Cartan viewed differential geometry as follows:
+In \S\ref{sec topological manifolds}, we have defined differential geometry as the study of functors on categories of manifolds (with geometric structures on them). That definition, while valid, is probably too broad to capture the essence of classic differential geometry, which is the focus of this book, since it includes many constructions that are fundamentally of purely topological or algebraic nature. Now that we have a much more narrow definition of geometric structures in the language of Lie group actions, we can correspondingly hone the definition of geometry itself. Starting with his seminal 1908 paper on subgroups of groups of transformations, Cartan developed a view of differential geometry that can be summarized as follows:
+% Replaced (existence added next to equivalence):
+% \begin{gather*}
+%     \boxed{\begin{array}{c}
+%     \text{The basic question differential geometry addresses is:}\\
+%     \text{Are two given geometric structures equivalent}\\ 
+%     \text{under the action of a relevant Lie pseudogroup?}\\
+%     \text{Which differential invariants need to be compared to find out?}
+%     \end{array}}
+% \end{gather*}
 \begin{gather*}
     \boxed{\begin{array}{c}
-    \text{The basic question differential geometry addresses is:}\\
-    \text{Are two given geometric structures equivalent}\\ 
-    \text{under the action of a relevant Lie pseudogroup?}\\
-    \text{Which differential invariants need to be compared to find out?}
+    \text{Differential geometry studies geometric structures}\\
+    \text{up to the action of a relevant Lie pseudogroup. Its basic questions are:}\\[1ex]
+    \text{\emph{Equivalence.} Are two given structures equivalent?}\\
+    \text{Which differential invariants need to be compared to find out?}\\[1ex]
+    \text{\emph{Existence.} Which values of the invariants are realized by actual structures?}\\
+    \text{How many structures satisfy given invariant differential equations?}
     \end{array}}
 \end{gather*}
-In this paradigm, for example, Gauss' theory of surfaces would be reformulated as the study of the differential invariants of maps from $\bbR^2$ to $\bbE^3$ under a simultaneous action of the pseudogroup of local diffeomorphisms of $\bbR^2$ and of the Euclidean rigid motions on $\bbE^3$. The resolution, established by Gauss himself, is that such maps, under some regularity assumptions, are completely characterized by just two fundamental scalar differential invariants -- the Gauss and mean curvatures. Knowing the values of these invariants, and of sufficiently many derivatives, allows one to decide whether two surfaces are \emph{equivalent} under Euclidean congruences or not. Similarly, Lie's theory of ODEs is subsumed by this definition since the relevant pseudogroup is the pseudogroup of local contact transformations.
+Together, the two questions ask for a \emph{classification} of geometric structures. If we assign to every structure its differential invariants, then the first question is whether this map is injective on equivalence classes, and the second one is what its image is. The word ``invariant'' in the second question is essential: a condition like $\Delta f=0$ on a function on a Riemannian manifold is geometric, because it does not refer to any coordinates, while $\partial_{x^1}f=0$ in some arbitrarily chosen coordinates says more about the coordinates than about $f$. This is what distinguishes geometry from the study of arbitrary differential equations.
+
+In this paradigm, for example, Gauss' theory of surfaces would be reformulated as the study of the differential invariants of maps from $\bbR^2$ to $\bbE^3$ under a simultaneous action of the pseudogroup of local diffeomorphisms of $\bbR^2$ and of the Euclidean rigid motions on $\bbE^3$. The resolution, established by Gauss himself, is that such maps, under some regularity assumptions, are completely characterized by just two fundamental scalar differential invariants -- the Gauss and mean curvatures. Knowing the values of these invariants, and of sufficiently many derivatives, allows one to decide whether two surfaces are \emph{equivalent} under Euclidean congruences or not. The second question is just as natural here: the metric of a surface and the way it bends in space cannot be prescribed independently, but have to satisfy certain differential equations, and every local solution of these equations comes from a surface (Theorem~\ref{thm bonnet fundamental}). Similarly, Lie's theory of ODEs is subsumed by this definition since the relevant pseudogroup is the pseudogroup of local contact transformations.
+
+\begin{example}[Problems of differential geometry]\label{ex problems of geometry}
+    Some famous problems of equivalence:
+    \begin{enumerate}
+        \item \emph{Gauss' theory of surfaces.} When can a piece of one surface in $\bbE^3$ be mapped onto a piece of another so that all lengths are preserved? A sheet of paper can be rolled up into a cylinder or a cone, but there is no map of any part of the Earth without distortions, because the Gauss curvature is an invariant (Theorem~\ref{thm egregium}).
+        \item \emph{Uniformization.} When are two Riemann surfaces, i.e., oriented surfaces with a conformal structure, isomorphic? Locally they always are, so all invariants are global. If they are simply connected, there are only three possibilities: the sphere, the plane, and the upper half-plane (Example~\ref{ex uniformization riemann surfaces}). All others are quotients of these three.
+        \item \emph{Lie groups.} When are two Lie groups locally isomorphic? By Lie's Second Theorem~\ref{thm second principle}, this is so iff their Lie algebras are isomorphic. Here the differential invariants are the structure constants, which are compared up to a change of basis.
+    \end{enumerate}
+    And some of existence:
+    \begin{enumerate}
+        \setcounter{enumi}{3}
+        \item \emph{Integration of Lie algebras.} Which structure constants are realized by Lie groups? They must be antisymmetric and satisfy the Jacobi identity, and by Lie's Third Theorem~\ref{thm local Lie's third} this is enough to construct a local Lie group. Cartan proved that there is also a global one (Theorem~\ref{thm 1.14.3 DK global Lie's third}).
+        \item \emph{Isometric embeddings.} Is every Riemannian metric induced by an embedding into some Euclidean space? Locally, for analytic metrics, this was proved by Janet and Cartan (Theorem~\ref{thm janet-cartan}), and globally, for smooth metrics, by Nash (Theorem~\ref{thm nash embedding}).
+        \item \emph{Exceptional holonomy.} Parallel transport around loops generates a group of transformations of a tangent space, the holonomy group of a metric. In 1955, Berger found a short list of candidates for these groups (Theorem~\ref{thm berger}), but it was unknown whether two of them, $\rmG_2$ in dimension $7$ and $\mathrm{Spin}_7$ in dimension $8$, belong to any metric. Bryant proved in 1987 that they do, by the methods of the next \chap.
+        \item \emph{The six-sphere.} Is there an atlas on $\bbS^6$ whose transition functions are holomorphic maps between open subsets of $\bbC^3$? This is still unknown.
+    \end{enumerate}
+\end{example}
 
 Cartan's algorithm provides a powerful step-by-step method for solving \emph{all} equivalence problems of this sort by computing the differential invariants. Moreover, each equivalence problem gets re-interpreted as an equivalence problem for $G$-structures, to be defined below, and Cartan's algorithm usually (but perhaps not always) produces a canonical geometric structure on a given $G$-structure that is called a \emph{Cartan geometry}. Cartan geometry is to Klein geometry exactly what Riemannian geometry is to Euclidean geometry: a local deformation of a Lie group structure on the total space of a $G$-frame bundle ($G$-structure), in the sense that there is an analog of the Maurer-Cartan equation, but with a potentially nonzero right hand side called \emph{Cartan curvature}. 
 
-It will take us several \chap s to see the full scope of this fascinating project which was very well understood by Cartan but took decades for other mathematicians to digest. In this \chap, we set up the general equivalence problem and translate it into the language of differential forms. In the next \chap, we study Cartan's algorithm for analyzing the resulting differential systems and finding an equivalence (if one exists). After that, we demonstrate these methods on the relatively simple yet surprisingly rich example of Gauss' theory of surfaces.
+It will take us several \chap s to see the full scope of this fascinating project which was very well understood by Cartan but took decades for other mathematicians to digest. This \chap\ is devoted to the first question: we set up the general equivalence problem and translate it into the language of differential forms. In the next \chap, we study Cartan's algorithm for analyzing the resulting differential systems and finding an equivalence (if one exists). The same algorithm answers the second question. After that, we demonstrate these methods on the relatively simple yet surprisingly rich example of Gauss' theory of surfaces.
 
-Finally, note the remarkable similarity between this definition of geometry and the definition of topology in \Chap~\ref{ch: general topology}. Crucially, unlike its topological counterpart, the geometric equivalence problem is, at least at the level of developing sufficient methods, solved. This makes local geometric tools surprisingly valuable for addressing global topological questions.  Indeed, \Part~\ref{Part III} will be devoted to the deep relationship between geometry and topology, namely how (local) differential invariants can be used to compute (global) topological invariants.
+Finally, note the remarkable similarity between this definition of geometry and the definition of topology in \Chap~\ref{ch: general topology}: the two basic questions are the same, with differential invariants in place of topological ones. Crucially, unlike its topological counterpart, the \emph{local} geometric equivalence problem is, under suitable regularity assumptions, solved for structures of finite type, where it reduces to ordinary differential equations. Structures of infinite type and the existence problem lead to partial differential equations, and for these there is a general method only for analytic structures. This makes local geometric tools surprisingly valuable for addressing global topological questions.  Indeed, \Part~\ref{Part III} will be devoted to the deep relationship between geometry and topology, namely how (local) differential invariants can be used to compute (global) topological invariants.
+% Replaced (finite type made explicit):
+% Crucially, unlike its topological counterpart, the \emph{local} geometric equivalence problem is, at least at the level of developing sufficient methods and under suitable regularity assumptions, solved. For analytic structures, there is also a general method for the local existence problem.
 
 
 
@@ -3812,7 +3844,7 @@ Here we shall only look at \emph{local} equivalence, so $F$ is required to be de
 The solution to the coframe equivalence problem lies in the detailed analysis of these differentiated conditions.
 
 \begin{rem}
-    Note that, although this equivalence problem may look different from any of the equivalence problems for submanifolds introduced in the preceding \sect, it is actually a special case: a coframe is a section, hence a submanifold, of the coframe bundle $\Fr^\ast(M)$, and the relevant pseudogroup on $\Fr^\ast(M)$ is the pseudogroup of diffeomorphisms $\mathpzc{Diff}(M)$ whose action is naturally lifted to $\Fr^\ast(M)$ by prolongation (differentiation).
+    Note that, although this equivalence problem may look different from any of the equivalence problems for submanifolds introduced in the preceding \sect, it is actually a special case: a coframe is a section, hence a submanifold, of the coframe bundle $\Fr(\T^\ast M)$, and the relevant pseudogroup on $\Fr(\T^\ast M)$ is the pseudogroup of diffeomorphisms $\mathpzc{Diff}(M)$ whose action is naturally lifted to $\Fr(\T^\ast M)$ by prolongation (differentiation).
 \end{rem}
 
 Since the $\theta^i$ form a coframe, we can rewrite their exterior derivatives in terms of wedge products of themselves. This produces the fundamental \emph{structure equations}\index{Equation!Structure}
@@ -3989,8 +4021,10 @@ The following main theorem is a direct consequence of the Frobenius Theorem and 
     On the submanifold $\calS$, the first set of summands vanishes since the $T^i_{jk}$ appear among our complete collection of structure invariants $T_\sigma$. Therefore, $\restr{\dd\vartheta^i}{\calS}\in \restr{\calI}{\calS}$, which proves involutivity. The Frobenius Theorem~\ref{prop 4.7.10 RS1} guarantees the existence of a unique $n$-dimensional integral manifold $N\subset\calS\subset M\times\wb M$ passing through each point $\left(m,\wb m\right)\in \calS$. The fact that $N$ projects non-degenerately onto both $M$ and $\wb M$ follows easily in the same manner as in the proof of Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}. Hence, $N$ is locally a graph of a local diffeomorphism $F:U\supset M\to \wb M$.
 \end{proof}
 
-\begin{rem}
+\begin{rem}\label{rem coframe equivalence one point}
     Notice how the Pfaffian system had to be restricted to the submanifold $\calS$ to become integrable. Such submanifolds are called \emph{restricting manifolds} and we will encounter them in full generality in the discussion of the Cartan-K\"ahler Theorem in the next \chap.\index{Restricting manifold}
+
+    After the restriction, exactly \emph{one} integral manifold passes through each point $\left(m_0,\wb m_0\right)$ of $\calS$. Hence an equivalence of coframes is determined by the image of a single point, and a family of equivalences depends on finitely many constants. This is the hallmark of the Frobenius Theorem: the system determines \emph{all} first derivatives of the unknown map.
 \end{rem}
 
 As an immediate corollary, the rank $0$ case gets us back to a local version of Theorem~\ref{thm 8.7 Sharpe} stating that a coframe satisfying the Maurer-Cartan equation determines a structure of a local Lie group.
@@ -4593,7 +4627,7 @@ The classical applications of moving frames to curves and surfaces in Euclidean,
 \end{rem}
 
 \begin{rem}
-    In fact, since we are dealing with the \emph{full} pseudogroup $\mathpzc{Diff}(\bbR)$ of all local diffeomorphisms of the line, the final $1$-form $\eta_0^4=v\dd t$ in our moving coframe is irrelevant -- one could perform the same normalization of the angle $\varphi$ based on the dependency between $\eta_0^2$ and $\eta_0^3$, the lifted invariant being $J_2/J_1$, which is normalized to zero by setting $J_2=0$, leading to the same final coframe and curvature invariant. Thus, the calculations for parametrized curves and surfaces can, in fact, be done without invoking the diffeomorphism pseudogroup. Nevertheless, in all examples we have treated, the inclusion of the canonical $1$-form $\eta_0^4$ on the parameter space leads to an immediate identification of the final invariant arclength element. More generally, the restricted reparametrization equivalence problem does require the introduction of suitable $1$-forms that characterize the relevant pseudogroup.
+    In fact, since we are dealing with the \emph{full} pseudogroup $\mathpzc{Diff}(\bbR)$ of all local diffeomorphisms of the line, the final $1$-form $\eta_0^4=v\dd t$ in our moving coframe is irrelevant -- one could perform the same normalization of the angle $\varphi$ based on the dependency between $\eta_0^2$ and $\eta_0^3$, the lifted invariant being $J_2/J_1$, which is normalized to zero by setting $J_2=0$, leading to the same final coframe and curvature invariant. In other words, the two normalizations belong to the two factors of $\mathpzc{Diff}(\bbR)\times\rmE_2$: $J_2=0$ determines the parameter $\varphi$ of $\rmE_2$, while $J_1=1$ determines $v$, the first derivative of the reparametrization that makes the speed equal to $1$. The ratio $J_2/J_1$ does not contain $v$, so $\varphi$ can be found without it. Thus, the calculations for parametrized curves and surfaces can, in fact, be done without invoking the diffeomorphism pseudogroup. Nevertheless, in all examples we have treated, the inclusion of the canonical $1$-form $\eta_0^4$ on the parameter space leads to an immediate identification of the final invariant arclength element. More generally, the restricted reparametrization equivalence problem does require the introduction of suitable $1$-forms that characterize the relevant pseudogroup.
 \end{rem}
 
 \begin{rem}
@@ -4611,7 +4645,7 @@ The classical applications of moving frames to curves and surfaces in Euclidean,
     \end{itemize}
     For example, in the reparametrization problem above with $\pzcG=\mathpzc{Diff}(\bbR)\times\rmE_2$, the parameter $v$ is the first-order jet $\tau'(t)$ of the reparametrization $\wb t=\tau(t)$, and $v\dd t$ is the corresponding form $\sigma$.
 
-    Finally, note that all of this concerns submanifolds under a \emph{given} pseudogroup action. Equivalence problems whose \emph{symmetry} pseudogroups are infinite-dimensional, such as $G$-structures of infinite type, need no such extension: Cartan's equivalence method treats them directly (see \S\ref{sec: cartan equiv method}, and in particular Example~\ref{ex shear structures II}). How the method terminates in this case is explained in Remark~\ref{rem equivalence as eds}, in terms of exterior differential systems.
+    Finally, note that all of this concerns submanifolds under a \emph{given} pseudogroup action. Equivalence problems whose \emph{symmetry} pseudogroups are infinite-dimensional, such as $G$-structures of infinite type, need no such extension: Cartan's equivalence method treats them directly (see \S\ref{sec: cartan equiv method}, and in particular Example~\ref{ex shear structures II}), though they also fit this framework, as sections of a bundle acted on by local diffeomorphisms \cite{Valiquette}. How the method terminates in this case is explained in Remark~\ref{rem equivalence as eds}, in terms of exterior differential systems.
 \end{rem}
 
 
@@ -4629,7 +4663,16 @@ The classical applications of moving frames to curves and surfaces in Euclidean,
     \end{enumerate}
     The method is not tied to particular groups or geometries: it applies to essentially every (namely, locally effective) Lie group action on $M$, and to all submanifolds except a small (non-generic) and precisely characterized set of ``totally singular'' submanifolds on which no moving frame of any order exists. These submanifolds are characterized by having too many symmetries, and dividing by the symmetries reduces their congruence problem to one of the same kind for a smaller group. This generality is what makes it so amenable to deriving general and powerful results about equivalence problems.
 
-    Throughout, the group parameters are handled in the same way. A moving frame is a choice of the group parameters as functions of the point, so before they are chosen we treat them as additional coordinates, on the product $G\times M$ or $G\times\rmJ^r$, and, over a submanifold $S=i(X)$, on its pullback $G\times X$. On $G\times M$ and $G\times\rmJ^r$, the group $G$ acts freely whatever its action on the base (``regularization''), its invariants are explicit, and the normalization equations are equations on these products. Normalizing all the group parameters cuts out the graph of a moving frame, along which the invariant objects on the product come down to $M$, $\rmJ^r$ or $X$; normalizing only some of them, as the algorithm of \S\ref{sec: moving coframes I} does one at a time, cuts out an invariant subbundle, such as the bundles $P_0$ and $P_1$ there.
+    Two groups are at work here, not one. A submanifold $S=i(X)$ is given by an immersion $i:X\to M$, and congruence allows both a transformation $g\in G$ and a change $\psi$ of the parameters. So we are classifying immersions under the product $G\times\mathpzc{Diff}(X)$, whose factors act by
+    \[i\mapsto g\circ i\circ\psi^{-1}\]
+    and commute with each other. The method treats them separately and in different ways.
+    \begin{itemize}
+        \item \emph{Dividing by $\mathpzc{Diff}(X)$ at the level of jets} (the beginning of step~2). The jets of submanifolds are the jets of immersions up to reparametrizations, so all functions on $\rmJ^r$ are invariant under $\mathpzc{Diff}(X)$ from the start. On $\rmJ^r$ only $G$ is left.
+        \item \emph{Eliminating $G$} (steps~1 and~2 and the first half of step~3). This is the task of the moving frame $\rho$, the normalization of the group parameters, the slice, and the $d=\dim G$ Maurer-Cartan forms. Their outcome is a collection of functions and $1$-forms on $X$ that determines $S$ up to the action of $G$.
+        \item \emph{Comparing the results up to $\mathpzc{Diff}(X)$} (the second half of step~3). The functions and forms obtained for $S$ and $\wb S$ live on two different parameter spaces, and it remains to find a diffeomorphism $\psi$ between them that matches these data. This is the equivalence problem for extended coframes, and it is the reason for singling out $p=\dim X$ forms, the \emph{semibasic} ones: they provide a coframe on $X$, w.r.t.\ which functions on $X$ can be differentiated without a choice of parameters.
+    \end{itemize}
+
+    Throughout, the group parameters of $G$ are handled in the same way. A moving frame is a choice of the group parameters as functions of the point, so before they are chosen we treat them as additional coordinates, on the product $G\times M$ or $G\times\rmJ^r$, and, over a submanifold $S=i(X)$, on its pullback $G\times X$. On $G\times M$ and $G\times\rmJ^r$, the group $G$ acts freely whatever its action on the base (``regularization''), its invariants are explicit, and the normalization equations are equations on these products. Normalizing all the group parameters cuts out the graph of a moving frame, along which the invariant objects on the product come down to $M$, $\rmJ^r$ or $X$; normalizing only some of them, as the algorithm of \S\ref{sec: moving coframes I} does one at a time, cuts out an invariant subbundle, such as the bundles $P_0$ and $P_1$ there.
 \end{intu*}
 
 A cross-section of the orbits can exist only where the orbits fit together like the leaves of a foliation: they should have the same dimension, and none of them should return to accumulate on itself, as an irrational winding of a torus does.
@@ -4914,6 +4957,20 @@ The equivalence of jets in the definition depends only on the $r$-jet of $\psi$ 
 
 We introduce local coordinates $\bf{z}=(\bf x,\bf u)$ on $M$, considering the first $p$ components $\bf{x}=(x^1,\ldots,x^p)$ as independent variables, and the latter $s=n-p$ components $\bf u=(u^1,\ldots,u^s)$ as dependent variables. Splitting the coordinates this way has the effect of locally identifying $M$ with an open subset of a bundle $E=X\times U\cong \bbR^p\times\bbR^s$. Sections $\bf u=\bf f(\bf x)$ of $E$ correspond to $p$-dimensional submanifolds $S$ that are transverse w.r.t.\ the horizontal forms $\dd\bf x=(\dd x^1,\ldots,\dd x^p)$. The induced coordinates on the jet bundle $\rmJ^r$ are denoted by $\bf z^{(r)}=(\bf x,\bf u^{(r)})$, with components $u^\alpha_J$ representing the partial derivatives of the dependent variables w.r.t.\ the independent variables up to order $r$.\label{notation jet coordinates} Here, $J=(j_1,\ldots,j_p)$ ranges over $0\leq j_\nu \leq r$ and $|J|=j_1+\cdots+j_p\leq r$. The $(\bf x,\bf u^{(r)})$ define local coordinates on the open, dense subbundle $\rmJ^r E\subset \rmJ^r$ determined by the $r$-jets of transverse submanifolds, or, equivalently, local sections of $E$: a transverse submanifold $S$ is locally the graph of a function $\bf u=\bf f(\bf x)$, the parametrization $\bf x\mapsto(\bf x,\bf f(\bf x))$ is a distinguished representative of each class, and $\rmj^r_mS$, $m=(\bf x_0,\bf f(\bf x_0))$, has the coordinates $u^\alpha_J=\partial^J f^\alpha(\bf x_0)$. In the limit, we let $\bf z^{(\infty)}=(\bf x,\bf u^{(\infty)})$ denote the corresponding coordinates on $\rmJ^\infty E\subset \rmJ^\infty$, defined as the usual projective limit of $\cdots \to \rmJ^{r+1}E\to \rmJ^r E\to\cdots\to \rmJ^0 E=E$.
 
+Passing from jets of immersions to jets of submanifolds divides by the reparametrizations, and the coordinates $(\bf x,\bf u^{(r)})$ do this by a normalization, just as a moving frame does for $G$.
+
+\begin{example}[Graphs as normalized parametrizations]\label{ex graph normalization}
+    Let the local diffeomorphisms $\psi$ between open subsets of $\bbR^p$ act on the transverse immersions $i:\bbR^p\supset X\to M$ by $i\mapsto i\circ\psi^{-1}$. By transversality, $\bf x\circ i$ is a local diffeomorphism, and
+    \[\bf x\circ\left(i\circ\psi^{-1}\right)=(\bf x\circ i)\circ\psi^{-1},\]
+    so $i\mapsto\bf x\circ i$ is equivariant like a right moving frame. The corresponding slice consists of the immersions with $\bf x\circ i=\id$, i.e., the graph parametrizations $\bf x\mapsto(\bf x,\bf f(\bf x))$, and $i\circ(\bf x\circ i)^{-1}$ is the representative of $i$ on the slice. As in Theorem~\ref{thm 4.5 OlverCo2}, its jet coordinates $(\bf x,\bf u^{(r)})$ form a complete system of invariants, now under $\mathpzc{Diff}(X)$. For example, for a plane curve $t\mapsto(x(t),u(t))$ we obtain $x$, $u$, and
+    \[u_x=\frac{u_t}{x_t},\qquad u_{xx}=\frac{x_tu_{tt}-u_tx_{tt}}{x_t^3},\quad\ldots,\]
+    which do not depend on the choice of the parameter $t$.
+
+    The transformations in $G$ do not preserve this slice. Let $i$ be the graph parametrization of $S$, and suppose that $g\cdot S$ is still transverse, i.e., locally still the graph of some smooth function $\wb{\bf f}$. This is so locally for $g$ close to $e$; otherwise, the jet of $g\cdot S$ leaves the coordinate chart $\rmJ^r E$. But even when $g\cdot S$ is a graph, its parametrization $g\circ i$ is in general not the graph parametrization $\bf x\mapsto\left(\bf x,\wb{\bf f}(\bf x)\right)$, because the point $g\cdot i(\bf x)$ lies not over $\bf x$ but over $\psi_g(\bf x)$, where
+    \[\psi_g=\bf x\circ g\circ i.\]
+    By transversality, $\psi_g$ is a local diffeomorphism. We call it the \emph{compensating reparametrization}, since $g\circ i\circ\psi_g^{-1}$ is the graph parametrization of the same submanifold $g\cdot S$. On jets of maps, $G$ acts by the ordinary chain rule. The implicit differentiation in the formulas for its action on $\rmJ^r$ is entirely due to $\psi_g$.
+\end{example}
+
 \begin{defn}[Contact bundle]
     A differential form $\theta$ on the jet space $\rmJ^r$ is called a contact form if it is annihilated by all prolonged submanifolds, i.e., $\left(i^{(r)}\right)^\ast\theta=0$ for every immersion $i:X\to M$ of a $p$-manifold $X$.
 
@@ -4930,16 +4987,29 @@ The semibasic component is all that a submanifold can see of a form: since conta
 \[\left(i^{(r)}\right)^\ast\omega=\left(i^{(r+1)}\right)^\ast\omega_M\label{eq semibasic pullback}\]
 for every immersion $i:X\to M$ transverse w.r.t.\ $\dd\bf x$. Moreover, the forms $\dd x^i$ pull back to a coframe on $X$, and hence so do any $p$ linearly independent semibasic forms. So for the study of $p$-submanifolds, a full coframe on the jet space is not needed; $p$ semibasic forms suffice.
 
+The semibasic forms are the part of the calculus on $\rmJ^r$ that takes care of the reparametrizations. Since $(i\circ\psi)^{(r)}=i^{(r)}\circ\psi$, the functions and forms on $X$ obtained from $\rmJ^r$ by the pullback along $i^{(r)}$ are transformed by $\psi^\ast$ when $i$ is replaced by $i\circ\psi$. The partial derivatives of such a function w.r.t.\ the parameters on $X$ do not have this property. Its coframe derivatives do, if the coframe on $X$ is itself pulled back from $\rmJ^r$, and such a coframe is the same as $p$ linearly independent semibasic forms.
+
 The semibasic component of the differential of a differential function $f\in C^\infty(\rmJ^r)$ is its \emph{total differential}
 \[\dd_M f=\sum_{i=1}^p (D_i f)\dd x^i \quad \in\Omega^1(\rmJ^{r+1}),\qquad D_i=\frac{\partial}{\partial x^i}+\sum_{\alpha=1}^s\sum_J u^\alpha_{J+1_i}\frac{\partial}{\partial u^\alpha_J},\]
 where $D_i$ is the usual total derivative w.r.t.\ $x^i$, which can be viewed as a vector field on $\rmJ^\infty E$.
-% Commented out (condensed): bigrading
-% The splitting of $\T^\ast\rmJ^\infty$ induces a \emph{bi-grading} of the space of differential forms on $\rmJ^\infty$, i.e., the assignment of \emph{separate} semibasic and vertical integer degrees of forms along with two exterior derivatives raising them independently. Indeed, the exterior derivative $\dd$ on $\rmJ^\infty$ naturally splits into semibasic and vertical components, $\dd =\dd_M+\dd_\calV$, where $\dd_M$ increases the semibasic degree and $\dd_\calV$ increases the vertical degree. Closure, $\dd\circ\dd=0$, implies that $\dd_M\circ\dd_M=\dd_\calV\circ\dd_\calV=0$, while $\dd_M\circ\dd_\calV=-\dd_\calV\circ\dd_M$. In particular, the semibasic or \emph{total differential} $\dd_M$ of a differential function $f\in C^\infty(\rmJ^r)$ is the semibasic $1$-form 
-% \[\dd_M f=\sum_{i=1}^p (D_i f)\dd x^i \quad \in\Omega^1(\rmJ^{r+1}),\]
-% where
-% \[D_i=\frac{\partial}{\partial x^i}+\sum_{\alpha=1}^s\sum_J u^\alpha_{J+1_i}\frac{\partial}{\partial u^\alpha_J}\]
-% denotes the usual total derivative w.r.t.\ $x^i$, which can be viewed as a vector field on $\rmJ^\infty E$. Similarly, the vertical differential of a function $f(\bf x,\bf u^{(r)})$ is the contact form 
-% \[\dd_\calV f=\sum_{\alpha=1}^s\sum_K \frac{\partial f}{\partial u^\alpha_K}\theta^\alpha_K.\]
+
+\begin{rem}[Flatness of the Cartan distribution]\label{rem flatness cartan distribution}\index{Variational bicomplex}
+    Since $u^\alpha_{J+1_i+1_j}$ is symmetric in $i$ and $j$, the coframe $\{\dd x^i,\theta^\alpha_J\}$ on $\rmJ^\infty E$ has the structure equations
+    \[\dd(\dd x^i)=0,\qquad \dd\theta^\alpha_J=\sum_{i=1}^p\dd x^i\wedge\theta^\alpha_{J+1_i}.\label{eq structure equations infinite jets}\]
+    Let us say that a form has \emph{bidegree} $(k,l)$ if it is a combination of products of $k$ of the forms $\dd x^i$ and $l$ contact forms. No terms $\dd x^i\wedge\dd x^j$ appear in $\dd\theta^\alpha_J$, so $\dd$ maps forms of bidegree $(k,l)$ to sums of forms of bidegrees $(k+1,l)$ and $(k,l+1)$. Denoting these two components by $\dd_M$ and $\dd_\calV$, we have $\dd=\dd_M+\dd_\calV$. On functions, $\dd_M$ is the total differential and
+    \[\dd_\calV f=\sum_{\alpha=1}^s\sum_J\frac{\partial f}{\partial u^\alpha_J}\theta^\alpha_J.\]
+    The components of $\dd^2=0$ of different bidegrees vanish separately:
+    \[\dd_M^2=0,\qquad \dd_M\dd_\calV+\dd_\calV\dd_M=0,\qquad \dd_\calV^2=0.\label{eq bicomplex identities}\]
+    The forms on $\rmJ^\infty E$ with these two anticommuting differentials are known as the \emph{variational bicomplex}. The first identity says that the total derivatives commute, since
+    \[\dd_M^2f=\sum_{i<j}\left([D_i,D_j]f\right)\dd x^i\wedge\dd x^j,\]
+    i.e., that the Cartan distribution $\calC^\infty$, which is spanned by the $D_i$, is involutive (Remark~\ref{rem infinite jets}).
+
+    The structure equations \eqref{eq structure equations infinite jets} have constant coefficients, just like the Maurer-Cartan equations \eqref{eq 5.5.4 RS1 MC in coords}. In fact, they are the Maurer-Cartan equations of a group. Let $E=\bbR^p\times\bbR^s$, and let $H_r$ be the vector space of polynomial maps $f:\bbR^p\to\bbR^s$ of degree at most $r$. The transformations $(\bf x,\bf u)\mapsto(\bf x+\bf a,\bf u+f(\bf x))$ with $\bf a\in\bbR^p$, $f\in H_r$ form a group $\bbR^p\ltimes H_r$. Its prolonged action on $\rmJ^rE$,
+    \[(x^i,u^\alpha_J)\mapsto\left(x^i+a^i,u^\alpha_J+\partial^Jf^\alpha(\bf x)\right),\]
+    is simply transitive, since a polynomial of degree at most $r$ is determined by its $r$-jet at a point, which can be arbitrary. It preserves the forms $\dd x^i$, the contact forms $\theta^\alpha_J$ with $|J|<r$, and the forms $\dd u^\alpha_J$ with $|J|=r$. So $\rmJ^rE$ is identified with the group $\bbR^p\ltimes H_r$, and these forms are its Maurer-Cartan coframe. For example, for $p=s=r=1$ the only nontrivial equation is $\dd\theta=\dd x\wedge\dd u_x$, and the group is that of the upper unitriangular $3\times3$ matrices.
+
+    As $r\to\infty$, polynomials are replaced by formal power series, which form an abelian group $H_\infty$, and only the forms $\dd x^i$ and $\theta^\alpha_J$ remain. Thus, except for the infinite dimension of the group, $\rmJ^\infty E\to\bbR^p$ is the Klein geometry $\bbR^p\ltimes H_\infty\to\left(\bbR^p\ltimes H_\infty\right)\slash H_\infty$, and \eqref{eq structure equations infinite jets} is the structure equation $\dd\eta+\frac12[\eta,\eta]=0$ of a locally Klein geometry (\S\ref{sec: locally Klein geom}) for the form $\eta$ with the components $\dd x^i$ and $\theta^\alpha_J$. In this sense the Cartan distribution is ``flat''. Additional terms $\dd x^i\wedge\dd x^j$ in $\dd\theta^\alpha_J$ would violate this equation, and $\dd$ would acquire a third component, of bidegree $(2,-1)$.
+\end{rem}
 
 % Commented out (condensed): total differential operators
 % \begin{defn}[Total differential operator]
@@ -4953,8 +5023,6 @@ where $D_i$ is the usual total derivative w.r.t.\ $x^i$, which can be viewed as 
 %     \[\calD=\sum_{i=1}^p Q_i\left(\bf x,\bf u^{(r)}\right)D_i,\]
 %     where $Q_1,\ldots,Q_p$ are differential functions.
 % \end{prop}
-%
-% The existence of two differentials $\dd_M,\dd_\calV$ is the foundation of the \emph{variational bicomplex} that is of fundamental importance in the study of the geometry of jet bundles, differential equations and the calculus of variations.
 
 \PRLsep
 
@@ -5033,6 +5101,12 @@ functionally independent differential invariants of order $\leq r$ near any poin
 % \end{tikzcd}\label{eq 4.17 OlverCo2}\]
 % The moving frame $\rho$ must, of course, be defined in a neighborhood of some subset $U\subset S$ of the submanifold. As before, we can consider left or right moving frames on $S$, and, as usual, they are related to each other via inversion.
 
+\begin{intu*}
+    Here the normalization method parts ways with the algorithm of \S\ref{sec: moving coframes I}. There, the group parameters were normalized a few at a time, alternating with prolongations. Each step needed only the next few lifted invariants, which were read off as coefficients of linear dependencies among the restricted moving coframe forms, and the prolonged action was never computed. Here we go directly to an order $r$ at which the prolonged action is locally free and normalize all the group parameters at once. For this we need all the lifted invariants of order at most $r$, i.e., the prolonged action itself, which we compute by implicit differentiation. The price is longer formulas, since all of the group parameters are carried through every differentiation instead of being partially eliminated along the way.
+
+    What we gain is generality. Cartan's algorithm normalizes the lifted invariants as soon as they appear, so it splits into branches, and at a jet where the chosen normalization fails, one has to find another one by hand. In the regularized method the order $r$ is ours to choose: a jet at which the action is not yet locally free may become regular at a higher order, and near every regular jet there is a moving frame, which produces all the differential invariants of order at most $r$ at once (Theorem~\ref{thm 11.2 OlverCo2}). Only the jets that remain singular at every order are out of reach.
+\end{intu*}
+
 On the regular subset $\calV^r$ the prolonged action is locally free (Corollary~\ref{prop 9.6 OlverCo2}), so the free case treated in \S\ref{sec: moving coframes via reg} applies to the action $G^{(r)}\acts\calV^r$, with the jet space $\rmJ^r$ in place of $M$ and its lift $G\times\rmJ^r$ in place of $G\times M$; Theorem~\ref{thm 11.2 OlverCo2} below spells this out. In this manner, we shall construct higher-order moving frames, and with them the \emph{differential invariants} of the action, for all but the totally singular submanifolds of $M$. The only new ingredient is that the prolonged action is rarely given explicitly, while normalization needs it, in the form of the lifted invariants on $G\times\rmJ^r$. Computing them is our first task.
 
 We assume that $G$ acts locally effectively on subsets of $M$. For simplicity, we only discuss the right regularization of the prolonged group action on the jet bundle $\rmJ^r=\rmJ^r(M,p)$ corresponding to $p$-dimensional submanifolds of $M$. The left counterparts, as usual, can be obtained by applying the group inversion.
@@ -5061,7 +5135,7 @@ We assume that $G$ acts locally effectively on subsets of $M$. For simplicity, w
 
 The regularization of \S\ref{sec: moving coframes via reg} applies verbatim to the prolonged action: $G$ acts freely on $G\times\rmJ^r$ by $\left(h,z^{(r)}\right)\mapsto \left(hg^{-1},g^{(r)}\cdot z^{(r)}\right)$, and the invariant functions of this action are called \emph{lifted differential invariants}. A complete system of functionally independent lifted differential invariants is provided by the components of the $r$-th order evaluation map
 \[\mu^{(r)}\left(g,z^{(r)}\right)\coloneqq g^{(r)}\cdot z^{(r)},\]
-and by the Replacement Theorem~\ref{thm 3.7 OlverCo2}, an ordinary differential invariant $I$ is the same function of the lifted invariants as of the jet coordinates: $I\left(\mu^{(r)}\right)=I$. On $G\times\rmJ^r$ we write $\dd_\rmJ$ and $\dd_M$ for the differential and the total differential in the jet variables, with the group parameters held fixed.
+and by the Replacement Theorem~\ref{thm 3.7 OlverCo2}, an ordinary differential invariant $I$ is the same function of the lifted invariants as of the jet coordinates: $I\left(\mu^{(r)}\right)=I$. On $G\times\rmJ^r$, the operators $\dd_M$ and $\dd_\calV$ of Remark~\ref{rem flatness cartan distribution} are taken in the jet variables, with the group parameters held fixed, so that $\dd=\dd_M+\dd_\calV+\dd_G$.
 
 % Commented out (condensed): SE2 example (merged), infinite-order regularization
 % \begin{example}
@@ -5089,11 +5163,32 @@ and by the Replacement Theorem~\ref{thm 3.7 OlverCo2}, an ordinary differential 
 % Now the usual procedure can be used to compute invariant differential operators and to produce the full set of differential invariants. 
 
 % Most importantly, as usual, the differential $\dd_\rmJ$ can be further split into a ``horizontal'' and ``vertical'' components, $\dd_\rmJ=\dd_M+\dd_\calV$, according to an arbitrary local splitting of $\T\rmJ^\infty$, for example, one associated with a choice of jet coordinates. 
-The introduction of local independent and dependent coordinates $z=(\bf x,\bf u)$ on $M$ induces a local identification of $M$ with the total space of a trivial bundle $E=\bbR^p\times\bbR^s\to\bbR^p$. In the $(\bf x,\bf u)$ coordinates, we write $\mu=(\bf y,\bf v)$, where $\bf y=(y^1,\ldots,y^p)$ will be considered as ``lifted independent variables'' and $\bf v=(v^1,\ldots,v^s)$ as ``lifted dependent variables''. Let 
-\[\eta^i\coloneqq\dd_M y^i=\sum_{j=1}^p (D_j y^i)\dd x^j,\quad i=1,\ldots,p,\label{eq 10.7 OlverCo2}\]
-denote the semibasic differentials  of lifted independent variables. The coefficient matrix $\bf D \bf y=(D_j y^i)$ is obtained by total differentiation of the lifted invariants $\bf y$ treating the group parameters as constants, so the lifted semibasic forms $\bm\eta=(\bf D\bf y)\cdot\dd\bf x$ are defined on $G\times\rmJ^1$. The parameters are held fixed because the prolongation of a transformation $g$ is computed for one $g$ at a time. The group directions are not lost, however: the group differentials $\dd_G y^i$ are combinations of the Maurer-Cartan forms, which a moving frame pulls back to forms on the jet space, as in the algorithm of \S\ref{sec: moving coframes I}. The $\eta$'s are linearly independent iff the $y$'s have nonvanishing total Jacobian:
+The introduction of local independent and dependent coordinates $z=(\bf x,\bf u)$ on $M$ induces a local identification of $M$ with the total space of a trivial bundle $E=\bbR^p\times\bbR^s\to\bbR^p$. In the $(\bf x,\bf u)$ coordinates, we write $\mu=(\bf y,\bf v)$, where $\bf y=(y^1,\ldots,y^p)$ will be considered as ``lifted independent variables'' and $\bf v=(v^1,\ldots,v^s)$ as ``lifted dependent variables'' on $G\times\rmJ^r$.
+
+The lifted invariants describe where $g$ moves the points and jets of a submanifold. By Example~\ref{ex graph normalization}, this is only half of the action: if $S$ is the graph parametrized by $i(\bf x)=(\bf x,\bf f(\bf x))$, then $g$ also forces the compensating reparametrization $\psi_g=\bf x\circ g\circ i$, and to differentiate along $g\cdot S$ we need its differential. By the restriction of a function or form $\omega$ on $G\times\rmJ^r$ to $S$, for a fixed $g$, we mean its pullback along $\bf x\mapsto\left(g,i^{(r)}(\bf x)\right)$, and we denote it by $\restr{\omega}{S}$. The components of $\psi_g$ are the functions $y^i(g,\bf x,\bf f(\bf x))$, i.e., the restrictions of the lifted independent variables to $S$. By \eqref{eq semibasic pullback}, the differentials of these restrictions are the restrictions of the forms
+\[\eta^i\coloneqq\dd_M y^i=\sum_{j=1}^p (D_j y^i)\dd x^j,\quad i=1,\ldots,p.\label{eq 10.7 OlverCo2}\]
+So $\bm\eta=(\eta^1,\ldots,\eta^p)$ consists of the semibasic forms on $G\times\rmJ^1$ that satisfy
+\[\restr{\bm\eta}{S}=\psi_g^\ast\dd\bf x=\dd\psi_g\label{eq eta compensating}\]
+for every transverse $S$ and every fixed $g$, and this property determines them, since a semibasic form is determined by its restrictions to (prolonged) submanifolds. In coordinates, $\bm\eta=(\bf D\bf y)\cdot\dd\bf x$, where the matrix $\bf D \bf y=(D_j y^i)$ of total derivatives, computed with the group parameters treated as constants, restricts to the Jacobi matrix of $\psi_g$. The group directions are not lost, however: the group differentials $\dd_G y^i$ are combinations of the Maurer-Cartan forms, which a moving frame pulls back to forms on the jet space, as in the algorithm of \S\ref{sec: moving coframes I}.
+
+The basic properties of $\bm\eta$ are properties of $\psi_g$. First, the $\eta$'s are linearly independent iff the $y$'s have nonvanishing total Jacobian:
 \[\det\bf D\bf y=\frac{\bf D(y^1,\ldots,y^p)}{\bf D(x^1,\ldots,x^p)}=\det(D_j y^i)\neq 0.\]
-This holds at $\left(g,z^{(1)}\right)$ iff the transformed jet $g^{(1)}\cdot z^{(1)}$ is again the jet of a submanifold transverse to the coordinates, i.e., iff $g$ does not tilt the submanifold so that it ceases to be a graph over the $\bf x$-coordinates. We call $\bm\eta=(\eta^1,\ldots,\eta^p)$ the \emph{lifted semibasic coframe}.
+This means that $\psi_g$ is a local diffeomorphism, i.e., that $g\cdot S$ is again transverse. In terms of jets, this holds at $\left(g,z^{(1)}\right)$ iff $g^{(1)}\cdot z^{(1)}\in\rmJ^1 E$. There we call $\bm\eta$ the \emph{lifted semibasic coframe}.
+
+Second, compensating reparametrizations compose. Let us write $\psi_{g,S}$ to indicate the submanifold. The graph parametrization of $h\cdot S$ is $h\circ i\circ\psi_{h,S}^{-1}$, hence
+\[\psi_{gh^{-1},h\cdot S}=\bf x\circ gh^{-1}\circ h\circ i\circ\psi_{h,S}^{-1}=\psi_{g,S}\circ\psi_{h,S}^{-1}.\]
+The action of $h$ on $G\times\rmJ^1$ maps $\{g\}\times S$ to $\{gh^{-1}\}\times h\cdot S$, and the point of $S$ over $\bf x$ to the point of $h\cdot S$ over $\psi_{h,S}(\bf x)$. So the pullback of $\bm\eta$ by this action restricts to $S$ as
+\[\psi_{h,S}^\ast\,\psi_{gh^{-1},h\cdot S}^\ast\dd\bf x=\psi_{g,S}^\ast\dd\bf x,\]
+just like $\bm\eta$ itself. Their difference vanishes on all prolonged submanifolds, so \emph{the forms $\eta^i$ are $G$-invariant up to contact forms}. Since submanifolds do not see contact forms, this is the natural notion of invariance for forms on jet spaces. We already met it on $\rmJ^r E$ (Definition~\ref{def 5.25 OlverEquiv}), and now extend it to jets of submanifolds and to $G\times\rmJ^r$.
+
+\begin{defn}[Contact-invariant forms and coframes]\label{def contact invariant forms}\index{Contact-invariant form}\index{Contact-invariant coframe}
+    A differential $1$-form $\omega$ on $\rmJ^r$ or on $G\times\rmJ^r$ is called contact-invariant if for every $h\in G$, its pullback by the action of $h$ differs from $\omega$ by a contact form. Here, the contact forms on $G\times\rmJ^r$ are the combinations of the pullbacks of the contact forms on $\rmJ^r$.
+
+    A \emph{contact-invariant coframe} on $\rmJ^r$ or on $G\times\rmJ^r$ is a collection of $p$ linearly independent semibasic $1$-forms which are contact-invariant.
+\end{defn}
+
+Contact-invariant coframes are the jet space counterparts of the coframes on manifolds, but they span only the semibasic $1$-forms; a full coframe on the jet space requires additional forms. In particular, the lifted semibasic coframe $\bm\eta$ is contact-invariant.
+
 % Commented out (condensed): Prop. 10.7
 % This condition can be characterized geometrically as follows.
 %
@@ -5101,13 +5196,21 @@ This holds at $\left(g,z^{(1)}\right)$ iff the transformed jet $g^{(1)}\cdot z^{
 %     The semibasic $1$-forms $\bm\eta=(\bf D\bf y)\cdot\dd \bf x$ are linearly independent, $\eta^1\wedge\cdots\wedge\eta^p\neq 0$, on the open subset $W^{(1)}\subset P^{(1)}$ determined by the $1$-jets of submanifolds $S$ such that both $S$ and $g\cdot S$ are transverse w.r.t.\ the given coordinates on $M$. Thus, $W^{(1)}=\{(g,z^{(1)})\in G\times \rmJ^1 E\mid g^{(1)}\cdot z^{(1)}\in\rmJ^1 E\}$. At such points, we call $\bm\eta=(\eta^1,\ldots,\eta^p)$ \emph{the lifted (semibasic) contact-invariant coframe} for the given coordinate chart.
 % \end{prop}
 
-The corresponding invariant differential operators are easily found. We write the total differential of any function $f\in C^\infty(G\times\rmJ^\infty)$ in invariant form 
-\[\dd_Mf=\sum_{j=1}^p (\calE_jf)\eta^j\label{eq 10.9 OlverCo2}\]
-w.r.t.\ the lifted semibasic coframe. The corresponding total differential operators are $\bm\calE=(\bf D\bf y)^{-\top}\cdot\bf D$, or, explicitly, 
+What do we need such forms for? To normalize at order $r$, we need all the components of $\mu^{(r)}$, and it would be convenient to obtain the higher-order ones from those of lower order by differentiation. The total derivatives $D_i$ are not suitable for this: they are tied to the coordinates $\bf x$, which $G$ does not preserve, so they generally do not take invariants to invariants. Instead, we need $p$ linearly independent combinations $\calE_1,\ldots,\calE_p$ of the $D_i$ that commute with the action of $G$, i.e., invariant differential operators.
+
+Since a frame is determined by its dual coframe, we can look for the dual semibasic forms instead. The operators are invariant exactly when these forms make up a contact-invariant coframe, like the ones on $\rmJ^rE$ in Theorem~\ref{thm 5.41 OlverEquiv}. Indeed, $p$ linearly independent combinations $\calE_j$ of the $D_i$ and $p$ linearly independent semibasic forms $\eta^j$ determine each other by the formula
+\[\dd_Mf=\sum_{j=1}^p (\calE_jf)\eta^j,\quad f\in C^\infty(G\times\rmJ^\infty).\label{eq 10.9 OlverCo2}\]
+Let $h^\ast$ be the pullback by the action of $h\in G$. It preserves contact forms, so $h^\ast\dd_Mf=\dd_M(h^\ast f)$ up to contact forms, i.e.,
+\[\sum_{j=1}^p h^\ast(\calE_jf)\,h^\ast\eta^j=\sum_{j=1}^p \calE_j(h^\ast f)\,\eta^j\quad\text{up to contact forms}.\]
+Since the values of $\calE_1f,\ldots,\calE_pf$ at a point can be prescribed arbitrarily, all the $\calE_j$ commute with $h^\ast$ iff all the $\eta^j$ are preserved by $h^\ast$ up to contact forms. Note that it takes the whole coframe to determine each $\calE_j$; a single contact-invariant form is enough only for $p=1$.
+
+For the lifted semibasic coframe $\bm\eta$, the invariant differential operators are easily found from \eqref{eq 10.9 OlverCo2}. They are $\bm\calE=(\bf D\bf y)^{-\top}\cdot\bf D$, or, explicitly, 
 \[\calE_jf=\frac{\bf D(y^1,\ldots,y^{j-1},f,y^{j+1},\ldots,y^p)}{\bf D(y^1,\ldots,y^p)}=\sum_{i=1}^p Z^i_j(g,\bf x,\bf u^{(1)})D_i,\label{eq 10.10 OlverCo2}\]
-where $Z=(Z^i_j)=(\bf D\bf y)^{-1}$. Thus, we can identify the \emph{lifted invariant differential operator} $\calE_j=D_{y^j}$ with total differentiation w.r.t.\ the lifted invariant $y^j$; in particular, $\calE_j y^i=\delta^i_j$. Note that the lifted invariant differential operators do not involve differentiation w.r.t.\ the group parameters. A very important point is that, unlike the usual invariant differential operators, the lifted operators \emph{always} commute:
-\[[\calE_i,\calE_j]=0.\label{eq 10.11 OlverCo2}\]
-This follows from the closure of the semibasic differential, $\dd_M^2=0$, and is an immediate consequence of the fact that the lifted semibasic coframe \eqref{eq 10.7 OlverCo2} is the semibasic differential of lifted invariants. We let $\calE_K=\calE_1^{k_1}\cdots\calE_p^{k_p}$ denote the higher-order differential operators for multi-indices $K=(k_1,\ldots,k_p)$, $k_\nu\geq 0$; equation \eqref{eq 10.11 OlverCo2} shows that the order of the invariant differentiation is irrelevant.
+where $Z=(Z^i_j)=(\bf D\bf y)^{-1}$. Thus, we can identify the \emph{lifted invariant differential operator} $\calE_j=D_{y^j}$ with total differentiation w.r.t.\ the lifted invariant $y^j$; in particular, $\calE_j y^i=\delta^i_j$. On a submanifold $S$, by \eqref{eq eta compensating}, it is the partial derivative in the graph coordinates of $g\cdot S$, transported to $S$ by $\psi_g$:
+\[\calE_jf=\partial_{x^j}\left(f\circ\psi_g^{-1}\right)\circ\psi_g.\]
+Note that the lifted invariant differential operators do not involve differentiation w.r.t.\ the group parameters. A very important point is that, unlike the usual invariant differential operators, the lifted operators \emph{always} commute:
+\[[\calE_i,\calE_j]=0,\label{eq 10.11 OlverCo2}\]
+because partial derivatives do. Equivalently, the forms $\eta^i=\dd_My^i$ are closed under $\dd_M$, since $\dd_M^2=0$ (Remark~\ref{rem flatness cartan distribution}). We let $\calE_K=\calE_1^{k_1}\cdots\calE_p^{k_p}$ denote the higher-order differential operators for multi-indices $K=(k_1,\ldots,k_p)$, $k_\nu\geq 0$; equation \eqref{eq 10.11 OlverCo2} shows that the order of the invariant differentiation is irrelevant.
 
 % Commented out (condensed): Prop. 10.8
 % The lifted invariant differential operators can be used to compute higher-order lifted differential invariants. The basic result follows immediately from \eqref{eq 10.9 OlverCo2}, the contact-invariance of the forms $\bm\eta$, along with the fact that the prolonged group transformations preserve the contact ideal.
@@ -5118,19 +5221,26 @@ This follows from the closure of the semibasic differential, $\dd_M^2=0$, and is
 
 If we successively apply the invariant operators associated with the first $p$ lifted invariants $\bf y=(y^1,\ldots,y^p)$ to the remaining zeroth-order invariants $\bf v=(v^1,\ldots,v^s)$, we recover all the higher-order lifted invariants $\bf v^{(r)}$. Since $\mu^{(r)}=g^{(r)}\cdot z^{(r)}$, an alternative way of viewing this result is that the process of lifted invariant differentiation produces the explicit formulas for the prolonged group transformations, thereby implementing the standard process of implicit differentiation. 
 
-Here the normalization method parts ways with the algorithm of \S\ref{sec: moving coframes I}. There, the lifted invariants were read off as coefficients of linear dependencies among the restricted moving coframe forms, and the prolonged action was never computed. Here we compute the prolonged action itself, i.e., all the lifted invariants, by implicit differentiation, and only afterwards normalize.
-
 \begin{lem}\label{lem 10.9 OlverCo2}
     The components of the $r$-th order lifted invariant $\mu^{(r)}$ consist of the basic invariants $\bm\mu=(\bf y,\bf v)$ together with the higher-order lifted differential invariants 
     \[v^\alpha_K=\calE_K v^\alpha,\quad \alpha=1,\ldots,s,\; |K|\leq r.\]
 \end{lem}
 \begin{proof}
-    For fixed $g$, the diffeomorphism $\mu^{(r)}(g,\_)=g^{(r)}:\rmJ^r\to \rmJ^r$ is a contact transformation on the jet bundle, hence the pullback along it maps contact forms to contact forms. Now, 
-    \[\left(g^{(r)}\right)^\ast\theta^\alpha_K=\dd_\rmJ v^\alpha_K-\sum_{i=1}^p v^\alpha_{K+1_i}\dd_\rmJ y^i,\quad |K|\leq r-1.\label{eq 10.13 OlverCo2}\]
-    The right hand side will be a contact form iff its semibasic component vanishes, so that 
+    Fix $g$ and let $S$ be a transverse submanifold such that $g\cdot S$ is also transverse, i.e., locally the graph of some $\wb{\bf f}$. The lifted invariant $v^\alpha_K$ is the coordinate $u^\alpha_K$ of the transformed jet, and the point of $S$ over $\bf x$ is moved to the point of $g\cdot S$ over $\psi_g(\bf x)$. So on $S$ we have
+    \[v^\alpha_K=\left(\partial^K\wb f^\alpha\right)\circ\psi_g,\quad |K|\leq r.\]
+    By the chain rule and \eqref{eq eta compensating}, for $|K|\leq r-1$ the differential of this function on $S$ is $\sum_i\left(\partial^{K+1_i}\wb f^\alpha\circ\psi_g\right)\psi_g^\ast\dd x^i$, which is the restriction of $\sum_iv^\alpha_{K+1_i}\eta^i$. Since $S$ is arbitrary,
     \[\dd_M v^\alpha_K=\sum_{i=1}^pv^\alpha_{K+1_i}\eta^i,\quad |K|\leq r-1.\label{eq 10.14 OlverCo2}\]
-    Comparing with \eqref{eq 10.9 OlverCo2} completes the proof.
+    Comparing with \eqref{eq 10.9 OlverCo2}, we obtain $v^\alpha_{K+1_i}=\calE_iv^\alpha_K$, and the claim follows by induction on $|K|$.
 \end{proof}
+
+% Commented out: original proof of Lem. 10.9 via contact transformations
+% \begin{proof}
+%     For fixed $g$, the diffeomorphism $\mu^{(r)}(g,\_)=g^{(r)}:\rmJ^r\to \rmJ^r$ is a contact transformation on the jet bundle, hence the pullback along it maps contact forms to contact forms. Now, 
+%     \[\left(g^{(r)}\right)^\ast\theta^\alpha_K=\dd v^\alpha_K-\sum_{i=1}^p v^\alpha_{K+1_i}\dd y^i,\quad |K|\leq r-1.\label{eq 10.13 OlverCo2}\]
+%     The right hand side will be a contact form iff its semibasic component vanishes, so that 
+%     \[\dd_M v^\alpha_K=\sum_{i=1}^pv^\alpha_{K+1_i}\eta^i,\quad |K|\leq r-1.\label{eq 10.14 OlverCo2}\]
+%     Comparing with \eqref{eq 10.9 OlverCo2} completes the proof.
+% \end{proof}
 
 % Commented out (condensed): SE2 example (merged)
 % \begin{example}
@@ -5188,7 +5298,7 @@ Here the normalization method parts ways with the algorithm of \S\ref{sec: movin
 
 \PRLsep
 
-The construction of higher-order moving frames proceeds in direct analogy with the zeroth-order version. As usual, we only treat the case of a right moving frame for simplicity.
+Now that we can compute all the lifted invariants $\mu^{(r)}$, we can normalize them as in \S\ref{sec: moving coframes via reg}: once the prolonged action is locally free, setting $\dim G$ of them equal to suitable constants determines the group parameters as functions of the jet, i.e., a moving frame on $\rmJ^r$, and substituting these functions into the remaining lifted invariants produces the differential invariants. As usual, we only treat the case of a right moving frame for simplicity.
 
 \begin{defn}[Moving frame of order $r$]\index{Moving frame!of order $r$}
     For the jet space $\rmJ^r=\rmJ^r(M,p)$ of jets of $p$-dimensional submanifolds, an $r$-th order (right) moving frame is a (local) map $\rho^{(r)}:\rmJ^r\supset U\to G$ which is (locally) $G$-equivariant w.r.t.\ the prolonged action $G^{(r)}\acts \rmJ^r$ and the right multiplication action $h\mapsto h\cdot g^{-1}$ on $G$ itself. If $i:X\to M$ parametrizes a $p$-submanifold $S$ whose $r$-jets $i^{(r)}(x)$ lie in $U$, the restriction 
@@ -5276,8 +5386,6 @@ In terms of the invariant local coordinates $\mu^{(r)}=\left(y,v^{(r)}\right)$, 
 \end{aligned}\label{eq 11.7 OlverCo2}\]
 In the second formula, $l=\max(r,|K|)$. As above, some of these may be constant and/or functionally dependent due to normalization. However,  \eqref{eq 11.7 OlverCo2} do include a complete system of differential invariants, meaning that, provided $k\geq r$, any other $k$-th order differential invariant can be locally expressed as a function of the $J^i$ and $I^\alpha_K$ for $|K|\leq k$.
 
-This is the second point where the method differs from the algorithm of \S\ref{sec: moving coframes I}: there, the group parameters were normalized one at a time, alternating with prolongations, while here they are all normalized at once, on a jet space of sufficiently high order.
-
 \begin{example}\label{ex similarity normalization}
     Consider the elementary similarity group $G=\bbR_+\ltimes \bbR^2$ acting on $M=\bbR^2$ via 
     \[(x,u)\mapsto (\alpha x+a,\alpha^3 u+b).\label{eq 11.8 OlverCo2}\]
@@ -5293,6 +5401,14 @@ This is the second point where the method differs from the algorithm of \S\ref{s
     \[\wt J=0,\; \wt I_0=0,\; \wt I_1=\frac{u_x}{u_{xx}^2},\; \wt I_2=1,\quad \wt I_3=u_{xxx},\; \wt I_4=u_{xx}u_{xxxx},\]
     all of which are, naturally, functions of the previous normalized invariants on their common domain of definition. Note that the two moving frames correspond to different choices of slices on $\rmJ^2$, namely $\{(0,0,1,t)\}$ for \eqref{eq 11.10 OlverCo2} and $\{(0,0,\wt t,1)\}$ for \eqref{eq 11.11 OlverCo2}.
  \end{example}
+
+\begin{rem}[Space curves at points of zero curvature]\label{rem space curves zero curvature}
+    Raising the order also repairs the classical moving frame of a space curve. Let $\gamma$ be a curve in $\bbR^3$ parametrized by arclength $s$, under the action of $\SE_3$. The classical (left) moving frame consists of the point $\gamma$ and the orthonormal frame with $\bf{e}_1=\gamma_s$, $\bf{e}_2=\gamma_{ss}\slash\lVert\gamma_{ss}\rVert$ and $\bf{e}_3=\bf{e}_1\times\bf{e}_2$. It has order $2$, and it is undefined where the curvature $\kappa=\lVert\gamma_{ss}\rVert$ vanishes. No other moving frame of order $2$ exists there, since the rotations about the tangent line fix the $2$-jet.
+
+    Suppose that $\gamma_{ss}=0$ but $\gamma_{sss}\neq 0$ at some point. Differentiating $\langle\gamma_{ss},\gamma_s\rangle=0$, we find $\langle\gamma_{sss},\gamma_s\rangle=-\kappa^2$, so $\gamma_{sss}$ is normal to the curve at this point, and nontrivial small rotations about the tangent line move it. Hence, the $3$-jet is regular. A moving frame of order $3$ near it is obtained by using the normal component of $\gamma_{sss}$ instead of $\gamma_{ss}$:
+    \[\bf{e}_1=\gamma_s,\qquad \bf{e}_2=\frac{\gamma_{sss}+\kappa^2\gamma_s}{\left\lVert\gamma_{sss}+\kappa^2\gamma_s\right\rVert},\qquad \bf{e}_3=\bf{e}_1\times\bf{e}_2.\]
+    It is smooth along the curve, while the classical $\bf{e}_2$ jumps to its opposite as $\gamma_{ss}$ passes through zero. The curvature $\kappa$ is not smooth there either, and it is replaced by the two smooth invariants $\langle\gamma_{ss},\bf{e}_2\rangle$ and $\langle\gamma_{ss},\bf{e}_3\rangle$, whose squares add up to $\kappa^2$. If $\gamma_{sss}$ vanishes as well, we use the first derivative of $\gamma$ of order greater than $1$ that does not vanish at the point. This fails only where the curve has contact of infinite order with its tangent line.
+\end{rem}
 
 \begin{example}[Classical invariant theory]\label{ex gl2 normalization}
     Consider the action of $\GL_2(\bbR)$ on $E=\bbR^2$ with coordinates $(x,u)$ which lies at the heart of classical invariant theory:
@@ -5408,19 +5524,13 @@ In general, the isotropy group may act locally freely at some points of $S$ and 
 
 \PRLsep
 
-The second topic is the generation of differential invariants. A moving frame produces the normalized differential invariants of each order separately. To relate different orders to each other, and to generate all differential invariants from finitely many, one uses invariant differential operators; this method of constructing a complete system of differential invariants is due to Lie and Tresse. A total differential operator $\calD$ is said to be $G$-invariant if it commutes with the prolonged action of $G$. The most effective way to construct such operators relies on a suitably $G$-invariant basis for the semibasic $1$-forms on the jet space.
-
-\begin{defn}[Contact-invariant forms]\label{def semibasic contact inv coframe}
-    A differential $1$-form $\omega$ on $\rmJ^r$ is called contact-invariant if for every $g\in G$, we have $\left(g^{(r)}\right)^\ast\omega=\omega+\theta_g$ for some contact form $\theta_g$. A \emph{semibasic contact-invariant coframe} on $\rmJ^r$ is a collection of $p$ linearly independent semibasic $1$-forms which are contact-invariant under $G^{(r)}$.
-\end{defn}
-
-We shall omit the adjective ``semibasic'' when describing contact-invariant coframes. Contact-invariant coframes are the jet space counterparts of the differential geometric coframes discussed above. Note that a contact-invariant coframe spans only semibasic $1$-forms on $\rmJ^\infty$. A full coframe on $\rmJ^\infty$ requires additional forms.
+The second topic is the generation of differential invariants. A moving frame produces the normalized differential invariants of each order separately. To relate different orders to each other, and to generate all differential invariants from finitely many, one uses invariant differential operators; this method of constructing a complete system of differential invariants is due to Lie and Tresse. Unlike the lifted operators $\calE_j$, these must live on the jet space itself. By the same argument as for the $\calE_j$, but without the group parameters, constructing $p$ linearly independent invariant operators on $\rmJ^r$ amounts to constructing a contact-invariant coframe on $\rmJ^r$.
 
 \begin{prop}
     If $I$ is a differential invariant, its semibasic differential $\dd_M I$ is a contact-invariant $1$-form.
 \end{prop}
 
-Thus, if we know $p$ suitably independent differential invariants, we can construct a semibasic contact-invariant coframe. However, this approach is usually not the best method for determining such coframes. If $F(\bf x,\bf u^{(r)})$ is any differential function, we can rewrite its semibasic differential in terms of the semibasic coframe $\{\omega^j\}$ as 
+Thus, if we know $p$ suitably independent differential invariants, we can construct a contact-invariant coframe. However, this approach is usually not the best method for determining such coframes. If $F(\bf x,\bf u^{(r)})$ is any differential function, we can rewrite its semibasic differential in terms of a contact-invariant coframe $\{\omega^j\}$ as 
 \[\dd_M F=\sum_{j=1}^p (\calD_j F)\omega^j.\label{eq 9.7 OlverCo2}\]
 The resulting $G$-invariant total differential operators $\calD_j$ are the jet space counterparts of the usual coframe derivatives $\partial/\partial\omega^j$. 
 
@@ -5440,12 +5550,14 @@ The resulting $G$-invariant total differential operators $\calD_j$ are the jet s
 % As above, we use the local coordinates $\left(\bf x,\bf u^{(\infty)}\right)$ on $\rmJ^\infty$ and lifted coordinates $\left(g,y,v^{(\infty)}\right)$ on $P^{(\infty)}$. The pullback of the lifted contact-invariant coframe $\bm\eta=\dd_M \bm y$ under the moving frame section will produce a contact-invariant coframe, from which we can construct the required differential operators.
 %
 
-A moving frame provides such a coframe directly. We use the local coordinates $\left(\bf x,\bf u^{(\infty)}\right)$ on $\rmJ^\infty$ and the lifted coordinates $\left(g,y,v^{(\infty)}\right)$ on $G\times\rmJ^\infty$ as before. The pullback of the lifted semibasic coframe $\bm\eta=\dd_M \bm y$ under the moving frame section produces a contact-invariant coframe, from which we can construct invariant differential operators.
+A moving frame provides such a coframe directly. We use the local coordinates $\left(\bf x,\bf u^{(\infty)}\right)$ on $\rmJ^\infty$ and the lifted coordinates $\left(g,\bf y,\bf v^{(\infty)}\right)$ on $G\times\rmJ^\infty$ as before. The differentials $\bm\eta$ of the compensating reparametrizations are already contact-invariant, but they depend on the group element $g$. A moving frame chooses this element at every jet, which leaves a coframe on the jet space.
 
 \begin{defn}[Normalized contact-invariant coframe]\index{Contact-invariant coframe}
     The normalized contact-invariant coframe is the pullback of the lifted semibasic coframe:
-    \[\bm\varpi\coloneqq \left(\sigma^{(r)}\right)^\ast\bm\eta=\left(\sigma^{(r)}\right)^\ast\dd_M \bm y.\]
+    \[\bm\varpi\coloneqq \left(\sigma^{(r)}\right)^\ast\bm\eta=\left(\sigma^{(r)}\right)^\ast\dd_M \bf y.\]
 \end{defn}
+
+On a submanifold $S$, the value of $\bm\varpi$ at a point is thus the differential of the compensating reparametrization $\psi_g$ of Example~\ref{ex graph normalization} at this point, where $g$ is the value of the moving frame there. Each $\psi_g^\ast\dd x^i$ is closed, but $g$ varies from point to point, so in general the forms $\varpi^i$ are not closed on $S$.
 
 % Commented out (condensed): Lem. 12.6
 % \begin{lem}\label{lem 12.6 OlverCo2}
@@ -5455,7 +5567,7 @@ A moving frame provides such a coframe directly. We use the local coordinates $\
 %     In terms of our bundle coordinates (where $\rmJ^r$ becomes locally identified with a jet bundle $\rmJ^r E$), the transversality of $S=i(X)$ implies $z^{(r)}\in \rmJ^r E$. According to Proposition~\ref{prop 10.7 OlverCo2}, the $1$-forms $\bm\eta$ will be linearly independent at a point $(g,z^{(r)})\in G\times\rmJ^r E\subset P^{(r)}$ iff $g^{(1)}\cdot \pi^r_1(z^{(r)})\in\rmJ^1 E$, which automatically implies $g^{(r)}\cdot z^{(r)}\in\rmJ^r E$. Therefore, $\bm\varpi$ will be linearly independent iff $k^{(r)}=\rho^{(r)}(z^{(r)})\cdot z^{(r)}\in \rmJ^r E$. But, by construction, $k^{(r)}\in \Sigma^{(r)}$ is the slice representative of the orbit of $G^{(r)}$ through $z^{(r)}$, and hence lies in the coordinate chart $\rmJ^r E$ used to construct the moving frame.
 % \end{proof}
 
-Since the moving frame section $\sigma^{(r)}$ is equivariant and the forms $\bm\eta$ are invariant up to contact forms, $\bm\varpi$ is contact-invariant. It is a coframe wherever the matrix $P$ below is invertible, in particular near the jets of submanifolds whose slice representatives $\rho^{(r)}(z^{(r)})\cdot z^{(r)}$ are transverse to the chosen coordinates.
+Since the moving frame section $\sigma^{(r)}$ is equivariant and the forms $\bm\eta$ are contact-invariant, so is $\bm\varpi$. It is a coframe wherever the corresponding $\psi_g$ are local diffeomorphisms, i.e., at the jets $z^{(r)}$ whose slice representatives $\rho^{(r)}\left(z^{(r)}\right)\cdot z^{(r)}$ are transverse to the chosen coordinates.
 
 In local coordinates, the normalized $1$-forms $\bm\varpi$ are therefore obtained by using the moving frame to replace the group parameters in \eqref{eq 10.7 OlverCo2}, so 
 \[\varpi^i=\sum_{j=1}^p D_j y^i\left(\rho^{(r)}\left(x,u^{(r)}\right),x,u^{(r)}\right)\dd x^j=\sum_{j=1}^p P^i_j\left(x,u^{(r)}\right)\dd x^j,\label{eq 12.5 OlverCo2}\]
@@ -5467,17 +5579,24 @@ whose coefficient matrix $P=\left(\sigma^{(r)}\right)^\ast\bf D\bf y$ is the pul
 
 The invariant differential operators associated with the semibasic coframe \eqref{eq 12.5 OlverCo2} are obtained by normalizing the lifted invariant differential operators \eqref{eq 10.10 OlverCo2}, so that the $\calE_i$ on $G\times\rmJ^\infty$ project, via $\sigma^{(r)}$, to $G$-invariant total differential operators on $\rmJ^\infty$. In coordinates,
 \[\calD_i=\sum_{j=1}^p Q^j_i\left(x,u^{(r)}\right)D_j=\sum_{j=1}^p Z^j_i\left(\rho^{(r)}\left(x,u^{(r)}\right),x,u^{(1)}\right)D_j,\]
-where $Q=P^{-1}=\left(\sigma^{(r)}\right)^\ast Z$ can be constructed directly from \eqref{eq 10.10 OlverCo2}.
+where $Q=P^{-1}=\left(\sigma^{(r)}\right)^\ast Z$ can be constructed directly from \eqref{eq 10.10 OlverCo2}. So the $\calD_i$ are the operators \eqref{eq 9.7 OlverCo2} of the particular contact-invariant coframe $\bm\varpi$, and they are the lifted operators $\calE_i$ with the moving frame substituted for the group parameters.
+
+The difference between the two is in what they hold fixed. On a submanifold $S$, the operators $\calE_i$ use the same $g$ at all points: they are the partial derivatives in the graph coordinates of $g\cdot S$, and hence commute. At each point, the $\calD_i$ are also partial derivatives in the graph coordinates of some $g\cdot S$, but now $g$ is the value of the moving frame at this point. Since it varies along $S$, the $\calD_i$ are only a frame of vector fields on $S$, and in general they do not commute. For plane curves under $\SE_2$, for example, the operator $\calE$ of Example~\ref{ex se2 prolongation} is the derivative along the $x$-axis after the whole curve has been rotated by a fixed angle $\phi$. The moving frame rotates the tangent line at each point to the horizontal, $\tan\phi=-u_x$, and $\calE$ becomes the arclength derivative
+\[\calD=\frac{1}{\sqrt{1+u_x^2}}D_x=\frac{\dd}{\dd s}.\]
+
+On a function $F$ of the jet alone, the two agree: $\left(\sigma^{(r)}\right)^\ast(\calE_iF)=\calD_iF$. But if $L$ is a lifted invariant, then the normalized invariant $\left(\sigma^{(r)}\right)^\ast L$ also depends on the jet through the moving frame. The operator $\calD_i$ differentiates this dependence as well, while $\calE_i$ does not, so in general
+\[\calD_i\left(\left(\sigma^{(r)}\right)^\ast L\right)\neq\left(\sigma^{(r)}\right)^\ast(\calE_iL).\]
+In particular, $v^\alpha_{K+1_i}=\calE_iv^\alpha_K$ normalizes to $I^\alpha_{K+1_i}$, which is in general not $\calD_iI^\alpha_K$. In other words, differentiation along the submanifold does not commute with invariantization, i.e., with the evaluation of a function at the point of the slice lying on the same orbit. The two kinds of operators thus have different uses: the $\calE_i$ compute the prolonged action, and with it the normalized invariants of all orders, whereas the $\calD_i$ produce new differential invariants from known ones.
 
 These are also the invariant differential operators of step (g) of the algorithm of \S\ref{sec: moving coframes I}, found there as the duals of the final coframe forms; in Example~\ref{ex gl2 normalization}, for instance, $\varpi=\left(\sigma^{(2)}\right)^\ast\dd_My$ is the invariant arclength element of \S\ref{sec: moving coframes I} up to sign.
 
-Any invariant differential operator maps differential invariants to higher-order differential invariants, and thus, by iteration, produces hierarchies of differential invariants of arbitrarily large order. In this way, a complete list of differential invariants can be produced by successively differentiating a finite number of \emph{fundamental} differential invariants. We can thus rephrase our earlier statement about the existence of fundamental invariants.
+Any invariant differential operator maps differential invariants to higher-order differential invariants, and thus, by iteration, produces hierarchies of differential invariants of arbitrarily large order. In this way, a complete list of differential invariants can be produced by successively differentiating a finite number of \emph{fundamental} differential invariants. The following theorem makes this precise, combining the existence of a contact-invariant coframe (Theorem~\ref{thm 5.41 OlverEquiv}) with the generation of all differential invariants by the associated operators.
 
-\begin{thm}[{\cite[Thm.~5.49]{OlverEquiv}}]\label{thm 9.13 OlverCo2}
+\begin{thm}[{\cite[Thm.~9.13]{OlverCo2}}]\label{thm 9.13 OlverCo2}
     Suppose $G\acts M$ is a transformation group with order of stabilization $r$. Then, in a neighborhood of any regular jet $z^{(r)}\in\calV^r$, there exists a contact-invariant coframe $(\omega^1,\ldots,\omega^p)$, and corresponding invariant differential operators $\calD_1,\ldots,\calD_p$. If $I(z^{(k)})$ is a differential invariant, then so is $\calD_J I$ for any multi-index $J$. Moreover, there exists a \emph{complete system of functionally independent fundamental differential invariants} $I_1,\ldots,I_l$, of order at most $r+1$, such that, locally, every differential invariant can be written as a function of the differentiated invariants $\calD_{j_1} \cdots\calD_{j_k} I_\nu$, $\nu=1,\ldots,l$, $k\geq 0$, $1\leq j_1,\ldots,j_k\leq p$. 
 \end{thm}
 
-The commutation relations among the operators $\calD_j$, and the functional relations (syzygies) among the differentiated invariants that they produce, are worked out in \cite[\S 9]{OlverCo2}; the syzygies are classified in \cite[Thm.~13.4]{OlverCo2}.
+The commutation relations among the operators $\calD_j$, and the functional relations (syzygies) among the differentiated invariants that they produce, are worked out in \cite[\S 9]{OlverCo2}; the syzygies are classified in \cite{OlverPohjanpeltoDIA}.
 
 % Commented out: commutation formulas and syzygies.
 % The invariant differential operators coming from a general contact-invariant coframe do not necessarily commute. The commutation formulas \eqref{eq 8.10 OlverEquiv} for ordinary coframe derivatives are an immediate consequence of the closure identity $\dd^2=0$. Similarly, if $\bm\omega$ is the contact-invariant coframe, then 
@@ -5501,7 +5620,6 @@ The commutation relations among the operators $\calD_j$, and the functional rela
     Consider the similarity group \eqref{eq 11.8 OlverCo2}. Under the first-order moving frame \eqref{eq 11.10 OlverCo2}, the lifted semibasic form $\eta=\dd_M y=\alpha\dd x$ reduces to $\varpi=u_x^{-1/2}\dd x$. Similarly, the lifted invariant differential operator $\calE=\alpha^{-1}D_x$ reduces to $\calD=\sqrt{u_x}D_x$, which maps differential invariants to higher-order differential invariants. However, $\calD$ does not directly produce normalized invariants. For example, $v_{yy}$ normalizes to $I_2=u_x^{-1/2}u_{xx}$, but $v_{yyy}=\calE v_{yy}$ normalizes to $I_3=u_{xxx}$, which is not the same as $\calD I_2=u_{xxx}-\frac12u_x^{-1}u_{xx}^2$. The second-order moving frame \eqref{eq 11.11 OlverCo2} produces a different semibasic $1$-form, namely $\wt\varpi=u_{xx}^{-1}\dd x$, whose invariant differential operator $\wt\calD=u_{xx}D_x$ produces yet another hierarchy of differential invariants, which, naturally, are functions of the normalized differential invariants. The explicit formulae relating these alternative sets of invariants can be found by studying the \emph{syzygies} between the differential operators, see \cite[\S13]{OlverCo2}.
 \end{example}
 
-Thus the normalized operators $\calD_j$ are the operators \eqref{eq 9.7 OlverCo2} of the particular contact-invariant coframe $\bm\varpi$, and they are the lifted operators $\calE_j$ with the moving frame substituted for the group parameters. They should not be confused with invariantization: invariantization evaluates a function at the point of the slice lying on the same orbit, whereas the $\calD_j$ differentiate along the submanifold, and the two operations do not commute.
 % Commented out (condensed): three constructions
 % We have now met three constructions of invariant derivatives. Any contact-invariant coframe $\bm\omega$ defines invariant differential operators $\calD_j$ by \eqref{eq 9.7 OlverCo2}. The lifted coframe $\bm\eta=\dd_M\bf y$ defines the lifted operators $\calE_j$ on $P^{(\infty)}$, which generate the lifted invariants $v^\alpha_K$ (Lemma~\ref{lem 10.9 OlverCo2}). The normalized operators above are the first construction applied to the particular coframe $\bm\varpi$ that the second one provides. They should not be confused with invariantization: invariantization evaluates a function at the point of the slice lying on the same orbit, whereas the $\calD_j$ differentiate along the submanifold, and the two operations do not commute.
 
@@ -5575,9 +5693,13 @@ Thus the normalized operators $\calD_j$ are the operators \eqref{eq 9.7 OlverCo2
 \end{example}
 
 
-\section{Moving coframes and equivalence of submanifolds}\label{sec: equivalence of submanifolds}
+\section[Moving coframes and equivalence of submanifolds]{Moving coframes and\newline equivalence of submanifolds}\label{sec: equivalence of submanifolds}
 
-The invariants constructed so far are functions. To decide whether two submanifolds are congruent, we also need invariant $1$-forms. As in the algorithm of \S\ref{sec: moving coframes I}, a moving frame pulls back the Maurer-Cartan forms of $G$ to invariant forms, and Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local} then reduces the congruence of submanifolds to the equivalence of extended coframes on the parameter space, which was solved in \S\ref{sec: equiv of coframes}.
+We now have a moving frame $\rho$ of some order $r$ and the normalized invariants $I(z)=\rho(z)\cdot z$. Together they decide, locally, when two \emph{jets} are related by the group: $\bar z=g\cdot z$ for some $g\in G$ iff $I(\bar z)=I(z)$, and then $g=\rho(\bar z)^{-1}\rho(z)$. For two submanifolds $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ this is not enough. Let $\lambda$, $\bar\lambda$ be the restrictions of $\rho$ to them, and suppose that a diffeomorphism $\psi:X\to\wb X$ matches the values of the invariants. Then the jet of $S$ at every $x\in X$ is moved to the jet of $\wb S$ at $\psi(x)$ by the group element
+\[g(x)=\bar\lambda(\psi(x))^{-1}\lambda(x),\]
+which may depend on $x$, while for a congruence it has to be the same for all $x$. For example, the invariants of a circle under $\SE_2$ are constant, so they are matched by every diffeomorphism $\psi$ of the circle, but only the rotations come from the group.
+
+So we need to compare the moving frames themselves, up to a constant: $\bar\lambda\circ\psi=\lambda\cdot g^{-1}$. This is what the Maurer-Cartan forms are for. By Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local}, two maps into $G$ differ by a constant translation iff they pull back the Maurer-Cartan forms to the same forms. Thus, congruence is a condition on the invariants and on the pulled back Maurer-Cartan forms, in which $g$ no longer appears. This reduces it to the equivalence of extended coframes on the parameter space, which was solved in \S\ref{sec: equiv of coframes}.
 
 Since we work with right moving frames, we use right-invariant Maurer-Cartan forms: let $\bm\theta_G=(\theta^1_G,\ldots,\theta^d_G)$ be a basis of the right-invariant $1$-forms on $G$ (the components of $\dd g\,g^{-1}$ for a matrix group), so that $\rmR_g^\ast\bm\theta_G=\bm\theta_G$ for all $g\in G$. If $\rho$ is a right moving frame, then $\rho(g\cdot m)=\rho(m)g^{-1}$, so the forms $\rho^\ast\bm\theta_G$ are invariant under the action of $G$.
 
@@ -5706,9 +5828,9 @@ We now apply Theorem~\ref{thm 3.10 OlverCo2} to the prolonged action, whose gene
     \end{enumerate}
 \end{prop}
 \begin{proof}
-    (1) Let $\sigma$ be the moving frame section, so that $I^\alpha_K=\sigma^\ast v^\alpha_K$ and $\sigma^\ast\theta^\nu_G=\theta^\nu$. The differential on $G\times\rmJ^q$ splits as $\dd=\dd_\rmJ+\dd_G$, so by Theorem~\ref{thm 3.10 OlverCo2} for the prolonged action
-    \[\dd I^\alpha_K=\sigma^\ast\left(\dd_\rmJ v^\alpha_K\right)+\sum_{\nu=1}^d b^\alpha_{\nu,K}(I)\,\theta^\nu.\]
-    We take semibasic components. In $\dd_\rmJ v^\alpha_K$ the group parameters only occur in the coefficients, so the semibasic component of its pullback is $\sigma^\ast\left(\dd_Mv^\alpha_K\right)$. By \eqref{eq 10.14 OlverCo2}, $\dd_Mv^\alpha_K=\sum_iv^\alpha_{K+1_i}\eta^i$, which pulls back to $\sum_iI^\alpha_{K+1_i}\varpi^i$. The first formula is obtained in the same way from $\dd_My^i=\eta^i$.
+    (1) Let $\sigma$ be the moving frame section, so that $I^\alpha_K=\sigma^\ast v^\alpha_K$ and $\sigma^\ast\theta^\nu_G=\theta^\nu$. Since $\dd=\dd_M+\dd_\calV+\dd_G$, by Theorem~\ref{thm 3.10 OlverCo2} for the prolonged action
+    \[\dd I^\alpha_K=\sigma^\ast\left(\dd_M v^\alpha_K\right)+\sigma^\ast\left(\dd_\calV v^\alpha_K\right)+\sum_{\nu=1}^d b^\alpha_{\nu,K}(I)\,\theta^\nu.\]
+    We take semibasic components. Since $\sigma$ is a section over the jet space, it pulls the forms $\dd x^i$ and $\theta^\beta_J$ back to themselves. So the first term is semibasic, while the second is a contact form and drops out. By \eqref{eq 10.14 OlverCo2}, $\dd_Mv^\alpha_K=\sum_iv^\alpha_{K+1_i}\eta^i$, which pulls back to $\sum_iI^\alpha_{K+1_i}\varpi^i$. The first formula is obtained in the same way from $\dd_My^i=\eta^i$.
 
     (2) The coefficients of the forms $\theta^\nu_M$ in the $d$ equations form a $d\times d$ matrix. By \eqref{eq 3.8 OlverCo2}, it is the matrix of the group differentials of the $d$ normalized components of $\mu^{(r)}$ at the point $\sigma(z)$. It is invertible, because the normalization equations could be solved for the group parameters.
 \end{proof}
@@ -5773,6 +5895,7 @@ We now turn to the equivalence problem for submanifolds. Given submanifolds $S,\
 
 Fix an $r$-th order right moving frame $\rho=\rho^{(r)}:\calV^r\supset U\to G$, $r\geq 0$, with normalized differential invariants $I=I^{(r)}$, $I(z)=\rho(z)\cdot z$. For a $p$-submanifold $S=i(X)$ whose $r$-jet lies in $U$, consider its moving frame $\lambda=\rho\circ i^{(r)}:X\to G$ and its normalized invariants $J=I\circ i^{(r)}$. Since $z=\rho(z)^{-1}\cdot I(z)$, they determine the $r$-jet of $S$:
 \[i^{(r)}=\lambda^{-1}\cdot J.\]
+In \eqref{eq 7.1 OlverCo2} there are two unknowns, $g\in G$ and the reparametrization $\psi$, and $\lambda$ and $J$ react to them in different ways. If $i$ is replaced by $g\cdot i$, then $\lambda$ becomes $\lambda\cdot g^{-1}$ and $J$ does not change. If $i$ is replaced by $i\circ\psi$, then they become $\lambda\circ\psi$ and $J\circ\psi$, because $\rho$ and $I$ are defined on jets of submanifolds. We first eliminate $g$.
 
 \begin{lem}\label{lem congruence moving frame}
     Two $p$-submanifolds $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ whose $r$-jets lie in $U$, with $X$ connected, are locally congruent iff there is a local diffeomorphism $\psi:X\supset V\to\wb X$ such that 
@@ -5786,8 +5909,10 @@ Fix an $r$-th order right moving frame $\rho=\rho^{(r)}:\calV^r\supset U\to G$, 
 \end{proof}
 
 \begin{rem}
-    For the fixed parameter equivalence problem, we do not allow the reparametrization map $\psi$ in the equivalence condition \eqref{eq 7.1 OlverCo2}, which thus reduces to $\wb i(x)=g\cdot i(x)$, $x\in X$. By Lemma~\ref{lem congruence moving frame} with $\psi=\id_X$, the solution is that the pulled back forms and invariants must now be identical: $\bar\lambda^\ast\bm\theta_G=\lambda^\ast\bm\theta_G$ and $\bar J=J$.
+    For the fixed parameter equivalence problem, we do not allow the reparametrization map $\psi$ in the equivalence condition \eqref{eq 7.1 OlverCo2}, which thus reduces to $\wb i(x)=g\cdot i(x)$, $x\in X$. By Lemma~\ref{lem congruence moving frame} with $\psi=\id_X$, the solution is that the pulled back forms and invariants must now be identical: $\bar\lambda^\ast\bm\theta_G=\lambda^\ast\bm\theta_G$ and $\bar J=J$. In this problem, one can also use the moving frames of $G$ on the jet spaces $\rmJ^r(X,M)$ of maps. They produce additional invariants, such as the speed of a parametrized curve, which are not functions on the jets of submanifolds.
 \end{rem}
+
+The lemma completes the part of the problem that concerns $G$: no group element appears in \eqref{eq 7.2 OlverCo2}, and the forms $\lambda^\ast\bm\theta_G$ and functions $J$ on $X$ determine $S$ up to the action of $G$. What remains is a problem about $\mathpzc{Diff}(X)$ alone, namely to decide whether two such collections on $X$ and $\wb X$ are related by some diffeomorphism $\psi$.
 
 The $d$ forms $\lambda^\ast\bm\theta_G$ on the $p$-dimensional parameter space $X$ are not a coframe but an \emph{overdetermined} system of $1$-forms, just as the restricted moving coframe forms in the algorithm of \S\ref{sec: moving coframes I} satisfied linear dependencies. To apply the equivalence theorems for extended coframes, we pick $p$ of the forms as a coframe and record the coefficients of the dependencies as invariants. Note that $\lambda^\ast\bm\theta_G=\left(i^{(r)}\right)^\ast\bm\theta^{(r)}$ and $\dd J=\left(i^{(r)}\right)^\ast\dd I^{(r)}$ are pullbacks of the moving coframe $\varTheta^{(r)}$ of order $r$.
 
@@ -6006,6 +6131,46 @@ where $t$ is the differential invariant rank and $s$ is the differential invaria
 % \[q\binom{p+r}{r}<\dim G\leq p+q\binom{p+r}{r}=\dim\rmJ^r,\quad \text{where}\; q=\dim M-p.\label{eq 14.4 OlverCo2}\]
 % If $S$ is fully regular, then its differential invariant order is always bounded by either $r+p-1$ or, possibly, $r+p$; the latter case occurs only if all $r$-th order differential invariants are constant, and there is but one independent differential invariant appearing at each order $r+1\leq k\leq r+p$. In this context, it is instructive to reconsider the higher-order submanifold discussed in Example~\ref{ex 7.9 OlverCo2}.
 
+Let us collect the whole solution of the congruence problem for $p$-submanifolds of $M$ under the action of $G$. Steps 1--7 depend only on the action and on $p$, steps 8--10 eliminate $G$ from the problem for given submanifolds, and steps 11--12 solve the remaining problem on the parameter spaces.
+\begin{enumerate}
+    \item \emph{Effectiveness.} If $G$ does not act locally effectively on subsets of $M$, divide it by the subgroup that acts trivially.
+    \item \emph{Prolongation.} Pass to the action $G^{(r)}\acts\rmJ^r(M,p)$ on jets of submanifolds, which do not depend on a parametrization.
+    \item \emph{Regular jets.} Find the stabilization order, at which the generic orbits reach the dimension $d=\dim G$. Choose $r$ greater than or equal to it, and restrict to the regular jets $\calV^r$, where $G^{(r)}$ acts locally freely. Increasing $r$ may make more submanifolds regular.
+    \item \emph{Lifted invariants.} Compute $\mu^{(r)}=g^{(r)}\cdot z^{(r)}$ by applying the lifted invariant differential operators $\calE_j$ to $\bf v$ (Lemma~\ref{lem 10.9 OlverCo2}).
+    \item \emph{Normalization.} Set $d$ of the lifted invariants equal to suitable constants, i.e., choose a slice, and solve for the group parameters. The solution is a moving frame $\rho:\calV^r\supset U\to G$.
+    \item \emph{Differential invariants.} Substitute $g=\rho(z)$ into the lifted invariants. This produces the normalized invariants $I^{(q)}$, a complete system of differential invariants of order $\leq q$ for every $q\geq r$ (Theorem~\ref{thm 11.2 OlverCo2}).
+    \item \emph{Moving coframe.} Pull back the Maurer-Cartan forms to $\bm\theta^{(r)}=\rho^\ast\bm\theta_G$. Together with $I^{(r)}$ and $\dd I^{(r)}$, they characterize the action of $G$ (Lemma~\ref{lem 12.2 OlverCo2}).
+    \item \emph{Regular submanifolds.} Check that the $r$-jets of $S=i(X)$ and $\wb S=\wb i\left(\wb X\right)$ lie in $U$. Totally singular submanifolds are first divided by their symmetries (Proposition~\ref{prop reduction by symmetries}).
+    \item \emph{Elimination of $G$.} Restrict the moving frame to $S$ and $\wb S$. They are locally congruent iff some $\psi:X\to\wb X$ matches the forms $\lambda^\ast\bm\theta_G$ and the invariants $J^{(r)}$ (Lemma~\ref{lem congruence moving frame}).
+    \item \emph{Coframe on $X$.} Choose $p$ of the forms, the same for $S$ and $\wb S$, that restrict to coframes $\bm\omega$ and $\wb{\bm\omega}$. The remaining forms are $\sum_jK^k_j\omega^j$, where the $K^k_j$ are differential invariants of order $\leq r+1$ (Proposition~\ref{prop 14.4 OlverCo2}). All the data are now contained in the extended coframe $\varUpsilon_{r+1}=\left\{\bm\omega,J^{(r+1)}\right\}$ (Lemma~\ref{lem 7.5 OlverCo2}).
+    \item \emph{Order and rank.} Increase $q$ until the rank of $\varUpsilon_q$ stops growing. This gives the order $s$ and the rank $t$ of $S$. The new invariants at each step come from the coframe derivatives w.r.t.\ $\bm\omega$, i.e., from the invariant differential operators $\calD_j$.
+    \item \emph{Comparison.} If $S$ and $\wb S$ are fully regular, they are locally congruent iff they have the same order $s$ and their classifying manifolds of order $s+1$ overlap (Theorem~\ref{thm 14.9 OlverCo2}). The isotropy group of $S$ has dimension $p-t$ (Theorem~\ref{thm 14.7 OlverCo2}).
+\end{enumerate}
+
+\begin{example}[Plane curves under $\SE_2$]\label{ex se2 all steps}
+    For curves in $\bbR^2$ under $\SE_2$, the action is effective, and the prolonged action is already locally free on all of $\rmJ^1$, so we take $r=1$ (steps 1--3). The lifted invariants were computed in Example~\ref{ex se2 prolongation}, and the moving frame and the forms $\bm\theta$ in Example~\ref{ex se2 normalization} and \eqref{eq 6.6 OlverCo2}. The remaining steps are as follows.
+    \begin{center}
+        \renewcommand{\arraystretch}{1.3}
+        \begin{tabular}{r|l}
+            Step & Result\\\hline
+            5 & $y=v=v_y=0$, hence $\tan\phi=-u_x$\\
+            6 & $I^{(1)}$ is constant, $I^{(2)}$ adds the curvature $\kappa$, $I^{(3)}$ adds $\kappa_s$\\
+            7 & $\theta^1,\theta^2,\theta^3$ from \eqref{eq 6.6 OlverCo2}\\
+            8 & all curves are regular\\
+            9, 10 & $\omega=\lambda^\ast\theta_G^2=-\dd s$,\quad $\lambda^\ast\theta_G^1=\kappa\,\omega$,\quad $\lambda^\ast\theta_G^3=0$\\
+            11 & $\varUpsilon_2=\{\omega,\kappa\}$ is involutive, of rank $1$ if $\kappa_s\neq0$ and $0$ if $\kappa_s\equiv0$\\
+            12 & compare the curves parametrized by $(\kappa,\kappa_s)$
+        \end{tabular}
+    \end{center}
+    Here $s$ is the arclength, while the differential invariant order of every such curve is $2$. The curves of rank $0$ are the lines and the circles, whose isotropy groups are $1$-dimensional.
+\end{example}
+
+\begin{rem}[Steps combined by the practical algorithm]\label{rem steps combined}
+    Cartan's procedure, in the form of \S\ref{sec: moving coframes I}, goes through the same steps, but it combines steps 2--7 and 10 into a single loop. It starts with a moving frame of order zero, which is a partial normalization (step 5) of the lifted invariants of order zero only. It then pulls back the Maurer-Cartan forms at once (step 7), while some group parameters are still free, and restricts them to submanifolds, which raises the order by one (step 2). The coefficients of the linear dependencies among the restricted forms (step 10) are lifted invariants of the next order (step 4). Normalizing them eliminates some of the remaining parameters (step 5), and the loop repeats.
+
+    The stabilization order (step 3) does not have to be known in advance: the loop ends when no group parameters are left. The coefficients of the last dependencies no longer depend on the group parameters, so they are the differential invariants $K^k_j$ (step 6). If some parameters can never be eliminated, the submanifold is singular to all orders (step 8). Steps 11 and 12 are the same in both methods.
+\end{rem}
+
 \begin{example}[{\cite[Examples~7.9, 14.8]{OlverCo2}}]\label{ex 7.9 OlverCo2}
     Consider the abelian Lie group $G=\bbR^3$ acting by translation on $M=\bbR^3$. The action is free, so we can take $r=0$, with the moving frame $\rho(\bf z)=-\bf z$; up to sign, the moving coframe consists of the coordinate $1$-forms $(\dd x,\dd y,\dd u)$, and the normalized invariants of order $0$ are constant. For surfaces $u=f(x,y)$, transverse w.r.t.\ $(\dd x,\dd y)$, the coefficients in $\dd u=u_x\dd x+u_y\dd y$ are the first-order differential invariants $u_x,u_y$, and all higher derivatives of $u$ are differential invariants as well.
 
@@ -6069,7 +6234,7 @@ where $t$ is the differential invariant rank and $s$ is the differential invaria
 
 It remains to consider the submanifolds to which the moving frame method does not apply. By Theorem~\ref{thm 9.8 OlverCo2}, the obstruction consists of infinitesimal symmetries of $S$ that vanish at points of $S$. The symmetries that cause the problem also simplify it: they are part of the data to be compared, and $S$ is swept out by their orbits. If $g\cdot S=\wb S$, then
 \[\Ad_g\frakg_S=\frakg_{\wb S},\]
-so the isotropy algebras $\frakg_S$ and $\frakg_{\wb S}$ must be conjugate, which is a question about the Lie algebra $\frakg$ alone. If they are, we may move $\wb S$ by an element of $G$ and assume that $\frakg_S=\frakg_{\wb S}=\frakh$. Let $H<G$ be the connected subgroup with Lie algebra $\frakh$. Then any $g$ with $g\cdot S=\wb S$ satisfies $\Ad_g\frakh=\frakh$, i.e., it lies in the normalizer $\rmN_G(H)$, which maps $H$-orbits to $H$-orbits. What is left is to compare the sets of $H$-orbits that make up $S$ and $\wb S$, under the action of the (local) Lie group $\varGamma_H=\rmN_G(H)\slash H$.
+so the isotropy algebras $\frakg_S$ and $\frakg_{\wb S}$ must be conjugate, which is a question about the Lie algebra $\frakg$ alone. If they are, we may move $\wb S$ by an element of $G$ and assume that $\frakg_S=\frakg_{\wb S}=\frakh$. Let $H<G$ be the connected subgroup with Lie algebra $\frakh$. Then any $g$ with $g\cdot S=\wb S$ satisfies $\Ad_g\frakh=\frakh$, i.e., it lies in the normalizer $\rmN_G(H)$, which maps $H$-orbits to $H$-orbits (Proposition~\ref{prop normalizer orbits}). What is left is to compare the sets of $H$-orbits that make up $S$ and $\wb S$, under the action of the (local) Lie group $\varGamma_H=\rmN_G(H)\slash H$.
 
 \begin{prop}[Reduction by symmetries]\label{prop reduction by symmetries}
     Let $G$ act analytically on $M$, and let $S,\wb S<M$ be connected analytic $p$-submanifolds with $\frakg_S=\frakg_{\wb S}=\frakh$. Suppose that $S$ and $\wb S$ lie in a connected analytic submanifold $U<M$ which is invariant under $\rmN_G(H)$ and on which $H$ acts regularly, with $k$-dimensional orbits. Let $\pi:U\to U\slash H$ be the quotient map.
@@ -6170,9 +6335,9 @@ In other words, if $\wb S=g\cdot S$, then the condition $\rmj^k_{z_0} \wb S=\rmj
 \begin{intu*}
     A moving frame takes values in a finite-dimensional group acting on $M$. In the remaining \sect s, the structures to be compared are acted on by all local diffeomorphisms of $M$ (step~4 of the plan at the start of \S\ref{sec: moving coframes via reg}), and the group parameters are supplied instead by the structure group $G$ of a $G$-structure: locally, the structure is lifted to $M\times G$, just as a group action was lifted to $G\times M$, and the parameters are normalized there.
 
-    As we have seen, the outcome of the method of moving frames is typically an \emph{overdetermined} collection of $1$-forms on a manifold, so they have linear dependencies which produce differential invariants whose values then need to be fixed to \emph{normalize} the frame. In the remaining \sect s of the chapter, we will discuss an alternative method, called \emph{Cartan's method of equivalence}, whose outcome is typically an \emph{underdetermined} collection of invariant $1$-forms, which doesn't include the Maurer-Cartan components. The differential invariants are then found in the components of the structure function (intrinsic torsion) of the corresponding exterior differential system. 
+    As we have seen, the outcome of the method of moving frames is typically an \emph{overdetermined} collection of $1$-forms on a manifold, so they have linear dependencies which produce lifted invariants whose values then need to be fixed to \emph{normalize} the frame and obtain true differential invariants. In the remaining \sect s of the chapter, we will discuss an alternative method, called \emph{Cartan's method of equivalence}, whose outcome is typically an \emph{underdetermined} collection of invariant $1$-forms, which doesn't include the Maurer-Cartan components. The differential invariants are then found instead in the components of the structure function (intrinsic torsion) of the corresponding exterior differential system. 
 
-    While this method is a bit less intuitive, its practice is a lot more straightforward because it uses only the language of differential forms. In fact, the moving frame and the equivalence methods can be seen as largely analogous but also complementary parts of a larger unified method for computing differential invariants of Lie pseudogroups and solving general equivalence problems. 
+    While this method is a bit less intuitive, its practice is a lot more straightforward because it uses only the language of differential forms. In fact, the two methods are largely analogous: a $G$-structure is a section of the bundle $\Fr(\T M)\slash G$, on which local diffeomorphisms of $M$ act, so its equivalence problem is one of sections under a given pseudogroup action, and it can also be solved by the moving frames of Remark~\ref{rem moving frames pseudogroups}. The group parameters of Cartan's method are then the first-order jets of diffeomorphisms left free by the normalization at order zero; \cite{Valiquette} develops this correspondence in detail.
 \end{intu*}
 
 In general, the geometric structures whose equivalence we might want to establish are not directly represented by a coframe. In Cartan's approach, the equivalence conditions must be reformulated in terms of a collection of $1$-forms which need not comprise a coframe. Correspondingly, an equivalence between such structures is required to be not just a general diffeomorphism, but a diffeomorphism belonging to a special class of transformations that respect the geometric structures under consideration. These restrictions on transformations must also be encoded in terms of $1$-forms. 
@@ -6891,7 +7056,14 @@ The converse of Corollary~\ref{thm vii.2.2 Sternberg} is true for \emph{some} gr
     where $\cyclic$ is the sum over the $3$ cyclic permutations of the arguments and $\sfT^\nabla\in\Gamma^1_2(M)$ is the torsion tensor of the connection. Then it is easy to show that $\nabla$ can be chosen so as to be \emph{almost symplectic} (i.e., $\nabla\omega=0$) and so that $\omega\left(\sfT^\nabla(\_,\_),\_\right)=\frac13\dd\omega(\_,\_,\_)$, see \cite[Thm.~2.1]{Albuquerque2015}. Combined with the above argument computing $\coker\delta$, this once again identifies the intrinsic torsion of the $G$-structure with $\dd\omega$ by explicitly constructing a connection (i.e., a choice of horizontal distribution $\calH P$) such that the torsion tensor takes values in the subbundle corresponding to $\coker\delta$.
 \end{rem}
 
-Indeed, in the context of equivalence problems, affine connections, despite not being intrinsic to the problems themselves, turn out to be an essential tool that allows one to reduce complex questions like that in the above example to straightforward and universal algebraic algorithms. Hence, the reader should not feel discouraged by the complexity of the above arguments. The following \chap\ will be devoted to Cartan's systematic algebraic approach for finding the differential invariants intrinsic to \emph{any} system of differential equations, including ones describing equivalences of $G$-structures.
+Indeed, in the context of equivalence problems, affine connections, despite not being intrinsic to the problems themselves, turn out to be an essential tool that allows one to reduce complex questions like that in the above example to straightforward and universal algebraic algorithms. Hence, the reader should not feel discouraged by the complexity of the above arguments.
+% The following \chap\ will be devoted to Cartan's systematic algebraic approach for finding the differential invariants intrinsic to \emph{any} system of differential equations, including ones describing equivalences of $G$-structures.
+
+\begin{intu*}
+    The procedure of Remark~\ref{rem lifted coframe in coords} uses surprisingly little of the $G$-structure. An equivalence between two $G$-structures, together with the group parameters relating their lifted coframes, is a solution of a system of first-order PDEs, and this system is written as the vanishing of finitely many $1$-forms: its solutions are the submanifolds of a manifold with coordinates $(m,\wb m,g)$ on which these $1$-forms vanish while $\theta^1,\ldots,\theta^n$ stay independent. Their exterior derivatives split as in \eqref{eq lifted structure eqs}: a part linear in the differentials of the unknown parameters (the terms $\pi^\kappa\wedge\theta^j$), with constant coefficients fixed once and for all by the inclusion $\frakg<\End(V)$, and a torsion part.
+
+    The linear algebra of absorption sees only the subspace $\frakg<V\otimes V^\ast$, which prescribes which first derivatives of the unknowns are free. The map $\delta$ measures which torsion terms can be absorbed into the free derivatives, its cokernel contains the torsion that obstructs the existence of solutions, and normalization restricts to the locus where this obstruction vanishes. None of this needs $\frakg$ to be a Lie algebra: it makes sense for any system of first-order PDEs written with differential forms in which the derivatives of the unknowns enter linearly, with $\frakg$ replaced by an arbitrary subspace $A<W\otimes V^\ast$. Such systems are Cartan's \emph{exterior differential systems}, which we will explore in detail in \Chap~\ref{chap: EDSs}. What the Lie algebra adds is the group: the torsion of a $G$-structure is a $G$-representation, so that normalizing it reduces the structure group. A general system has no group, and normalization merely restricts it to a submanifold.
+\end{intu*}
 
 \begin{example}[Complex structures]
     A final classical example where the converse to Corollary~\ref{thm vii.2.2 Sternberg} holds is the case of almost complex ($\GL_n(\bbC)$-) structures. The first-order structure function of such a structure is called the \emph{Nijenhuis tensor}, and the Newlander-Nirenberg Theorem \index{Theorem!Newlander-Nirenberg} shows that its vanishing is equivalent to the integrability of the structure, i.e., to the existence of a corresponding complex-analytic atlas on $M$. The proof relies heavily on functional analysis, but if one assumes that the structure is real-analytic, there is a relatively simple geometric proof via the Cartan-K\"ahler theorem, given in Theorem~\ref{thm Newlander-Nirenberg}.
@@ -6912,10 +7084,10 @@ Let us return to the general equivalence problem for $G$-structures. Proposition
 
 In general, we have to resort to the method of classifying spaces, as in \S\ref{sec: equiv of coframes}, to establish equivalence. In any case, the first-order structure function typically does not suffice. We continue by constructing the second-order structure function.
 
-Recall that the affine bundle $\pi^1_0:\rmJ^1 \Fr(\T M)\to \Fr(\T M)$ can be identified with a subbundle of the frame bundle $\Fr(\T \Fr(M))$ of $\Fr(M)$ (containing the second-order frame bundle $\Fr^2(M)$ as the subbundle of torsion-free horizontal spaces), and thus can be interpreted as a $\Hom(V,\frakgl(V))$-structure on the manifold $\Fr(M)$, where we view the vector group $\Hom(V,\frakgl(V))<\GL(V\oplus\frakgl(V))$ (where $V\oplus\frakgl(V)$ serves as the model tangent space of $\Fr(M)$) as the subgroup formed by the ``vertical shifts''
+Recall that the affine bundle $\pi^1_0:\rmJ^1 \Fr(\T M)\to \Fr(\T M)$ can be identified with a subbundle of the frame bundle $\Fr(\T\Fr(\T M))$ of $\Fr(\T M)$ (containing the second-order frame bundle $\Fr^2(M)$ as the subbundle of torsion-free horizontal spaces), and thus can be interpreted as a $\Hom(V,\frakgl(V))$-structure on the manifold $\Fr(\T M)$, where we view the vector group $\Hom(V,\frakgl(V))<\GL(V\oplus\frakgl(V))$ (where $V\oplus\frakgl(V)$ serves as the model tangent space of $\Fr(\T M)$) as the subgroup formed by the ``vertical shifts''
 \[(v,A)\mapsto (v,A+\omega(v)),\quad \omega\in \Hom(V,\frakgl(V)).\]
 
-Thus, by the same argument, any first-order $G$-structure $P\subset \Fr(M)$ on $M$ also gives rise to an interpretation of the affine bundle $\pi^1_0:\rmJ^1 P\to P$ as a $\Hom(V,\frakg)$-structure on $P$.
+Thus, by the same argument, any first-order $G$-structure $P\subset \Fr(\T M)$ on $M$ also gives rise to an interpretation of the affine bundle $\pi^1_0:\rmJ^1 P\to P$ as a $\Hom(V,\frakg)$-structure on $P$.
 
 \begin{example}
     Consider the standard flat $G$-structure on $\bbR^n$:
@@ -7069,7 +7241,7 @@ Thus, only $\rho_{p''}$ and $S_{p''}$ contain any new (second-order) differentia
 \end{rem}
 
 \begin{rem}[Soldering form on $P^{(1)}$]\label{rem soldering on P(1)}
-    If $\frakg^{(1)}\neq 0$, then we have to find a larger coframe on the space $P^{(1)}$. Luckily, there exists a canonical soldering form on the principal bundle $P^{(1)}\to M$. This is not surprising since it is a subbundle of the frame bundle $\Fr(\T \Fr(M))$ of $\Fr(M)$, which, like any frame bundle, carries a tautological $V\oplus\frakgl(V)$-valued soldering form, $X\mapsto (p')^{-1}(\pi_\ast X)$ at a frame $p':V\oplus\frakgl(V)\to\T_p\Fr(M)$. Its restriction to $P^{(1)}$ produces the needed $V\oplus\frakg$-valued soldering form. Let us give an explicit description here. 
+    If $\frakg^{(1)}\neq 0$, then we have to find a larger coframe on the space $P^{(1)}$. Luckily, there exists a canonical soldering form on the principal bundle $P^{(1)}\to M$. This is not surprising since it is a subbundle of the frame bundle $\Fr(\T\Fr(\T M))$ of $\Fr(\T M)$, which, like any frame bundle, carries a tautological $V\oplus\frakgl(V)$-valued soldering form, $X\mapsto (p')^{-1}(\pi_\ast X)$ at a frame $p':V\oplus\frakgl(V)\to\T_p\Fr(\T M)$. Its restriction to $P^{(1)}$ produces the needed $V\oplus\frakg$-valued soldering form. Let us give an explicit description here. 
 
     Let $p'=\calH_p\in P^{(1)}$ be a horizontal space at $p\in P$ and let $\calV^{p'}:\T_p P\to \calV_p P$ denote the natural projection onto the vertical component associated with the decomposition $\T_p P=\calH_p\oplus\calV_p P$. Then there is a well-defined $\pi^1_0$-horizontal, equivariant $1$-form $\omega^1\in\Omega^1(P^{(1)},\frakg)^G$, uniquely determined by
     \[\omega^1(X)_\ast(p)=\calV^{p'}\circ (\pi^1_0)_\ast (X),\quad X\in \T_{p'}P^{(1)},\]
@@ -7151,7 +7323,7 @@ The numerator $\Hom(V\wedge V,\frakg)$ corresponds effectively to setting all $\
 Furthermore, the numerator is still larger than it has to be. First note that the Spencer differential on $P^{(1)}$, which naively acts as $\delta:\frakg^{(1)}\otimes (V\oplus\frakg)^\ast\to (V\oplus\frakg)\otimes \bigwedge\nolimits^2 (V\oplus\frakg)^\ast$, produces the component $\rho$ only when the $\frakg$-arguments are set to $0$ and the corresponding component in the target space is selected. This motivates us to define a more restricted Spencer differential 
 \[\delta_1:\frakg^{(1)}\otimes V^\ast\to \frakg\otimes \bigwedge\nolimits^2 V^\ast,\quad \delta_1(\phi)(u,v)=\phi(u)(v)-\phi(v)(u).\]
 Proposition~\ref{prop torsion change}, applied to the $G^{(1)}$-structure $P^{(1)}\to P$, shows that for any two horizontal subspaces $p''_1,p''_2$ at the same point $p'\in P^{(1)}$,
-\[\rho_{p''_2}-\rho_{p''_1}=-\delta_1\left(f_{p''_1,p''_2}|_V\right),\]
+\[\rho_{p''_2}-\rho_{p''_1}=-\delta_1\left(\restr{f_{p''_1,p''_2}}{V}\right),\]
 where $f_{p''_1,p''_2}\in\Hom(V\oplus\frakg,\frakg^{(1)})$ is the difference of the two horizontal subspaces. Only its restriction to $V$ contributes to the $\Hom(V\wedge V,\frakg)$-component, because $\frakg^{(1)}$ acts on $V\oplus\frakg$ by $\omega\cdot(v,A)=(0,\omega(v))$. In other words, $\rho$ depends on the choice of $p''$ in an affine way, and $\delta_1$ is the linear part of this dependence, exactly as $\delta$ is for the torsion. Note that $\rho$ itself is generally \emph{not} in the image of $\delta_1$, otherwise the intrinsic curvature would always vanish.
 
 Now consider the second-order version of the original $\delta$,
@@ -7224,6 +7396,8 @@ So, if $\frakg^{(1)}\neq 0$ but $\frakg^{(2)}=0$, then $P^{(2)}$ defines a canon
     V^\ast\right),\]
     and one can show that every point in this space can be attained by Riemannian curvatures (see Example~\ref{ex generality riemannian}). The fact that curvature takes values in the space described by this Young symmetrizer, i.e., $\delta_2\circ\rho=0$, is the algebraic (first) Bianchi identity, whereas the differential (second) Bianchi identity only appears at the next order, from the structure equations for $\dd\rho$.\footnote{The differential Bianchi identity can also be restated as the condition that the covariant derivative of curvature take values in a certain Young symmetrizer.}
 
+    Note that the claim that all values in the curvature module are attained is of a different nature than everything else in this \sect. The equivalence method compares two \emph{given} structures, and the Bianchi identities are necessary conditions satisfied by the invariants of any one of them. Whether there \emph{exists} a metric whose curvature has a prescribed value at a point, and how many such metrics there are, is a question about solutions of the structure equations themselves, with $\theta$, $\omega^{\text{LC}}$ and $\rho$ as the unknowns. If $\rho$ is to be constant, these are the Maurer-Cartan equations of a Lie group, and Cartan's Fundamental Theorem~\ref{thm 6.1 Sharpe fundamental local} applies. Otherwise, the Bianchi identities restrict the derivatives of $\rho$ but do not determine them, and the Frobenius Theorem is of no help. To answer existence questions of that sort we will need the next \chap's tools.
+
     For integrability of a Riemannian structure, it is necessary that $[\rho]=0$ (since $[c]=0$ already, this is called ``$2$-flatness''). What's more unusual about Riemannian structures is that it is also sufficient: a $2$-flat Riemannian structure is integrable, i.e., locally isomorphic to its Euclidean model. Fundamentally, this follows from the fact that a $2$-flat Riemannian structure with its Levi-Civita connection constitutes a flat Cartan geometry, and flat Cartan geometries (which we previously called ``locally Klein geometries'') are locally isomorphic to their Klein models.
 \end{example}
 
@@ -7256,6 +7430,7 @@ With all of these subtleties in mind, the basic conclusion of Cartan's equivalen
     The equivalence problem for structures of finite type can be reduced to\\
     the one for coframes ($\{e\}$-structures) by passing to a suitable prolongation.
 \end{center}
+By Theorem~\ref{thm 8.15 OlverEquiv}, all such problems are ultimately settled by the Frobenius Theorem. For structures of infinite type, however, the algorithm may never arrive at a coframe: when the torsion can no longer be normalized, each prolongation introduces new group parameters, and there is always another one to do. This does not mean that there are no equivalences. On the contrary, as Example~\ref{ex shear structures II} below shows, there can be so many of them that no finite number of constants can tell them apart.
 
 In particular, the solution to the integrability problem for $G$-structures of finite type is given by the following theorem.
 
@@ -7266,13 +7441,15 @@ In particular, the solution to the integrability problem for $G$-structures of f
     The necessity follows from Theorem~\ref{thm 2.12 Fernandes} and Corollary~\ref{cor vii.2.1 Sternberg}. The proof of sufficiency goes as follows. At the $r$-th order we get two absolute parallelisms with the same constant structure function (torsion). Then we simply apply Corollary~\ref{thm 14.18 OlverEquiv}. Here, the group is the group of all automorphisms of the flat $G$-structure (which is the total prolongation $G^{\infty}$ of $G$) and the manifold is $P^{(r-1)}$.
 \end{proof}
 
-\begin{rem}
-    This theorem still holds under far more general conditions than just finite type. For example, Singer and Sternberg proved it for $G$ completely reducible, and for \emph{any} $G$ assuming $P$ is real-analytic, see \cite{Singer1965}. It is conjectured to hold for all $G$ and all $P$.
+\begin{rem}\label{rem flatness analytic}
+    This theorem still holds under far more general conditions than just finite type. For example, Singer and Sternberg proved it for $G$ completely reducible, and for \emph{any} $G$ assuming $P$ is real-analytic, see \cite{Singer1965}. It is conjectured to hold for all $G$ and all $P$. The assumption of analyticity is not just a technical convenience. If the flat model is replaced with an arbitrary locally homogeneous $G$-structure, then two smooth $G$-structures of infinite type can have the same structure functions of all orders and still not be locally equivalent. Guillemin and Sternberg \cite{GuilleminSternbergLewy} constructed such structures from a linear PDE without solutions, discovered by Lewy. So for infinite type, comparing the invariants is one problem, and proving that an equivalence exists is another. The next \chap will equip us with some of the tools that can be used to answer these questions.
+    % Moved to the Big Picture at the end of this \sect:
+    % The next \chap\ will build a more general machinery which subsumes the methods on which the equivalence method is based (namely the Frobenius theorem) and help us solve a huge range of existence problems.
 \end{rem}
 
 In other words, \emph{for an integrable $G$-structure, its total prolongation $P^{(\infty)}$ with its $\{e\}$-structure is locally isomorphic to the Lie group $G^{\infty}\ltimes V$, thus constituting a locally Klein geometry}. This is a striking extension of the statement that any manifold is the space of a Klein geometry for its own diffeomorphism group $\Diff(M)$, combined with our observation that $\Diff(M)$ is almost the same thing as $\Fr^\infty(M)$.
 
-\begin{example}[$\frakco_n^{(2)}$]
+\begin{example}[$\frakco_n^{(2)}$]\label{ex co(2)}
     Let us continue Example~\ref{ex co(1)} and compute $\frakco(V)^{(2)}$. For any four vectors $u,v,x,y\in V$ and any $T\in\frakco(V)^{(1)}<\Hom(V\odot V,\frakco(V))$, we have 
     \[\<T(u,v)x,y\>+\<x,T(u,v)y\> = \lambda_T(u,v)\<x,y\>,\]
     where $\lambda_T\in V^\ast\odot V^\ast$ is a symmetric bilinear form in $u,v$ depending on $T$. If $\lambda_T=0$, then $T\in\frakso(V)^{(2)}=0$. Since $\lambda_T$ is symmetric, to show that a given $\lambda_T$ vanishes it suffices to show that $\lambda_T(u,u)$ vanishes for all $u$. Let us choose $u\perp v$. Then 
@@ -7282,6 +7459,8 @@ In other words, \emph{for an integrable $G$-structure, its total prolongation $P
     Thus, for every pair of orthogonal vectors we have $\lambda_T(u,u)\<v,v\> =-\lambda_{T}(v,v)\<u,u\>$. If $\dim V\geq 3$, this obviously implies $\lambda_T\equiv 0$. Thus, we have proved that $\frakco(V)^{(2)}=0$ if $\dim V\geq 3$, and the total prolongation reads $\frakco(V)^\infty=\frakco(V)\oplus V^\ast$. Thus, the automorphism algebra of a flat conformal geometry is $V\oplus\frakco(V)\oplus V^\ast$, known as the M\"obius algebra, which can be identified with the Lie algebra of the group of conformal transformations of the sphere $\rmS^{\dim V}$.
 
     The case $\dim V=2$ is special: it is easy to verify that $\frakco(V)\cong \bbC$ in this case is of infinite type. This explains the unique nature of two-dimensional conformal geometry, and in particular explains why the pseudogroup of automorphisms of such a structure is infinite-dimensional (locally it is the space of all holomorphic functions $f:\bbC\to \bbC$ with $f'(0)\neq 0$). In physics, it is this pseudogroup that is often referred to by the name ``conformal group''.\index{Conformal group}
+
+    A holomorphic function is not determined by any finite number of its derivatives at a point, so no prolongation of a conformal structure on a surface carries a canonical coframe. Consequently, the reduction to coframes cannot decide whether any two such structures are locally equivalent, i.e., whether every metric on a surface takes the form $\lambda^2(\dd x^{\otimes 2}+\dd y^{\otimes 2})$ in some local coordinates. In coordinates, this is a question about the solvability of a system of PDEs of Cauchy-Riemann type.
 \end{example}
 
 \begin{example}
@@ -7309,7 +7488,7 @@ In other words, \emph{for an integrable $G$-structure, its total prolongation $P
 
     \emph{Case 3: $B$ is constant.} Now there are no nonconstant invariants at this order, the group parameter $t$ cannot be normalized, and since $\frakg^{(1)}\neq 0$, we have to prolong. The prolonged lifted coframe $(\theta^1,\theta^2,\pi)$ lives on $U\times G$, with structure group $G^{(1)}\cong\bbR$ acting by $\pi\mapsto\pi+r\theta^2$. A short computation shows that, after absorption, 
     \[\dd\pi=\lambda\wedge\theta^2+B\,\pi\wedge\theta^1,\]
-    where $\lambda=\dd r+\cdots$ is the modified Maurer-Cartan form of $G^{(1)}$, which is again determined only up to adding a multiple of $\theta^2$. The only intrinsic torsion is the constant $B$, so $r$ cannot be normalized either, and the same pattern repeats at every order. This reflects the fact that $\frakg$ is of infinite type: one checks that $\frakg^{(k)}=\bbR\,(e^2)^{k+1}\otimes e_1\neq 0$ for all $k\geq 1$. Thus, the symmetry pseudogroup is infinite-dimensional.
+    where $\lambda=\dd r+\cdots$ is the modified Maurer-Cartan form of $G^{(1)}$, which is again determined only up to adding a multiple of $\theta^2$. The only intrinsic torsion is the constant $B$, so $r$ cannot be normalized either, and the same pattern repeats at every order. This reflects the fact that $\frakg$ is of infinite type: one checks that $\frakg^{(k)}=\bbR\,(e^2)^{\otimes(k+1)}\otimes e_1\neq 0$ for all $k\geq 1$. Thus, the symmetry pseudogroup is infinite-dimensional.
 
     In this case, we can find all structures and their symmetries explicitly. Straightening out $X$, we may assume $X=\partial_x$ in local coordinates $(x,y)$. Then $\alpha(X)=0$ implies $\alpha=b(x,y)\dd y$, and $\Lie_X\alpha=b_x\dd y=B\alpha$ implies $b=e^{Bx}c(y)$. Replacing $y$ with a primitive of $c(y)$, we arrive at the normal form 
     \[X=\partial_x,\qquad \alpha=e^{Bx}\dd y.\]
@@ -7317,22 +7496,24 @@ In other words, \emph{for an integrable $G$-structure, its total prolongation $P
     \[(x,y)\mapsto\left(x-\tfrac{1}{B}\log g'(y),\,g(y)\right),\quad g'>0,\]
     while for $B=0$ they are $(x,y)\mapsto(x+h(y),y+\const)$. In both cases, the symmetry pseudogroup depends on one arbitrary function of one variable.
 
+    Notice how differently this case was solved. The normalization procedure never ended, and what replaced it was a trick: we could straighten out $X$ and integrate the remaining equations by hand. The Frobenius Theorem could not have produced these equivalences, because there are infinitely many of them taking a given point $m_0$ to a given point $\wb m_0$, whereas in Cases~1 and~2 there is at most one. The reason is visible in the structure equations. An equivalence $F$ satisfies $F^\ast\wb\vartheta^1=\vartheta^1+t\,\vartheta^2$ and $F^\ast\wb\vartheta^2=\vartheta^2$ with an unknown function $t$. In Cases~1 and~2, the invariants determine $t$, and with it all first derivatives of $F$. In Case~3, nothing determines $t$, and all we know about $\dd t$ is its component along $\theta^1$, while the component $r$ along $\theta^2$ remains free.
+
     In summary, the lack of a natural equivariant normalization noted in Example~\ref{ex shear structures I} did not prevent us from solving the problem. When $B$ is not constant, the structure group is reduced to $\{e\}$ by normalization, and the question of equivariance disappears. When $B$ is constant, the structures are locally homogeneous, but their symmetry pseudogroups are infinite-dimensional, so they cannot be described by a finite-dimensional Cartan geometry in the first place. The same dichotomy between normalization and infinite type is typical of structure groups that are not completely reducible.
 \end{example}
 
 \begin{rem}[Physical interpretation of shear structures]\label{rem shear physics}
-    Since $\det h_\tau=1$, a shear structure carries an invariant area form $\Omega\coloneqq\vartheta^1\wedge\alpha=\theta^1\wedge\theta^2$, which is well-defined because $\vartheta^1$ is unique up to adding multiples of $\alpha$. Moreover, 
-    \[i_X\Omega=\vartheta^1(X)\,\alpha-\alpha(X)\,\vartheta^1=\alpha.\]
-    Conversely, any nonvanishing vector field $X$ and area form $\Omega$ define a shear structure via $\alpha\coloneqq i_X\Omega$. Thus, \emph{shear structures on surfaces are the same thing as vector fields together with an area form}, i.e., autonomous dynamical systems with one degree of freedom together with a ``Liouville measure'' on their phase space, and equivalences are changes of variables preserving both (but not allowing reparametrizations of time). Since $\Lie_X$ commutes with $i_X$, 
-    \[\Lie_X\alpha=i_X\Lie_X\Omega=(\operatorname{div}_\Omega X)\,\alpha,\qquad\text{so}\qquad B=\operatorname{div}_\Omega X,\]
-    and, equivalently, $\dd\alpha=\dd i_X\Omega=\Lie_X\Omega=B\,\Omega$. Thus, the intrinsic torsion is the rate of expansion (or, if $B<0$, contraction) of phase space volume along the flow.
-aga    \begin{itemize}
-        \item If $B=0$, then $\alpha$ is closed, so locally $\alpha=i_X\Omega=\dd H$, i.e., $X$ is the Hamiltonian vector field of $H$ w.r.t.\ the symplectic form $\Omega$. The condition $\alpha(X)=0$ becomes the conservation of energy, $X(H)=0$, and $\Lie_X\Omega=0$ is Liouville's theorem. The normal form $X=\partial_x$, $\alpha=\dd y$, $\Omega=\dd x\wedge\dd y$ consists of canonical coordinates $(x,y)=(t,E)$, where $t$ is time along the flow and $E$ is the energy. The symmetries $(x,y)\mapsto(x+h(y),y+\const)$ are generated by the Hamiltonian flows of functions $F(H)$ (since $X_{F(H)}=F'(H)X_H$, they shift time by $F'(E)$ on each energy level) and by shifts of the zero of energy. Global invariants such as the periods $T(E)$ of closed orbits are, of course, not seen by the local equivalence problem.
+    Since $\det h_\tau=1$, a shear structure carries an invariant area form $\varOmega\coloneqq\vartheta^1\wedge\alpha=\theta^1\wedge\theta^2$, which is well-defined because $\vartheta^1$ is unique up to adding multiples of $\alpha$. Moreover, 
+    \[i_X\varOmega=\vartheta^1(X)\,\alpha-\alpha(X)\,\vartheta^1=\alpha.\]
+    Conversely, any nonvanishing vector field $X$ and area form $\varOmega$ define a shear structure via $\alpha\coloneqq i_X\varOmega$. Thus, \emph{shear structures on surfaces are the same thing as vector fields together with an area form}, i.e., autonomous dynamical systems with one degree of freedom together with a ``Liouville measure'' on their phase space, and equivalences are changes of variables preserving both (but not allowing reparametrizations of time). Since $\Lie_X$ commutes with $i_X$, 
+    \[\Lie_X\alpha=i_X\Lie_X\varOmega=(\operatorname{div}_\varOmega X)\,\alpha,\qquad\text{so}\qquad B=\operatorname{div}_\varOmega X,\]
+    and, equivalently, $\dd\alpha=\dd i_X\varOmega=\Lie_X\varOmega=B\,\varOmega$. Thus, the intrinsic torsion is the rate of expansion (or, if $B<0$, contraction) of phase space volume along the flow.
+    \begin{itemize}
+        \item If $B=0$, then $\alpha$ is closed, so locally $\alpha=i_X\varOmega=\dd H$, i.e., $X$ is the Hamiltonian vector field of $H$ w.r.t.\ the symplectic form $\varOmega$. The condition $\alpha(X)=0$ becomes the conservation of energy, $X(H)=0$, and $\Lie_X\varOmega=0$ is Liouville's theorem. The normal form $X=\partial_x$, $\alpha=\dd y$, $\varOmega=\dd x\wedge\dd y$ consists of canonical coordinates $(x,y)=(t,E)$, where $t$ is time along the flow and $E$ is the energy. The symmetries $(x,y)\mapsto(x+h(y),y+\const)$ are generated by the Hamiltonian flows of functions $F(H)$ (since $X_{F(H)}=F'(H)X_H$, they shift time by $F'(E)$ on each energy level) and by shifts of the zero of energy. Global invariants such as the periods $T(E)$ of closed orbits are, of course, not seen by the local equivalence problem.
         \item In general, since $X$ has local first integrals $H$ (away from its zeros), we can write $\alpha=\lambda\,\dd H$, so $\lambda$ is an integrating factor for $\alpha$, and $B=X(\log\lambda)$. Replacing $H$ with another first integral $F(H)$ changes $\lambda$ by the factor $1/F'(H)$, which is constant along the flow, so $B$ measures the failure of the integrating factor to be conserved.
-        \item If $B$ is a nonzero constant, the flow contracts (or expands) phase space at a constant rate. For example, a linearly damped mechanical system $\dot q=p/m$, $\dot p=-V'(q)-\gamma p$ has $\operatorname{div}X=-\gamma$ w.r.t.\ $\Omega=\dd q\wedge\dd p$. Hence, by Case~3 of Example~\ref{ex shear structures II}, all such systems with the same damping coefficient $\gamma$ are locally equivalent, regardless of the potential $V$, with normal form $X=\partial_x$, $\Omega=e^{-\gamma x}\dd x\wedge\dd y$. Note that $e^{\gamma x}\Omega$ is preserved by the flow, but since $x$ is a time function along the flow, this rescaling is time-dependent. This is the classical Caldirola-Kanai trick of describing damped systems by time-dependent Hamiltonians.
+        \item If $B$ is a nonzero constant, the flow contracts (or expands) phase space at a constant rate. For example, a linearly damped mechanical system $\dot q=p/m$, $\dot p=-V'(q)-\gamma p$ has $\operatorname{div}X=-\gamma$ w.r.t.\ $\varOmega=\dd q\wedge\dd p$. Hence, by Case~3 of Example~\ref{ex shear structures II}, all such systems with the same damping coefficient $\gamma$ are locally equivalent, regardless of the potential $V$, with normal form $X=\partial_x$, $\varOmega=e^{-\gamma x}\dd x\wedge\dd y$. Note that $e^{\gamma x}\varOmega$ is preserved by the flow, but since $x$ is a time function along the flow, this rescaling is time-dependent. This is the classical Caldirola-Kanai trick of describing damped systems by time-dependent Hamiltonians.
         \item If $B$ is not constant, the invariant coframes $(\dd B/X(B),\alpha)$ and $(\dd\mu/X(\mu),\alpha)$ of Cases~1 and~2 are built from the rate of contraction of phase space and its rate of change along the flow, and such systems have at most one-dimensional symmetry groups.
     \end{itemize}
-    Finally, note that the condition $\alpha(X)=0$ by itself carries no information, since every nonvanishing vector field on a surface has local first integrals. If we enlarged $G$ to the group of all invertible upper triangular matrices, a $G$-structure would only encode the foliation by the orbits of $X$, and all such structures would be locally equivalent. The entire content of the equivalence problem comes from the area form $\Omega$, i.e., from the condition $\det G=1$.
+    Finally, note that the condition $\alpha(X)=0$ by itself carries no information, since every nonvanishing vector field on a surface has local first integrals. If we enlarged $G$ to the group of all invertible upper triangular matrices, a $G$-structure would only encode the foliation by the orbits of $X$, and all such structures would be locally equivalent. The entire content of the equivalence problem comes from the area form $\varOmega$, i.e., from the condition $\det G=1$.
 \end{rem}
 
 \begin{example}[Second-order ODEs under fiber-preserving transformations {{\cite[Examples~11.1, 11.3, Thm.~12.14]{OlverEquiv}}}]\label{ex ode fiber-preserving}
@@ -7415,6 +7596,23 @@ aga    \begin{itemize}
     \[Q_{ppp}=0,\quad \wh D_xQ_{pp}=Q_{pu},\quad \wh D_xQ_{pu}+Q_uQ_{pp}=Q_pQ_{pu}+2Q_{uu}.\]
     The first condition implies that only equations quadratic in $u_x$ can be linearized in this way. If the invariants $J_i$ do not all vanish, one continues to normalize. For instance, if $J_1J_2\neq 0$, one can set $J_1=J_2=1$, $J_3=0$ and solve for $a_1,a_2,a_6$, which yields an invariant coframe on $\rmJ^1$ itself. In all cases, the problem reduces to an invariant coframe on $\rmJ^1$ or on $M^{(1)}$, and it follows that the fiber-preserving symmetry group of a second-order ODE has dimension $0$, $1$, $2$, $3$, or $6$.
 \end{example}
+
+
+\begin{intu*}
+    What kind of analysis has the equivalence method needed so far? Absorbing and normalizing torsion solves algebraic equations for the group parameters, by the implicit function theorem, and computing the prolongations $\frakg^{(k)}$ and the structure functions is linear algebra. For a structure of finite type, this algebra ends with a coframe on $P^{(r-1)}$, as in Example~\ref{ex ode fiber-preserving}, and the only differential equation that is ever solved is the equation $F^\ast\bar{\bm\theta}=\bm\theta$ for an equivalence of two coframes. In local coordinates $\bf{x}$ on $M$ and $\bar{\bf{x}}$ on $\wb M$, write $\bm\theta=A(\bf{x})\,\dd\bf{x}$ and $\bar{\bm\theta}=\wb A(\bar{\bf{x}})\,\dd\bar{\bf{x}}$ with invertible matrices $A$, $\wb A$. Then $F^\ast\bar{\bm\theta}=\bm\theta$ reads
+    \[\frac{\partial\bf{F}}{\partial\bf{x}}=\wb A(\bf{F}(\bf{x}))^{-1}A(\bf{x}),\]
+    so it prescribes \emph{all} first derivatives of the unknown $\bf{F}$ in terms of $\bf{x}$ and $\bf{F}(\bf{x})$, like the Pfaffian systems~\eqref{eq 4.7.2 RS1}. Along each line through a point $\bf{x}_0$, it is an ordinary differential equation:
+    \[\frac{\dd}{\dd t}\bf{F}(\bf{x}_0+t\bf{v})=\wb A(\bf{F}(\bf{x}_0+t\bf{v}))^{-1}A(\bf{x}_0+t\bf{v})\,\bf{v}.\]
+    Hence a solution with $\bf{F}(\bf{x}_0)=\bar{\bf{x}}_0$ is unique, and solving these ODEs for all directions $\bf{v}$ produces the only candidate. It remains to see whether the candidate solves the equation in all directions, not only along the lines, i.e., whether mixed partial derivatives commute. This compatibility is the Frobenius condition, and by the computation in the proof of Theorem~\ref{thm 8.15 OlverEquiv}, it holds on the submanifold $\calS$ where all structure functions of the two coframes agree, which contains the graph of every equivalence.
+
+    The Frobenius Theorem itself only needs ODEs: its proof straightens out commuting vector fields by their flows (Theorems~\ref{thm frobenius} and~\ref{thm rectification}). For coframes this is explicit. Let $X_i$ and $\wb X_i$ be the frames dual to $\bm\theta$ and $\bar{\bm\theta}$. The $1$-forms $\bar\theta^j-\theta^j$ vanish on the vector fields $X_i+\wb X_i$ on $M\times\wb M$, whose flows are $\Fl^{X_i}_t\times\Fl^{\wb X_i}_t$, so these flows preserve the graph of an equivalence $F$ with $F(m_0)=\wb m_0$, and
+    \[F\left(\Fl^{X_1}_{t^1}\circ\cdots\circ\Fl^{X_n}_{t^n}(m_0)\right)=\Fl^{\wb X_1}_{t^1}\circ\cdots\circ\Fl^{\wb X_n}_{t^n}\left(\wb m_0\right)\]
+    for small $t^1,\ldots,t^n$. The left-hand side covers a neighborhood of $m_0$, so this formula determines $F$. Thus, for structures of finite type, equivalences are found by solving ODEs, all of this works for smooth structures, and the equivalences depend on finitely many constants, the choice of $\left(m_0,\wb m_0\right)\in\calS$ (Remark~\ref{rem coframe equivalence one point}).
+
+    For structures of infinite type, the method never arrives at such an equation. An equivalence of $G$-structures only has to satisfy $F^\ast\bar{\bm\theta}=g\,\bm\theta$ for adapted coframes, with an unknown $G$-valued function $g$, so at each point $\partial\bf{F}\slash\partial\bf{x}$ is prescribed only up to the action of $G$. Prolonging adds the derivatives of $g$ as new unknowns, which are determined only up to $G^{(1)}$, and so on. If $\frakg^{(k)}\neq0$ for all $k$, no order of derivatives is ever completely determined by the lower ones, and the equations never take the form~\eqref{eq 4.7.2 RS1}. We saw this in Case~3 of Example~\ref{ex shear structures II}, where neither $t$ nor $r$ was ever determined, and for conformal structures on surfaces (Example~\ref{ex co(2)}), where the equations are of Cauchy-Riemann type. The equivalences then depend on arbitrary functions, and finding them means solving a genuine system of partial differential equations (PDEs), in which the free derivatives have to be chosen consistently from point to point.
+
+    PDEs are much harder than ODEs: whether smooth solutions exist depends on the type of the equation, and the general theory works only for analytic data. Remark~\ref{rem flatness analytic} shows that this is not a technicality: two smooth structures of infinite type may have the same structure functions of all orders and still not be equivalent, whereas for finite type this cannot happen, by Theorem~\ref{thm 8.15 OlverEquiv}. To go beyond finite type, and to answer existence questions such as the one about curvatures in Example~\ref{ex levi-civita}, we therefore have to study systems of PDEs in their own right. That is the purpose of the following \chap.
+\end{intu*}
 
 
 \section{(*) Spencer cohomology}\label{sec: spencer cohomology}
@@ -7651,9 +7849,18 @@ We can now see where $G_7$ fits in. The group $P$ acts on $\frakg_2\slash\frakp$
 This \chap\ wraps up the first side of Cartan geometry which we have already partially explored in the last two \chap s, namely as a study of geometric structures described by systems of PDEs.
 Much like in the Frobenius Theorem, which is the basic special case, the goal is to reduce the problem of the existence of solutions to a certain problem of linear algebra on the $C^\infty(M)$-module of differential forms on $M$. Since linear algebra on ring modules is exactly what homological algebra studies, it should not come as a surprise that this \chap\ will also see our first serious encounter with cohomology (we already got a glimpse of it in the preceding \sect s).
 
-Why, one might ask, would we be interested in existence results for solutions of PDEs when doing geometry? There are two principal ways of encountering PDEs in geometry: either as describing a particular class of geometric structures, or as describing the equivalence of two geometric structures. The main question that Cartan's theory answers for a given PDE is \emph{which initial value problems for it are well-posed}. And two solutions of an equation with the same initial data must coincide (at least locally). Thus, Cartan's analysis of PDEs will allow us to ``distill'' very general geometric structures down to a minimal set of quantities (initial data or differential invariants) that suffice to describe them.
+% Replaced (new motivation from the equivalence problems):
+% Why, one might ask, would we be interested in existence results for solutions of PDEs when doing geometry? There are two principal ways of encountering PDEs in geometry: either as describing a particular class of geometric structures, or as describing the equivalence of two geometric structures. The main question that Cartan's theory answers for a given PDE is \emph{which initial value problems for it are well-posed}. And two solutions of an equation with the same initial data must coincide (at least locally). Thus, Cartan's analysis of PDEs will allow us to ``distill'' very general geometric structures down to a minimal set of quantities (initial data or differential invariants) that suffice to describe them.
+Why, one might ask, would we be interested in existence results for solutions of PDEs when doing geometry? In the last \chap, all the problems that we could solve systematically ended in the same way: after sufficiently many normalizations and prolongations, the unknown equivalence became an integral manifold of a Frobenius system, exactly one of which passes through each point, and the analysis reduced to ODEs (see the end of \S\ref{sec: cartan equiv method}). Of the two basic questions of geometry posed there, this scheme leaves open a part of the first and most of the second.
+\begin{itemize}
+    \item \emph{Equivalence of structures of infinite type.} For the shear structures with constant $B$ in Example~\ref{ex shear structures II}, the normalization never ended, although equivalences existed and even depended on an arbitrary function. We found them by a trick. The same happens for conformal structures on surfaces, where no such trick is at hand.
+    \item \emph{Existence of structures with given invariants.} Given two Riemannian metrics, we know how to decide whether they are locally isometric. But we do not know which functions are the curvatures of metrics, or how many metrics there are (Example~\ref{ex levi-civita}). The Frobenius Theorem helps only in special cases, such as that of constant invariants.
+\end{itemize}
+In both cases, the equations determine the first derivatives of the unknowns only partially. If all of them are determined, the Frobenius Theorem decides whether they are compatible. If some of them remain free, there are many integral manifolds through the same point, and we face two new questions: how much freedom is there, and can the free derivatives be chosen consistently from point to point? Cartan's theory answers both by building up a solution one dimension at a time, and thus tells us \emph{which initial value problems are well-posed}. The number of arbitrary functions in the initial data then measures the size of the family of solutions, just like the number of constants does for a Frobenius system. We will return to shear structures in Example~\ref{ex shear structures III}, where the arbitrary function will be found without any tricks.
 
-Since this theory will be concerned specifically with \emph{analytic} solutions to differential equations (i.e., those expressed by convergent Taylor series), we start with the most classical setting -- finding the flow of an analytic vector field. The next natural step will be to look for integral manifolds of a system of many analytic vector fields, which is the setting for the Frobenius Theorem. Its analytic version will be subsumed by the Cartan-K\"ahler theory presented below. Unfortunately, there are few pedagogic sources on this topic, so the material in this \chap\ is mainly synthesized from the books \cite{Bryant,Ivey,McKayEDS}. In particular, the book by Bryant, who is an ``academic grandchild'' of \'Elie Cartan, is the most detailed monograph on \glspl{eds}.
+% Replaced (reason for analyticity added):
+% Since this theory will be concerned specifically with \emph{analytic} solutions to differential equations (i.e., those expressed by convergent Taylor series), we start with the most classical setting -- finding the flow of an analytic vector field. The next natural step will be to look for integral manifolds of a system of many analytic vector fields, which is the setting for the Frobenius Theorem. Its analytic version will be subsumed by the Cartan-K\"ahler theory presented below. Unfortunately, there are few pedagogic sources on this topic, so the material in this \chap\ is mainly synthesized from the books \cite{Bryant,Ivey,McKayEDS}. In particular, the book by Bryant, who is an ``academic grandchild'' of \'Elie Cartan, is the most detailed monograph on \glspl{eds}.
+Unlike ODEs, partial differential equations have no existence theorem in the smooth category that applies to all of them, because the existence of solutions depends on the type of the equation. The wave equation $u_{tt}=u_{xx}$ has a smooth solution for any smooth initial values $u(0,x)$ and $u_t(0,x)$. A solution $(u,v)$ of the Cauchy-Riemann equations is real-analytic, since $u+\rmi v$ is holomorphic, so initial values $u(0,x)$, $v(0,x)$ that are smooth but not analytic have no solution at all, and Lewy even found a linear equation with no solutions for most smooth right-hand sides. The one existence theorem that treats all types alike is the Cauchy-Kovalevskaya theorem, which needs analytic data, and Cartan's theory is built on it. This is why the theory is concerned specifically with \emph{analytic} solutions (i.e., those expressed by convergent Taylor series), and why it has no smooth counterpart for structures of infinite type (Remark~\ref{rem flatness analytic}). We start with the most classical setting -- finding the flow of an analytic vector field. The next natural step will be to look for integral manifolds of a system of many analytic vector fields, which is the setting for the Frobenius Theorem. Its analytic version will be subsumed by the Cartan-K\"ahler theory presented below. Unfortunately, there are few pedagogic sources on this topic, so the material in this \chap\ is mainly synthesized from the books \cite{Bryant,Ivey,McKayEDS}. In particular, the book by Bryant, who is an ``academic grandchild'' of \'Elie Cartan, is the most detailed monograph on \glspl{eds}.
 
 
 \section{Cauchy-Kovalevskaya theorem}
@@ -8353,7 +8560,7 @@ In what follows we work on a local neighborhood $U\subset M$ where everything ab
 This means that we can calculate the retracting space by finding a minimal set of algebraic generators for the ideal. This theorem has many applications involving finding normal forms of various classes of differential forms, see \cite[\S I.1]{Bryant} for examples.
 
 \begin{xca}
-    Consider an \gls{eds} generated by a single $\theta\in\Omega^1(M)$. Show that the rank of $\calC(\calI)$ is $2k+1$, where $k$ is the \emph{Pfaff rank}, i.e., the highest integer such that $\theta\wedge (\dd\theta)^k$ is not identically zero.\index{Pfaff rank}
+    Consider an \gls{eds} generated by a single $\theta\in\Omega^1(M)$. Show that the rank of $\calC(\calI)$ is $2k+1$, where $k$ is the \emph{Pfaff rank}, i.e., the highest integer such that $\theta\wedge (\dd\theta)^{\wedge k}$ is not identically zero.\index{Pfaff rank}
 \end{xca}
 
 \begin{example}[First-order PDEs, method of characteristics]\index{Method of characteristics}
@@ -8367,7 +8574,7 @@ This means that we can calculate the retracting space by finding a minimal set o
     \[0=\dd F=F_{x^i}\dd x^i+F_{p_j}\dd p_j+F_u\dd u\equiv (F_{x^i}+F_up_i)\dd x^i+F_{p_j}\dd p_j\mod\theta.\]
     It follows that $\theta\wedge (\dd\theta)^{n-1}\neq 0$ at each point (see the exercise below). By the Pfaff normal form, cf.\ Theorem~\ref{thm pfaff normal form}, there are local coordinates on $M$ such that $\theta$ is a nonzero multiple of 
     \[\dd y^1+y^2\dd y^3+\cdots +y^{2n-2}\dd y^{2n-1}.\label{eq 7.5 Ivey}\]
-    Thus, $X=\partial_{y^{2n}}$ gives a Cauchy characteristic. In coordinate-free language, it can be described as the unique vector field, up to multiple, such that $i_X(\theta\wedge(\dd\theta)^{n-1})=0$. It is an exercise to check that the integral curves of $X$ are the integral curves of the differential system 
+    Thus, $X=\partial_{y^{2n}}$ gives a Cauchy characteristic. In coordinate-free language, it can be described as the unique vector field, up to multiple, such that $i_X(\theta\wedge(\dd\theta)^{\wedge(n-1)})=0$. It is an exercise to check that the integral curves of $X$ are the integral curves of the differential system 
     \[\frac{\dd x^i}{F_{p_i}}=-\frac{\dd p_i}{F_{x^i}+F_u p_i}=\frac{\dd u}{\sum_i p_i F_{p_i}},\label{eq 14 Bryant}\]
     where the subscripts on $F$ indicate partial derivatives.
 
@@ -8786,7 +8993,7 @@ This ``double fibration'' fails, in general, to be surjective or submersive on e
 Lemma~\ref{lem 8.1.10 Ivey} gave an upper bound for the dimension of $\calV^p(\calI)$ at $E^+$ in terms of the polar space $H(E)$. The following one shows that this upper bound is achieved if $E$ is K\"ahler-regular.
 
 \begin{lem}[{{\cite[Lem.~8.1.13]{Ivey}}}]\label{lem 8.1.13 Ivey}
-    Let $E,E^+$ be as in Lemma~\ref{lem 8.1.10 Ivey}. Assume in addition that $E$ is K\"ahler-regular and let $\phi^\nu\in\calI^{p-1}$, $1\leq \nu\leq \codim_E \calV^{p-1}(\calI)$, be such that the corresponding functions $F^\nu$ on $\Fr_{p-1}(\T M)$ have linearly independent differentials at $E$. Let $\varPhi^\alpha\in\calI^p$ be a collection of linearly independent $p$-forms that generate the polar equations for $E$, i.e.,
+    Let $E,E^+$ be as in Lemma~\ref{lem 8.1.10 Ivey}. Assume in addition that $E$ is K\"ahler-regular and let $\phi^\nu\in\calI^{p-1}$, $1\leq \nu\leq \codim_E \calV^{p-1}(\calI)$, be such that the corresponding functions $F^\nu$ on $\Gr_{p-1}(\T M)$ have linearly independent differentials at $E$. Let $\varPhi^\alpha\in\calI^p$ be a collection of linearly independent $p$-forms that generate the polar equations for $E$, i.e.,
     \[H(E)=\{X\in\T_m M\mid \restr{i_X\varPhi^\alpha}{E}=0\text{ for all }\alpha\}.\]
     Then there are a $1$-form $\theta$ such that each $\wt E^+$ in some neighborhood $U^+$ of $E^+$ in $\Gr_p(\T M)$ is K\"ahler-ordinary iff $\restr{\varPhi^\alpha}{\wt E^+}=0$ and $\phi^\nu\wedge\restr{\theta}{\wt E^+}=0$ for all $\alpha,\nu$. Consequently, the inequality in \eqref{eq codim inequality} is saturated.
 \end{lem}
@@ -10486,6 +10693,22 @@ We interpret the Cartan-K\"ahler Theorem as saying: if there is no obstruction t
 
 When a linear Pfaffian system $(I,J)$ satisfies the conditions of Theorem~\ref{thm 6.5.6 Ivey} at $m$, we say it is \emph{involutive} at $m$. Note that if conditions 1 and 2 are satisfied at $m$, then they are automatically satisfied in some neighborhood of $m$.
 
+\begin{example}[\ref{ex shear structures II} continued]\label{ex shear structures III}
+    We can now solve the equivalence problem for shear structures again, this time without straightening out $X$. Let $\bm\vartheta=(\vartheta^1,\vartheta^2)$ and $\wb{\bm\vartheta}=(\wb\vartheta^1,\wb\vartheta^2)$ be coframes adapted to two analytic shear structures on surfaces $U$ and $\wb U$, with
+    \[\dd\vartheta^1=A\,\vartheta^1\wedge\vartheta^2,\quad \dd\vartheta^2=B\,\vartheta^1\wedge\vartheta^2,\qquad \dd\wb\vartheta^1=\wb A\,\wb\vartheta^1\wedge\wb\vartheta^2,\quad \dd\wb\vartheta^2=\wb B\,\wb\vartheta^1\wedge\wb\vartheta^2.\]
+    A local diffeomorphism $F:U\to\wb U$ is an equivalence iff $F^\ast\wb\vartheta^1=\vartheta^1+t\,\vartheta^2$ and $F^\ast\wb\vartheta^2=\vartheta^2$ for some function $t$. Thus, the graphs of the pairs $(F,t)$ are the integral surfaces of the Pfaffian system
+    \[I=\<\eta^1,\eta^2\>,\qquad \eta^1=\wb\vartheta^1-\vartheta^1-t\,\vartheta^2,\quad \eta^2=\wb\vartheta^2-\vartheta^2,\]
+    on the $5$-dimensional manifold $U\times\wb U\times\bbR$, with independence condition $\vartheta^1\wedge\vartheta^2\neq 0$. Since $\wb\vartheta^1\wedge\wb\vartheta^2\equiv\vartheta^1\wedge\vartheta^2\pmod{I}$, we find
+    \[\dd\eta^1\equiv-\pi\wedge\vartheta^2,\quad \dd\eta^2\equiv\left(\wb B-B\right)\vartheta^1\wedge\vartheta^2\pmod{I},\qquad \pi\coloneqq\dd t-\left(\wb A-A-tB\right)\vartheta^1.\]
+    The form $\dd\eta^1$ does not vanish modulo $I$, so this is not a Frobenius system. The intrinsic torsion is $\wb B-B$, the difference of the invariants.
+
+    \emph{$B$ and $\wb B$ are constant.} If $\wb B\neq B$, there are no integral elements, and hence no equivalences. If $\wb B=B$, the torsion vanishes everywhere. The tableau consists of the matrices $\begin{pmatrix}0&\ast\\0&0\end{pmatrix}$, so its characters are $(s_1,s_2)=(1,0)$. The integral elements are given by $\eta^1=\eta^2=0$ and $\pi=r\,\vartheta^2$ with an arbitrary $r\in\bbR$, so $\dim A^{(1)}=1=s_1+2s_2$ and the system is involutive. By the Cartan-K\"ahler Theorem~\ref{thm 6.5.6 Ivey}, there are equivalences through every point of $U\times\wb U\times\bbR$, and they depend on one function of one variable. For $\wb U=U$, this is exactly the generality of the symmetry pseudogroup found in Example~\ref{ex shear structures II}. The free derivative $r$ is the parameter of $\frakg^{(1)}$, which we were unable to normalize there. Now we see that there was no need to: a parameter that cannot be normalized is not an obstacle but a measure of the freedom in the solution.
+
+    \emph{$X(B)\neq 0$.} Now $\wb B-B$ is not identically zero, and we must restrict the system to the hypersurface $\wb B=B$. In the notation $\dd B=B_1\vartheta^1+B_2\vartheta^2$, on this hypersurface
+    \[0=\dd\wb B-\dd B\equiv\left(\wb B_1-B_1\right)\vartheta^1+\left(\wb B_2+t\wb B_1-B_2\right)\vartheta^2\pmod{I},\]
+    so on any integral surface $\wb B_1=B_1$ and $t=\left(B_2-\wb B_2\right)/B_1$. This is the normalization of Case~1. It leaves no free derivatives, and we are back to the Frobenius Theorem in the form of Theorem~\ref{thm 8.15 OlverEquiv}.
+\end{example}
+
 
 \section{Prolongation}
 
@@ -10615,7 +10838,7 @@ The full process for describing the integral manifolds of a system is thus summa
         \item Absorbing torsion into $\theta_G$ (i.e., replacing $\theta_G$ by $\theta_G+\bf{p}\,\bar{\bm\theta}$ with $\bf{p}$ taking values in $\frakg\otimes V^\ast$) is changing the connection, so the intrinsic torsion lives in $\rmH^{0,2}(A)=\rmH^{0,2}(\frakg)$, the same space that contains the intrinsic torsion of a $G$-structure. Integral elements exist only where the intrinsic torsions of the two structures agree. Restricting to that subset is \emph{normalization}: it reduces $G$ and ties $m$ to $\wb m$ through the invariants, which produces the restricting manifold $\calS$ from the proof of Theorem~\ref{thm 8.15 OlverEquiv}.
         \item The space of integral elements is modeled on $A^{(1)}=\frakg^{(1)}$, and the tableau of the $k$-th prolongation is $\frakg^{(k)}$ (by the example above on prolonging a linear Pfaffian system). Prolonging the \gls{eds} is therefore prolonging the $G$-structure to $P^{(1)}, P^{(2)},\ldots$ (Theorem~\ref{thm 2.12 Fernandes}).
         \item \emph{Finite type.} If $\frakg^{(r)}=0$, the tableau vanishes after $r$ prolongations. The system restricted to $\calS$ is then Frobenius, which is the content of Theorem~\ref{thm 8.15 OlverEquiv}. This is why the coframe case needs no Cartan-K\"ahler theory and works in the smooth category.
-        \item \emph{Infinite type.} Otherwise, the algorithm stops only when, on the restricting manifold, the torsion is absorbable and the tableau ($\frakg$ or one of its prolongations) is involutive. In Olver's terminology \cite{OlverEquiv}, the \emph{degree of indeterminacy} $r^{(1)}=\dim\frakg^{(1)}$ must equal $s'_1+2s'_2+\cdots+ns'_n$. Theorem~\ref{thm 6.5.6 Ivey} then gives equivalences through every point of the restricting manifold, depending on $s'_l$ functions of $l$ variables, where $s'_l$ is the last nonzero character. Taking $\wb M=M$ shows that the symmetry pseudogroup is infinite-dimensional, of the same generality. For instance, $\frakg=\fraksp(V)\cong\bigodot^2V$ is involutive with $s'_{2k}=1$ ($\dim V=2k$), its intrinsic torsion is $\dd\omega$, and we recover the fact that all symplectic forms are locally equivalent and that symplectomorphisms depend on one function of $2k$ variables (the Hamiltonian), cf.\ Theorem~\ref{thm darboux normal forms}.
+        \item \emph{Infinite type.} Otherwise, the algorithm stops only when, on the restricting manifold, the torsion is absorbable and the tableau ($\frakg$ or one of its prolongations) is involutive. In Olver's terminology \cite{OlverEquiv}, the \emph{degree of indeterminacy} $r^{(1)}=\dim\frakg^{(1)}$ must equal $s'_1+2s'_2+\cdots+ns'_n$. Theorem~\ref{thm 6.5.6 Ivey} then gives equivalences through every point of the restricting manifold, depending on $s'_l$ functions of $l$ variables, where $s'_l$ is the last nonzero character. Taking $\wb M=M$ shows that the symmetry pseudogroup is infinite-dimensional, of the same generality. The shear structures of Example~\ref{ex shear structures III} are the simplest case, with $\dim\frakg=\dim\frakg^{(1)}=1$ and $s'_1=1$. Similarly, $\frakg=\fraksp(V)\cong\bigodot^2V$ is involutive with $s'_{2k}=1$ ($\dim V=2k$), its intrinsic torsion is $\dd\omega$, and we recover the fact that all symplectic forms are locally equivalent and that symplectomorphisms depend on one function of $2k$ variables (the Hamiltonian), cf.\ Theorem~\ref{thm darboux normal forms}.
     \end{itemize}
     In the infinite-type case the conclusion holds a priori only in the analytic category. Smooth versions, such as Darboux's theorem, need separate arguments.
 \end{rem}
@@ -11468,7 +11691,7 @@ In this \sect\ we deal with Pfaffian systems on a manifold $M$ generated by a si
 
 Let $\theta\in\Omega^1(M)$ and consider the $2$-form $\dd\theta\in\Omega^2(M)$. In local coordinates its matrix has a rank which is independent of the choice of coordinates, i.e., it is a differential invariant of the Pfaffian system spanned by $\theta$. First let us assume that this rank is even and equal to $2k$. The integer $k$ is called the \emph{Pfaff rank} of $\theta$. We denote by $(\dd\theta)^{\wedge l}\coloneqq \dd\theta\wedge\cdots\wedge\dd\theta$ the $l$-th exterior power of $\dd\theta$. Then it is easy to see that 
 \[\theta\wedge(\dd\theta)^{\wedge k}\neq 0,\quad \theta\wedge(\dd\theta)^{\wedge (k+1)}=0,\]
-that is, $k$ is the highest integer such that $\theta\wedge(\dd\theta)^{k}$ is not identically zero. 
+that is, $k$ is the highest integer such that $\theta\wedge(\dd\theta)^{\wedge k}$ is not identically zero. 
 
 The integer $2k+1$ is called the \emph{class of the Pfaffian equation} $\theta=0$. Note that it is well-defined as a property of the equation because any form $f\theta$, $f\in C^\infty(M)$, has the same Pfaff rank as $\theta$. Proposition~\ref{prop 4.7.6 RS1 pfaffian rank 1} can then be restated as saying that the Pfaffian equation $\theta=0$ has integral manifolds iff $\theta$ has Pfaff rank $0$.
 
@@ -12691,10 +12914,10 @@ Note that the immersion $\bf{x}$ needs to be specified to claim uniqueness up to
 
 In this \sect\ we put the above discussion in terms of the theory of \glspl{eds} developed in the preceding \chap, and consider some related examples of geometric \glspl{eds}. First let us define the simple \emph{tautological} \gls{eds} for immersed surfaces in $\bbE^3$. This is the Pfaffian system on the orthonormal bundle $\SE_3$ generated by the single form $\theta^3$:
 \[\calI_{\mathrm{taut}}=\<\theta^3\>_{\mathrm{diff}}.\]
-Any $2$-dimensional integral manifold is locally described by some function $(\bf{x},\frake)$, where $\frake$ is an orthonormal frame at $\bf{x}$. The vanishing of $\theta^3$ along the integral manifolds implies that $\dd \bf{x}=e_1\theta^1+e_2\theta^2$, which is exactly the statement that the image of $(\bf{x},\frake)$ is consists of first-order adapted frames of the surface parametrized by $\bf{x}$. Thus, $3$-dimensional integral manifolds of this system are exactly the bundles of adapted frames of immersed surfaces. The following example establishes that this system is not involutive.
+Any $2$-dimensional integral manifold is locally described by some function $(\bf{x},\frake)$, where $\frake$ is an orthonormal frame at $\bf{x}$. The vanishing of $\theta^3$ along the integral manifolds implies that $\dd \bf{x}=e_1\theta^1+e_2\theta^2$, which is exactly the statement that the image of $(\bf{x},\frake)$ consists of first-order adapted frames of the surface parametrized by $\bf{x}$. Thus, $3$-dimensional integral manifolds of this system are exactly the bundles of adapted frames of immersed surfaces. The following example establishes that this system is involutive.
 
 \begin{example}[Involutivity of $\calI_{\mathrm{taut}}$]
-    The structure equation is $\dd\theta^3=\omega^3_i\wedge\dd\theta^i$, so $(s_1,s_2,s_3)=(1,0,0)$. A coframe for a bundle of adapted frames is given by $\theta^1,\theta^2,\omega^2_1$, and the remaining directions on $\SE_3$ are $\omega^3_1,\omega^3_2,\theta^3$. Thus, integral elements are parametrized by linear equations of the form 
+    The structure equation is $\dd\theta^3=-\omega^3_1\wedge\theta^1-\omega^3_2\wedge\theta^2$. Its tableau has the single row $\begin{pmatrix}\omega^3_1 & \omega^3_2 & 0\end{pmatrix}$ with two independent entries, so $(s_1,s_2,s_3)=(1,1,0)$. A coframe for a bundle of adapted frames is given by $\theta^1,\theta^2,\omega^2_1$, and the remaining directions on $\SE_3$ are $\omega^3_1,\omega^3_2,\theta^3$. Thus, integral elements are parametrized by linear equations of the form 
     \[
     \begin{pmatrix}
         \omega^3_1\\
@@ -12710,10 +12933,10 @@ Any $2$-dimensional integral manifold is locally described by some function $(\b
         \theta^1\\\theta^2\\\omega^2_1
     \end{pmatrix},
     \]
-    subject to $0=\dd\theta^3=(b-c)\theta^1\wedge\theta^2+e\omega^2_1\wedge\theta^1+f\omega^2_1\wedge\theta^2$, so $b=c$ and $e=f=0$. Thus, the space of $3$-dimensional integral elements at a point is of dimension $3$, and $3>s_1+2s_2+3s_3=1$, so the system is not involutive.
+    subject to $0=\dd\theta^3=(b-c)\theta^1\wedge\theta^2-e\omega^2_1\wedge\theta^1-f\omega^2_1\wedge\theta^2$, so $b=c$ and $e=f=0$. Thus, the space of $3$-dimensional integral elements at a point is of dimension $3=s_1+2s_2+3s_3$, so the system is involutive. By the Cartan-K\"ahler Theorem, its integral manifolds depend on one function of two variables, as they should: locally, any surface is the graph of a function $z=f(x,y)$.
 \end{example}
 
-Another way to see that this system is not involutive is to notice that it has a Cauchy characteristic that corresponds to locally rotating the tangent frames $(e_1,e_2)$. In other words, the system has an angular ``dummy variable'' whose presence forbids the uniqueness of integral manifolds, necessary for the Cartan-K\"ahler Theorem to work. The following example shows this in detail.
+The zero column of the tableau, i.e., the absence of $\omega^2_1$ from the structure equation, reflects a Cauchy characteristic that corresponds to locally rotating the tangent frames $(e_1,e_2)$. In other words, the system has an angular ``dummy variable'', which does not affect the underlying surface and can be removed by passing to a quotient of $\SE_3$. The following example shows this in detail.
 
 \begin{example}[Cauchy characteristics of $\calI_{\mathrm{taut}}$]\label{ex 7.1.10 Ivey}
     The system $\calI_{\mathrm{taut}}$ admits a Cauchy characteristic vector field as follows.
@@ -12819,7 +13042,7 @@ The next example directly verifies, for this particular system, the by now famil
         \pi^2_2&=c\theta^1+e\theta^2,\notag\\
         \pi^3_1&=\pi^3_2=0,
     \end{align}
-    where $a,b,c,e$ are arbitrary. Thus, $\dim A^{(1)}=4=s_1+2s_2$, and the system is involutive. The Cartan-K\"ahler Theorem implies that integral manifolds depend on one function of two variables. This is expected since locally any surface is a graph of a function $z=f(x,y)$. 
+    where $a,b,c,e$ are arbitrary. Thus, $\dim A^{(1)}=4=s_1+2s_2$, and the system is involutive. The Cartan-K\"ahler Theorem implies that integral manifolds depend on one function of two variables. This is the same generality as that of $\calI_{\mathrm{taut}}$, as it should be. 
     
     Finally, we observe that the Codazzi equation is exactly the structure equation for this system pulled back to an integral surface, and the Gauss equation is similarly the pullback of $\dd\omega^2_1\equiv- K\theta^1\wedge\theta^2\pmod{\calI_{\mathrm{taut}}^{(1)}}$.
 \end{example}
@@ -12912,7 +13135,7 @@ The next two examples are adapted from Cartan's 1945 treatise \cite{cartan45}.
 \begin{example}[Conformally equivalent surfaces]
     Let $(\varSigma,\sfg)$ and $\left(\wb\varSigma,\wb \sfg\right)$ be analytic Riemannian surfaces. We set up and solve the \gls{eds} for maps $\phi:\varSigma\to \wb \varSigma$ that preserve the metric up to (point-dependent) scale, i.e., for \emph{conformal} maps.
 
-    Let $P=\Fr_{\SO_2}(\T^\ast \varSigma)$ denote the orthonormal coframe bundle of $\varSigma$, with coframe $\{\theta^1,\theta^2,\omega^2_1=-\omega^1_2\}$ satisfying $\dd\theta^i=-\omega^i_j\wedge \theta^j$ as usual. Similarly, let $\wb P$ denote the orthonormal coframe bundle of $\wb\varSigma$ with coframe $\{\wb\theta^1,\wb\theta^2,\wb\omega^2_1\}$. The metric on $\varSigma$ is given by the pullback of $(\theta^1)^2+(\theta^2)^2$ (tensor squares) along any section $s:\varSigma\to P$, and that on $\wb P$ by the pullback of $\left(\wb\theta^1\right)^2+\left(\wb\theta^2\right)^2$. Thus, a conformal map $\phi:\varSigma\to \wb\varSigma$ induces  a map $\varPhi:P\to \wb P$ such that $\varPhi^\ast \left(\left(\wb\theta^1\right)^2+\left(\wb\theta^2\right)^2\right)=\lambda^2 \left((\theta^1)^2+(\theta^2)^2\right)$ for some positive function $\lambda>0$.
+    Let $P=\Fr_{\SO_2}(\T^\ast \varSigma)$ denote the orthonormal coframe bundle of $\varSigma$, with coframe $\{\theta^1,\theta^2,\omega^2_1=-\omega^1_2\}$ satisfying $\dd\theta^i=-\omega^i_j\wedge \theta^j$ as usual. Similarly, let $\wb P$ denote the orthonormal coframe bundle of $\wb\varSigma$ with coframe $\{\wb\theta^1,\wb\theta^2,\wb\omega^2_1\}$. The metric on $\varSigma$ is given by the pullback of $(\theta^1)^{\otimes 2}+(\theta^2)^{\otimes 2}$ (tensor squares) along any section $s:\varSigma\to P$, and that on $\wb P$ by the pullback of $\left(\wb\theta^1\right)^{\otimes 2}+\left(\wb\theta^2\right)^{\otimes 2}$. Thus, a conformal map $\phi:\varSigma\to \wb\varSigma$ induces  a map $\varPhi:P\to \wb P$ such that $\varPhi^\ast \left(\left(\wb\theta^1\right)^{\otimes 2}+\left(\wb\theta^2\right)^{\otimes 2}\right)=\lambda^2 \left((\theta^1)^{\otimes 2}+(\theta^2)^{\otimes 2}\right)$ for some positive function $\lambda>0$.
 
     \gls{wlog}, we may require that $\varPhi^\ast\theta^j=\lambda\omega^j$ because we have freedom to rotate in the tangent spaces at each point. So on $M\coloneqq P\times \wb P\times \bbR_\lambda$, $\lambda>0$, let 
     \begin{align}

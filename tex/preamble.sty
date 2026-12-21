@@ -95,7 +95,8 @@
 \usepackage{newtxtext}
 \usepackage[varvw]{newtxmath}
 % sans serif (text and \mathsf): TeX Gyre Heros, a Helvetica clone matching Times, instead of the default Latin Modern Sans
-\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92,FontAdjustment={\skewchar\font=32}]
+% (\skewchar: \wb over a \mathsf letter measures the letter next to newtxmath's skew character U+007F, which Heros lacks; use the space)
 \DeclareMathAlphabet{\mathsf}{TU}{\sfdefault}{m}{n}
 \SetMathAlphabet{\mathsf}{bold}{TU}{\sfdefault}{b}{n}
 % \usepackage{tex/pzccal}
