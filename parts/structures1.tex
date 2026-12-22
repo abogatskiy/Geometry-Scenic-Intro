@@ -6411,7 +6411,7 @@ Note that these coordinates are constrained only by the condition that each ``te
 
 Similarly, any diffeomorphism $F\in \Diff(V)$ such that $F(0)=0$ has an $\infty$-jet $g=\rmj^\infty_0 F\in\GL^\infty(V)$ at the origin that is described by the canonical coordinates 
 \[g=\rmj^\infty_0 F\mapsto  \left(g^i_{j_1\ldots j_r}\coloneqq \frac{\partial^r F^i(0)}{\partial x^{j_1}\cdots \partial x^{j_r}}\right)_{r\geq 1}.\]
-(The requirement that $F(0)=0$ is necessary for these jets to form a group.) Thus, an $r$-jet $\sigma\in \Pol^r(V,V)$ belongs to the jet group $\GL^r(V)$ iff it is $0$-respecting ($\sigma(0)=0$, or $\sigma^i=0$) and its linear part ($\sigma_{\ast 0}$, or $\sigma^i_j$) is invertible. We thus have the decomposition into homogeneous components
+(The requirement that $F(0)=0$ is necessary for these jets to form a group.) Thus, an $r$-jet $\sigma\in \Pol^r(V,V)$ belongs to the jet group $\GL^r(V)$ iff it is origin-preserving ($\sigma(0)=0$, or $\sigma^i=0$) and its linear part ($\sigma_{\ast 0}$, or $\sigma^i_j$) is invertible. We thus have the decomposition into homogeneous components
 \[\GL^r(V)\cong \GL(V)\ltimes \left(S^2(V)\ltimes \left( \cdots S^r(V)\right)\right),\quad r=2,3,\ldots,\infty,\]
 where $S^r(V)\coloneqq V\otimes \bigodot^r V^\ast$ is the space of symmetric homogeneous $V$-valued polynomials of degree $r$ on $V$. The fact that the product is semidirect can be derived from the next exercise.
 
@@ -6453,10 +6453,10 @@ In summary, we have the natural decompositions
 One says that $\frakgl^\infty(V)$ is the \emph{total prolongation} of $\frakgl(V)$. This terminology is explained by the following discussion.
 
 \begin{defn}[Prolongation of a matrix Lie group]
-    Let $G<\GL(V)$ be a closed linear Lie group. We denote by $G^{\infty}<\GL^\infty(V)$ the subgroup of all $\infty$-jets $\rmj^\infty_0 F$ of $0$-respecting local automorphisms $F$ of the standard flat $G$-structure $\pi:V\times G\to V$ (see Example~\ref{ex automorphism flat G-struc}). It is a group with the standard group operations on jets of maps. We omit proving that it is a (potentially infinite-dimensional) Lie group.
+    Let $G<\GL(V)$ be a closed linear Lie group. We denote by $G^{\infty}<\GL^\infty(V)$ the subgroup of all $\infty$-jets $\rmj^\infty_0 F$ of origin-preserving local automorphisms $F$ of the standard flat $G$-structure $\pi:V\times G\to V$ (see Example~\ref{ex automorphism flat G-struc}). It is a group with the standard group operations on jets of maps. We omit proving that it is a (potentially infinite-dimensional) Lie group.
 \end{defn}
 
-The infinitesimal $0$-respecting automorphisms of the standard flat $G$-structure on $V$ are then those local vector fields $X\in\fX(V)$ vanishing at $0\in V$ whose local flows $\Fl_t^X$ consist of automorphisms of the $G$-structure. 
+The infinitesimal origin-preserving automorphisms of the standard flat $G$-structure on $V$ are then those local vector fields $X\in\fX(V)$ vanishing at $0\in V$ whose local flows $\Fl_t^X$ consist of automorphisms of the $G$-structure. 
 
 \begin{lem}
     The infinitesimal automorphisms of the standard flat $G$-structure on $V$ are exactly the vector fields $X$ defined near $0$ and vanishing at $0$ such that $X_{\ast x}\in\frakg<\End(V)$ for all $x$ in the domain, where $\frakg$ is the Lie algebra of $G$.
@@ -6467,7 +6467,7 @@ The infinitesimal $0$-respecting automorphisms of the standard flat $G$-structur
     Setting $t=0$, we get the asserted claim.
 \end{proof}
 
-Consider now the $\infty$-jets $\rmj^\infty_0 X$ of all these infinitesimal $0$-respecting automorphisms. These jets form a subspace $\frakg^{\infty}<\frakgl^\infty(V)$ which we may view as the \emph{total prolongation} 
+Consider now the $\infty$-jets $\rmj^\infty_0 X$ of all these infinitesimal origin-preserving automorphisms. These jets form a subspace $\frakg^{\infty}<\frakgl^\infty(V)$ which we may view as the \emph{total prolongation} 
 \[\frakg^{\infty}\coloneqq \frakg\ltimes (\frakg^{(1)}\ltimes (\frakg^{(2)}\ltimes\cdots,\quad \quad \frakg^{(r)}\coloneqq \frakg^\infty\cap S^{r+1}(V).\]
 Then $\frakg^{\infty}$ is a Lie algebra with the bracket 
 \[[\rmj^\infty_0X,\rmj^\infty_0Y]=-\rmj^\infty_0[X,Y],\]
@@ -6477,7 +6477,7 @@ and with the smooth exponential map given by $\exp(\rmj^\infty_0X)=\rmj_0^\infty
     Show that $\frakso_n^{(1)}=0$.
 \end{xca}
 
-Finally, we consider the set of \emph{all} (not just $0$-respecting) infinitesimal automorphisms of the standard flat $G$-structure. Clearly, these are just vector fields $X$ such that $X_{\ast x}\in\frakg$ at all $x$. Letting $\fraka^{\infty}$ denote the Lie algebra of $\infty$-jets of all such vector fields, with the same bracket, we get a decomposition analogous to \eqref{eq decomp of L-1}:
+Finally, we consider the set of \emph{all} (not just origin-preserving) infinitesimal automorphisms of the standard flat $G$-structure. Clearly, these are just vector fields $X$ such that $X_{\ast x}\in\frakg$ at all $x$. Letting $\fraka^{\infty}$ denote the Lie algebra of $\infty$-jets of all such vector fields, with the same bracket, we get a decomposition analogous to \eqref{eq decomp of L-1}:
 \[\fraka^{\infty}=V\rtimes\frakg^{\infty}.\]
 The adjoint representation $G^{\infty}\acts \fraka^{\infty}$ is again given by  \eqref{eq adjoint action jet groups}.
 
