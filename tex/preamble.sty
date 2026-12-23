@@ -5,7 +5,7 @@
 % \usepackage[utf8]{inputenc}
 \usepackage{anyfontsize}
 \usepackage{geometry}
-\geometry{verbose,tmargin=2cm,bmargin=1.5cm,lmargin=1cm,rmargin=1cm,heightrounded}
+\geometry{verbose,tmargin=2cm,bmargin=1.5cm,lmargin=1cm,rmargin=1cm,heightrounded,marginparwidth=15pt,marginparsep=5pt} % no marginal notes in the book; the default widths do not fit in the margin
 
 % \setlength{\parskip}{3pt plus 1pt minus 1pt}
 % \setlength{\parindent}{0pt}
@@ -57,7 +57,9 @@
   \long\def\@makefntext{\postdisplaypenalty\@M\orig@makefntext}}
 \makeatother
 \makeindex
-\indexsetup{othercode=\raggedright} % narrow index columns: no overfull entries
+\makeatletter
+\let\imki@finalmessage\@gobble % no reminder to run makeindex: latexmk does it
+\makeatother
 \usepackage[footnotesize]{caption}
 \captionsetup{width=0.8\textwidth}
 \DeclareCaptionLabelFormat{bf-parens}{\textbf{Fig.~#2}}
@@ -94,6 +96,16 @@
 \usepackage{fontspec}
 \usepackage{newtxtext}
 \usepackage[varvw]{newtxmath}
+% bold shapes missing from the symbol fonts: stmaryrd has no bold (use the medium one), wasysym has it only from 10pt (scale it)
+\makeatletter
+\input{Ustmry.fd}
+\input{uwasy.fd}
+\makeatother
+\DeclareFontShape{U}{stmry}{b}{n}{<-> ssub * stmry/m/n}{}
+\DeclareFontShape{U}{wasy}{b}{n}{<-> wasyb10}{}
+% newtx's math roman is briefly selected in the TU encoding, where it does not exist
+\DeclareFontFamily{TU}{minntx}{}
+\DeclareFontShape{TU}{minntx}{m}{n}{<-> ssub * lmr/m/n}{}
 % sans serif (text and \mathsf): TeX Gyre Heros, a Helvetica clone matching Times, instead of the default Latin Modern Sans
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92,FontAdjustment={\skewchar\font=32}]
 % (\skewchar: \wb over a \mathsf letter measures the letter next to newtxmath's skew character U+007F, which Heros lacks; use the space)
@@ -215,7 +227,8 @@
 %\usepackage{marginnote}
 
 
-\usepackage[activate={true},step=1,tracking=true,spacing=false,factor=1100,stretch=20,shrink=20]{microtype}%text appearance improvements
+\usepackage[activate={true},step=1,tracking=true,spacing=false,factor=1100,stretch=20,shrink=20,nopatch=footnote]{microtype}%text appearance improvements
+\setlength{\hfuzz}{1pt}% do not report lines that stick out by less than 1pt
 \setlength{\emergencystretch}{1.5em}% loosen a paragraph rather than let an unbreakable inline formula run into the margin
 % \usepackage[activate={true},step=1,tracking=true,kerning=true,spacing=false,factor=1100,stretch=20,shrink=20]{microtype}%text appearance improvements
 \UseMicrotypeSet[protrusion]{basictext}
@@ -225,6 +238,8 @@
 
 \usepackage{longtable} % tables that break across pages (Notation chapter)
 \usepackage{titlesec} %change title spacing for sections
+% headings: no parskip [parfill], or a title ending within 30pt of the margin is an overfull line
+\titleformat*{\section}{\normalfont\Large\bfseries\parfillskip=0pt plus 1fil\relax}
 \titlespacing*{\section}
 {0pt}{0.7\baselineskip}{0.3\baselineskip}
 \titlespacing*{\subsection}
@@ -246,6 +261,10 @@
 \makeatother 
 
 \usepackage[nottoc]{tocbibind} % list bibiliography and other secondary sections in TOC
+% tocbibind replaces the theindex environment of imakeidx (so \indexsetup has no effect); narrow index columns: ragged
+% lines, and no parskip [parfill] (at least 30pt of space after the last line), so that no entry is overfull
+\RequirePackage{etoolbox}
+\apptocmd{\theindex}{\raggedright\parfillskip=0pt plus 1fil\relax}{}{\PackageWarning{preamble}{theindex not patched}}
 % \usepackage{tocloft} % needed for the next line
 % \addtolength{\cftsubsecnumwidth}{1em} % increase the space given to numbers in TOC
 
@@ -343,7 +362,7 @@
 \makeatother
 
 
-\usepackage{tablefootnote}
+% \usepackage{tablefootnote}
 \usepackage[many,breakable]{tcolorbox}
 \ExplSyntaxOn
 \NewDocumentCommand{\tcbwrap}{mm}
@@ -462,7 +481,7 @@
 
 %%%%%%%%%%%%%%%% Under construction symbol %%%%%%%%%%%%%%%%%%%%%
 \usepackage{fontawesome} % requires fontspec when used with XeTeX or LuaTeX
-\newcommand{\ucmark}{\faWrench}
+\DeclareRobustCommand{\ucmark}{{\mdseries\upshape\faWrench}} % the icon font has a single shape
 
 %%%%%%%%%%%%%%%%%%%% Colored text commands %%%%%%%%%%%%%%%%%%%%%
 \usepackage{color}
@@ -1029,7 +1048,7 @@
 
 
 
-\usepackage[acronym,toc,section=chapter,nogroupskip]{glossaries-extra} % latexmk runs makeglossaries (latexmkrc)
+\usepackage[acronym,nomain,toc,section=chapter,nogroupskip]{glossaries-extra} % latexmk runs makeglossaries (latexmkrc)
 \renewcommand{\glsnamefont}[1]{\textbf{#1}}
 \renewcommand*{\glsclearpage}{}
 \makeglossaries

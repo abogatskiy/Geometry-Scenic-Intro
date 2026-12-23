@@ -2760,7 +2760,7 @@ In a Banach space, every absolutely convergent series $\sum_kv_k$, i.e., one wit
 Similarly, the sequence spaces $\ell^p$ and $\ell^\infty$ are Banach spaces (Exercise~\ref{xca lp complete}), and so is $c_0$, being a closed subspace of $\ell^\infty$.
 
 \begin{example}[Choosing the right norm]\label{example C1 norm}
-    The space $C^1[-1,1]$ of continuously differentiable functions is \emph{not} complete with the sup norm. The smooth functions $f_\epsilon(x)=\sqrt{x^2+\epsilon}$ satisfy $\lvert f_\epsilon(x)-\lvert x\rvert\rvert\leq\sqrt\epsilon$, so they converge uniformly to $\lvert x\rvert$, which is not differentiable. The sup norm simply does not see derivatives. With the norm $\lVert f\rVert_{C^1}=\lVert f\rVert_\infty+\lVert f'\rVert_\infty$, however, $C^1[-1,1]$ is complete. If $(f_k)$ is Cauchy in this norm, then $f_k\to f$ and $f'_k\to g$ uniformly, and passing to the limit in $f_k(x)=f_k(0)+\int_0^xf'_k$ gives $f(x)=f(0)+\int_0^xg$, so that $f'=g$ is continuous.
+    The space $C^1[-1,1]$ of continuously differentiable functions is \emph{not} complete with the sup norm. The smooth functions $f_\epsilon(x)=\sqrt{x^2+\epsilon}$ satisfy $\lvert f_\epsilon(x)-\lvert x\rvert\rvert\leq\sqrt\epsilon$, so they converge uniformly to $\lvert x\rvert$, which is not differentiable. Convergence in the sup norm gives no control over the derivatives. With the norm $\lVert f\rVert_{C^1}=\lVert f\rVert_\infty+\lVert f'\rVert_\infty$, however, $C^1[-1,1]$ is complete. If $(f_k)$ is Cauchy in this norm, then $f_k\to f$ and $f'_k\to g$ uniformly, and passing to the limit in $f_k(x)=f_k(0)+\int_0^xf'_k$ gives $f(x)=f(0)+\int_0^xg$, so that $f'=g$ is continuous.
 \end{example}
 
 In finite dimensions every linear subspace is closed. In infinite dimensions this fails: by the Weierstrass approximation theorem, the polynomials form a dense subspace of $C[0,1]$, which is certainly not all of $C[0,1]$.
@@ -8290,7 +8290,7 @@ Throughout this \sect\  we assume that $\bbK$ is either $\bbR$ or $\bbC$.
     \end{enumerate}
 \end{example}
 
-\begin{defn}[Calculus on locally convex spaces]\index{Derivatives on locally conves spaces}
+\begin{defn}[Calculus on locally convex spaces]\index{Derivatives on locally convex spaces}
     Let $X,Y$ be topological vector spaces, $U\subset X$ open and $f:U\to Y$ a map. Then the \emph{directional derivative} of $f$ w.r.t.\ $h\in X$ is
     \[\dd f(x)(h)=\lim_{t\to 0}\frac{1}{t}\left(f(x+th)-f(x)\right)\]
     whenever the limit exists. The function $f$ is called \emph{differentiable} if $\dd f(x)(h)$ exists for all $h\in X$, It is called \emph{continuously differentiable} if it is differentiable at all points of $U$ and 
