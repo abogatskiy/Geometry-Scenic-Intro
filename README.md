@@ -72,6 +72,19 @@ This is an attempt at an intuitive, bottom-up approach to modern differential ge
 
 The book is written in LaTeX and compiled with LuaLaTeX and Biber (`latexmk` with the included `latexmkrc`). The images above are generated from the book's own sources by [`assets/readme/build.sh`](assets/readme/build.sh).
 
+## License
+
+- **Text and figures** (including their LaTeX and TikZ sources, and the PDF): © Alexander Bogatskiy, [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE) (CC BY-NC-SA 4.0). You may copy, print, translate and modify them for noncommercial purposes, as long as you give credit, indicate changes, and share adaptations under the same license.
+- **Macros and build scripts** ([`tex/preamble.sty`](tex/preamble.sty), [`latexmkrc`](latexmkrc), [`assets/readme/build.sh`](assets/readme/build.sh), [`figures/titlepage_build.sh`](figures/titlepage_build.sh)): [CC0 1.0](LICENSE-CC0), to be used without conditions.
+
+**Third-party material is not covered by these licenses** and remains under the terms of its owners:
+
+- Some passages closely follow the sources cited in the book. The licenses above apply only to the author's own contributions, so check the cited source before reusing such a passage.
+- `figures/weingarten.pdf` is from D. Pellis, M. Kilian, H. Pottmann, M. Pauly, [*Computational design of Weingarten surfaces*](https://doi.org/10.1145/3450626.3459939), ACM Trans. Graph. 40 (2021).
+- [`tex/pzccal.sty`](tex/pzccal.sty) is by Günter Milde, under the LaTeX Project Public License.
+- [`tex/custom-numeric-comp2.bbx`](tex/custom-numeric-comp2.bbx) is a modification of biblatex styles by several authors, named in the file.
+- A few macros in `tex/preamble.sty` come from TeX StackExchange, as marked there, and are under the Creative Commons license of the original posts.
+
 ## Support
 
 If you would like to support the continuing work on this book, consider [buying me a coffee](https://buymeacoffee.com/abogatskiy) ☕
