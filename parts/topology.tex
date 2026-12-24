@@ -1752,7 +1752,7 @@ For norms, however, the two notions of equivalence coincide: dilations turn loca
         \item Applying the same inequalities to the vector of singular values, we obtain the corresponding inequalities between the matrix norms of Example~\ref{example matrix norms}:
         \[\lVert A\rVert_{\mathrm{op}}\leq\lVert A\rVert_{\mathrm{F}}\leq\lVert A\rVert_{\mathrm{tr}}\leq\sqrt n\lVert A\rVert_{\mathrm{F}}\leq n\lVert A\rVert_{\mathrm{op}}.\]
     \end{enumerate}
-    We will see in Corollary~\ref{cor norms equivalent} that \emph{all} norms on a finite-dimensional vector space are equivalent. In infinite dimensions this fails dramatically.
+    We will see in Corollary~\ref{cor norms equivalent} that \emph{all} norms on a finite-dimensional vector space are equivalent. In infinite dimensions this is false.
 \end{example}
 
 \begin{example}[Inequivalent norms]\label{example tent spikes}
@@ -2986,7 +2986,7 @@ Normality is the separation property that allows us to construct many continuous
     is continuous, equals $0$ exactly on $A$ (Proposition~\ref{prop closure}), and equals $1$ exactly on $B$. The sets $\left\{f<\frac12\right\}$ and $\left\{f>\frac12\right\}$ are disjoint open neighborhoods of $A$ and $B$. For compact Hausdorff spaces, closed sets are compact, and the claim is Proposition~\ref{prop compact in Hausdorff}(2).
 \end{proof}
 
-In metric spaces we have thus separated closed sets by a continuous function. Remarkably, the much weaker condition of normality already suffices for this.
+In metric spaces we have thus separated closed sets by a continuous function. In fact, the much weaker condition of normality already suffices for this.
 
 \begin{thm}[Urysohn's lemma]\index{Lemma!Urysohn}\label{thm Urysohn lemma}
     If $X$ is normal and $A,B\subset X$ are disjoint closed sets, then there is a continuous function $f:X\to[0,1]$ with $\restr{f}{A}=0$ and $\restr{f}{B}=1$.
@@ -3848,7 +3848,7 @@ Thus, a smooth map with an everywhere invertible derivative is a \emph{local dif
     \begin{enumerate}
         \item The map $x\mapsto x^3$ is a smooth homeomorphism of $\bbR$, but its inverse $y\mapsto y^{1/3}$ is not differentiable at $0$, where the derivative of $x^3$ vanishes.
         \item The function $f(x)=x+2x^2\sin\frac1x$, $f(0)=0$, is differentiable with $f'(0)=1$, but it is not injective on any neighborhood of $0$. Indeed, $f'(x)=1+4x\sin\frac1x-2\cos\frac1x$ takes the value $-1$ at all points $x=\frac1{2\pi k}$. The derivative is not continuous at $0$, and the theorem needs continuous derivatives.
-        \item The theorem is purely local. The polar coordinate map $P(r,\theta)=(r\cos\theta,r\sin\theta)$ on $(0,\infty)\times\bbR$ has $\det DP=r>0$, so it is a local diffeomorphism, but it is far from injective (Figure~\ref{fig polar coordinates}). The complex exponential $z\mapsto\rme^z$ is the same map in disguise.
+        \item The theorem is purely local. The polar coordinate map $P(r,\theta)=(r\cos\theta,r\sin\theta)$ on $(0,\infty)\times\bbR$ has $\det DP=r>0$, so it is a local diffeomorphism, but it is far from injective (Figure~\ref{fig polar coordinates}). The complex exponential $x+\rmi y\mapsto\rme^{x+\rmi y}$ is the same map with $r=\rme^x$ and $\theta=y$.
     \end{enumerate}
 \end{example}
 
@@ -4009,7 +4009,7 @@ Compare this with the continuous Urysohn lemma (Theorem~\ref{thm Urysohn lemma})
 \end{proof}
 
 \begin{rem}
-    In fact, the algebra $C^\infty(M)$ remembers much more than the topology: a compact manifold can be recovered from it, with its points corresponding to the algebra homomorphisms $C^\infty(M)\to\bbR$ (see the following exercise). This is the smooth analog of the Gelfand duality of Example~\ref{example Gelfand duality}, and it is the starting point of algebraic approaches to geometry.
+    In fact, the algebra $C^\infty(M)$ determines much more than the topology: a compact manifold can be recovered from it, with its points corresponding to the algebra homomorphisms $C^\infty(M)\to\bbR$ (see the following exercise). This is the smooth analog of the Gelfand duality of Example~\ref{example Gelfand duality}, and it is the starting point of algebraic approaches to geometry.
 \end{rem}
 
 \begin{xca}
@@ -7724,7 +7724,7 @@ This indicates the existence of a natural antisymmetric bilinear form $\T_e G\ti
 \end{proof}
 
 \begin{rem}
-    It's always possible to find some local coordinates in which $\beta(\bf{x},\bf{y})=\frac12 b(\bf{x},\bf{y})$ is antisymmetric right away (namely, the coordinates in which $\iota(\bf{x})\equiv -\bf{x}$ near the origin, which exist by the \gls{immt}). Later we will prove the miraculous result that there is a special coordinate system in which $\iota(\bf{x})\equiv-\bf{x}$ and not only the quadratic term, but \emph{all} higher terms in the Taylor series of $\mu(\bf{x},\bf{y})$ can be written in terms of \emph{only} $b$, and there is a \emph{universal} formula expressing this dependence regardless of the Lie group. In other words, the entire local structure of the Lie group is encoded in the bilinear form $b$.
+    It's always possible to find some local coordinates in which $\beta(\bf{x},\bf{y})=\frac12 b(\bf{x},\bf{y})$ is antisymmetric right away (namely, the coordinates in which $\iota(\bf{x})\equiv -\bf{x}$ near the origin, which exist by the \gls{immt}). Later we will prove that there is a special coordinate system in which $\iota(\bf{x})\equiv-\bf{x}$ and not only the quadratic term, but \emph{all} higher terms in the Taylor series of $\mu(\bf{x},\bf{y})$ can be written in terms of \emph{only} $b$, and there is a \emph{universal} formula expressing this dependence regardless of the Lie group. In other words, the entire local structure of the Lie group is encoded in the bilinear form $b$.
 \end{rem}
 
 

@@ -128,12 +128,17 @@ Only the cohomology of differential forms, the \v Cech cohomology built on it, a
     \node[need] (c24) at (5.1,0) {\ref{ch complex geom}\\Complex geometry};
     \node[need] (c26) at (7.65,0) {\ref{ch symplectic geom}\\Symplectic geometry};
     \node[need] (c27) at (10.2,0) {\ref{ch applications in Lie groups}\\Applications in Lie groups};
+    \node[need, planned] (chd) at (10.2,1.2) {\ref{ch hamiltonian dynamics}\\Hamiltonian dynamics};
+    \node[need] (ci) at (10.2,-2.4) {\ref{ch integrable systems}\\Integrable systems};
     \node[need] (c25) at (7.65,-1.2) {\ref{ch riemann surfaces}\\Riemann surfaces};
     \node[need] (c28) at (10.2,-1.2) {\ref{ch geometric quantization}\\Geometric quantization};
     \draw[->] (cg) -- (c23);
     \draw[->] (c23) -- (c24);
     \draw[->] (c24) -- (c26);
     \draw[->] (c26) -- (c27);
+    \draw[->] (c26) -- (chd);
+    \draw[->] (8.92,0) |- (ci.west);
+    \draw[->] (c25) -- (ci);
     \draw[->] (c24) -- (c25);
     \draw[->] (c27) -- (c28);
     \draw[->] (c25) -- (c28);
@@ -163,7 +168,7 @@ The structure theory of compact Lie groups in \Chap~\ref{ch applications in Lie 
 \end{tikzpicture}\par}\vspace{4pt}
 
 \section*{Riemann surfaces and integrable systems}
-The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective curves} of the Cartan geometry route, and ends with \S\ref{sec: integrable systems}. Solitons and Painlev\'e functions are in \S\S\ref{sec: riemann-hilbert solitons} and~\ref{sec: nonlinear steepest descent}.
+The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective curves} of the Cartan geometry route, and from the \chap\ on symplectic geometry mainly \S\S\ref{sec: momentum maps}, \ref{sec: symplectic reduction} and~\ref{sec: integrable systems}.
 \par\nopagebreak\vspace{4pt}\nopagebreak
 {\centering
 \begin{tikzpicture}[>=stealth]
@@ -171,7 +176,7 @@ The route uses \S\ref{sec: zero curvature} and \S\ref{sec: complex projective cu
     \node[need] (c23) at (2.55,0) {\ref{ch riemannian geom}\\Riemannian geometry};
     \node[need] (c24) at (5.1,0) {\ref{ch complex geom}\\Complex geometry};
     \node[need] (c25) at (7.65,0) {\ref{ch riemann surfaces}\\Riemann surfaces};
-    \node[need] (int) at (10.2,0) {\S\ref{sec: integrable systems}\\Integrable systems};
+    \node[need] (int) at (10.2,0) {\ref{ch integrable systems}\\Integrable systems};
     \node[need] (c26) at (7.65,-1.2) {\ref{ch symplectic geom}\\Symplectic geometry};
     \draw[->] (cg) -- (c23);
     \draw[->] (c23) -- (c24);

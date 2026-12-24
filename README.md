@@ -61,7 +61,7 @@ This is an attempt at an intuitive, bottom-up approach to modern differential ge
 | **III. Lie Groups and their Actions** | Lie theory II–III · Group actions on manifolds · Principal and associated bundles | ✅ |
 | **IV. Geometric Structures I** | Klein geometry · Differential equations and symmetry · Equivalence problems · Exterior differential systems · Curves and surfaces | ✅ |
 | **V. Geometric Structures II** | Connections · Affine structures · Cartan geometry | ✅ |
-| **VI. Classical Geometries, from Local to Global** | Riemannian geometry · Complex geometry · Riemann surfaces · Symplectic geometry · Applications in Lie groups · Geometric quantization | 🚧 |
+| **VI. Classical Geometries, from Local to Global** | Riemannian geometry · Complex geometry · Riemann surfaces · Symplectic geometry · Integrable systems · Hamiltonian dynamics · Applications in Lie groups · Geometric quantization | 🚧 |
 | **VII. Homology and Cohomology** | Homological algebra · Homology and cohomology of spaces and manifolds (de Rham, Hodge, Morse) · Group and Lie algebra cohomology · Sheaf and Čech cohomology | 🚧 |
 | **VIII. Lie Theory** | Structure theory of Lie groups and algebras | 🚧 |
 | **IX. Gauge Theory** | Chern–Weil theory · Classification of bundles · Characteristic classes · Clifford algebras and Dirac operators · Index theorems | 🚧 |
