@@ -9176,7 +9176,7 @@ Since $\wp$ has no residues, $\zeta$ is a single-valued meromorphic function, wi
 
 \section{Riemann-Hilbert problems and solitons}\label{sec: riemann-hilbert solitons}
 
-The KdV equation moves the coefficients of a linear equation and preserves the conjugacy class of its monodromy. Can a nonlinear equation be solved by recovering the linear one from such constants? A Fuchsian equation is encoded in constant matrices, its monodromy, and by Theorem~\ref{thm plemelj} it can be recovered from them. This \sect\ asks the same of equations with irregular singular points: which constants have to be added to the monodromy, and how is the equation recovered? The answer has a consequence for nonlinear equations. If the constants are kept fixed and the exponents at the irregular point move, the coefficients of the linear equation move according to a nonlinear one, just as Schlesinger's equations came from moving punctures. The nonlinear equations obtained in this way are those of \S\ref{sec: zero curvature}, and the simplest solutions are the solitons of \Chap~\ref{chap curves and surfaces}. For Riemann-Hilbert problems we follow \cite[Introduction; Ch.~2, \S\S~1.4-1.6; Ch.~3, \S~1]{FIKN} and \cite{DeiftRHP}, for solitons \cite{TerngUhlenbeck} and \cite[\S\S~12.8, 13.6]{babelon}, and for Amsler's surface \cite[\S~5.1]{BobenkoEitner}.
+The KdV equation moves the coefficients of a linear equation and preserves the conjugacy class of its monodromy. Can a nonlinear equation be solved by recovering the linear one from such constants? A Fuchsian equation is encoded in constant matrices, its monodromy, and by Theorem~\ref{thm plemelj} it can be recovered from them. This \sect\ asks the same of equations with irregular singular points: which constants have to be added to the monodromy, and how is the equation recovered? The answer has a consequence for nonlinear equations. If the constants are kept fixed and the exponents at the irregular point move, the coefficients of the linear equation move according to a nonlinear one, just as Schlesinger's equations came from moving punctures. The nonlinear equations obtained in this way are those of \S\ref{sec: zero curvature}, and the simplest solutions are the solitons of \Chap~\ref{chap curves and surfaces}. For Riemann-Hilbert problems we follow \cite[Introduction; Ch.~2, \S\S~1.4-1.6; Ch.~3, \S~1]{FIKN} and \cite{DeiftRHP}, for solitons \cite{TerngUhlenbeck} \cite[\S\S~12.8, 13.6]{babelon} and \cite[Lectures~10-12]{NovokshenovSolitons}, and for Amsler's surface \cite[\S~5.1]{BobenkoEitner}.
 
 At irregular singular points, the monodromy is not enough. The simplest examples are the equations $y''=Qy$ with a polynomial $Q$. Their only singular point is $\infty$, their solutions are holomorphic on $\bbC$, and there is no monodromy at all. They are projective connections with $q=-2Q$. If $q$ were constant, the solutions would be exponentials, so let us choose a coordinate in which it almost is. For $\zeta=\int\sqrt Q\,\dd z$ and $w=\sqrt{\zeta'}\,y=Q^{1\slash4}y$, the transformation law \eqref{eq projective connection transformation} turns $y''=Qy$ into
 \[\frac{\dd^2w}{\dd\zeta^2}=(1+\rho)w,\qquad\rho=\frac{\{\zeta,z\}}{2Q}.\label{eq wkb coordinate}\]
@@ -9424,20 +9424,87 @@ a special case of the \emph{third Painlev\'e equation}. Near the solution $f=0$ 
     When the bounded bands shrink to points $-\kappa_j^2$, only the infinite band $[0,\infty)$ remains, for a suitable constant in $u$. In the variable $z=\sqrt E$, the two solutions together are a function of $z\in\bbC$ without jumps: $\psi_+$ for $\Im z>0$ and $\psi_-$ for $\Im z<0$. The eigenfunction with the eigenvalue $-\kappa_j^2$ decays on both sides, so $\psi_+=\psi_-$ there, and for each of these bands we get a condition that relates the values at $z=\rmi\kappa_j$ and $z=-\rmi\kappa_j$. It is of the same kind as the conditions \eqref{eq soliton kernels}, and it determines the solitons.
 \end{rem}
 
+The conditions at $\pm\rmi\kappa_j$ can be solved in closed form. Let $0<\kappa_1<\cdots<\kappa_N$ and $\beta_1,\ldots,\beta_N>0$. For $\theta=xz+4tz^3$, we look for a function of $z$ with simple poles at the points $-\rmi\kappa_j$ whose residues are proportional to the values at $\rmi\kappa_j$, with constant factors:
+\[\psi=\rme^{\rmi\theta}\left(1+\sum_{j=1}^N\frac{\rmi b_j}{z+\rmi\kappa_j}\right),\qquad\operatorname{Res}_{z=-\rmi\kappa_j}\psi=-\rmi\beta_j\,\psi(\rmi\kappa_j),\qquad j=1,\ldots,N.\label{eq kdv soliton conditions}\]
+Its coefficients $b_j$ depend on $x$ and $t$.
+
+\begin{prop}[Solitons of the KdV equation {{\cite[Lectures~11, 12]{NovokshenovSolitons}}}]\label{prop kdv solitons}\index{Soliton}\index{Korteweg-de Vries equation!solitons}
+    Let $\xi_j=\kappa_jx-4\kappa_j^3t$ and $c_j=\sqrt{\beta_j}\,\rme^{-\xi_j}$.
+    \begin{enumerate}
+        \item For all $x,t\in\bbR$ there is a unique function \eqref{eq kdv soliton conditions}. It satisfies $-\psi_{xx}+u\psi=z^2\psi$ with
+        \[u=-2\,\partial_x^2\log\det A,\qquad A_{jk}=\delta_{jk}+\frac{c_jc_k}{\kappa_j+\kappa_k},\label{eq kdv n-soliton}\]
+        and $u$ is a smooth solution of the KdV equation \eqref{eq kdv} on $\bbR^2$, the \emph{$N$-soliton}.
+        \item For every $t$, the operator $L=-\partial_x^2+u$ has the eigenvalues $-\kappa_1^2,\ldots,-\kappa_N^2$ with the eigenfunctions $\psi(\rmi\kappa_j)$, its \emph{bound states}\index{Bound state}. It does not reflect waves: for real $z$, up to factors that do not depend on $x$, $\psi$ approaches $\rme^{\rmi xz}$ for $x\to+\infty$ and
+        \[\rme^{\rmi xz}\prod_{j=1}^N\frac{z-\rmi\kappa_j}{z+\rmi\kappa_j}\quad\text{for }x\to-\infty.\]
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) Since $\rmi\theta=-\xi_j$ at $z=\rmi\kappa_j$ and $\rmi\theta=\xi_j$ at $z=-\rmi\kappa_j$, the conditions are
+    \[b_j=-c_j^2\left(1+\sum_k\frac{b_k}{\kappa_j+\kappa_k}\right).\label{eq kdv soliton system}\]
+    For $b_j=c_jy_j$ this is the system $Ay=-c$. The matrix $A-\rmI_N$ is positive semidefinite, because
+    \[\sum_{j,k}\frac{c_jc_kv_jv_k}{\kappa_j+\kappa_k}=\int_0^\infty\left(\sum_jc_jv_j\rme^{-\kappa_js}\right)^2\dd s\geq0.\label{eq kdv soliton gram}\]
+    So $\det A\geq1$, and there is a unique solution, smooth in $x,t$. In particular, a function $\rme^{\rmi\theta}\sum_j\frac{a_j}{z+\rmi\kappa_j}$, without the term $1$, that satisfies the conditions is $0$.
+
+    Let $\psi=\rme^{\rmi\theta}m$ and $m=1+\frac{m_1}z+\frac{m_2}{z^2}+\cdots$, so that $m_1=\rmi\sum_jb_j$. Since $\partial_xA_{jk}=-c_jc_k$,
+    \[\partial_x\log\det A=\tr\left(A^{-1}\partial_xA\right)=-\langle c,A^{-1}c\rangle=\sum_jb_j=-\rmi m_1,\]
+    and $u=2\rmi\,\partial_xm_1$ for the function $u$ in \eqref{eq kdv n-soliton}. The conditions are linear with constant coefficients, and $z^2$ has the same value at $\pm\rmi\kappa_j$. So derivatives of $\psi$ in $x$ and $t$ satisfy them too, and also products of $\psi$ with $z^2$ and with functions of $x$ and $t$. Therefore
+    \[\psi_{xx}+z^2\psi-u\psi=\rme^{\rmi\theta}\left(m_{xx}+2\rmi zm_x-um\right)\]
+    satisfies the conditions. For $z\to\infty$ the bracket tends to $2\rmi\,\partial_xm_1-u=0$, so it has the form above, without a constant term, and it is $0$. The coefficient of $z^{-1}$ gives $2\rmi\,\partial_xm_2=um_1-\partial_x^2m_1$.
+
+    For the dependence on $t$, we use the operator $\calA=-4\partial_x^3+6u\partial_x+3u_x$ of Example~\ref{ex kdv lax pair} in the same way:
+    \[\psi_t-\calA\psi=\rme^{\rmi\theta}\left(m_t+4m_{xxx}+12\rmi zm_{xx}-12z^2m_x-6u(m_x+\rmi zm)-3u_xm\right).\]
+    The coefficient of $z$ in the bracket is $-12\,\partial_xm_1-6\rmi u=0$, and by the formula for $\partial_xm_2$ the constant term is
+    \[12\rmi\,\partial_x^2m_1-12\,\partial_xm_2-6\rmi um_1-3u_x=6\rmi\,\partial_x^2m_1-3u_x=0.\]
+    So $\psi_t=\calA\psi$. Differentiating $L\psi=z^2\psi$ in $t$, we get $(L_t-[\calA,L])\psi=0$. The operator on the left is the multiplication by $u_t-6uu_x+u_{xxx}$, and $\psi\neq0$ for large $z$, so $u$ solves the KdV equation.
+
+    (2) Dividing \eqref{eq kdv soliton system} by $c_j^2$, we get
+    \[\left(D+C\right)b=-(1,\ldots,1)^\top,\qquad D=\diag\left(c_1^{-2},\ldots,c_N^{-2}\right),\qquad C_{jk}=\frac1{\kappa_j+\kappa_k}.\]
+    The matrix $C$ is positive definite, by \eqref{eq kdv soliton gram} with $c_j=1$ and since the functions $\rme^{-\kappa_js}$ are linearly independent. For $x\to-\infty$, $D\to0$, so $b$ has a limit $b^-$ with $Cb^-=-(1,\ldots,1)^\top$. For $x\to+\infty$, $b_j$ is asymptotic to $-c_j^2$. By the residue condition,
+    \[\psi(\rmi\kappa_j)=-\frac1{\beta_j}\,\rme^{\xi_j}\,b_j,\]
+    so $\psi(\rmi\kappa_j)$ decays like $\rme^{-\kappa_j\lvert x\rvert}$ at both ends, and it is an eigenfunction. For real $z$, $\rme^{-\rmi\theta}\psi$ tends to $1$ for $x\to+\infty$ and to $1+\sum_k\frac{\rmi b^-_k}{z+\rmi\kappa_k}$ for $x\to-\infty$. The latter is a rational function with the denominator $\prod_k(z+\rmi\kappa_k)$ that tends to $1$ at infinity, and by $Cb^-=-(1,\ldots,1)^\top$ it vanishes at the points $\rmi\kappa_j$. So it is the product in the proposition.
+\end{proof}
+
+\begin{example}[Collision of two solitons]\label{ex kdv two solitons}
+    For $N=1$ and $\beta_1=2\kappa$, $\det A=1+\rme^{-2\xi}$ and $u=-2\kappa^2\operatorname{sech}^2\xi$, the soliton of Example~\ref{ex kdv zero curvature} with the speed $4\kappa^2$. For $N=2$ and $\beta_j=2\kappa_j$,
+    \[\det A=1+\rme^{-2\xi_1}+\rme^{-2\xi_2}+q^2\,\rme^{-2\xi_1-2\xi_2},\qquad q=\frac{\kappa_2-\kappa_1}{\kappa_1+\kappa_2}.\]
+    Let us move with the second soliton, which is faster, keeping $\xi_2$ bounded. For $t\to+\infty$ we have $\xi_1\to+\infty$ and $\det A\approx1+\rme^{-2\xi_2}$. For $t\to-\infty$ we have $\xi_1\to-\infty$ and $\det A\approx\rme^{-2\xi_1}\left(1+q^2\rme^{-2\xi_2}\right)$, and the first factor does not contribute to $\partial_x^2\log\det A$. So there is a soliton of the same shape at both times, at $\xi_2=\log q$ before the collision and at $\xi_2=0$ after it. The collision moves the fast soliton forward by $\frac1{\kappa_2}\log\frac1q$, and in the same way it moves the slow one back by $\frac1{\kappa_1}\log\frac1q$. The number $q$ is the inverse of the coefficient that describes the interaction in Example~\ref{ex one two solitons}, with $\kappa_j$ in place of $\mu_j$.
+\end{example}
+
 
 \section{(*) Inverse scattering and nonlinear steepest descent}\label{sec: nonlinear steepest descent}
 
-Solitons are the solutions of Riemann-Hilbert problems without jumps. What do the jumps describe, and what can be said about a solution when it is not explicit? In this \sect\ the jumps turn out to be a nonlinear Fourier transform of the initial data, and the solution can be computed asymptotically by moving the contour, as an oscillating integral is computed by moving the path of integration through the critical points of the exponent. We carry this out for the second Painlev\'e equation. We follow \cite[Lectures~1-4]{DeiftRHP} and \cite[Part~One, Ch.~II, \S\S~1-3]{FaddeevTakhtajan} for inverse scattering, \cite[Ch.~9, \S~4]{FIKN} for the second Painlev\'e equation, and \cite{DeiftZhouAnnounce,DeiftZhou}, where the method was introduced, for steepest descent.
+Solitons are special solutions, given by Riemann-Hilbert problems without jumps. Which solution has prescribed initial values? In this \sect\ we solve the initial value problem for the defocusing modified Korteweg-de Vries equation, \eqref{eq mkdv} with $\varepsilon=1$,
+\[v_t-6v^2v_x+v_{xxx}=0,\qquad v(x,0)=v_0(x),\qquad x,t\in\bbR.\label{eq mkdv cauchy}\]
+A function on $\bbR$ is called \emph{rapidly decaying} if it is smooth and all its derivatives are $O(\lvert x\rvert^{-k})$ for all $k$. Throughout, $v_0$ is real and rapidly decaying, and $Q=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
 
-Throughout, we consider the defocusing equation, \eqref{eq mkdv} with $\varepsilon=1$, which has no solitons, and $Q=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. A function on $\bbR$ is called \emph{rapidly decreasing} if it is smooth and all its derivatives are $O(\lvert x\rvert^{-k})$ for all $k$.
-
-The linear equation $v_t+v_{xxx}=0$ is solved by the Fourier transform, which turns the evolution in time into a multiplication by a phase:
+Without the nonlinear term, the problem is solved by the Fourier transform. The equation $v_t+v_{xxx}=0$ has the solutions $\rme^{-2\rmi(xz+4tz^3)}$, $z\in\bbR$, so we expand $v_0$ in the exponentials $\rme^{-2\rmi xz}$, multiply each coefficient by its phase, and add them up again:
 \[v(x,t)=\frac1\pi\int_\bbR\wb{r(z)}\,\rme^{-2\rmi\theta(z;x,t)}\,\dd z,\qquad\theta=xz+4tz^3,\label{eq linearized mkdv}\]
-where $r$ is determined by $v(x,0)$. For the nonlinear equation, we replace the exponentials $\rme^{\pm\rmi xz}$ by the solutions of the linear equation of Lemma~\ref{lem mkdv riemann-hilbert},
-\[\psi_x=(-\rmi z\sigma_3+vQ)\psi,\label{eq scattering problem}\]
-at a fixed time. Let $v$ be real and rapidly decreasing. For $x\to\pm\infty$ the solutions approach combinations of the exponentials, and we compare the two ends, as we compared the solutions on different rays in Example~\ref{ex airy}. The \emph{Jost solutions}\index{Jost solution} are the matrices $\varPsi^\pm=(\psi_1^\pm,\psi_2^\pm)$ of solutions with
+where $r(z)=\int_\bbR\rme^{-2\rmi xz}\,v_0(x)\,\dd x$ is the Fourier transform of $v_0$.
+
+For the nonlinear equation, the exponentials are replaced by the solutions of a linear equation with the coefficient $v$. By Lemma~\ref{lem mkdv riemann-hilbert}, the modified KdV equation is the zero-curvature condition for a pair of linear equations. At a fixed time $t$, with $v=v(\cdot,t)$, the first of them is
+\[\psi_x=(-\rmi z\sigma_3+vQ)\psi,\qquad\psi=\begin{pmatrix}\psi_1\\\psi_2\end{pmatrix}.\label{eq scattering problem}\]
+Multiplying by $\rmi\sigma_3$, we can write it as an eigenvalue problem with the eigenvalue $z$,
+\[H\psi=z\psi,\qquad H=\rmi\sigma_3\partial_x-\rmi v\,\sigma_3Q.\label{eq dirac}\]
+This is the stationary \emph{Dirac equation}\index{Equation!Dirac} on the line. In the corresponding evolution equation $\rmi\psi_\tau=H\psi$, where $\tau$ is the time of the wave and $t$ is only a parameter, for $v=0$ the component $\psi_1$ is a function of $x+\tau$ and $\psi_2$ is a function of $x-\tau$, i.e., they are waves travelling to the left and to the right with the speed $1$. The function $v$ couples them, and a constant $v$ is the mass of the particle, since then $\psi\sim\rme^{\rmi kx}$ has $z^2=k^2+v^2$.
+
+The Dirac equation is related to the Schr\"odinger equation of Example~\ref{ex kdv zero curvature}, which plays the same role for the KdV equation. By \eqref{eq scattering problem}, $f=\psi_1+\psi_2$ and $g=\psi_1-\psi_2$ satisfy $f_x=vf-\rmi zg$ and $g_x=-vg-\rmi zf$, and eliminating $g$, we get
+\[-f_{xx}+(v^2+v_x)f=z^2f,\label{eq dirac schrodinger}\]
+the Schr\"odinger equation with the potential $v^2+v_x$ and the energy $z^2$.
+
+Since $v$ decays rapidly, for $x\to\pm\infty$ the solutions of \eqref{eq scattering problem} approach solutions with $v=0$, which are combinations of a wave $\rme^{-\rmi xz}$ in the first component and a wave $\rme^{\rmi xz}$ in the second. Let a wave come in from the right. A part of it is reflected by $v$, and the rest is transmitted to the left:
+\[\psi\sim\begin{pmatrix}T(z)\,\rme^{-\rmi xz}\\0\end{pmatrix}\quad(x\to-\infty),\qquad\psi\sim\begin{pmatrix}\rme^{-\rmi xz}\\r(z)\,\rme^{\rmi xz}\end{pmatrix}\quad(x\to+\infty).\label{eq scattering solution}\]
+The amplitude $r$ of the reflected wave is going to replace the Fourier transform of $v$. We shall show that its dependence on time is the same as for the linear equation, and that $v$ can be recovered from it, so that \eqref{eq mkdv cauchy} is solved in three steps:
+\[\begin{tikzcd}[column sep=6em]
+    v(x,0)\arrow[r,"\text{scattering}"]&r(z)\arrow[d,"\text{multiplication by a phase}"]\\
+    v(x,t)&r(z)\,\rme^{8\rmi tz^3}\arrow[l,"\text{inverse scattering}"]
+\end{tikzcd}\]
+The last step is a Riemann-Hilbert problem on $\bbR$, whose jump is determined by $r$ and $\theta$. Its solution is not explicit, but as $x$ or $t$ grows, it can be computed asymptotically by moving the contour, as an oscillating integral is computed by moving the path of integration through the critical points of the exponent. We carry this out for the solutions that are invariant under scalings, which are given by the second Painlev\'e equation.
+
+For the comparison with the Fourier transform and for the integrals we follow \cite[Lectures~6-8, 12]{NovokshenovSolitons}, for inverse scattering \cite[Lectures~1-4]{DeiftRHP} and \cite[Part~One, Ch.~II, \S\S~1-3]{FaddeevTakhtajan}, for the second Painlev\'e equation \cite[Ch.~9, \S~4]{FIKN}, and for steepest descent \cite{DeiftZhouAnnounce,DeiftZhou}, where the method was introduced.
+
+We begin with the first step, at a fixed time, so $v$ is a real rapidly decaying function of $x$. To construct the solution \eqref{eq scattering solution}, we compare solutions that are prescribed at the two ends of the line, as we compared the solutions on different rays in Example~\ref{ex airy}. The \emph{Jost solutions}\index{Jost solution} are the matrices $\varPsi^\pm=(\psi_1^\pm,\psi_2^\pm)$ of solutions of \eqref{eq scattering problem} with
 \[\varPsi^\pm\rme^{\rmi xz\sigma_3}\to\rmI_2\qquad(x\to\pm\infty),\qquad z\in\bbR.\]
-To construct them, let for example $\varphi=\rme^{\rmi zx}\psi_1^-$. It is the solution of the integral equations
+Here $\psi_1^\pm$ and $\psi_2^\pm$ are columns, not components. To construct them, let for example $\varphi=\rme^{\rmi zx}\psi_1^-$. It is the solution of the integral equations
 \[\varphi_1(x)=1+\int_{-\infty}^xv\varphi_2\,\dd y,\qquad\varphi_2(x)=\int_{-\infty}^x\rme^{2\rmi z(x-y)}v\varphi_1\,\dd y.\label{eq jost integral}\]
 For $\Im z\geq0$ the exponential is bounded by $1$, so the iterations starting with $(1,0)$ converge as in Lemma~\ref{lem subdominant solution}, with $\lvert\varphi_i\rvert\leq\exp\int\lvert v\rvert$. So $\psi_1^-$ is defined for $\Im z\geq0$, continuous there and holomorphic for $\Im z>0$. The same holds for $\psi_2^+$, while $\psi_2^-$ and $\psi_1^+$ are defined for $\Im z\leq0$. The coefficients of \eqref{eq scattering problem} are traceless, so $\det\varPsi^\pm=1$. If $\psi(x,z)$ is a solution of \eqref{eq scattering problem}, then so are $Q\wb{\psi\left(x,\wb z\right)}$ and $\wb{\psi\left(x,-\wb z\right)}$, since $Q\sigma_3Q=-\sigma_3$ and $v$ is real. Hence $\psi_2^\pm=Q\wb{\psi_1^\pm}$ for real $z$, and
 \[\varPsi^-=\varPsi^+\begin{pmatrix}\alpha&\wb\beta\\\beta&\wb\alpha\end{pmatrix},\qquad\lvert\alpha\rvert^2-\lvert\beta\rvert^2=1,\qquad\alpha(-z)=\wb{\alpha(z)},\quad\beta(-z)=\wb{\beta(z)}.\label{eq scattering matrix}\]
@@ -9446,17 +9513,27 @@ For $\Im z\geq0$ the exponential is bounded by $1$, so the iterations starting w
     The reflection coefficient of $v$ is the function $r=\beta\slash\alpha$ on $\bbR$.
 \end{defn}
 
-By \eqref{eq scattering matrix}, $\lvert r\rvert^2=1-\lvert\alpha\rvert^{-2}<1$ and $r(-z)=\wb{r(z)}$. The name comes from the solution $\psi_1^-\slash\alpha=\psi_1^++r\psi_2^+$: on the right it is the sum of a wave $\rme^{-\rmi zx}$ and a reflected wave $r\,\rme^{\rmi zx}$, and on the left only a transmitted wave is left. Letting $x\to\infty$ in \eqref{eq jost integral}, we find
+By \eqref{eq scattering matrix}, $\lvert r\rvert^2=1-\lvert\alpha\rvert^{-2}<1$ and $r(-z)=\wb{r(z)}$. By the first column of \eqref{eq scattering matrix}, $\psi_1^-\slash\alpha=\psi_1^++r\psi_2^+$, so this is the solution \eqref{eq scattering solution} with the reflected amplitude $r=\beta\slash\alpha$ and the transmitted amplitude $T=1\slash\alpha$, and $\lvert r\rvert^2+\lvert T\rvert^2=1$. Letting $x\to\infty$ in \eqref{eq jost integral}, we find
 \[\alpha=1+\int_\bbR v\varphi_2\,\dd y,\qquad\beta=\int_\bbR\rme^{-2\rmi zy}\,v\varphi_1\,\dd y.\label{eq alpha beta}\]
-For small $v$, $\varphi_1\approx1$ and $\alpha\approx1$, so $r$ is approximately the Fourier transform of $v$, the one of \eqref{eq linearized mkdv}. Like the Fourier transform, it preserves the class of functions that we consider.
+For small $v$, $\varphi_1\approx1$ and $\alpha\approx1$, so $r$ is approximately the Fourier transform of $v$, the one of \eqref{eq linearized mkdv}.
 
-\begin{lem}\label{lem reflection decreasing}
-    The reflection coefficient $r$ is rapidly decreasing, and $\sup\lvert r\rvert<1$.
+\begin{example}[Reflection by a layer {{\cite[Lecture~8]{NovokshenovSolitons}}}]\label{ex reflection layer}
+    The construction of the Jost solutions uses only that $v$ is integrable, so let us take $v=\mu>0$ on $[0,\ell]$ and $v=0$ outside. The square of the matrix $-\rmi z\sigma_3+\mu Q$ is $\kappa^2\rmI_2$ with $\kappa^2=\mu^2-z^2$, so
+    \[\rme^{\ell(-\rmi z\sigma_3+\mu Q)}=\cosh\kappa\ell\cdot\rmI_2+\frac{\sinh\kappa\ell}\kappa\left(-\rmi z\sigma_3+\mu Q\right).\]
+    The solution $\psi_1^-$ is $(1,0)$ at $x=0$ and $(\alpha\rme^{-\rmi z\ell},\beta\rme^{\rmi z\ell})$ at $x=\ell$. Hence
+    \[r=\rme^{-2\rmi z\ell}\,\frac{\mu\sinh\kappa\ell}{\kappa\cosh\kappa\ell-\rmi z\sinh\kappa\ell},\qquad\lvert r\rvert^2=\frac{\mu^2\sinh^2\kappa\ell}{\kappa^2+\mu^2\sinh^2\kappa\ell}.\]
+    For $\lvert z\rvert<\mu$, $\kappa$ is real, the solutions in the layer are exponentials, and $\lvert r\rvert\to1$ as $\ell\to\infty$: a thick layer is a mirror for these frequencies. For $\lvert z\rvert>\mu$, $\kappa=\rmi k$ is imaginary, the solutions oscillate, and there is no reflection if $k\ell\in\pi\bbZ$, i.e., if the waves reflected from the two ends cancel each other. As $z\to\infty$, $r$ decreases only like $z^{-1}$, because $v$ is discontinuous.
+\end{example}
+
+Like the Fourier transform, the map $v\mapsto r$ preserves the class of rapidly decaying functions.
+
+\begin{lem}\label{lem reflection decaying}
+    The reflection coefficient $r$ is rapidly decaying, and $\sup\lvert r\rvert<1$.
 \end{lem}
 \begin{proof}
-    Eliminating $\varphi_2$ from \eqref{eq jost integral}, we see that $z$ enters the equation for $\varphi_1$ only in the factor $\rme^{2\rmi z(y-y')}v(y)v(y')$, $y'<y$. Its derivatives in $z$ are integrable, uniformly in $z$, so $\varphi_1$ is smooth in $z$ with bounded derivatives. For a rapidly decreasing $h$, let $\beta_h=\int\rme^{-2\rmi zy}h\varphi_1\,\dd y$; it also has bounded derivatives in $z$. Integrating by parts and using $\varphi_1'=v\varphi_2$ and $(\rme^{-2\rmi zy}\varphi_2)'=\rme^{-2\rmi zy}v\varphi_1$, we get
+    Eliminating $\varphi_2$ from \eqref{eq jost integral}, we see that $z$ enters the equation for $\varphi_1$ only in the factor $\rme^{2\rmi z(y-y')}v(y)v(y')$, $y'<y$. Its derivatives in $z$ are integrable, uniformly in $z$, so $\varphi_1$ is smooth in $z$ with bounded derivatives. For a rapidly decaying $h$, let $\beta_h=\int\rme^{-2\rmi zy}h\varphi_1\,\dd y$; it also has bounded derivatives in $z$. Integrating by parts and using $\varphi_1'=v\varphi_2$ and $(\rme^{-2\rmi zy}\varphi_2)'=\rme^{-2\rmi zy}v\varphi_1$, we get
     \[2\rmi z\beta_h=\int\rme^{-2\rmi zy}(h'\varphi_1+hv\varphi_2)\,\dd y=\beta_{\wt h},\qquad\wt h=h'+v\int_y^\infty hv.\]
-    The function $\wt h$ is again rapidly decreasing: for $y\to-\infty$ because of the factor $v$. By induction, all products $z^k\beta_h$ have bounded derivatives, so $\beta=\beta_v$ is rapidly decreasing. In the same way $\alpha$ is smooth with bounded derivatives, and $\lvert\alpha\rvert\geq1$, so $r$ is rapidly decreasing. Since $\lvert r\rvert<1$ and $r\to0$ at infinity, $\sup\lvert r\rvert<1$.
+    The function $\wt h$ is again rapidly decaying: for $y\to-\infty$ because of the factor $v$. By induction, all products $z^k\beta_h$ have bounded derivatives, so $\beta=\beta_v$ is rapidly decaying. In the same way $\alpha$ is smooth with bounded derivatives, and $\lvert\alpha\rvert\geq1$, so $r$ is rapidly decaying. Since $\lvert r\rvert<1$ and $r\to0$ at infinity, $\sup\lvert r\rvert<1$.
 \end{proof}
 
 For real $z$ there are four Jost functions. Those that extend to $\Im z>0$ and those that extend to $\Im z<0$ give two fundamental solutions, whose quotient on the real line is a jump.
@@ -9469,9 +9546,7 @@ For real $z$ there are four Jost functions. Those that extend to $\Im z>0$ and t
     and $v=2\rmi\lim zM_{12}$ as $z=\rmi y$, $y\to+\infty$.
 \end{prop}
 \begin{proof}
-    Since $\psi_1^-=\alpha\psi_1^++\beta\psi_2^+$, we have $\alpha=\det(\psi_1^-,\psi_2^+)$, which extends to a continuous function on $\Im z\geq0$, holomorphic for $\Im z>0$. It has no zeros there. On the real line $\lvert\alpha\rvert\geq1$. If $\alpha(z)=0$ and $\Im z>0$, then $\psi=\psi_1^-$ is a multiple of $\psi_2^+$, so it decays exponentially at both ends, and it satisfies $H\psi=z\psi$ with
-    \[H=\rmi\sigma_3\partial_x-\rmi v\,\sigma_3Q.\]
-    But $H$ is symmetric for the $L^2$ inner product, since $\rmi\sigma_3Q$ is a Hermitian matrix, so $z\lVert\psi\rVert^2=\langle H\psi,\psi\rangle$ would be real.
+    Since $\psi_1^-=\alpha\psi_1^++\beta\psi_2^+$, we have $\alpha=\det(\psi_1^-,\psi_2^+)$, which extends to a continuous function on $\Im z\geq0$, holomorphic for $\Im z>0$. It has no zeros there. On the real line $\lvert\alpha\rvert\geq1$. If $\alpha(z)=0$ and $\Im z>0$, then $\psi=\psi_1^-$ is a multiple of $\psi_2^+$, so it decays exponentially at both ends, and it satisfies the Dirac equation $H\psi=z\psi$ of \eqref{eq dirac}. But $H$ is symmetric for the $L^2$ inner product, since $\rmi\sigma_3Q$ is a Hermitian matrix, so $z\lVert\psi\rVert^2=\langle H\psi,\psi\rangle$ would be real.
 
     So $M$ is holomorphic off $\bbR$ and continuous up to $\bbR$. Integrating by parts in the second equation of \eqref{eq jost integral}, we get $\varphi_2=O(z^{-1})$, so $\varphi_1\to1$ and $\alpha\to1$ as $z\to\infty$, $\Im z\geq0$. Similarly $\chi=\rme^{-\rmi zx}\psi_2^+$ satisfies
     \[\chi_1(x)=-\int_x^\infty\rme^{2\rmi z(y-x)}v\chi_2\,\dd y=\frac{v(x)\chi_2(x)}{2\rmi z}+\frac1{2\rmi z}\int_x^\infty\rme^{2\rmi z(y-x)}(v\chi_2)'\,\dd y,\]
@@ -9488,7 +9563,9 @@ The proof shows the meaning of the two triangular factors: between $M_-$ and $M_
     \caption{The Riemann-Hilbert problem of scattering. Left: the contour $\bbR$ with its jump. Right: if the entries of the two triangular factors extend holomorphically to a strip, each factor can be placed on its own line, with the matrix $\mu$ between them; on the dashed line $\bbR$ there is no jump anymore. Here $\theta=xz+4tz^3$. All lines are oriented by the arrows.}\label{fig rh scattering}
 \end{figure}
 
-Now let $v$ evolve. By Lemma~\ref{lem mkdv riemann-hilbert}, all we have to do is to replace the phase $xz$ by $\theta=xz+4tz^3$, i.e., $r$ by $r\,\rme^{8\rmi tz^3}$: in terms of the reflection coefficient, the nonlinear equation is linear, and it is the same linear equation as for the Fourier transform. What remains is to solve the Riemann-Hilbert problem. The main tool is the \emph{Cauchy integral}\index{Cauchy integral} of a function on the contour,
+Now let $v(x,t)$ be a solution of the modified KdV equation that is rapidly decaying in $x$, uniformly for bounded $t$. How does its reflection coefficient change? Let $U,V$ be the matrices \eqref{eq mkdv lax}, and $\psi=\psi_1^-$ at the time $t$. Since $\psi_x=U\psi$ and $U_t-V_x+[U,V]=0$, the function $\psi_t-V\psi$ solves \eqref{eq scattering problem} too. For $x\to\pm\infty$ we have $V\to-4\rmi z^3\sigma_3$. At $-\infty$, $\psi$ approaches $(\rme^{-\rmi xz},0)$, so $\psi_t-V\psi$ approaches $4\rmi z^3\psi$, and therefore $\psi_t=V\psi+4\rmi z^3\psi$ for all $x$. At $+\infty$, $\psi$ approaches $(\alpha\rme^{-\rmi xz},\beta\rme^{\rmi xz})$, and comparing the coefficients we get
+\[\alpha_t=0,\qquad\beta_t=8\rmi z^3\beta,\qquad r(z,t)=r(z,0)\,\rme^{8\rmi tz^3}.\label{eq reflection evolution}\]
+In terms of the reflection coefficient, the nonlinear equation is linear, and it is the same linear equation as for the Fourier transform. In the jump \eqref{eq scattering jump}, the phase $xz$ is replaced by $\theta=xz+4tz^3$, as in Lemma~\ref{lem mkdv riemann-hilbert}. What remains is to solve the Riemann-Hilbert problem. The main tool is the \emph{Cauchy integral}\index{Cauchy integral} of a function on the contour,
 \[Cf(z)=\frac1{2\pi\rmi}\int_\varSigma\frac{f(\zeta)}{\zeta-z}\,\dd\zeta,\qquad z\notin\varSigma.\]
 
 \begin{lem}\label{lem cauchy projections}
@@ -9520,12 +9597,13 @@ For $1\times1$ matrices the logarithm turns the jump into an additive one, and t
 \end{example}
 
 \begin{thm}[Inverse scattering {{\cite[Lectures~1-3]{DeiftRHP}}}]\label{thm inverse scattering}\index{Theorem!inverse scattering}
-    Let $v_0$ be a real rapidly decreasing function with the reflection coefficient $r$, and $\theta=xz+4tz^3$.
+    Let $v_0$ be a real rapidly decaying function with the reflection coefficient $r$, and $\theta=xz+4tz^3$.
     \begin{enumerate}
         \item For all $x,t\in\bbR$, the Riemann-Hilbert problem on $\bbR$ with the jump
         \[\begin{pmatrix}1&-\wb r\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\begin{pmatrix}1&0\\r\rme^{2\rmi\theta}&1\end{pmatrix}\]
         has a unique solution $M$.
         \item $v=2\rmi\lim zM_{12}$, $z=\rmi y$, $y\to+\infty$, is a real smooth function of $x,t\in\bbR$ with $v_t-6v^2v_x+v_{xxx}=0$ and $v(\cdot,0)=v_0$.
+        \item $v$ is rapidly decaying in $x$, uniformly for bounded $t$, and the reflection coefficient of $v(\cdot,t)$ is $r\,\rme^{8\rmi tz^3}$.
     \end{enumerate}
 \end{thm}
 \begin{proof}
@@ -9533,27 +9611,60 @@ For $1\times1$ matrices the logarithm turns the jump into an additive one, and t
     \[M_{11}=1+C\left(r\rme^{2\rmi\theta}b\right),\qquad M_{12}=-C\left(\wb r\rme^{-2\rmi\theta}a\right),\label{eq rh row}\]
     and since $a=(M_{11})_-$ and $b=(M_{12})_+$, we have to solve the equations
     \[a=1+C_-\left(r\rme^{2\rmi\theta}b\right),\qquad b=-C_+\left(\wb r\rme^{-2\rmi\theta}a\right)\label{eq rh singular integral}\]
-    for $(a-1,b)\in L^2(\bbR)^2$. By Lemma~\ref{lem cauchy projections}(1), the right-hand sides define a contraction with the constant $\sup\lvert r\rvert<1$, so there is a unique solution by Theorem~\ref{thm contraction}. The difference quotients of $(a-1,b)$ in $z$ satisfy equations of the same form, with a translated $r\rme^{2\rmi\theta}$ and other inhomogeneous terms, which are bounded in $L^2$ since $r\rme^{2\rmi\theta}$ is rapidly decreasing. So $(a-1,b)$ has a derivative in $L^2$, and by Lemma~\ref{lem cauchy projections}(2) the functions \eqref{eq rh row} are continuous up to $\bbR$, have the right jumps, and tend to $1$ and $0$ at $\infty$. The second row is defined by $M_{22}(z)=\wb{M_{11}\left(\wb z\right)}$, $M_{21}(z)=\wb{M_{12}\left(\wb z\right)}$, i.e.
+    for $(a-1,b)\in L^2(\bbR)^2$. By Lemma~\ref{lem cauchy projections}(1), the right-hand sides define a contraction with the constant $\sup\lvert r\rvert<1$, so there is a unique solution by Theorem~\ref{thm contraction}. The difference quotients of $(a-1,b)$ in $z$ satisfy equations of the same form, with a translated $r\rme^{2\rmi\theta}$ and other inhomogeneous terms, which are bounded in $L^2$ since $r\rme^{2\rmi\theta}$ is rapidly decaying. So $(a-1,b)$ has a derivative in $L^2$, and by Lemma~\ref{lem cauchy projections}(2) the functions \eqref{eq rh row} are continuous up to $\bbR$, have the right jumps, and tend to $1$ and $0$ at $\infty$. The second row is defined by $M_{22}(z)=\wb{M_{11}\left(\wb z\right)}$, $M_{21}(z)=\wb{M_{12}\left(\wb z\right)}$, i.e.
     \[M(z)=Q\wb{M\left(\wb z\right)}Q.\label{eq rh symmetry}\]
     This symmetry takes the jump to itself, since it exchanges the two sides of $\bbR$, and $G^{-1}=Q\wb GQ$ for the jump $G$.
 
-    (2) The operators in \eqref{eq rh singular integral} depend smoothly on $x,t$ in the operator norm, since the derivatives of $\rme^{2\rmi\theta}$ are $\rme^{2\rmi\theta}$ times polynomials in $z$, and $r$ is rapidly decreasing. Hence $(a-1,b)$ and its derivative in $z$ depend smoothly on $x,t$ as elements of $L^2$. Expanding $\frac1{\zeta-z}$ in \eqref{eq rh row}, we get the expansion of Lemma~\ref{lem mkdv riemann-hilbert}, in particular
+    (2) The operators in \eqref{eq rh singular integral} depend smoothly on $x,t$ in the operator norm, since the derivatives of $\rme^{2\rmi\theta}$ are $\rme^{2\rmi\theta}$ times polynomials in $z$, and $r$ is rapidly decaying. Hence $(a-1,b)$ and its derivative in $z$ depend smoothly on $x,t$ as elements of $L^2$. Expanding $\frac1{\zeta-z}$ in \eqref{eq rh row}, we get the expansion of Lemma~\ref{lem mkdv riemann-hilbert}, in particular
     \[v=2\rmi(m_1)_{12}=\frac1\pi\int_\bbR\wb{r(\zeta)}\,\rme^{-2\rmi\theta(\zeta)}\,a(\zeta)\,\dd\zeta.\label{eq v from rh}\]
     The functions $M_x$, $M_t$ are also given by Cauchy integrals, so they are continuous up to $\bbR$ and tend to $0$ at $\infty$. Therefore $U+\rmi z\sigma_3=M_xM^{-1}-\rmi z(M\sigma_3M^{-1}-\sigma_3)$ and $V+4\rmi z^3\sigma_3$ are holomorphic on $\bbC$ and grow more slowly than $z$ and $z^3$, so $U$ and $V$ are polynomials.
 
     Since $r(-z)=\wb{r(z)}$ and $\theta(-z)=-\theta(z)$ for real $z$, $\wb{M\left(-\wb z\right)}$ solves the same problem, so it is $M$, and $\wb{m_1}=-m_1$. By \eqref{eq rh symmetry}, $(m_1)_{21}=\wb{(m_1)_{12}}=-(m_1)_{12}$. So $v$ is real and satisfies the condition of Lemma~\ref{lem mkdv riemann-hilbert} with $\varepsilon=1$, and the lemma gives the equation. For $t=0$, $M$ is the matrix of Proposition~\ref{prop scattering jump} for $v_0$ by uniqueness, so $v(\cdot,0)=v_0$.
+
+    (3) Let first $x\to+\infty$. The function $h=\wb r\,\rme^{-8\rmi tz^3}$ is rapidly decaying, uniformly for bounded $t$, and so is its Fourier transform $\wh h$. By the proof of Lemma~\ref{lem cauchy projections}, $C_+$ takes the part with positive frequencies, and multiplication by $\rme^{-2\rmi xz}$ shifts the frequencies by $-2x$. So the $L^2$ norm of $C_+\left(\wb r\rme^{-2\rmi\theta}\right)$ is a constant times the norm of $\wh h$ on $(2x,\infty)$, and it is $O(x^{-k})$ for all $k$. By \eqref{eq rh singular integral},
+    \[\lVert b\rVert\leq\left\lVert C_+\left(\wb r\rme^{-2\rmi\theta}\right)\right\rVert+\sup\lvert r\rvert\,\lVert a-1\rVert,\qquad\lVert a-1\rVert\leq\sup\lvert r\rvert\,\lVert b\rVert,\]
+    so $\lVert b\rVert$ and $\lVert a-1\rVert$ are $O(x^{-k})$ for all $k$. In \eqref{eq v from rh}, the term $1$ of $a$ gives a Fourier integral of $h$, which is $O(x^{-k})$, and the rest is at most a constant times $\lVert r\rVert\lVert a-1\rVert$. Differentiation in $x$ only adds factors $\pm2\rmi z$ to $r$ and $\wb r$, so by induction the same holds for all derivatives.
+
+    For $x\to-\infty$, let $\alpha$ be the function of Proposition~\ref{prop scattering jump} for $v_0$. The matrix equal to $M\alpha^{\sigma_3}$ for $\Im z>0$ and to $M\,\wb{\alpha\left(\wb z\right)}^{\,-\sigma_3}$ for $\Im z<0$ tends to $\rmI_2$ at $\infty$ and gives the same $v$, since $\alpha\to1$. As $1-\lvert r\rvert^2=\lvert\alpha\rvert^{-2}$ on $\bbR$, its jump is
+    \[\begin{pmatrix}1&-\wb{r'}\rme^{-2\rmi\theta}\\r'\rme^{2\rmi\theta}&1-\lvert r'\rvert^2\end{pmatrix}=\begin{pmatrix}1&0\\r'\rme^{2\rmi\theta}&1\end{pmatrix}\begin{pmatrix}1&-\wb{r'}\rme^{-2\rmi\theta}\\0&1\end{pmatrix},\qquad r'=\frac{r\alpha}{\wb\alpha}.\]
+    The function $r'$ is rapidly decaying and $\lvert r'\rvert=\lvert r\rvert$. The factors have the opposite order, so $C_+$ and $C_-$ are exchanged in \eqref{eq rh singular integral}, and the same estimates hold for $x\to-\infty$. Now \eqref{eq reflection evolution} applies to $v$.
 \end{proof}
 
 Comparing \eqref{eq v from rh} with \eqref{eq linearized mkdv}, we see that the nonlinearity is contained in the factor $a$, which is $1$ up to terms quadratic in $r$.
 
+The absolute value of the reflection coefficient does not change with time. By \eqref{eq reflection evolution}, the whole function $\alpha$ is constant, and this gives infinitely many integrals of the modified KdV equation, one for each coefficient of its expansion at $z=\infty$. To compute them, we use the logarithmic derivative, as in Proposition~\ref{prop kdv integrals}.
+
+\begin{prop}[Trace formulas {{\cite[Lectures~8, 12]{NovokshenovSolitons}}}]\label{prop trace formulas}\index{Trace formula}
+    Let $v$ be real and rapidly decaying, with the reflection coefficient $r$.
+    \begin{enumerate}
+        \item The function $\alpha$ is determined by $\lvert r\rvert$: for $\Im z>0$,
+        \[\log\alpha(z)=-\frac1{2\pi\rmi}\int_\bbR\frac{\log\left(1-\lvert r(\zeta)\rvert^2\right)}{\zeta-z}\,\dd\zeta.\label{eq alpha from r}\]
+        \item Define polynomials $\chi_n$ in $v$ and its derivatives by $\chi_1=-v$ and $\chi_{n+1}=\chi_n'+v\sum_{i=1}^{n-1}\chi_i\chi_{n-i}$. Then for all $n\geq1$
+        \[\int_\bbR v\chi_n\,\dd x=\frac{(2\rmi)^{n-1}}\pi\int_\bbR z^{n-1}\log\left(1-\lvert r(z)\rvert^2\right)\dd z.\]
+        For even $n$, both sides are $0$. For $n=1$ and $n=3$,
+        \[\int_\bbR v^2\,\dd x=-\frac1\pi\int_\bbR\log\left(1-\lvert r\rvert^2\right)\dd z,\qquad\int_\bbR(v^4+v_x^2)\,\dd x=-\frac4\pi\int_\bbR z^2\log\left(1-\lvert r\rvert^2\right)\dd z.\label{eq trace formulas}\]
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) By the proof of Proposition~\ref{prop scattering jump}, $\alpha$ is continuous and has no zeros for $\Im z\geq0$, and it tends to $1$ at $\infty$. So the function equal to $\alpha(z)$ for $\Im z>0$ and to $1\slash\wb{\alpha\left(\wb z\right)}$ for $\Im z<0$ solves the scalar Riemann-Hilbert problem on $\bbR$ with the jump $\lvert\alpha\rvert^2=\left(1-\lvert r\rvert^2\right)^{-1}$. The logarithm of the jump is rapidly decaying by Lemma~\ref{lem reflection decaying}, and the solution is \eqref{eq wiener-hopf}.
+
+    (2) Let $z=\rmi y$, $y\to+\infty$. By the proof of Proposition~\ref{prop scattering jump}, the functions in \eqref{eq jost integral} satisfy $\varphi_1\to1$ and $\varphi_2\to0$, uniformly in $x$. So $\chi=\varphi_2\slash\varphi_1$ is defined and bounded for large $y$, and by \eqref{eq jost integral}
+    \[\chi'=2\rmi z\chi+v-v\chi^2,\qquad\log\alpha=\int_\bbR\frac{\varphi_1'}{\varphi_1}\,\dd x=\int_\bbR v\chi\,\dd x.\]
+    By the definition of $\chi_n$, the sum $\sum_{n\leq m}\chi_n(2\rmi z)^{-n}$ satisfies the first equation up to an error $O(z^{-m})$. Its difference $d$ from $\chi$ satisfies $d'=(-2y+vf)d+O(z^{-m})$ with a bounded function $f$ and tends to $0$ for $x\to-\infty$. Since $\int\lvert v\rvert$ is finite, integrating this linear equation we get $d=O(z^{-m-1})$, uniformly in $x$. Hence
+    \[\log\alpha=\sum_{n\leq m}\frac1{(2\rmi z)^n}\int_\bbR v\chi_n\,\dd x+O(z^{-m-1}),\]
+    and comparison with the expansion of \eqref{eq alpha from r} in powers of $z^{-1}$ gives the formula. For even $n$ the right-hand side is $0$, since $\lvert r(-z)\rvert=\lvert r(z)\rvert$. Finally, $\chi_3=-v_{xx}+v^3$, and $-\int vv_{xx}\,\dd x=\int v_x^2\,\dd x$.
+\end{proof}
+
+The first formula in \eqref{eq trace formulas} is the counterpart of Parseval's formula $\int v^2\,\dd x=\frac1\pi\int\lvert r\rvert^2\,\dd z$ for the Fourier transform \eqref{eq linearized mkdv}, with $-\log\left(1-\lvert r\rvert^2\right)$ in place of $\lvert r\rvert^2$. The integrals are those of the KdV equation. For the solution $\psi=\psi_1^-$, the function $f=\psi_1+\psi_2$ in \eqref{eq dirac schrodinger} approaches $\rme^{-\rmi xz}$ for $x\to-\infty$ and $\alpha\rme^{-\rmi xz}+\beta\rme^{\rmi xz}$ for $x\to+\infty$. So $\alpha$ is also determined by the Schr\"odinger operator with the potential $u=v^2+v_x$, and the integrals in \eqref{eq trace formulas} are $\int u\,\dd x$ and $\int u^2\,\dd x$.
+
 \begin{rem}
-    For the focusing equation and for the KdV equation, $\alpha$ can have zeros with $\Im z>0$, and $M$ has poles there. So a general solution has both kinds of data, jumps and poles, and the poles are the solitons of \S\ref{sec: riemann-hilbert solitons} \cite[Part~One, Ch.~II]{FaddeevTakhtajan}. For KdV, they correspond to the bound states of Example~\ref{ex kdv zero curvature}.
+    For the focusing equation and for the KdV equation, $\alpha$ can have zeros with $\Im z>0$, and $M$ has poles there. So a general solution has both kinds of data, jumps and poles, and the poles are the solitons of \S\ref{sec: riemann-hilbert solitons} \cite[Part~One, Ch.~II]{FaddeevTakhtajan}. At a zero of $\alpha$, the solutions that decay at the two ends of the line are proportional, so for KdV the zeros $\rmi\kappa_j$ correspond to the bound states with the eigenvalues $-\kappa_j^2$. For the $N$-soliton of Proposition~\ref{prop kdv solitons}, $r=0$ and $\alpha=\prod_j\frac{z-\rmi\kappa_j}{z+\rmi\kappa_j}$.
 \end{rem}
 
 The defocusing equation is related to the KdV equation by a simple substitution. Both equations are invariant under scalings, so we can look for solutions that are invariant too, as we did for the sine-Gordon equation.
 
 \begin{example}[From KdV to Painlev\'e II {{\cite[\S~4.4.1]{DunajskiIS}}}]\label{ex painleve ii}
-    For a function $v(x,t)$, let $u=v^2+v_x$ (the \emph{Miura transformation}\index{Miura transformation}). A direct computation gives
+    For a function $v(x,t)$, let $u=v^2+v_x$ be the potential in \eqref{eq dirac schrodinger} (the \emph{Miura transformation}\index{Miura transformation}). A direct computation gives
     \[u_t-6uu_x+u_{xxx}=(2v+\partial_x)\left(v_t-6v^2v_x+v_{xxx}\right),\]
     so solutions of the defocusing modified Korteweg-de Vries equation $v_t-6v^2v_x+v_{xxx}=0$ give solutions $u$ of \eqref{eq kdv}. The modified equation is invariant under the scalings $(x,t,v)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}v)$, and as in \S\ref{sec: symmetry reduction pdes} we look for invariant solutions,
     \[v(x,t)=(3t)^{-1\slash3}\,w(\zeta),\qquad\zeta=(3t)^{-1\slash3}x.\]
@@ -9562,9 +9673,9 @@ The defocusing equation is related to the KdV equation by a simple substitution.
     with a constant $\alpha$: this is the \emph{second Painlev\'e equation}. If the term $\zeta w$ is replaced by $cw$ with a constant $c$, $w$ is an elliptic function; so here, too, a Painlev\'e equation is an equation for elliptic functions with a coefficient that moves with the time.
 \end{example}
 
-For the potential $u=v^2+v_x$, the Schr\"odinger operator of Example~\ref{ex kdv zero curvature} factors, $-\partial_x^2+v^2+v_x=(\partial_x+v)(-\partial_x+v)$. This is a product of an operator and its adjoint, so it has no negative eigenvalues, and the solitons of KdV are not of the form $v^2+v_x$ with a smooth rapidly decreasing $v$.
+For the potential $u=v^2+v_x$, the Schr\"odinger operator of Example~\ref{ex kdv zero curvature} factors, $-\partial_x^2+v^2+v_x=(\partial_x+v)(-\partial_x+v)$. This is a product of an operator and its adjoint, so it has no negative eigenvalues, and the solitons of KdV are not of the form $v^2+v_x$ with a smooth rapidly decaying $v$.
 
-What is the reflection coefficient of a solution invariant under scalings? The phase $\theta=xz+4tz^3$ does not change under $(x,t,z)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}z)$. So $r$ should be invariant under $z\mapsto\lambda^{-1}z$, and the simplest choice is a real constant $r=s$. This is not a rapidly decreasing function, and the jump does not tend to $\rmI_2$ at infinity. But now its factors are holomorphic functions, and we can place each factor on a line where it decays, as in Figure~\ref{fig rh scattering}. We take $t=\frac13$, so that $\zeta=x$ in Example~\ref{ex painleve ii}. From now on
+What is the reflection coefficient of a solution invariant under scalings? The phase $\theta=xz+4tz^3$ does not change under $(x,t,z)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}z)$. So $r$ should be invariant under $z\mapsto\lambda^{-1}z$, and the simplest choice is a real constant $r=s$. This is not a rapidly decaying function, and the jump does not tend to $\rmI_2$ at infinity. But now its factors are holomorphic functions, and we can place each factor on a line where it decays, as in Figure~\ref{fig rh scattering}. We take $t=\frac13$, so that $\zeta=x$ in Example~\ref{ex painleve ii}. From now on
 \[\theta=xz+\tfrac43z^3,\]
 and we consider the Riemann-Hilbert problem with the contour $\Im z=\pm c$, $c>0$, both lines oriented from left to right, and the jumps
 \[\begin{pmatrix}1&0\\s\rme^{2\rmi\theta}&1\end{pmatrix}\text{ for }\Im z=c,\qquad\begin{pmatrix}1&-s\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\text{ for }\Im z=-c.\label{eq pii jumps}\]
@@ -9712,7 +9823,7 @@ It remains to show that small jumps have a small effect.
     because $\nu\log(16\tau)=\frac12d^2\left(3\log2+\frac32\log\lvert x\rvert\right)$. For $s<0$, $\xi$ changes the sign. This is the claim.
 \end{proof}
 
-This is a connection formula like that of Example~\ref{ex airy}, but for a nonlinear equation: a single number $s$ describes the solution at both ends of the line (Figure~\ref{fig painleve ii}). For small $s$, $d\approx\frac s{\sqrt\pi}$ and $\phi\approx-\frac\pi4$, and we get back $s$ times the asymptotics of Airy's function. The amplitude $d$ comes from the product of two Stokes multipliers of the local problem, i.e., from its monodromy, and the phase from the individual ones.
+This is a connection formula like that of Example~\ref{ex airy}, but for a nonlinear equation: a single number $s$ describes the solution at both ends of the line (Figure~\ref{fig painleve ii}). For small $s$, $d\approx\frac s{\sqrt\pi}$ and $\phi\approx-\frac\pi4$, and we get back $s$ times the asymptotics of Airy's function. The amplitude $d$ comes from the product of two Stokes multipliers of the local problem, i.e., from its monodromy, and the phase from the individual ones. Its square $d^2=-\frac1\pi\log(1-s^2)$ is the density in the first trace formula \eqref{eq trace formulas}, for $r=s$.
 
 \begin{figure}[htbp]
     \centering
@@ -9721,7 +9832,7 @@ This is a connection formula like that of Example~\ref{ex airy}, but for a nonli
 \end{figure}
 
 \begin{rem}[Long times {{\cite{DeiftZhouAnnounce,DeiftZhou}}}]
-    For a solution of the modified KdV equation with rapidly decreasing initial data, the critical points of $\theta=xz+4tz^3$ are $\pm z_0$, $z_0=\sqrt{\frac{\lvert x\rvert}{12t}}$, for $x<0$. The same method, with $r(z_0)$ in place of $s$, shows that for $t\to\infty$ the solution is a wave train with an amplitude of order $t^{-1\slash2}$ where $x<0$ is of order $t$, that it is close to a self-similar solution, given by a second Painlev\'e function with $s=r(0)$, where $\lvert x\rvert$ is at most of order $t^{1\slash3}$, and that it decreases rapidly where $x>0$ is of order $t$.
+    For a solution of the modified KdV equation with rapidly decaying initial data, the critical points of $\theta=xz+4tz^3$ are $\pm z_0$, $z_0=\sqrt{\frac{\lvert x\rvert}{12t}}$, for $x<0$. The same method, with $r(z_0)$ in place of $s$, shows that for $t\to\infty$ the solution is a wave train with an amplitude of order $t^{-1\slash2}$ where $x<0$ is of order $t$, that it is close to a self-similar solution, given by a second Painlev\'e function with $s=r(0)$, where $\lvert x\rvert$ is at most of order $t^{1\slash3}$, and that it decays rapidly where $x>0$ is of order $t$. The amplitude of the wave train agrees with the first trace formula. Let $d(z)^2=-\frac1\pi\log\left(1-\lvert r(z)\rvert^2\right)$. By Theorem~\ref{thm ablowitz-segur} and the scaling of Example~\ref{ex painleve ii}, the mean value of $v^2$ near $x=-12tz_0^2$ is $\frac{d(z_0)^2}{2\sqrt{3t\lvert x\rvert}}=\frac{d(z_0)^2}{12tz_0}$, and $\lvert\dd x\rvert=24tz_0\,\dd z_0$. So the part of the wave train with critical points in $\pm[z_0,z_0+\dd z_0]$ contributes $2d(z_0)^2\,\dd z_0$ to $\int v^2\,\dd x$, and all parts together give $\int_\bbR d^2\,\dd z$. For the KdV equation, a general solution also contains the solitons of Proposition~\ref{prop kdv solitons}, one for each bound state of the initial data. They move to the right and separate from the wave train \cite[Lecture~12]{NovokshenovSolitons}.
 \end{rem}
 
 \begin{intu*}
@@ -9771,7 +9882,7 @@ This is a connection formula like that of Example~\ref{ex airy}, but for a nonli
     \[\int_\bbR h(x)\rho(x)\,\dd x\approx\sum_{k=1}^nw_kh(x_k),\]
     where the nodes $x_k$ and weights $w_k$ do not depend on $h$. By Cauchy's formula it is enough to do this for the functions $h(x)=\frac1{z-x}$. So the problem is to approximate the function $\int\frac{\rho(x)}{z-x}\,\dd x$ of $z$, or a rational function $\sum_j\frac{m_j}{z-y_j}$ with a huge number of poles, by a rational function with $n$ poles,
     \[\int_\bbR\frac{\rho(x)}{z-x}\,\dd x\approx\frac{q(z)}{p(z)}=\sum_{k=1}^n\frac{w_k}{z-x_k},\]
-    as well as possible for $z\to\infty$. This is a Riemann-Hilbert problem \cite[Lecture~4]{DeiftRHP}. Let $\rho$ be rapidly decreasing, and let $M$ be holomorphic off $\bbR$ with
+    as well as possible for $z\to\infty$. This is a Riemann-Hilbert problem \cite[Lecture~4]{DeiftRHP}. Let $\rho$ be rapidly decaying, and let $M$ be holomorphic off $\bbR$ with
     \[M_+=M_-\begin{pmatrix}1&\rho\\0&1\end{pmatrix}\text{ on }\bbR,\qquad M(z)\begin{pmatrix}z^{-n}&0\\0&z^n\end{pmatrix}\to\rmI_2\quad(z\to\infty).\label{eq fokas-its-kitaev}\]
     The entry $p=M_{11}$ has no jump, so it is a polynomial $z^n+\cdots$, and $M_{12}=C(p\rho)$. The expansion $C(p\rho)=-\frac1{2\pi\rmi}\sum_jz^{-j-1}\int x^jp(x)\rho(x)\,\dd x$ has to begin with $z^{-n-1}$, so $p$ is orthogonal to all polynomials of lower degree for the inner product $\int fg\rho\,\dd x$: it is the $n$-th \emph{orthogonal polynomial} of the weight $\rho$. Moreover,
     \[p(z)\int\frac{\rho(x)}{z-x}\,\dd x=q(z)-2\pi\rmi M_{12}(z),\qquad q(z)=\int\frac{p(z)-p(x)}{z-x}\,\rho(x)\,\dd x,\]
@@ -9787,7 +9898,7 @@ This is a connection formula like that of Example~\ref{ex airy}, but for a nonli
 \end{rem}
 
 \begin{rem}[Optical filters {{\cite{SkaarGratings}}}]
-    In an optical fiber whose refractive index is modulated periodically with a slowly varying amplitude $v(x)$, a wave travelling forward and its reflection satisfy \eqref{eq scattering problem}, up to normalizations, where $z$ measures the distance of the frequency from the resonance, and $r(z)$ is the reflection coefficient. To design a filter which reflects prescribed frequencies is to find $v$ from $r$. The focusing analogue is the design of pulses in Application~\ref{appl slr}.
+    In an optical fiber whose refractive index is modulated periodically with a slowly varying amplitude $v(x)$, a wave travelling forward and its reflection satisfy \eqref{eq scattering problem}, up to normalizations, where $z$ measures the distance of the frequency from the resonance, and $r(z)$ is the reflection coefficient. Example~\ref{ex reflection layer} is a uniform grating, which reflects a band of frequencies. To design a filter which reflects prescribed frequencies is to find $v$ from $r$. The focusing analogue is the design of pulses in Application~\ref{appl slr}.
 \end{rem}
 
 
@@ -9968,7 +10079,7 @@ of arbitrary $G$-valued functions, one moving to the left and one to the right. 
 
 \section{(*) Poisson-Lie groups}\label{sec: poisson-lie groups}
 
-In \S\ref{sec: factorization in groups}, the group carried the factorization and its Lie algebra the Poisson structure. Can the group itself carry a Poisson structure that is compatible with its multiplication? We follow \cite[Lectures~4, 5]{SemenovR}, and find the splittings again at the end. The dual $\frakg^\ast$ of a Lie algebra suggests what to ask for. It is a group under addition, and the Lie-Poisson structure is linear, so the sum $\frakg^\ast\times\frakg^\ast\to\frakg^\ast$ respects the brackets: $\{\ell_A,\ell_B\}(\eta+\zeta)=\{\ell_A,\ell_B\}(\eta)+\{\ell_A,\ell_B\}(\zeta)$. A \emph{Poisson map}\index{Poisson!map} is a map $F:M\to N$ of Poisson manifolds with $\{f\circ F,g\circ F\}=\{f,g\}\circ F$, and on a product $M\times N$ we take the bracket that is computed in each variable separately and added.
+In \S\ref{sec: factorization in groups}, the group carried the factorization and its Lie algebra the Poisson structure. Can the group itself carry a Poisson structure that is compatible with its multiplication? We follow \cite[Lectures~4, 5]{SemenovR}, and find the splittings again on the way. At the end, we return to commuting integrals. The dual $\frakg^\ast$ of a Lie algebra suggests what to ask for. It is a group under addition, and the Lie-Poisson structure is linear, so the sum $\frakg^\ast\times\frakg^\ast\to\frakg^\ast$ respects the brackets: $\{\ell_A,\ell_B\}(\eta+\zeta)=\{\ell_A,\ell_B\}(\eta)+\{\ell_A,\ell_B\}(\zeta)$. A \emph{Poisson map}\index{Poisson!map} is a map $F:M\to N$ of Poisson manifolds with $\{f\circ F,g\circ F\}=\{f,g\}\circ F$, and on a product $M\times N$ we take the bracket that is computed in each variable separately and added.
 
 \begin{defn}[Poisson-Lie group]\label{defn poisson-lie group}\index{Poisson-Lie group}\index{Lie group!Poisson}
     A Poisson-Lie group is a Lie group $G$ with a Poisson structure for which the multiplication $G\times G\to G$ is a Poisson map.
@@ -10062,9 +10173,116 @@ The name comes from the theory of solitons, where the action of loops on solutio
     the first column of $k\cdot g$ is the normalized vector $(r\alpha+z\beta,r^{-1}\beta)$. If $\beta\neq0$, the argument of $\beta$ does not change, while $\alpha\slash\beta$ becomes $r^2\alpha\slash\beta+rz$, which can be any complex number. So the symplectic leaves of $\SU_2\cong\bbS^3$ are the points of the circle $\beta=0$ and the open discs $\arg\beta=\const$, each of which has this circle as its boundary, like the pages of a book around its binding.
 \end{example}
 
-\begin{rem}[Loops and quantum groups]
-    The splitting of loops has the same form. On Laurent polynomials with values in a simple Lie algebra $\frakg$ with the Killing form $\sfK$, the inner product $\Res_{\lambda=0}\sfK(X,Y)\,\dd\lambda$ is invariant, and the polynomials in $\lambda$ and the polynomials in $\lambda^{-1}$ without constant term are isotropic subalgebras. The projections are given by Cauchy integrals, i.e., by the kernel $\frac1{\lambda-\mu}$, the \emph{rational $r$-matrix}, which contains the Poisson brackets of many integrable systems \cite[\S~3.3]{SemenovR}. Poisson-Lie groups are the classical limits of quantum groups, in the same way as symplectic manifolds are the classical limits of quantum mechanical systems; \cite[\S~4]{SemenovQC} explains the quantum side of this \sect.
+The compatibility of a Poisson bracket with the multiplication can be written entirely in terms of functions. For a group $G$ of matrices, let $\bbC[G]$ be the algebra of functions on $G$ that are polynomials in the matrix entries of $g$ and $g^{-1}$. A polynomial on $G\times G$ is a sum of products $f(g)h(g')$, so $\bbC[G\times G]=\bbC[G]\otimes\bbC[G]$. (For smooth functions, this would fail.) Therefore the multiplication, the identity and the inverse of $G$ become maps of functions,
+\[\Delta f(g,g')=f(gg'),\qquad\epsilon(f)=f(e),\qquad Sf(g)=f\left(g^{-1}\right),\label{eq hopf functions}\]
+with $\Delta:\bbC[G]\to\bbC[G]\otimes\bbC[G]$, and $G$ is a Poisson-Lie group if $\Delta\{f,h\}=\{\Delta f,\Delta h\}$. For the matrix entries, $\Delta g_{ij}=\sum_kg_{ik}\otimes g_{kj}$, i.e., $\Delta$ is matrix multiplication. The axioms of a group are identities between these three maps, and the commutativity of $\bbC[G]$ is not used in them.
+
+\begin{defn}[Hopf algebra]\label{defn hopf algebra}\index{Hopf algebra}
+    A Hopf algebra is an associative algebra $A$ over $\bbC$ with a unit, together with homomorphisms $\Delta:A\to A\otimes A$ (the \emph{coproduct}\index{Coproduct!in a Hopf algebra}) and $\epsilon:A\to\bbC$ (the \emph{counit}) and a linear map $S:A\to A$ (the \emph{antipode}) such that
+    \[(\Delta\otimes\id)\Delta=(\id\otimes\Delta)\Delta,\qquad(\epsilon\otimes\id)\Delta=\id=(\id\otimes\epsilon)\Delta,\]
+    \[m(S\otimes\id)\Delta f=\epsilon(f)1=m(\id\otimes S)\Delta f,\qquad f\in A.\]
+    Here $m:A\otimes A\to A$ is the multiplication, and the product in $A\otimes A$ is $(f\otimes h)(f'\otimes h')=ff'\otimes hh'$.
+\end{defn}
+
+For $A=\bbC[G]$, these are the associativity of the multiplication of $G$ and the properties of the identity and of the inverse. The points of $G$ can be recovered from the algebra: each $g\in G$ gives the homomorphism $f\mapsto f(g)$ from $\bbC[G]$ to $\bbC$, and for $G=\SL_2(\bbC)$ every homomorphism $\bbC[G]\to\bbC$ has this form, since it is determined by four numbers $a,b,c,d$ with $ad-bc=1$.
+
+\begin{example}[The bracket of $\SU_2$ in coordinates]\label{ex su2 bracket coordinates}
+    Let $a,b,c,d$ be the entries of $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SU_2$, so that $d=\wb a$ and $b=-\wb c$. We extend the Poisson bracket of Example~\ref{ex poisson-lie su_n} to complex functions bilinearly. It is
+    \[\begin{aligned}
+        \{a,b\}&=\rmi ab,&\{a,c\}&=\rmi ac,&\{b,c\}&=0,\\
+        \{c,d\}&=\rmi cd,&\{b,d\}&=\rmi bd,&\{a,d\}&=2\rmi bc.
+    \end{aligned}\label{eq su2 bracket}\]
+    To prove this, extend these formulas to polynomials in $a,b,c,d$ as a derivation in each argument. Then $ad-bc$ is a Casimir function, for instance
+    \[\{a,ad-bc\}=2\rmi abc-\rmi abc-\rmi abc=0,\]
+    and the formulas are compatible with complex conjugation, so they define a skew bilinear form on the cotangent spaces of $\SU_2$. It is multiplicative: if the entries of $g'$ have zero brackets with those of $g$, then
+    \begin{align*}
+        \{aa'+bc',ab'+bd'\}&=\rmi\left(a^2a'b'+aba'd'+2abb'c'-abb'c'+b^2c'd'\right)\\
+        &=\rmi(aa'+bc')(ab'+bd'),
+    \end{align*}
+    which is the first formula for the entries of $gg'$, and the others are checked in the same way. A multiplicative form is determined by its linear part at $e$, by the argument with cocycles in the proof of Theorem~\ref{thm drinfeld bialgebra}. The linear part of \eqref{eq su2 bracket} is
+    \[[\dd a,\dd b]_\ast=\rmi\,\dd b,\qquad[\dd a,\dd c]_\ast=\rmi\,\dd c,\qquad[\dd b,\dd c]_\ast=0.\]
+    On the other hand, $\fraksu_2^\ast$ is the algebra of triangular matrices, where a matrix $B$ is the linear form $\ell_B(A)=\Im\tr(AB)$. For $D=\diag(1,-1)$, this gives $\dd a=\frac\rmi2\ell_D$, and $\dd b$ and $\dd c$ vanish on diagonal matrices, so they are complex combinations of forms $\ell_N$ with strictly triangular $N$. Since $[D,N]=2N$ and these $N$ commute, the brackets agree.
+
+    By \eqref{eq su2 bracket}, $c\slash b$ has zero brackets with all four coordinates where $b\neq0$. Since $c\slash b=-c\slash\wb c$, the argument of $c$ is constant on symplectic leaves, in agreement with Example~\ref{ex poisson-lie su_n}, where $c$ was called $\beta$.
+\end{example}
+
+Can the functions on this group be quantized like the functions on a phase space, by a noncommutative product with the commutators $[f,h]=\rmi\hbar\{f,h\}+O(\hbar^2)$? The group structure should survive, so the result should be a Hopf algebra, with the coproduct still given by matrix multiplication. Following Manin, we look for matrices that act on a plane whose coordinates do not commute. Fix $q\in\bbC^\times$ with $q^2\neq\pm1$, and let the \emph{quantum plane}\index{Quantum plane} be the algebra with the generators $x,y$ and the relation $xy=q\,yx$. The monomials $y^jx^k$ form its basis. Consider
+\[\begin{pmatrix}x'\\y'\end{pmatrix}=T\begin{pmatrix}x\\y\end{pmatrix},\qquad\begin{pmatrix}x''&y''\end{pmatrix}=\begin{pmatrix}x&y\end{pmatrix}T,\qquad T=\begin{pmatrix}a&b\\c&d\end{pmatrix},\label{eq quantum plane action}\]
+where $a,b,c,d$ commute with $x,y$, but not necessarily with each other. We require that $x',y'$ and $x'',y''$ satisfy the relation of the plane again. We have
+\[x'y'-q\,y'x'=(ac-q\,ca)x^2+\left(q\,ad+bc-q^2cb-q\,da\right)yx+(bd-q\,db)y^2,\]
+and the formula for $x'',y''$ has $b$ and $c$ exchanged. All coefficients vanish iff
+\[\begin{aligned}
+    ab&=q\,ba,&ac&=q\,ca,&bc&=cb,\\
+    cd&=q\,dc,&bd&=q\,db,&ad-da&=\left(q-q^{-1}\right)bc.
+\end{aligned}\label{eq quantum matrices}\]
+(The two coefficients of $yx$ give $ad-da=q\,cb-q^{-1}bc=q\,bc-q^{-1}cb$, so $\left(q+q^{-1}\right)(bc-cb)=0$.) For $q=\rme^{-\hbar}$, the commutators are, to first order in $\hbar$, $[a,b]=-\hbar\,ab$, $[a,d]=-2\hbar\,bc$, etc., i.e., $\rmi\hbar$ times the Poisson brackets \eqref{eq su2 bracket}.
+
+\begin{prop}[Quantum $\SL_2$ {{\cite[\S~12.1]{Borcherds}}}]\label{prop quantum sl2}\index{Quantum group}
+    Let $\bbC_q[\SL_2]$ be the algebra with the generators $a,b,c,d$, the relations \eqref{eq quantum matrices} and $ad-q\,bc=1$. It is a Hopf algebra with $\Delta T=T\otimes T$, i.e., $\Delta a=a\otimes a+b\otimes c$, etc., $\epsilon(T)=\rmI_2$, and
+    \[S(T)=\begin{pmatrix}d&-q^{-1}b\\-q\,c&a\end{pmatrix}.\]
+    The homomorphisms $\bbC_q[\SL_2]\to\bbC$ are given by the diagonal matrices of determinant $1$.
+\end{prop}
+\begin{proof}
+    Let the entries of $T$ and $T'$ satisfy \eqref{eq quantum matrices}, and let those of $T$ commute with those of $T'$. If $x,y$ satisfy the relation of the plane, then so do the entries of $T'\left(\begin{smallmatrix}x\\y\end{smallmatrix}\right)$, and they commute with the entries of $T$, so the entries of $TT'\left(\begin{smallmatrix}x\\y\end{smallmatrix}\right)$ satisfy it too. The same holds for row vectors. Hence the entries of $TT'$ satisfy \eqref{eq quantum matrices}. By Exercise~\ref{xca quantum determinant}, $ad-q\,bc$ is multiplicative, so $\Delta$ is a homomorphism. The first two axioms hold since matrix multiplication is associative and $\rmI_2$ is its identity. The matrix $S(T)$ is inverse to $T$ on both sides, for instance $-q^{-1}ab+ba=0$. By \eqref{eq quantum matrices}, $S$ extends to a linear map with $S(fh)=S(h)S(f)$. Then the axiom for $S$ holds for a product if it holds for the factors, and for the generators it says $S(T)T=\rmI_2=TS(T)$.
+
+    Complex numbers $a,b,c,d$ that satisfy \eqref{eq quantum matrices} have $bc=0$, so $ad=1$, and then $ab=q\,ba$ and $ac=q\,ca$ give $b=c=0$.
+\end{proof}
+
+A Hopf algebra like $\bbC_q[\SL_2]$ is called a \emph{quantum group}, although it is not a group and has few points. In $\SU_2$, the diagonal matrices are the points at which the Poisson structure vanishes. So the points that remain after quantization are the symplectic leaves of dimension $0$, while the coordinates on the discs do not commute, like the coordinates and momenta of a particle.
+
+\begin{xca}\label{xca quantum determinant}
+    Let $a,b,c,d$ satisfy \eqref{eq quantum matrices}. Show that the \emph{quantum determinant} $\det_qT=ad-q\,bc=da-q^{-1}bc$ commutes with $a,b,c,d$, and that $\det_q(TT')=\det_qT\det_qT'$ if the entries of $T'$ satisfy \eqref{eq quantum matrices} too and commute with those of $T$. Check that $TS(T)=S(T)T=\det_qT\cdot\rmI_2$.
+\end{xca}
+
+What does the coproduct contribute to integrable systems? For matrices $A,B\in\Mat_n(\bbC)$, let $A_1=A\otimes\rmI_n$ and $B_2=\rmI_n\otimes B$, and for matrices of functions on a Poisson manifold let $\{A_1,B_2\}$ be the $n^2\times n^2$ matrix of all brackets of an entry of $A$ with an entry of $B$, placed like the products in $A_1B_2$. In this notation, the six formulas \eqref{eq su2 bracket} are one,
+\[\{g_1,g_2\}=[r,g_1g_2],\qquad r=\rmi\left(\tfrac12H\otimes H+2X\otimes Y\right),\]
+where $H=\diag(1,-1)$, $X=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$, $Y=X^\top$. There is a similar formula for loops. On Laurent polynomials with values in $\frakgl_n(\bbC)$, the inner product $\Res_{\lambda=0}\tr(AB)\,\dd\lambda$ is invariant, and the polynomials in $\lambda$ and the polynomials in $\lambda^{-1}$ without constant term are isotropic subalgebras. The projections onto them are given by Cauchy integrals, i.e., by the kernel $\frac1{\lambda-\mu}$. The corresponding matrix is the \emph{rational $r$-matrix}\index{Classical r-matrix@Classical $r$-matrix!rational} $\frac P{\lambda-\mu}$, where $P$ exchanges the factors of $\bbC^n\otimes\bbC^n$ \cite[\S~3.3]{SemenovR}. Brackets of this form are multiplicative for the same reason as on a group, and they give commuting functions.
+
+\begin{prop}[Commuting traces {{\cite[Part~Two, Ch.~IV, \S~3]{FaddeevTakhtajan}}}]\label{prop commuting traces}
+    Let $L(\lambda)$ be a matrix of functions on a Poisson manifold $M$ that depends on a parameter $\lambda$, and suppose that for $\lambda\neq\mu$
+    \[\{L_1(\lambda),L_2(\mu)\}=[r(\lambda,\mu),L_1(\lambda)L_2(\mu)]\label{eq fundamental bracket}\]
+    with a matrix $r(\lambda,\mu)$ of constants.
+    \begin{enumerate}
+        \item $\{\tr L(\lambda),\tr L(\mu)\}=0$.
+        \item If $L'(\lambda)$ on $M'$ satisfies \eqref{eq fundamental bracket} with the same $r$, then so does $L(\lambda)L'(\lambda)$ on $M\times M'$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) Since $\tr(A\otimes B)=\tr A\tr B$, the left-hand side is the trace of $\{L_1(\lambda),L_2(\mu)\}$, and the trace of a commutator is $0$.
+
+    (2) Write $L_1,L_1'$ for the matrices at $\lambda$ and $L_2,L_2'$ for those at $\mu$. The functions on $M$ and on $M'$ have zero brackets, and $L_1'L_2=L_2L_1'$, so
+    \begin{align*}
+        \{L_1L_1',L_2L_2'\}&=\{L_1,L_2\}L_1'L_2'+L_1L_2\{L_1',L_2'\}\\
+        &=[r,L_1L_2]L_1'L_2'+L_1L_2[r,L_1'L_2']=[r,L_1L_1'L_2L_2'].\qedhere
+    \end{align*}
+\end{proof}
+
+By (2), many copies of a simple system form a larger one, with the matrix $L(\lambda)L'(\lambda)\cdots$, and by (1) its trace at all values of $\lambda$ is a family of commuting functions.
+
+\begin{example}[A chain of spins {{\cite[Part~Two, Ch.~III, \S~5]{FaddeevTakhtajan}}}]\label{ex spin chain}\index{Spin chain}
+    Let $\sigma_1=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, $\sigma_2=\left(\begin{smallmatrix}0&-\rmi\\\rmi&0\end{smallmatrix}\right)$, $\sigma_3=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ be the \emph{Pauli matrices}\index{Pauli matrices}. On the unit sphere $\bbS^2$ with the bracket $\{x^1,x^2\}=x^3$ (and cyclically) of Example~\ref{ex poisson r3}, let
+    \[L(\lambda)=\lambda\rmI_2+S,\qquad S=\sum_jx^j\sigma_j.\]
+    Since $P=\frac12\left(\rmI_4+\sum_j\sigma_j\otimes\sigma_j\right)$ and $PS_1=S_2P$, the commutators of Pauli matrices give $\{S_1,S_2\}=\rmi[S_1,P]=\rmi(S_1-S_2)P$. On the other hand, $P$ commutes with $S_1S_2$, so
+    \[[P,L_1(\lambda)L_2(\mu)]=\lambda[P,S_2]+\mu[P,S_1]=(\lambda-\mu)(S_1-S_2)P.\]
+    Hence \eqref{eq fundamental bracket} holds with $r=\frac{\rmi P}{\lambda-\mu}$. Now take $N\geq2$ points $\bf{x}_1,\ldots,\bf{x}_N$ on the sphere, i.e., the phase space $\left(\bbS^2\right)^N$ of dimension $2N$, and
+    \[T(\lambda)=(\lambda\rmI_2+S_{(1)})(\lambda\rmI_2+S_{(2)})\cdots(\lambda\rmI_2+S_{(N)}),\qquad S_{(k)}=\sum_jx_k^j\sigma_j.\]
+    By Proposition~\ref{prop commuting traces}, the coefficients of the polynomial $\tr T(\lambda)$ commute. Those of $\lambda^N$ and $\lambda^{N-1}$ are $2$ and $0$, and $N-1$ coefficients remain. They are invariant under simultaneous rotations of all points, so they also commute with the momentum $\sum_kx_k^3$ of the rotations about the vertical axis. Together these are $N$ commuting functions, the number in Theorem~\ref{thm liouville-arnold}.
+
+    One of their combinations is an interaction of neighbors. The matrix $\frac12(\rmI_2+S_{(k)})$ is the orthogonal projection onto a line in $\bbC^2$, spanned by a unit vector $u_k$. With $u_{N+1}=u_1$ and $\bf{x}_{N+1}=\bf{x}_1$,
+    \[\lvert\tr T(1)\rvert^2=4^N\prod_k\lvert\langle u_k,u_{k+1}\rangle\rvert^2=2^N\prod_k(1+\bf{x}_k\cdot\bf{x}_{k+1}),\]
+    since $\lvert\langle u_k,u_{k+1}\rangle\rvert^2$ is the trace of the product of two projections. This is a function of the coefficients of $\tr T$, because $\wb{\tr T(\lambda)}=(-1)^N\tr T(-\lambda)$ for real $\lambda$. (The adjugate of $\lambda\rmI_2+S$ is $\lambda\rmI_2-S$, it reverses products, and it has the same trace.) So the Hamiltonian
+    \[H=-\sum_k\ln(1+\bf{x}_k\cdot\bf{x}_{k+1}),\]
+    defined where no two neighbors are antipodal, commutes with all these functions. If $\vartheta_k$ is the distance between $\bf{x}_k$ and $\bf{x}_{k+1}$ on the sphere, then $H=-\sum_k\ln\left(2\cos^2\frac{\vartheta_k}2\right)$, which is $\frac14\sum_k\vartheta_k^2-N\ln2$ up to terms of order $4$. So $H$ is a discrete version of the energy of a closed curve on the sphere.
+\end{example}
+
+\begin{rem}[Quantum integrability]
+    For the entries of $T$ in \eqref{eq quantum matrices} and for the quantum versions of such chains, the relation between brackets is replaced by $RT_1T_2=T_2T_1R$ with an invertible matrix $R$ of numbers. If the entries of $T'$ satisfy it too and commute with those of $T$, then so do the entries of $TT'$, which gives the coproduct. When $T$ and $R$ depend on parameters, $T_1(\lambda)T_2(\mu)=R^{-1}T_2(\mu)T_1(\lambda)R$ shows that $\tr T(\lambda)$ and $\tr T(\mu)$ commute as operators. The quantum side of this \sect\ is explained in \cite[\S~4]{SemenovQC}.
 \end{rem}
+
+% (Replaced by the discussion of Hopf algebras and Proposition prop commuting traces above.)
+% \begin{rem}[Loops and quantum groups]
+%     The splitting of loops has the same form. On Laurent polynomials with values in a simple Lie algebra $\frakg$ with the Killing form $\sfK$, the inner product $\Res_{\lambda=0}\sfK(X,Y)\,\dd\lambda$ is invariant, and the polynomials in $\lambda$ and the polynomials in $\lambda^{-1}$ without constant term are isotropic subalgebras. The projections are given by Cauchy integrals, i.e., by the kernel $\frac1{\lambda-\mu}$, the \emph{rational $r$-matrix}, which contains the Poisson brackets of many integrable systems \cite[\S~3.3]{SemenovR}. Poisson-Lie groups are the classical limits of quantum groups, in the same way as symplectic manifolds are the classical limits of quantum mechanical systems; \cite[\S~4]{SemenovQC} explains the quantum side of this \sect.
+% \end{rem}
 
 
 \section{(*) Isomonodromic deformations as Hamiltonian systems}\label{sec: isomonodromy hamiltonian}
