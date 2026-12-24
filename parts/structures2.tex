@@ -3,7 +3,7 @@
 Connections are an enormous topic that can be approached from many directions. Their basic practical use is in performing parallel transport and taking derivatives of sections of bundles. However, in geometry and topology they also provide a class of geometric structures that can be used as powerful tools for computing quantities that don't inherently depend on the choice of connection (e.g., certain topological invariants of bundles). Our exposition is based on a combination of \cite{Vakar,RS2,Kolar} but is also, in part, structured with an eye towards the study of $G$-structures and Cartan geometry.
 
 \begin{intu*}
-    In \Chap~\ref{ch equivalence problems} we saw how canonical connections arise naturally as the product of Cartan's algorithm for equivalence problems for $G$-structures on manifolds. In particular, the normalization of torsion leads to the $G$-equivariance of any such connection. On abstract principal bundles (as opposed to subbundles of frame bundles, which the definition of a $G$-structure on a manifold), canonical connections do not exist. However, the general definition of principal connections can be seen as a natural consequence of that discussion of integrability, as we will also see at the start of this \chap.
+    In \Chap~\ref{ch equivalence problems} we saw how canonical connections arise naturally as the product of Cartan's algorithm for equivalence problems for $G$-structures on manifolds. In particular, the normalization of torsion leads to the $G$-equivariance of any such connection. On abstract principal bundles (as opposed to subbundles of frame bundles, as in the definition of a $G$-structure on a manifold), canonical connections do not exist. However, the general definition of principal connections can be seen as a natural consequence of that discussion of integrability, as we will also see at the start of this \chap.
 \end{intu*}
 
 \section{General connections}\label{sec general connections}
@@ -17,15 +17,33 @@ Now we can construct a linear map that measures to what extent $\calH$ fails to 
     \calR:\fX(M)\times\fX(M)\to \Gamma^\infty(\calV),\quad & \calR(X,Y)=-\calV[\calH X,\calH Y],\\
     \wb{\calR}:\fX(M)\times\fX(M)\to \Gamma^\infty(\calH),\quad & \wb{\calR}(X,Y)=-\calH[\calV X,\calV Y].
 \end{align}
-Indeed, if $\calR=0$, it means that the Lie bracket of two sections of $\calH$ lies in $\calH$, and therefore $\calH$ is integrable, and similarly $\wb \calR$ detects the integrability of $\calV$. It is obvious that these maps are $C^\infty(M)$-linear and hence are tensors. We call $\calR$ \emph{curvature} and $\wb{\calR}$ \emph{cocurvature}\index{Cocurvature}. Note that the value of $\calR$ depends on the choice of $\calV$, but whether it is zero or not doesn't, so in this sense it's still an objective measure of integrability for $\calH$ (as long as $\calH$ and $\calV$ are everywhere transverse). It turns out that fiber bundles are special in that they come with one canonically defined integrable distribution that we define now. A more sophisticated way of defining the curvature of general connections is as the Fr\"olicher-Nijenhuis bracket $[\calV,\calV]$, see Example~\ref{ex frolicher curvature and torsion}.
+Indeed, if $\calR=0$, it means that the Lie bracket of two sections of $\calH$ lies in $\calH$, and therefore $\calH$ is integrable, and similarly $\wb \calR$ detects the integrability of $\calV$. It is obvious that these maps are $C^\infty(M)$-linear and hence are tensors. We call $\calR$ \emph{curvature} and $\wb{\calR}$ \emph{cocurvature}\index{Cocurvature}. Note that the value of $\calR$ depends on the choice of $\calV$, but whether it is zero or not doesn't, so in this sense it's still an objective measure of integrability for $\calH$ (as long as $\calH$ and $\calV$ are everywhere transverse). A more sophisticated way of defining both tensors at once is as the Fr\"olicher-Nijenhuis bracket $[\calV,\calV]=-2\left(\calR+\wb{\calR}\right)$, see Remark~\ref{ex frolicher curvature and torsion}.
+
+It turns out that fiber bundles are special in that they come with one canonically defined integrable distribution.
 
 \begin{defn}[Vertical bundle]\index{Vertical bundle}\label{defn vertical bundle}
     If $E\overset{\pi}{\to}M$ is a smooth \gls{fb}, then its \emph{vertical subbundle} is the subbundle $\calV E< \T E$ defined as 
     \[\calV E=\ker \pi_\ast\]
-    (it is a subbundle by virtue of being the kernel of a bundle morphism). At a point $p\in E$ the fiber is denoted $\calV_pE$. Since each fiber $E_m$, $m\in M$, is an embedded submanifold, and $\calV E$ restricted to $E_m$ coincides with the tangent bundle $\T E_m$ of the fiber, we conclude that $\calV E$ is an integrable distribution. In particular, it is involutive: for any two \emph{vertical vector fields} $X,Y\in \fX_{\mathrm{ver}}(E)\coloneqq\Gamma^\infty(\calV E)$, we have $[X,Y]\in \fX_{\mathrm{ver}}(E)$.
+    (it is a subbundle by Theorem~\ref{subbundles thm}(4)). At a point $p\in E$ the fiber is denoted $\calV_pE$. Since each fiber $E_m$, $m\in M$, is an embedded submanifold, and $\calV E$ restricted to $E_m$ coincides with the tangent bundle $\T E_m$ of the fiber, we conclude that $\calV E$ is an integrable distribution. In particular, it is involutive: for any two \emph{vertical vector fields} $X,Y\in \fX_{\mathrm{ver}}(E)\coloneqq\Gamma^\infty(\calV E)$, we have $[X,Y]\in \fX_{\mathrm{ver}}(E)$.
 \end{defn}
 
 Therefore cocurvature on fiber bundles always vanishes. Crucially, there is no \emph{natural} ``horizontal'' subbundle $\calH E<\T E$ such that $\calH E\oplus \calV E=\T E$. A connection is, in the broadest sense, a choice of a transverse ``horizontal bundle'' $\calH E$, and its integrability is quantified by the curvature tensor. If it is integrable, then the fiber bundle is not only foliated by its fibers, but also by ``horizontal''  integral submanifolds (locally horizontal sections).
+
+\begin{rem}[Curvature as intrinsic torsion]\label{rem curvature as intrinsic torsion}
+    In the language of \Chap~\ref{ch equivalence problems}, a pair of complementary distributions $(\calH,\calV)$ on $M$ is a $G$-structure $P\to M$ with $V=V_1\oplus V_2$ and $G=\GL(V_1)\times\GL(V_2)$: the frames $p\in P$ are the isomorphisms $p:V\to\T_mM$ with $p(V_1)=\calH_m$ and $p(V_2)=\calV_m$. Its curvature and cocurvature are exactly its intrinsic torsion. Indeed, for $f\in\Hom(V,\frakg)$ the endomorphisms $f(u)$ preserve $V_1$ and $V_2$, so $\delta(f)(u\wedge v)=f(u)\cdot v-f(v)\cdot u$ lies in $V_1$ for $u,v\in V_1$ and in $V_2$ for $u,v\in V_2$. There are no other restrictions on $\delta(f)$, so
+    \[\coker\delta\cong\Hom\left(\bigwedge\nolimits^2V_1,V_2\right)\oplus\Hom\left(\bigwedge\nolimits^2V_2,V_1\right).\]
+    To find the first component of $[c]$, let $\theta=\theta_1+\theta_2$ be the components of the soldering form in $V_1$ and $V_2$, and let $\wt X$, $\wt Y$ be any lifts to $P$ of sections $X$, $Y$ of $\calH$. Then $\theta_2(\wt X)=\theta_2(\wt Y)=0$, so at $p\in P$
+    \[\dd\theta_2(\wt X,\wt Y)=-\theta_2([\wt X,\wt Y])=-p^{-1}(\calV[X,Y])=p^{-1}(\calR(X,Y)).\]
+    In the same way, $\wb{\calR}$ is the second component. This also explains the sign in the definition of $\calR$. In particular, the curvature of a connection on a fiber bundle $E$ is the intrinsic torsion of a structure on the manifold $E$. For a single distribution, only one of the two components is present (Example~\ref{ex intrinsic torsion distribution}).
+
+    These two tensors are the only obstructions to local flatness. If $\calR=0$ and $\wb{\calR}=0$, then by the Frobenius Theorem there are local coordinates $(\bf{x},\bf{y})$ on $M$ such that $\bf{y}$ is constant on the leaves of $\calH$ and $\bf{x}$ on the leaves of $\calV$, so the $G$-structure is locally flat. On the other hand, a pair of complementary distributions does not in general determine a canonical connection whose curvature these tensors could be: the prolongations
+    \[\frakg^{(r)}=\left(\bigodot\nolimits^{r+1}V_1^\ast\otimes V_1\right)\oplus\left(\bigodot\nolimits^{r+1}V_2^\ast\otimes V_2\right)\]
+    never vanish, so the structure is of infinite type. Accordingly, the local automorphisms of the flat model $V_1\times V_2$ are exactly the products $(\bf{x},\bf{y})\mapsto(\varphi_1(\bf{x}),\varphi_2(\bf{y}))$ of arbitrary local diffeomorphisms of $V_1$ and $V_2$: preserving $\calV$ means that the first component does not depend on $\bf{y}$, and preserving $\calH$ that the second does not depend on $\bf{x}$.
+
+    Curvature has also appeared as a \emph{second-order} structure function, the function $\rho$ of Remark~\ref{rem g-structures of type 1}. The two descriptions agree, but they refer to different manifolds. Let $Q\to N$ be an $H$-structure of finite type $1$, e.g., the orthonormal frame bundle of a Riemannian manifold, with its canonical pseudo-connection $\omega$, and apply the above to the manifold $M=Q$ with $\calH=\ker\omega$ and the vertical distribution $\calV$. For sections $X$, $Y$ of $\calH$, the structure equation for $\dd\omega$ gives
+    \[\omega(\calR(X,Y))=-\omega([X,Y])=\dd\omega(X,Y)=\rho(\theta(X),\theta(Y)),\]
+    where $\theta$ is now the soldering form of $Q$. Since $\omega$ identifies vertical vectors with elements of $\frakh$, the $\frakh$-valued $2$-form given by $\rho$ is the same thing as the $\T Q$-valued $2$-form $\calR$, as a torsion should be. So $\rho$ is of second order as an invariant of the $H$-structure on $N$, but of first order as an invariant of the splitting of $\T Q$: the first derivatives of the $H$-structure are already contained in $\omega$. This is how second-order structure functions were defined in the first place, as the first-order structure functions of the prolongation, which is a structure on $Q$.
+\end{rem}
 
 Note that for $m\in M$ and $p\in E$, the sequence
 \[0\to \calV_p E=\T_p E_m\overset{\T_p i_m}{\to}\T_p E\overset{\T_p\pi}{\to}\T_mM\to 0\]
@@ -33,33 +51,35 @@ is a short exact sequence. Here $m=\pi(p)$ and $E_m\overset{i_m}{\hookrightarrow
 \[\T E\slash \calV E\cong \pi^\ast \T M.\]
 A splitting of the above exact sequence is equivalent to choosing a particular subspace $\calH_p E$ in $\T_p E$ complementary to $\calV_p E$ for each $p$, hence specifying a bundle isomorphism between $\pi^\ast \T M$ and the horizontal distribution $\calH E$. But first we will approach this problem from another angle.
 
-As we will see later, determining what the ``horizontal'' directions in a bundle are, in particular, provides one with a \emph{unique} way of lifting paths $\gamma$ in $M$ to paths $\wt\gamma$ in $E$. Doing this for every starting point $p\in E_{\gamma(0)}$, we get a map $E_{\gamma(0)}\to E_{\gamma(1)}$. This map has to be bijective because the lifting clearly respects inverses of paths. Moreover, it will depend only on the \emph{shape} of $\gamma$ and not on how exactly it is parametrized. The next three definitions formalize the concept of \emph{reparametrization invariance} of paths.
+As we will see later, defining the ``horizontal'' directions in a bundle, in particular, provides one with a \emph{unique} way of lifting paths $\gamma$ in $M$ to horizontal paths $\wt\gamma$ in $E$. Doing this for every starting point $p\in E_{\gamma(0)}$, we get a map $E_{\gamma(0)}\to E_{\gamma(1)}$. This map has to be bijective because the lifting clearly respects inverses of paths. Moreover, it will depend only on the \emph{shape} of $\gamma$ and not on how exactly it is parametrized. The next three definitions formalize the concept of \emph{reparametrization invariance} of paths.
 
 \begin{defn}[Sitting instants]\index{Sitting instants}
     A path $\gamma:I\to M$ in a topological space $M$ is said to have sitting instants if there is a neighborhood of the points $0,1$ in $I$ on which $\gamma$ is locally constant.
 \end{defn}
 
 \begin{defn}[Thin homotopy]\index{Thin homotopy}
-    A thin homotopy between two smooth paths $\gamma_0,\gamma_1:I\to M$ in a smooth manifold $M$ is a smooth homotopy $H:I^2\to M$ between them such that the rank of its derivative $H_\ast:\T(I^2)\to \T M$ is everywhere at most $1$. Equivalently, for any $2$-form $\omega\in\Omega^2(M)$, its pullback must vanish: $H^\ast \omega=0$ on $I^2$.
+    A thin homotopy between two smooth paths $\gamma_0,\gamma_1:I\to M$ in a smooth manifold $M$ with the same endpoints is a smooth homotopy $H:I^2\to M$ between them with fixed endpoints such that the rank of its derivative $H_\ast:\T(I^2)\to \T M$ is everywhere at most $1$. Equivalently, for any $2$-form $\omega\in\Omega^2(M)$, its pullback must vanish: $H^\ast \omega=0$ on $I^2$.
 \end{defn}
 
 \begin{defn}[Path groupoid]\index{Path groupoid}
     The path groupoid $\rmP_1(M)$ of a smooth manifold $M$ is the groupoid whose objects are points of $M$ and morphisms $\mor(p,q)$ are the thin homotopy classes of paths $p\leadsto q$ with sitting instants. Composition of paths is defined via concatenation and reparametrization as usual. The quotient by thin homotopies ensures that this is an associative product with inverses for each path.
 \end{defn}
 
-This groupoid can in fact be understood as smooth in a certain sense (it is a ``diffeological groupoid''), but we will not go into those details. We can now define a connection as a prescription (a functor) for taking a path $\gamma$ in $M$ and producing a diffeomorphism $E_{\gamma(0)}\to E_{\gamma(1)}$ in such a way that it is independent of reparametrizations of $\gamma$ and consistent, i.e., functorial w.r.t.\ products of paths. In addition, it needs to depend on $\gamma$ smoothly in a proper sense. Finally, if the bundle carries a $G$-structure, we would like this diffeomorphism to be a morphism of $G$-fibers, i.e., be represented in local frames by actions of elements of $G$ on the typical fiber.
+This groupoid can in fact be understood as smooth in a certain sense (it is a ``diffeological groupoid''), see \cite{schreiber}. We can now define a connection as a prescription (a functor) for taking a path $\gamma$ in $M$ and producing a diffeomorphism $E_{\gamma(0)}\to E_{\gamma(1)}$ in such a way that it is independent of reparametrizations of $\gamma$ and consistent, i.e., functorial w.r.t.\ products of paths. In addition, it needs to depend on $\gamma$ smoothly in a proper sense. Finally, if the bundle carries a $G$-structure, we would like this diffeomorphism to be a morphism of $G$-fibers, i.e., be represented in local frames by actions of elements of $G$ on the typical fiber.
 
 \begin{defn}[Connection I: transport functor]\index{Transport functor}
     Let $(E\overset{\pi}{\to}M,G\acts F,\calG)$ be a $G$-bundle, and more specifically an $\calS$-bundle for some category $\calS$. Let $\calS\mathsf{-Fib}$ be the category of $\calS$-fibers (cf.~Definition~\ref{def S-fibers}). A \emph{transport functor} on $E$ is a functor
     \[\tra: \rmP_1(M)\to \calS\mathsf{-Fib},\]
     such that for any path $\gamma\in\rmP_1(M)$ the map $\tra_\gamma\coloneqq \tra(\gamma)$ is a morphism (hence isomorphism) of the $G$-fibers over the endpoints:
     \[\tra_\gamma:(E_{\gamma(0)},\calG_{\gamma(0)})\to (E_{\gamma(1)},\calG_{\gamma(1)}),\]
-    and which is smooth in the following sense. If $\gamma_t$ is a smooth homotopy of paths in $M$ (not necessarily with fixed ends), then, for any $t\in I=[0,1]$, in some local $\calG$-charts of $E$ at $\gamma_t(0)$ and $\gamma_t(1)$, the representatives of the diffeomorphism $\tra_{\gamma_t}:E_{\gamma_t(0)}\to E_{\gamma_t(1)}$ must depend smoothly on $t$ as elements of $\calS(F,F)$. Since any isomorphism of $G$-fibers is represented by $G$-actions in $G$-frames, this can also be stated as there existing a (finite) collection of $\calG$-charts covering the curves traced out by the endpoints $\gamma_t(0)$ and $\gamma_t(1)$ and a smooth path $g:I\to G$ such that the local representatives of $\tra_{\gamma_t}$ in any of those charts are exactly the action of $g(t)$ on $F$. We will call connections with such parallel transport \emph{$G$-connections}.\index{$G$-connection}
+    and which is smooth in the following sense. If $\gamma_s$, $s\in(-\epsilon,\epsilon)$, is a smooth homotopy of paths in $M$ with sitting instants (not necessarily with fixed ends), then $\tra_{\gamma_s}(p)\in E$ must depend smoothly on the pair $(s,p)$, where $p\in E_{\gamma_s(0)}$. Since any isomorphism of $G$-fibers is represented by $G$-actions in $G$-frames, the representative of $\tra_{\gamma_s}$ in $\calG$-charts at the endpoints $\gamma_s(0)$ and $\gamma_s(1)$ is the action of an element $g(s)\in G$ on $F$. We will call connections with such parallel transport \emph{$G$-connections}.\index{$G$-connection}
 
     A \emph{morphism of connections} on $E$ is a natural transformation of two such functors.
 \end{defn}
 
 Note that in the case of principal bundles the complicated condition on the values of $\tra$ can be replaced by simply saying that it is a functor into the category $G\mathsf{-Tor}$ of $G$-torsors. This definition can be made significantly neater by introducing a few extra functors, but we direct the reader to \cite{schreiber} for that.
+
+The smoothness condition in Definition I extends automatically to families of paths $\gamma_s$ with several parameters, $s\in D$ with $D\subset\bbR^k$ open. Indeed, by Boman's Theorem~\ref{thm boman}, it suffices to check that $\tra_{\gamma_s}(p)$ is smooth along any smooth curve $r\mapsto(s(r),p(r))$ with $p(r)\in E_{\gamma_{s(r)}(0)}$, and there we are dealing with the one-parameter family $\gamma_{s(r)}$.
 
 \begin{defn}[Flat connection]\index{Connection!Flat}
     A connection defined via a transport functor $\tra$ on a bundle $E$ is called flat if for any path $\gamma$ in $M$, the map $\tra_\gamma$ is invariant under homotopies of $\gamma$ with fixed endpoints.
@@ -67,7 +87,7 @@ Note that in the case of principal bundles the complicated condition on the valu
 
 
 \begin{example}[Absolute parallelism]
-    Recall from Definition~\ref{def parallelizable} that if $E\to M$ is a trivial \gls{fb}, then a particular choice of a global trivialization $\chi:E\to M\times F$ is called an \emph{absolute parallelism}\index{Parallelism!Absolute}. Each absolute parallelism naturally determines a unique flat connection. Namely, the parallel transport operator (independent of the path) from fiber $E_m$ to fiber $E_{m'}$ maps $\chi^{-1}(m,f)$ to $\chi^{-1}(m,f')$.
+    Recall from Definition~\ref{def parallelizable} that if $E\to M$ is a trivial \gls{fb}, then a particular choice of a global trivialization $\chi:E\to M\times F$ is called an \emph{absolute parallelism}\index{Parallelism!Absolute}. Each absolute parallelism naturally determines a unique flat connection. Namely, the parallel transport operator (independent of the path) from fiber $E_m$ to fiber $E_{m'}$ maps $\chi^{-1}(m,f)$ to $\chi^{-1}(m',f)$.
 \end{example}
 
 \begin{example}[Canonical flat connections on a Lie group]\label{ex flat connections on G}
@@ -80,16 +100,16 @@ Note that in the case of principal bundles the complicated condition on the valu
     A bundle is flat iff it admits a flat connection.
 \end{prop}
 \begin{proof}
-    By Definition~\ref{def flat G-bundle}, a bundle is flat if it  has a $G$-atlas with locally constant transition functions. Then a path $\gamma$ in the base can be turned into a ``horizontal'' path $t\mapsto (\gamma(t),f_\alpha)$ in each local chart $U_\alpha\times F$ overlapping with the image of $\gamma$. The points $f_\alpha$ are chosen so that $f_\beta=g_{\beta\alpha}\cdot f_\alpha$, where $g_{\alpha\beta}\in G$ is the constant transition function on $U_{\alpha\beta}$. This produces a consistently defined path in the bundle because transition functions are constant. By applying this to every starting point, we get a transport map which obviously depends only on the endpoints of $\gamma$, thus defining a flat connection.
+    By Definition~\ref{def flat G-bundle}, a bundle is flat if it  has a $G$-atlas with locally constant transition functions. Then a path $\gamma$ in the base can be turned into a ``horizontal'' path $t\mapsto (\gamma(t),f_\alpha)$ in each local chart $U_\alpha\times F$ overlapping with the image of $\gamma$. The points $f_\alpha$ are chosen so that $f_\beta=g_{\beta\alpha}\cdot f_\alpha$, where $g_{\beta\alpha}\in G$ is the locally constant transition function on $U_{\alpha\beta}$. This produces a consistently defined path in the bundle because transition functions are locally constant. By applying this to every starting point, we get a transport map which does not change under small deformations of $\gamma$ with fixed endpoints, and hence under homotopies, thus defining a flat connection.
 
-    Conversely, given a flat connection $\tra$, we can cover the base manifold with contractible open sets $U_\alpha$, pick a basepoint $x_\alpha$ in each, and use parallel transport along arbitrary paths $x_\alpha\leadsto y_\alpha$ inside $U_\alpha$ to obtain diffeomorphisms $\varphi_{\alpha,y_\alpha}:E_{y_\alpha}\to E_{x_\alpha}$ for all $y_\alpha\in U_\alpha$. Due to flatness these diffeomorphisms depend only on $y_\alpha$. Hence we can define a map $\pi^{-1}(U_\alpha)\to U_\alpha\times E_{x_\alpha}$ by $\chi_\alpha(p)=(\pi(p),\varphi_{\alpha,\pi(p)}(p))$. Further we can choose arbitrary diffeomorphisms compatible with the $G$-structure of the bundle between each $E_{x_\alpha}$ and the typical fiber $F$. This allows us to treat the $\chi_\alpha$ as local trivializations. The transition functions between them are constant because they can be written in terms of these fixed diffeomorphisms and the transport diffeomorphisms $E_{x_\alpha}\to E_{x_\beta}$, which are entirely independent of any other points in the base.
+    Conversely, given a flat connection $\tra$, we can cover the base manifold with contractible open sets $U_\alpha$, pick a basepoint $x_\alpha$ in each, and use parallel transport along arbitrary paths $x_\alpha\leadsto y_\alpha$ inside $U_\alpha$ to obtain diffeomorphisms $\varphi_{\alpha,y_\alpha}:E_{y_\alpha}\to E_{x_\alpha}$ for all $y_\alpha\in U_\alpha$. Due to flatness these diffeomorphisms depend only on $y_\alpha$. Hence we can define a map $\pi^{-1}(U_\alpha)\to U_\alpha\times E_{x_\alpha}$ by $\chi_\alpha(p)=(\pi(p),\varphi_{\alpha,\pi(p)}(p))$. Further we can choose arbitrary diffeomorphisms compatible with the $G$-structure of the bundle between each $E_{x_\alpha}$ and the typical fiber $F$. This allows us to treat the $\chi_\alpha$ as local trivializations. The transition functions between them are locally constant, because at a point $y\in U_{\alpha\beta}$ they can be written in terms of these fixed diffeomorphisms and the transport $E_{x_\alpha}\to E_{x_\beta}$ along a path $x_\alpha\leadsto y\leadsto x_\beta$, whose homotopy class does not change as $y$ moves inside a connected component of $U_{\alpha\beta}$.
 \end{proof}
 
-An obvious consequence of the definition of parallel transport is that it endows the bundle with \emph{unique horizontal path liftings}: given a path $\gamma:I\to M$ and a point $p\in\pi^{-1}(\gamma(0))$, its horizontal lifting is the smooth path $\wt{\gamma}(t)=\tra_{\restr{\gamma}{[0,t]}}(p)$. By doing this for all paths through $m\in M$ and all $p\in E_m$, each parallel transport functor induces a distribution $\calH E<\T E$ consisting of ``horizontal'' vectors. This leads to our second definition of a connection (as we will see, it is a bit more general than Definition I).
+An obvious consequence of the definition of parallel transport is that it endows the bundle with \emph{unique horizontal path liftings}: given a path $\gamma:I\to M$ and a point $p\in\pi^{-1}(\gamma(0))$, its horizontal lifting is the smooth path $\wt{\gamma}(t)=\tra_{\restr{\gamma}{[0,t]}}(p)$. By doing this for all paths through $m\in M$ and all $p\in E_m$, we expect each parallel transport functor to induce a distribution $\calH E<\T E$ consisting of ``horizontal'' vectors, the velocities of the horizontal liftings (that they do form a distribution is part of Theorem~\ref{thm transport functors ehresmann} below). This leads to our second definition of a connection (as we will see, it is a bit more general than Definition I).
 
 
 \begin{defn}[Connection II: general connection]\index{Connection!General}
-    Given a $G$-bundle $(\tuple{E\overset{\pi}{\to}M,G\acts F,\calG})$, an general connection on it is a smooth vector subbundle $\calH E<\T E$ such that $\calH E\oplus \calV E=\T E$. The decomposition $\T_pE=\calH_pE\oplus \calV_pE$ induces the natural projections which we denote by two pairs of symbols:
+    Given a $G$-bundle $(\tuple{E\overset{\pi}{\to}M,G\acts F,\calG})$, a general connection on it is a smooth vector subbundle $\calH E<\T E$ such that $\calH E\oplus \calV E=\T E$. The decomposition $\T_pE=\calH_pE\oplus \calV_pE$ induces the natural projections which we denote by two pairs of symbols:
     \[\T_pE\to \calH_pE\oplus \calV_pE,\quad X_p\mapsto (\hor X_p,\ver X_p).\]
     For any smooth vector field $X\in\fX(E)$, the assignments $p\mapsto \hor X_p$ and $p\mapsto \ver X_p$ are also smooth vector fields, denoted $\hor X$ and $\ver X$, respectively.
 
@@ -98,7 +118,7 @@ An obvious consequence of the definition of parallel transport is that it endows
 
 
 \begin{rem}[Connections via jet bundles]\label{rem connections via jets}
-    Recall from \S\ref{sec: jets and cartan distr} that a $1$-jet $p'\in \rmJ^1 E$ with $\pi^1_0(p')=p\in E$ is naturally identified with an R-plane $L_{p'}<\T_p E$. R-planes are exactly the possible choices of horizontal subspaces at $p$. Thus, a general connection on $E$ can be identified with a smooth section $\varGamma$ of the \emph{affine} bundle $\pi^1_0:\rmJ^1 E\to E$, and vice versa. This affine bundle is modeled on the \gls{vb} $\pi^\ast(\T^\ast M)\otimes_M \calV E\to E$. If $E$ has local coordinates $(\tuple{x^1,\ldots,x^n,u^1,\ldots,u^k})$ generating canonical fiber coordinates $p^a_i$ on the fibers of $\pi^1_0$, then $\varGamma$ is locally represented by functions $\varGamma^a_i$, $i=1,\ldots,n$, $a=1,\ldots,k$. Under a fiber-preserving change of coordinates $(\bf{x},\bf{u})\mapsto (\bar{\bf{x}},\bar{\bf{u}})$, the components of $\varGamma$ transform according to 
+    Recall from \S\ref{sec: jets and cartan distr} that a $1$-jet $p'\in \rmJ^1 E$ with $\pi^1_0(p')=p\in E$ is naturally identified with an R-plane $L_{p'}<\T_p E$. R-planes are exactly the possible choices of horizontal subspaces at $p$. Thus, a general connection on $E$ can be identified with a smooth section $\varGamma$ of the \emph{affine} bundle $\pi^1_0:\rmJ^1 E\to E$, and vice versa. This affine bundle is modeled on the \gls{vb} $\pi^\ast(\T^\ast M)\otimes \calV E\to E$. If $E$ has local coordinates $(\tuple{x^1,\ldots,x^n,u^1,\ldots,u^k})$ generating canonical fiber coordinates $p^a_i$ on the fibers of $\pi^1_0$, then $\varGamma$ is locally represented by functions $\varGamma^a_i$, $i=1,\ldots,n$, $a=1,\ldots,k$. Under a fiber-preserving change of coordinates $(\bf{x},\bf{u})\mapsto (\bar{\bf{x}},\bar{\bf{u}})$, the components of $\varGamma$ transform according to 
     \[\wb{\varGamma}^a_i=\frac{\partial x^j}{\partial \wb{x}^i}(\partial_{x^j}+\varGamma^b_j\partial_{u^b})\wb{u}^a.\]
 \end{rem}
 
@@ -112,8 +132,8 @@ One thing to note immediately is that the map $X\mapsto \ver X$ is  $C^\infty(E)
 \begin{rem}[\ref{rem connections via jets} continued]\label{rem connections via jets 2}
     In terms of the section $\varGamma$ of the affine jet bundle $\rmJ^1 E\to E$, the vertical projection operator $\calV$ is given by 
     \[\calV=\theta^{(1)}\circ\varGamma,\]
-    where $\theta^{(1)}$ is the canonical contact form $\theta^a=\dd u^a-p^a_i\dd x^i$ on $\rmJ^1 E$ extended to an embedding $\theta^{(1)}:\rmJ^1 E\to \T^\ast E\otimes_E \calV E$ given in local coordinates $(\tuple{x^i,u^a,p^a_i})$ by 
-    \[\theta^{(1)}=\theta^a\otimes \partial_{u^a}:\quad \rmJ^1 E\hookrightarrow \T^\ast E\otimes_E \calV E.\] 
+    where $\theta^{(1)}$ is the canonical contact form $\theta^a=\dd u^a-p^a_i\dd x^i$ on $\rmJ^1 E$ extended to an embedding $\theta^{(1)}:\rmJ^1 E\to \T^\ast E\otimes \calV E$ given in local coordinates $(\tuple{x^i,u^a,p^a_i})$ by 
+    \[\theta^{(1)}=\theta^a\otimes \partial_{u^a}:\quad \rmJ^1 E\hookrightarrow \T^\ast E\otimes \calV E.\] 
     Thus, locally we have 
     \[\calV=(\dd u^a-\varGamma^a_i\dd x^i)\otimes \partial_{u^a}:\quad X^i\partial_{x^i}+X^a\partial_{u^a}\mapsto (X^a-\varGamma^a_i X^i)\partial_{u^a}.\]
 \end{rem}
@@ -127,7 +147,7 @@ One thing to note immediately is that the map $X\mapsto \ver X$ is  $C^\infty(E)
 \end{xca}
 
 
-\begin{prop}
+\begin{prop}\label{prop bracket mod horizontal}
     Let $\calV$ be a connection on $E\overset{\pi}{\to}M$. For any two horizontal vector fields $X,Y\in\Gamma^\infty(\calH E)$, their ``Lie bracket up to $\calH E$'', i.e., the value of $([X,Y]\mod \calH E)\in \Gamma^\infty(\T E\slash \calH E)$ at a point $p\in E$, is $C^\infty(E)$-linear. In particular, the question of involutivity can be answered pointwise.
 \end{prop}
 \begin{proof}
@@ -137,8 +157,8 @@ One thing to note immediately is that the map $X\mapsto \ver X$ is  $C^\infty(E)
     \[\alpha_i([X,Y])=-\dd\alpha_i(X,Y).\]
     The value of the right hand side is $C^\infty(E)$-linear in $X$ and $Y$, and the left hand side uniquely determines $[X,Y]\mod \calH E$, since $\restr{\calH E}{U}=\bigcap_i \ker\alpha_i$. 
 
-    What remains to show is that such $\alpha_i$ can indeed be chosen. Let $\pi':\calV E\to E$ denote the induced projection and let $\chi:\pi^{\prime-1}(U)\to U\times\bbR^k$ be a local trivialization. We let $U$ shrink around $p$ until it is contained in a chart $\kappa:U\to \bbR^n$. Then the components $\{\alpha_i\}_{i=1}^{n+k=l}$ of the map
-    \[\T E\supset (\pi'\circ\calV)^{-1}(U)\overset{\alpha\coloneqq (\kappa\times\id_{\bbR^k})\circ\chi\circ \calV}{\longrightarrow}\kappa(U)\times\bbR^k\subset \bbR^{n+k},\]
+    What remains to show is that such $\alpha_i$ can indeed be chosen. Let $\chi:\restr{\calV E}{U}\to U\times\bbR^k$ be a local trivialization of the \gls{vb} $\calV E\to E$ around $p$. Then the components $\alpha_1,\ldots,\alpha_k$ of the map
+    \[\alpha\coloneqq\pr_2\circ\chi\circ\calV:\restr{\T E}{U}\to\bbR^k,\]
     where we view the connection form as a map $\calV:\T E\to \calV E$, are precisely what we are looking for.
 \end{proof}
 
@@ -147,23 +167,23 @@ We have thus identified the following \emph{tensor field} that quantifies the ob
 \begin{defn}[General curvature form]\index{Curvature!General}
     Given a general connection $\calV$ on a bundle $E$, the general curvature $2$-form $\calR\in \Omega^2(E;\calV E)$ is defined by
     \[\calR(X,Y)\coloneqq -\calV([\hor X,\hor Y])=-\calV([X-\calV(X),Y-\calV(Y)]).\]
-    Its value is the unique representative of $[\hor X,\hor Y]\mod \calH E$ that lies in $\ker(\hor)$. The general connection $\calV$ is called \emph{flat} if $\calR\equiv 0$.
+    Its value is the unique representative of $-[\hor X,\hor Y]\mod \calH E$ that lies in $\ker(\hor)$. The general connection $\calV$ is called \emph{flat} if $\calR\equiv 0$.
 \end{defn}
 
 
 \begin{xca}
-    Show that flatness (integrability) of $\calH E$ is equivalent to flatness of $\calV$ and the existence of a flat general connection is equivalent to the flatness of the bundle $E$.
+    Show that flatness (integrability) of $\calH E$ is equivalent to flatness of $\calV$.
 \end{xca}
 
 It follows from the definition of a connection that the restriction of $\pi_{\ast p}$ to $\calH_pE$ defines a linear isomorphism to $\T_{\pi(p)}M$.
 This allows us to lift a vector $X_m\in \T_{\pi(p)}M$, $m=\pi(p)$, to a unique horizontal vector $X_p^h\in \calH_pE$. Applying this pointwise to a vector field $X\in\fX(M)$, we construct the \emph{horizontal lift} $X^h:E\to \calH E\subset \T E$. This is again a smooth vector field since it can be written as the composition
-\[E\overset{\id_E\times \pi_{\T M}}{\longrightarrow}E\times M \overset{\id_E\times X}{\longrightarrow}\pi^\ast \T M \overset{i}{\longrightarrow}\calH E\subset \T E,\]
-where $i$ is the inclusion, we understand the pullback bundle $\pi^\ast \T M$ to be embedded in $E\times \T M$, and where $\pi_{\T M}:\T M\to M$ is the bundle projection.
+\[E\overset{(\id_E,\pi)}{\longrightarrow}E\times M \overset{\id_E\times X}{\longrightarrow}\pi^\ast \T M \overset{i}{\longrightarrow}\calH E\subset \T E,\]
+where we understand the pullback bundle $\pi^\ast \T M$ to be embedded in $E\times \T M$, and the last map is the identification of $\pi^\ast\T M$ with $\calH E$ above. We denote by $\pi_{\T M}:\T M\to M$ the bundle projection.
 
 \begin{rem}[\ref{rem connections via jets 2} continued]\label{rem connections via jets 3}
     Returning to the description of the connection as a section $\varGamma$ of the affine jet bundle $\rmJ^1 E\to E$, the horizontal lift operator can be written in terms of the canonical lifting $\partial_{x^i}\mapsto D_i$, where $D_i$ is the total derivative operator. This mapping lifts a tangent vector of $M$ to any point above it in $\rmJ^1 E$ and allows us to define the canonical embedding 
     \begin{align}
-        \lambda^{(1)}=\dd x^i\otimes D_i:\rmJ^1 E&\hookrightarrow (\pi^\ast\T^\ast) M\otimes_E \T E,\\ 
+        \lambda^{(1)}=\dd x^i\otimes D_i:\rmJ^1 E&\hookrightarrow \pi^\ast(\T^\ast M)\otimes \T E,\\ 
         (x^i,u^a,p^a_i)&\mapsto \dd x^i\otimes (\partial_{x^i}+p^a_i\partial_{u^a}).
     \end{align}
     Then the horizontal lift operator is given by
@@ -181,7 +201,7 @@ We have proven the following.
 
 \begin{cor}\label{cor curvature in terms of hor}
     Using the identification $\pi^\ast \T M\overset{i}{\cong}\calH E\subset \T E$, we can view $\calR$ as a map $\pi^\ast\left(\bigwedge\nolimits^2\T M\right)\to \calV E$ given by 
-    \[(X_m,Y_m,p)\mapsto (X,Y,p)\mapsto [X^h,Y^h](p)-[X,Y]^h(p),\]
+    \[(X_m,Y_m,p)\mapsto (X,Y,p)\mapsto [X,Y]^h(p)-[X^h,Y^h](p),\]
     where $X,Y\in \fX(M)$ are arbitrary vector fields on $M$ such that $X(m)=X_m$ and $Y(m)=Y_m$, and $m=\pi(p)$.
 \end{cor}
 
@@ -190,26 +210,31 @@ Let us now take a look at the local representatives of the connection form. Let 
     (\chi_\alpha)_\ast(\restr{\calH E}{U_\alpha})=(\chi_\alpha)_\ast\circ i(\pi^\ast (\restr{\T M}{U_\alpha}))=\{(\chi_\alpha)_\ast\circ i(X,p)\mid \pi_{\T M}(X)=\pi(p)\}=\\
     =\{(X,-\varGamma^\alpha(X,f))\in \T U_\alpha\times \T F\mid (X,f)\in \restr{\T M}{U_\alpha}\times F\}
 \end{multline}
-for some smooth map $\varGamma^\alpha:\restr{\T M}{U_\alpha}\times F\to \T F$ known as the \emph{Christoffel form}\index{Christoffel form} for this trivialization. More explicitly,
+for some smooth map $\varGamma^\alpha:\restr{\T M}{U_\alpha}\times F\to \T F$ known as the \emph{Christoffel form}\index{Christoffel form} for this trivialization. (Note the sign: in terms of the functions $\varGamma^a_i$ of Remark~\ref{rem connections via jets}, $\varGamma^\alpha(\partial_{x^i},f)=-\varGamma^a_i\partial_{u^a}$.) More explicitly,
 \[\varGamma^\alpha(X,f)=\pr_2\circ (\chi_\alpha)_\ast\circ \calV\circ (\chi_\alpha)_\ast^{-1}(X,0),\]
 where $\pr_2:\T U_\alpha\times \T F\to \T F$ is the projection onto the second component and $0 \in \T_fF$. Then the projection $\calV:\T E\to \calV E$ is locally represented as follows:
 \[\wh{\calV}_\alpha=(\chi_\alpha)_\ast\circ \calV\circ (\chi_\alpha)_\ast^{-1}(X,\xi)=\xi+\varGamma^\alpha(X,\pi_{\T F}(\xi)),\quad (X,\xi)\in \T U_\alpha\times \T F.\]
 
-Finally, it is essential to discuss how connections interact with pullbacks of bundles. Recall that categorical pullbacks of smooth fiber bundles exist due to the fact that a fiber bundle is a submersion, and a submersion is transversal to any smooth map (since the topological pullback of a pair of transversal maps $(f,\pi):N\times E\to M$ is a smooth submanifold of $N\times E$).
+Next, it is essential to discuss how connections interact with pullbacks of bundles. Recall that categorical pullbacks of smooth fiber bundles exist due to the fact that a fiber bundle is a submersion, and a submersion is transversal to any smooth map (since the topological pullback of a pair of transversal maps $(f,\pi):N\times E\to M$ is a smooth submanifold of $N\times E$).
 
-\begin{prop}[Pullback connection {{\cite[1.2.7]{Vakar}}}]\index{Connection!Pullback}
-   Let $E\overset{\pi}{\to}M$ be a \gls{fb} and $f:N\to M$ a smooth map. Let $\pi':f^\ast E\to M$ be the pullback bundle and let $\wt f:f^\ast E\to E$ be its other natural projection. Let $E$ be equipped with a general connection $\calV$. Then the pullback induces a unique connection denoted (confusingly) $f^\ast\calV$ on $f^\ast E$ such that $\wt{f}_\ast\circ (f^\ast \calV)=\calV\circ {\wt f}_\ast$.
+\begin{prop}[Pullback connection {{\cite[1.2.7]{Vakar}}}]\index{Connection!Pullback}\label{prop pullback connection}
+   Let $E\overset{\pi}{\to}M$ be a \gls{fb} and $f:N\to M$ a smooth map. Let $\pi':f^\ast E\to N$ be the pullback bundle and let $\wt f:f^\ast E\to E$ be its other natural projection. Let $E$ be equipped with a general connection $\calV$. Then the pullback induces a unique connection denoted (confusingly) $f^\ast\calV$ on $f^\ast E$ such that $\wt{f}_\ast\circ (f^\ast \calV)=\calV\circ {\wt f}_\ast$. Its curvature $\calR'$ is the pullback of the curvature $\calR$ of $\calV$: for all vectors $X$, $Y$ tangent to $f^\ast E$ at the same point,
+   \[\wt f_\ast\left(\calR'(X,Y)\right)=\calR(\wt f_\ast X,\wt f_\ast Y).\]
 \end{prop}
 \begin{proof}
     First, why is $f^\ast\calV$ a connection, i.e., a projection $\T(f^\ast E)\to \calV(f^\ast E)$? The main observation is that $\T_q{\wt f}$ restricts to a linear isomorphism 
     \[\calV_q (f^\ast E)=\T_q((f^\ast E)_{\pi'(q)})\to \T_{\wt{f}(q)}(E_{\pi(\wt{f}(q))})=\calV_{\wt{f}(q)}E.\]
     Indeed, $\wt f$ is a diffeomorphism of fibers $(f^\ast E)_{\pi'(q)}\to E_{\pi(\wt{f}(q))}$. This means that the following commuting square uniquely defines $f^\ast\calV$:
     \[(\calV)_{\wt{f}(q)}\circ \wt{f}_{\ast q}=\wt{f}_{\ast q}\circ (f^\ast \calV)_q.\]
-    Finally, note that $\wt{f}_{\ast q}\circ (f^\ast\calV)^2_q=\calV_{\wt{f}(q)}\circ \wt{f}_{\ast q}\circ (f^\ast\calV)_q=(\calV)^2_{\wt{f}(q)}\circ \wt{f}_{\ast q}=(\calV)_{\wt{f}(q)}\circ \wt{f}_{\ast q}=\wt{f}_{\ast q}\circ (f^\ast \calV)_q$, and therefore, since $\wt{f}_{\ast q}$ is an isomorphism, $(f^\ast\calV)^2=f^\ast\calV$.
+    Finally, note that $\wt{f}_{\ast q}\circ (f^\ast\calV)^2_q=\calV_{\wt{f}(q)}\circ \wt{f}_{\ast q}\circ (f^\ast\calV)_q=(\calV)^2_{\wt{f}(q)}\circ \wt{f}_{\ast q}=(\calV)_{\wt{f}(q)}\circ \wt{f}_{\ast q}=\wt{f}_{\ast q}\circ (f^\ast \calV)_q$, and therefore, since $\wt{f}_{\ast q}$ is an isomorphism on vertical vectors, $(f^\ast\calV)^2=f^\ast\calV$.
+
+    For the curvature, let $\alpha=(\alpha_1,\ldots,\alpha_k)$ be the local $1$-forms on $E$ from the proof of Proposition~\ref{prop bracket mod horizontal}. They vanish exactly on horizontal vectors, and by the computation there, $\alpha(\calR(X,Y))=\dd\alpha(\hor X,\hor Y)$. By the definition of $f^\ast\calV$, the map $\wt f_\ast$ commutes with the horizontal projections, so the forms $\wt f^\ast\alpha$ vanish exactly on horizontal vectors of $f^\ast E$, and in the same way
+    \[\alpha\left(\wt f_\ast(\calR'(X,Y))\right)=\dd(\wt f^\ast\alpha)(\hor X,\hor Y)=\dd\alpha(\hor\wt f_\ast X,\hor\wt f_\ast Y)=\alpha\left(\calR(\wt f_\ast X,\wt f_\ast Y)\right).\]
+    Since $\alpha$ is injective on vertical vectors, the claim follows.
 \end{proof}
 
 \begin{rem}
-    Given two fiber bundles $E_1,E_2$ over $M$ with fiber product $E_1\overset{\pi^1}{\leftarrow}E_1\times_M E_2\overset{\pi^2}{\to}E_2$, and respective connections $\calV_1$ and $\calV_2$ on them, we can construct a connection $\calV_1\times_V\calV_2\coloneqq \calV=\pi^{1\ast}\calV_1+\pi^{2\ast}\calV_2$ on $E_1\times_M E_2$, called the \emph{product connection}.
+    Given two fiber bundles $E_1,E_2$ over $M$ with fiber product $E_1\overset{\pi^1}{\leftarrow}E_1\times_M E_2\overset{\pi^2}{\to}E_2$, and respective connections $\calV_1$ and $\calV_2$ on them, we can construct a connection $\calV_1\times_M\calV_2\coloneqq \calV=\pi^{1\ast}\calV_1+\pi^{2\ast}\calV_2$ on $E_1\times_M E_2$, called the \emph{product connection}.
 \end{rem}
 
 
@@ -219,18 +244,18 @@ Finally, let us connect general connections to parallel transport, since that is
 We now examine to what extent a connection $\calV$ determines parallel transports.
 
 \begin{thm}[Parallel transport]\label{prop parallel tra}\index{Parallel transport}
-    Let $\calH E$ be a general connection on a fiber bundle $E\overset{\pi}{\to}M$ and let $\gamma:(a,b)\to M$ be a smooth path with $0\in(a,b)$. Then there exists an open neighborhood $\calD_\gamma\in E\times I$ of $E_{\gamma(0)}\times\{0\}$ and a smooth map $T_\gamma:\calD_\gamma\to E$ such that for all $(p,t)\in \calD_\gamma$: 
+    Let $\calH E$ be a general connection on a fiber bundle $E\overset{\pi}{\to}M$ and let $\gamma:(a,b)\to M$ be a smooth path with $0\in(a,b)$. Then there exists an open neighborhood $\calD_\gamma\subset E_{\gamma(0)}\times (a,b)$ of $E_{\gamma(0)}\times\{0\}$ and a smooth map $T_\gamma:\calD_\gamma\to E$ such that for all $(p,t)\in \calD_\gamma$: 
     \begin{enumerate}[label=(\arabic*)]
-        \item $\pi(T_\gamma(p,t)=\gamma(t)$;
+        \item $\pi(T_\gamma(p,t))=\gamma(t)$ and $T_\gamma(p,0)=p$;
         \item $\frac{\dd}{\dd t}T_\gamma(p,t)\in \calH E$;
-        \item $T$ is reparametrization invariant: if $\phi:(a',b')\to (a,b)$ is smooth with $0\in(a',b')$, then for all $s\in (a',b')$, 
+        \item $T_\gamma$ is reparametrization invariant: if $\phi:(a',b')\to (a,b)$ is smooth with $0\in(a',b')$, then for all $s\in (a',b')$ for which both sides are defined, 
         \[T_\gamma(p,\phi(s))=T_{\gamma\circ\phi}(T_\gamma(p,\phi(0)),s).\]
     \end{enumerate}
 \end{thm}
 \begin{proof}
-    The standard proof is the following. Let $F$ be the typical fiber and let $\chi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times F$ be a local trivialization for $E$ around $\gamma(0)$. Property (2) can equivalently be states as demanding that $\calV\left(\frac{\dd}{\dd t}T_\gamma(p,t)\right)=0$. In the local chart this condition becomes
+    The standard proof is the following. Let $F$ be the typical fiber and let $\chi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times F$ be a local trivialization for $E$ around $\gamma(0)$. Property (2) can equivalently be stated as demanding that $\calV\left(\frac{\dd}{\dd t}T_\gamma(p,t)\right)=0$. In the local chart this condition becomes
     \[\frac{\dd}{\dd t}\Phi_\gamma(p',t)=-\varGamma^\alpha\left(\dot\gamma(t),\Phi_\gamma(p',t)\right),\]
-    where $\Phi_\gamma(p',t)=\pr_2\circ \chi_\alpha\circ T_\gamma(\chi_\alpha^{-1}(p'),t)\in F$. Now, the right hand side of this equation is a smooth time-dependent vector field, therefore from general theory of ODE's this equation has a unique maximal integral solution $\Phi_\gamma:U_\gamma'\to U_\alpha\times F$ on some open domain $D_\gamma'\subset U_\alpha\times F\times I$. Since $\chi_\alpha$ is a diffeomorphism, we obtain a map $T_\gamma:\calD_\gamma\to E$ by $T_\gamma(p,t)=\chi_\alpha^{-1}(\gamma(t),\Phi_\gamma(\chi_\alpha(p),t))$.
+    where $\Phi_\gamma(p',t)=\pr_2\circ \chi_\alpha\circ T_\gamma(\chi_\alpha^{-1}(p'),t)\in F$. Now, the right hand side of this equation is a smooth time-dependent vector field, therefore, from the general theory of ODEs, this equation with the initial condition $\Phi_\gamma(p',0)=\pr_2(p')$ has a unique maximal solution $\Phi_\gamma:\calD_\gamma'\to F$ on some open domain $\calD_\gamma'\subset (\{\gamma(0)\}\times F)\times (a,b)$. Since $\chi_\alpha$ is a diffeomorphism, we obtain a map $T_\gamma:\calD_\gamma\to E$ by $T_\gamma(p,t)=\chi_\alpha^{-1}(\gamma(t),\Phi_\gamma(\chi_\alpha(p),t))$.
 
     Property (3) is also easily checked. Indeed, write $\gamma^h(t)\coloneqq T_\gamma(p,t)$ for a horizontal lift of $\gamma$. Then $\frac{\dd}{\dd s}(\gamma^h\circ \phi(s))=\dot\phi(s)\cdot \gamma^{h\prime}(\phi(s))$, and $\pi\circ\gamma^h\circ\phi=\gamma\circ\phi$, so $\gamma^h\circ\phi$ is a horizontal lift of $\gamma\circ\phi$. Finally, $\gamma^h\circ\phi(0)=T_\gamma(p,\phi(0))$, so the conclusion follows from uniqueness.
 \end{proof}
@@ -241,14 +266,26 @@ For this to extend to a proper parallel transport functor, we need to be able to
 \begin{defn}[Connection IV: Ehresmann connection]\index{Connection!Ehresmann}
     A general connection $\calH E$ on a bundle $E\overset{\pi}{\to}M$ is called an Ehresmann connection if it is \emph{complete} in the sense that the parallel transport $T_\gamma$ for any smooth curve $\gamma:(a,b)\to M$ (with $0\in (a,b)$) is defined on all of $E_{\gamma(0)}\times (a,b)$. 
 \end{defn}
-We provide the following theorem without proof.
+
+\begin{example}[Incomplete connections]\label{ex incomplete connections}
+    \begin{enumerate}
+        \item On the trivial bundle $\bbR\times\bbR\to\bbR$, $(x,u)\mapsto x$, let $\calH E$ be spanned by $\partial_x+u^2\partial_u$. The horizontal lift of the path $\gamma(t)=t$ starting at $(0,u_0)$ solves $\dot u=u^2$, so 
+        \[\gamma^h(t)=\left(t,\frac{u_0}{1-u_0t}\right),\]
+        which for $u_0>0$ escapes to infinity as $t\to\frac1{u_0}$. So parallel transport from $x=0$ to any $x>0$ is not defined on the whole fiber, and this general connection is not an Ehresmann connection.
+        \item Even a flat general connection can be incomplete. Consider the map
+        \[f:\T\bbS^2\to\bbS^2,\quad f(\bf{x},\bf{v})=\frac{\bf{x}+\bf{v}}{\left\lVert\bf{x}+\bf{v}\right\rVert},\qquad \bf{v}\perp\bf{x}.\]
+        On each fiber $\T_{\bf{x}}\bbS^2$ it is the central projection of the tangent plane onto an open hemisphere, which is a diffeomorphism. So $\calH=\ker f_\ast$ is complementary to the vertical bundle, and it is integrable, since its leaves are the components of the level sets of $f$. But $\calH$ is not complete: the level set of $\bf{y}\in\bbS^2$ only contains vectors tangent at points $\bf{x}$ with $\langle\bf{x},\bf{y}\rangle>0$, so horizontal lifts cannot be continued beyond this hemisphere.
+    \end{enumerate}
+\end{example}
+
+Nevertheless, complete connections always exist.
 \begin{thm}[{{\cite{Hoyo}}}]
     Every \gls{fb} admits a complete connection.
 \end{thm}
 
-Note that the vertical bundle $\calV E$, and hence the concept of general a connection $\calH E$, is well-defined on all surjective submersions $\pi:E\to M$. Then the following generalization of Ehresmann's Fibration Theorem~\ref{thm Ehresmann} is easily established.
+Note that the vertical bundle $\calV E$, and hence the concept of a general connection $\calH E$, is well-defined on all surjective submersions $\pi:E\to M$. Then the following generalization of Ehresmann's Fibration Theorem~\ref{thm Ehresmann} is easily established.
 \begin{thm}[Ehresmann]\index{Theorem!Ehresmann}
-    A surjective submersion $\pi:E\to M$ is a locally trivial fibration iff  each $m\in M$ admits a neighborhood $U\subset M$ and a connection $\calH E$ that is complete whence restricted to $U$.
+    A surjective submersion $\pi:E\to M$ is a locally trivial fibration iff  each $m\in M$ admits a neighborhood $U\subset M$ and a connection $\calH E$ that is complete when restricted to $U$.
 \end{thm}
 \begin{proof}
     We can simply repeat the proof given in \S\ref{proof of Ehresmann thm}, but this time letting $X_i$ be the unique horizontal lifts of $\partial_i$ to the entire trivial pieces $\pi^{-1}(U)$.
@@ -259,19 +296,64 @@ Note that the vertical bundle $\calV E$, and hence the concept of general a conn
 \end{example}
 
 
+% Replaced by the theorem below:
+% \begin{xca}
+%     Show that definitions I and IV are equivalent, i.e., there is a one-to-one correspondence between Ehresmann connections and smooth parallel transport functors.
+% \end{xca}
+
+We can now close the circle and compare Ehresmann connections with transport functors. The only difference between definitions I and IV is that the latter ignores the $G$-structure of the bundle.
+
+\begin{thm}[Transport functors and Ehresmann connections]\label{thm transport functors ehresmann}
+    Let $E\overset{\pi}{\to}M$ be a $G$-bundle. Parallel transport defines a one-to-one correspondence between Ehresmann connections on $E$ whose parallel transports are isomorphisms of $G$-fibers and transport functors on $E$. In particular, if the fibers carry no additional structure, definitions I and IV are equivalent.
+\end{thm}
+\begin{proof}
+    \emph{From connections to functors.} Let $\calH E$ be an Ehresmann connection, and for a path $\gamma:I\to M$ with sitting instants let $\tra_\gamma(p)=\gamma^h(1)$, where $\gamma^h$ is the horizontal lift of $\gamma$ with $\gamma^h(0)=p$. Lifts of constant paths are constant, and the lift of a concatenation is the concatenation of lifts, so $\tra$ respects products and identities. For smoothness, consider a homotopy $\gamma_s$, $s\in(-\epsilon,\epsilon)$, as a map $\varPhi:(-\epsilon,\epsilon)\times I\to M$ and equip $\varPhi^\ast E$ with the pullback connection (Proposition~\ref{prop pullback connection}). The horizontal lift of the vector field $\partial_t$ to $\varPhi^\ast E$ is smooth, and its flow lifts all paths $\gamma_s$ at once. By completeness, this flow takes the fibers over $t=0$ to the fibers over $t=1$, and it is smooth, so $\tra_{\gamma_s}(p)$ is smooth in $(s,p)$.
+
+    It remains to show that $\tra_\gamma$ depends only on the thin homotopy class of $\gamma$. Let $H:I^2\to M$, $(u,t)\mapsto H(u,t)$, be a thin homotopy with fixed endpoints, let $\wt H:H^\ast E\to E$ be the natural projection, and let $X$, $Y$ be the horizontal lifts of $\partial_u$, $\partial_t$ to $H^\ast E$ with the pullback connection. Since $[\partial_u,\partial_t]=0$, Corollary~\ref{cor curvature in terms of hor} and Proposition~\ref{prop pullback connection} give
+    \[[X,Y]=-\calR'(X,Y),\qquad \wt H_\ast(\calR'(X,Y))=\calR(\wt H_\ast X,\wt H_\ast Y)=0,\]
+    where $\calR'$ is the curvature of the pullback connection. The last expression vanishes because $\wt H_\ast X$ and $\wt H_\ast Y$ are the horizontal lifts of the vectors $H_\ast\partial_u$ and $H_\ast\partial_t$, which are linearly dependent by thinness. Since $\wt H_\ast$ is injective on vertical vectors, $[X,Y]=0$. Thus, the flow of $Y$ preserves $X$, so it maps integral curves of $X$ over the side $t=0$ of the square to integral curves of $X$ over the side $t=1$. On these two sides $H$ is constant, so there the integral curves of $X$ project to constant curves in $E$. Therefore $\tra_{H(u,\cdot)}(p)$ does not depend on $u$.
+
+    \emph{From functors to connections.} Let $\tra$ be a transport functor. Fix a smooth non-decreasing function $\beta:I\to I$ equal to $0$ near $0$ and to $1$ near $1$. For any smooth path $\gamma$ defined on $[0,t]$, the path $\tau\mapsto\gamma(t\beta(\tau))$ has sitting instants, and its thin homotopy class does not depend on $\beta$, since two such functions are connected by a linear homotopy. We write $\tra_{\restr{\gamma}{[0,t]}}$ for the transport along this path. 
+
+    Let $U\subset M$ be a coordinate neighborhood identified with a ball in $\bbR^n$. For $\bf{x},\bf{y}\in U$ and $p\in E_{\bf{x}}$, let $\psi_p(\bf{y})\in E_{\bf{y}}$ be the transport of $p$ along the straight segment $\tau\mapsto \bf{x}+\beta(\tau)(\bf{y}-\bf{x})$. By the smoothness of $\tra$ for families with several parameters (here $\bf{x}$ and $\bf{y}$), it depends smoothly on $(p,\bf{y})$. So $\psi_p$ is a local section of $E$ with $\psi_p(\bf{x})=p$, and we can set
+    \[\calH_pE\coloneqq \im\left((\psi_p)_{\ast\bf{x}}:\T_{\bf{x}}M\to\T_pE\right).\]
+    Since $\pi\circ\psi_p=\id$, this is a complement to $\calV_pE$, and it depends smoothly on $p$. To see that it does not depend on the choice of coordinates, and that its parallel transport is $\tra$, we now show that for \emph{any} smooth path $\gamma:I\to M$ and $p\in E_{\gamma(0)}$, the path
+    \[\wt\gamma(t)=\tra_{\restr{\gamma}{[0,t]}}(p)\]
+    is a horizontal lift of $\gamma$. It is a smooth lift by the smoothness of $\tra$. By functoriality, $\wt\gamma(t+h)$ is the transport of $\wt\gamma(t)$ along $\restr{\gamma}{[t,t+h]}$, so it is enough to compute the velocity at $t=0$. In the coordinates on $U$, we have $\gamma(t)=\bf{x}+t\bf{y}(t)$ with a smooth function $\bf{y}$ and $\bf{y}(0)=X=\dot\gamma(0)$ (extend $\gamma$ smoothly to small $t<0$ and use Hadamard's Lemma~\ref{lem Hadamard}). Consider the smooth family of paths
+    \[c_{a,t}(\tau)=\bf{x}+a\,\beta(\tau)\,\bf{y}(t\beta(\tau))\]
+    with small parameters $a$ and $t$, and let $f(a,t)=\tra_{c_{a,t}}(p)$, which is again smooth. The path $c_{t,t}$ is $\tau\mapsto\gamma(t\beta(\tau))$, so $\wt\gamma(t)=f(t,t)$. The paths $c_{0,t}$ are constant, so $f(0,t)=p$, and the paths $c_{a,0}$ are straight segments, so $f(a,0)=\psi_p(\bf{x}+aX)$. By the chain rule,
+    \[\dot{\wt\gamma}(0)=\partial_af(0,0)+\partial_tf(0,0)=(\psi_p)_\ast X+0\in\calH_pE.\]
+    In particular, $\calH_pE$ consists of the velocities at $p$ of all paths $\wt\gamma$, so it does not depend on the choices made. By uniqueness of horizontal lifts, $\wt\gamma=T_\gamma(p,\cdot)$. So horizontal lifts exist along entire paths, i.e., $\calH E$ is an Ehresmann connection, and its parallel transport is $\tra$. 
+    
+    Conversely, an Ehresmann connection is recovered from its parallel transport, because every horizontal vector is the velocity of the horizontal lift of some path. So the two constructions are inverse to each other.
+\end{proof}
+
+The proof also shows that the two notions of flatness, for transport functors and for general connections, agree.
+
+\begin{cor}\label{cor flat transport}
+    An Ehresmann connection $\calH E$ is integrable iff its parallel transport is invariant under homotopies of paths with fixed endpoints.
+\end{cor}
+\begin{proof}
+    Let $\calH E$ be integrable and let $H$ be a homotopy with fixed endpoints, which we first assume to be smooth. In the proof of the theorem, we now have $\calR'(X,Y)=0$ because $\calR=0$, so again $[X,Y]=0$, and the rest of the argument applies.
+
+    If $H$ is only continuous, divide $I^2$ into small squares, each mapped by $H$ into a coordinate ball, and replace $H$ on every inner edge by a smooth path with the same endpoints that stays inside the two balls containing the image of that edge. Any two smooth paths in a ball with the same endpoints are smoothly homotopic, so by the first part the transport around each small square is trivial. Hence the transports along the sides $u=0$ and $u=1$ agree.
+
+    Conversely, let parallel transport be homotopy-invariant, and let $\psi_p:U\to E$ be the local section from the proof of the theorem. Since any two paths in the ball $U$ with the same endpoints are homotopic, the horizontal lifts starting at $p$ of all paths in $U$ lie in $\psi_p(U)$. Every horizontal vector at a point of $\psi_p(U)$ is the velocity of such a lift, so $\psi_p(U)$ is an integral manifold of $\calH E$ through $p$.
+\end{proof}
+
 \begin{xca}
-    Show that definitions I and IV are equivalent, i.e., there is a one-to-one correspondence between Ehresmann connections and smooth parallel transport functors.
+    Show that a $G$-bundle $E$ is flat iff it admits a flat Ehresmann connection whose parallel transports are isomorphisms of $G$-fibers. Where does the argument fail for the flat but incomplete connection on $\T\bbS^2$ of Example~\ref{ex incomplete connections}(2)?
 \end{xca}
 
 
-Note that parallel transport only requires the path $\gamma$ to be $C^1$-differentiable. Let $C(m)$ be the group of piecewise smooth loops starting and ending at $m\in M$. The parallel transport along $\gamma\in C(m)$ yields an automorphism of the fiber $E_m$. For the trivial curve it coincides with identity. Assuming the parallel transport respects the structure group, the resulting map $C(m)\to G$ is called the \emph{holonomy representation}. The image of this homomorphism forms a subgroup of the structure group. Further, let $C^0(m)\subset C(m)$ be the subgroup of nullhomotopic closed curves.
+Note that parallel transport only requires the path $\gamma$ to be $C^1$-differentiable. Let $C(m)$ be the set of piecewise smooth loops starting and ending at $m\in M$. It is not a group under concatenation, since a loop followed by its reverse is not the constant loop, but it becomes one if loops are considered up to thin homotopy (after a reparametrization with sitting instants at the endpoints and corners): this is the group $\mor(m,m)$ in the path groupoid $\rmP_1(M)$. The parallel transport along $\gamma\in C(m)$ yields an automorphism of the fiber $E_m$. For the trivial curve it coincides with identity. Assuming the parallel transport respects the structure group, the resulting map $C(m)\to G$ is called the \emph{holonomy representation}. It depends only on the thin homotopy classes of loops and defines a homomorphism $\mor(m,m)\to G$, so its image is a subgroup of the structure group. Further, let $C^0(m)\subset C(m)$ be the subset of nullhomotopic loops. It is closed under concatenation and reversal, so its image is a subgroup as well.
 
 \begin{defn}[Holonomy group]\label{defn holonomy group}\index{Holonomy group}\index{Holonomy group!Restricted}
     Given an Ehresmann connection $\calH E$ on $E\overset{\pi}{\to}M$, the group of parallel transports along elements of $C(m)$ is called the holonomy group  with basepoint $m$. It will be denoted $\Hol_m(\calH E)$. The \emph{restricted holonomy group} is the subgroup $\Hol^0_m(\calH E)<\Hol_m(\calH E)$ generated by parallel transports along elements of $C^0(m)$.
 \end{defn}
 
 \begin{defn}[Monodromy of flat connections]\index{Monodromy!of a flat connection}\label{defn monodromy flat}
-    In the special case that $\calH E$ is flat (integrable), parallel transport is homotopy-invariant, and then we also get a representation of the fundamental group $\pi_1(M,m)\to G$ called the \emph{monodromy representation}. Its image is the \emph{monodromy group}, denoted $\Mon_m(\calH E)$.
+    In the special case that $\calH E$ is flat (integrable), parallel transport is homotopy-invariant (Corollary~\ref{cor flat transport}), and then we also get a representation of the fundamental group $\pi_1(M,m)\to G$ called the \emph{monodromy representation}. Its image is the \emph{monodromy group}, denoted $\Mon_m(\calH E)$.
 \end{defn}
 
 Regardless of whether a connection is complete, we can always expect parallel transport to be possible for loops contained in a sufficiently small neighborhood in the base, and a fixed initial condition $p\in E$. This allows us to describe curvature in terms of \emph{infinitesimal holonomy}.
@@ -288,11 +370,14 @@ Regardless of whether a connection is complete, we can always expect parallel tr
     The claim then follows from the well-known identity \eqref{eq Lie bracket in terms of flows} for the Lie bracket of vector fields in terms of their flows.
 \end{proof}
 \begin{cor}
-    A general connection is flat iff all of its restricted holonomy groups are trivial.
+    An Ehresmann connection is flat iff all of its restricted holonomy groups are trivial.
 \end{cor}
+\begin{proof}
+    This is a restatement of Corollary~\ref{cor flat transport}: two paths $\gamma_1,\gamma_2$ with the same endpoints are homotopic iff the loop that follows $\gamma_1$ and returns along $\gamma_2$ is nullhomotopic, and $\tra_{\gamma_1}=\tra_{\gamma_2}$ iff the parallel transport along this loop is trivial.
+\end{proof}
 
 \begin{rem}
-    Note that definitions II, III, and IV, of general connections fail to incorporate any $G$-structure that $E$ might carry. The easiest workaround is to say that a general connection is \emph{compatible} with a given $G$-structure iff all parallel transport operators induced by it are isomorphisms of $G$-fibers. Clearly, this is an extremely indirect way of defining compatibility. The standard solution to this issue, and the one we shall follow below, is to first define compatible connections on \emph{principal} bundles, where it is easy, and then use them to \emph{induce} compatible connections on associated bundles.
+    Note that definitions II, III, and IV of general connections fail to incorporate any $G$-structure that $E$ might carry. The easiest workaround is to say that a general connection is \emph{compatible} with a given $G$-structure iff all parallel transport operators induced by it are isomorphisms of $G$-fibers. Clearly, this is an extremely indirect way of defining compatibility. The standard solution to this issue, and the one we shall follow below, is to first define compatible connections on \emph{principal} bundles, where it is easy, and then use them to \emph{induce} compatible connections on associated bundles.
 \end{rem}
 
 
@@ -309,7 +394,7 @@ Before we discuss connections on principal bundles, it will be useful to introdu
     Let $(P\to M,G\overset{\Phi}{\acts} P)$ be a (right) principal bundle and let $G\overset{\sigma}{\acts}V$ be a finite-dimensional representation of $G$ whose values we denote by $G\ni g\mapsto \sigma_g\in \GL(V)$. A $V$-valued differential $k$-form $\wt\eta\in\Omega^k(P;V)$ is called \emph{horizontal, or strongly semibasic, of type $\sigma$} if
     \begin{enumerate}
         \item $\restr{\wt\eta}{\calV P}=0$, i.e., it is annihilated by any vertical vector (always true for $k=0$);
-        \item $\Phi_g^\ast \wt\eta=\sigma_{g^{-1}}\circ\wt\sigma$ for every $g\in G$ (for a left principal bundle replace $\sigma_{g^{-1}}$ with $\sigma_g$).
+        \item $\Phi_g^\ast \wt\eta=\sigma_{g^{-1}}\circ\wt\eta$ for every $g\in G$ (for a left principal bundle replace $\sigma_{g^{-1}}$ with $\sigma_g$).
     \end{enumerate}
     The vector space of horizontal $k$-forms of type $\sigma$ is denoted by $\Omega^k_{\hor}(P;V)^\sigma$. Correspondingly, the space of ordinary horizontal $k$-forms is denoted $\Omega^k_{\hor}(P)$. 
 \end{defn}
@@ -1146,7 +1231,7 @@ where $\gamma^h$ is the horizontal lift to $P$ starting at $p$ and $\iota_f:P\to
 and in the case $t=1$ we simply write $\tra_\gamma^{\omega^E}$ as usual. For a given lift $\gamma^h$ to $P$, formula \eqref{eq 1.7.4 RS2} implies 
 \[\tra_\gamma^{\calH E}(t)=\iota_{\gamma^h(t)}\circ (\iota_{\gamma^h(0)})^{-1}.\label{eq 1.7.8 RS2}\]
 It is easy to check that this is indeed the parallel transport functor corresponding to the induced connection $\calH E$. In summary, we have shown
-\begin{cor}
+\begin{cor}\label{cor induced connections complete}
     If a general connection $\calH E$ on a bundle $E$ associated to a principal bundle $P$ is induced from a principal connection on $P$, then it is complete. In addition, parallel transport acts by isomorphisms of fiber $G$-structures.
 \end{cor}
 
@@ -1203,7 +1288,7 @@ In particular, if $\sigma$ is injective (faithful), then $\Hol_m(\calH E)$ and $
 \begin{rem}[\ref{rem connections via jets 3} continued]\label{rem connections via jets 4}
     In terms of the section $\varGamma$ of the affine jet bundle $\rmJ^1 E\to E$ describing the connection, the absolute derivative can be written in terms of the canonical morphism 
     \begin{align}
-        D^\varGamma=\lambda^{(1)}-\varGamma\circ \pi^1_0:\rmJ^1 E&\to (\pi^\ast\T^\ast M)\otimes_E \calV E,\\ 
+        D^\varGamma=\lambda^{(1)}-\varGamma\circ \pi^1_0:\rmJ^1 E&\to (\pi^\ast\T^\ast M)\otimes \calV E,\\ 
         (x^i,u^a,p^a_i)&\mapsto (p^a_i-\Gamma^a_i)\dd x^i\otimes\partial_{u^a}.
     \end{align}
     Then the absolute derivative is exactly the differential operator whose normal form is $D^\varGamma$:
@@ -3815,7 +3900,7 @@ We will now examine the connection between Cartan connections and principal conn
 
 The first immediate consequence is that for any Cartan geometry $(P\to M,G,H,\Phi,\eta)$ we can let $K=G$, let $\lambda=i_H:H\hookrightarrow G$ be the inclusion, and let $\varLambda=\id_\frakg:\frakg\to\frakg$ be the identity map. Then $\wt{P}=P^{[i_H]}$ is a $G$-bundle such that $\iota_e:P\to \wt{P}$ turns $P$ into a vertical subbundle of $\wt{P}$. By Theorem~\ref{thm 1.5.6 Cap}, $\eta$ induces a unique principal connection $\wt\eta$ on $\wt{P}$ that restricts to $\eta$. We call $\wt{P}$ the \emph{extended ($G$-)bundle of the Cartan geometry}.\index{Extended bundle of a Cartan geometry}
 
-\begin{example}[Extended bundle of the model geometry]
+\begin{example}[Extended bundle of the model geometry]\label{ex extended bundle of model}
     Consider the model geometry $(G\to G\slash H,\theta_G)$. The extended bundle is the trivial bundle $G\times^H G\cong (G\slash H)\times G$, and the principal connection is the standard connection on the product, $\pr_G^\ast\theta_G$, which is of course flat.
 \end{example}
 
@@ -4288,9 +4373,22 @@ Fix a Cartan geometry $(P\to M,\eta)$. Recall from \S\ref{sec: Cartan's fundamen
     For a Cartan geometry $(P\to M,\eta)$ of type $(G,H)$, Cartan's space $\calS$ is the natural bundle $\calS(P)$ defined as the associated bundle $P\times^H (G\slash H)$ with fiber $G\slash H$, with $H$ acting on $G\slash H$ by the restriction of the natural $G$-action.
 \end{defn}
 
-The first remarkable fact about $\calS$ is that $m\mapsto o(m)\coloneqq [p,[e]]\in \cal(P)$ defines a natural section $o$ of $\calS(P)\to M$ (the choice of $p\in P_m$ doesn't matter since $H$ is the stabilizer of $[e]$). Moreover, along $o$, the vertical subbundle of $\calS(P)\to M$ is the associated bundle $P\times^H \T_{[e]}(G\slash H)\cong P\times^H (\frakg\slash\frakh)$, which is thus naturally identified with the tangent bundle $\T M$ (via soldering). Thus, we may view Cartan's space $\calS$ as a nonlinear version of the tangent bundle in which the geometry in question is encoded by means of the parallel transport of the induced connection. As we have seen in Definition~\ref{def cartan geom iii}, in the effective case $\calS(P)$ preserves complete information about the Cartan geometry.
+The first remarkable fact about $\calS$ is that $m\mapsto o(m)\coloneqq [p,[e]]\in \calS(P)$ defines a natural section $o$ of $\calS(P)\to M$ (the choice of $p\in P_m$ doesn't matter since $H$ is the stabilizer of $[e]$). Moreover, along $o$, the vertical subbundle of $\calS(P)\to M$ is the associated bundle $P\times^H \T_{[e]}(G\slash H)\cong P\times^H (\frakg\slash\frakh)$, which is thus naturally identified with the tangent bundle $\T M$ (via soldering). Thus, we may view Cartan's space $\calS$ as a nonlinear version of the tangent bundle in which the geometry in question is encoded by means of the parallel transport of the induced connection. As we have seen in Definition~\ref{def cartan geom iii}, in the effective case $\calS(P)$ preserves complete information about the Cartan geometry.
 
-The parallelism on this space provides a powerful way of describing the development of paths. Fix $m\in M$ and consider a smooth curve $\gamma:I\to M$ defined on some open interval $I\subset\bbR$ such that $0\in I$ and $\gamma(0)=m$. The development $\dev_\gamma$ of $\gamma$ around $m=\gamma(0)$ is then a smooth curve in the fiber $\calS(P)_m$, which is defined locally around zero and maps $0$ to $o(m)$. To obtain $\dev_\gamma(t)$, follow the curve $\gamma$ up to time $t$. Then consider the unique horizontal (parallel) path in $\calS(P)$ which lies over $\gamma$ and goes through the point $o(\gamma(t))$. Follow this curve back to $t=0$, to obtain a unique point $\dev_\gamma(t)\in\calS(P)_{\gamma(0)}=\calS(P)_m$. More formally:
+\begin{example}[Cartan's space of $\bbS^2$]\label{ex cartan space sphere}
+    For the model geometry $\SO_3\to\bbS^2=\SO_3\slash\SO_2$, Cartan's space is trivialized by the map
+    \[\calS(\SO_3)=\SO_3\times^{\SO_2}\bbS^2\to\bbS^2\times\bbS^2,\quad [A,\bf{y}]\mapsto (A[e],A\bf{y}).\]
+    By Example~\ref{ex extended bundle of model}, the induced connection becomes the product connection, whose horizontal leaves are $\bf{y}=\const$. The section $o$ is the diagonal. It is transversal to these leaves, and its vertical part gives the soldering.
+    \begin{enumerate}
+        \item In the fiber over $\bf{x}$, keep only the open hemisphere centered at the point of contact $o(\bf{x})=\bf{x}$. The map $(\bf{x},\bf{v})\mapsto(\bf{x},f(\bf{x},\bf{v}))$ of Example~\ref{ex incomplete connections}(2) identifies $\T\bbS^2$ with this open subset
+        \[\{(\bf{x},\bf{y})\in\bbS^2\times\bbS^2\mid\langle\bf{x},\bf{y}\rangle>0\},\]
+        the zero section with the diagonal, and the general connection of that example with the restriction of the product connection. This explains why it is flat but incomplete: as $\bf{x}$ moves, the hemisphere moves with it, and a fixed point $\bf{y}$ eventually leaves it. The hemispheres are preserved by the isotropy group $\SO_2$, but not by $\SO_3$, through which parallel transport acts.
+        \item The Levi-Civita connection of the round metric makes the same bundle $\SO_3\to\bbS^2$ into a Cartan geometry of type $(\bbR^2\rtimes\SO_2,\SO_2)$ (Example~\ref{ex 1.5.1 Cap}). Now the model space is the Euclidean plane, and Cartan's space is all of $\T\bbS^2$. The induced connection acts by isometries of the tangent planes, and it is complete by Corollary~\ref{cor induced connections complete}, but it is not flat, since the Gauss curvature of the sphere is $1$.
+    \end{enumerate}
+    So $\T\bbS^2$ has a flat general connection and a complete one, but it has none that is both. Since $\bbS^2$ is simply connected, parallel transport of such a connection from a fixed point would not depend on the path (Corollary~\ref{cor flat transport}), so it would give an isomorphism of fiber bundles $\bbS^2\times\bbR^2\cong\T\bbS^2$. The zero section would correspond to the graph of a map $s:\bbS^2\to\bbR^2$. Comparing the vertical tangent spaces along these two sections, we would get $\T\bbS^2\cong s^\ast\T\bbR^2$, a trivial vector bundle, but $\bbS^2$ is not parallelizable (Remark~\ref{rem parallelizable spheres}).
+\end{example}
+
+The parallelism on Cartan's space provides a powerful way of describing the development of paths. Fix $m\in M$ and consider a smooth curve $\gamma:I\to M$ defined on some open interval $I\subset\bbR$ such that $0\in I$ and $\gamma(0)=m$. The development $\dev_\gamma$ of $\gamma$ around $m=\gamma(0)$ is then a smooth curve in the fiber $\calS(P)_m$, which is defined locally around zero and maps $0$ to $o(m)$. To obtain $\dev_\gamma(t)$, follow the curve $\gamma$ up to time $t$. Then consider the unique horizontal (parallel) path in $\calS(P)$ which lies over $\gamma$ and goes through the point $o(\gamma(t))$. Follow this curve back to $t=0$, to obtain a unique point $\dev_\gamma(t)\in\calS(P)_{\gamma(0)}=\calS(P)_m$. More formally:
 
 
 \begin{defn}[Development of paths in $M$]\label{def development of paths}

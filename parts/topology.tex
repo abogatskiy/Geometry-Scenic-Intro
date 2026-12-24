@@ -2834,8 +2834,18 @@ Spaces of functions are themselves important topological spaces, and their compa
 \begin{thm}[Arzel\`a-Ascoli]\index{Theorem!Arzel\`a-Ascoli}\label{thm Arzela-Ascoli}
     Let $X$ be a compact metric space. A subset $F\subset C(X)$ has compact closure in the sup norm iff it is bounded and equicontinuous.
 \end{thm}
-\begin{proof}[Sketch of proof]
-    Necessity follows from total boundedness of $\wb{F}$. For sufficiency, take a sequence $(f_k)$ in $F$ and a countable dense subset $\{x_1,x_2,\ldots\}\subset X$. By boundedness and a diagonal argument, we can pass to a subsequence that converges at every $x_i$. Equicontinuity and compactness of $X$ then make this subsequence uniformly Cauchy: on a small ball around each of finitely many $x_i$, all $f_k$ vary by less than $\epsilon$. By Proposition~\ref{prop C(K) complete}, it converges uniformly.
+\begin{proof}
+    Let $\wb{F}$ be compact. Then it is bounded, and it is totally bounded: for every $\epsilon>0$ there are finitely many $g_1,\ldots,g_N\in\wb{F}$ such that every $f\in F$ satisfies $\lVert f-g_i\rVert<\epsilon$ for some $i$. The functions $g_i$ are uniformly continuous (Proposition~\ref{prop uniform continuity}), so there is a common $\delta>0$ such that $\rho(x,x')<\delta$ implies $\lvert g_i(x)-g_i(x')\rvert<\epsilon$ for all $i$. Then for every $f\in F$ and $g_i$ as above,
+    \[\lvert f(x)-f(x')\rvert\leq\lvert f(x)-g_i(x)\rvert+\lvert g_i(x)-g_i(x')\rvert+\lvert g_i(x')-f(x')\rvert<3\epsilon,\]
+    so $F$ is equicontinuous.
+
+    Conversely, let $F$ be bounded and equicontinuous. First we show that every sequence $(f_k)$ in $F$ has a uniformly convergent subsequence. Since $X$ is totally bounded, it has a countable dense subset $\{x_1,x_2,\ldots\}$: take the centers of finitely many balls of radius $\frac1n$ covering $X$, for all $n$. The numbers $f_k(x_1)$ are bounded, so some subsequence of $(f_k)$ converges at $x_1$. It has a further subsequence that converges at $x_2$, and so on. The diagonal sequence, whose $k$-th term is the $k$-th term of the $k$-th subsequence, converges at every $x_i$. We denote it by $(f_k)$ again.
+
+    Given $\epsilon>0$, choose $\delta$ from the definition of equicontinuity. The balls $B_\delta(x_i)$ cover $X$, because the points $x_i$ are dense, so by compactness finitely many of them, say with $i\leq N$, already do. For all large $k$ and $l$ we have $\lvert f_k(x_i)-f_l(x_i)\rvert<\epsilon$ for all $i\leq N$. Every $x\in X$ lies in one of these balls $B_\delta(x_i)$, hence
+    \[\lvert f_k(x)-f_l(x)\rvert\leq\lvert f_k(x)-f_k(x_i)\rvert+\lvert f_k(x_i)-f_l(x_i)\rvert+\lvert f_l(x_i)-f_l(x)\rvert<3\epsilon.\]
+    So $(f_k)$ is a Cauchy sequence in the sup norm, and it converges by Proposition~\ref{prop C(K) complete}.
+
+    Finally, let $(h_k)$ be a sequence in $\wb{F}$, and choose $f_k\in F$ with $\lVert f_k-h_k\rVert<\frac1k$. A subsequence of $(f_k)$ converges, and the corresponding subsequence of $(h_k)$ has the same limit, which lies in $\wb{F}$. So $\wb{F}$ is compact by Theorem~\ref{thm compact metric}.
 \end{proof}
 
 For example, the functions $f:[0,1]\to[-1,1]$ with Lipschitz constant at most $L$ form a compact subset of $C[0,1]$, while the tent spikes of Example~\ref{example tent spikes} are bounded but not equicontinuous. This theorem is the basic tool for producing solutions of differential equations as limits of approximate solutions.
@@ -4042,6 +4052,35 @@ Finally, the zero sets of smooth functions turn out to be completely arbitrary c
 \end{xca}
 
 For example, the Cantor set is the zero set of a smooth function on $\bbR$. This shows why, in \S\ref{sec submanifolds}, only the level sets of \emph{regular} values are guaranteed to be manifolds. Partitions of unity will be used constantly later on, for instance, to construct Riemannian and bundle metrics (Theorem~\ref{prop 4.4.2 RS1}) and to define integrals of differential forms.
+
+Bump functions can also be used to glue pieces of curves together, and this shows that smoothness of a map can be tested on curves alone. Straight lines are not enough for this: the function $f(x,y)=\frac{x^2y}{x^4+y^2}$, $f(0,0)=0$, is smooth along every line in $\bbR^2$, but it is not even continuous at the origin, since $f(x,x^2)=\frac12$ for $x\neq0$. Curved paths detect the problem, and in fact they suffice.
+
+\begin{thm}[Boman {{\cite{Boman}, \cite[Thm.~3.4]{KrieglMichor}}}]\label{thm boman}\index{Theorem!Boman}
+    A map $f:M\to N$ between manifolds (without boundary) is smooth iff $f\circ\gamma$ is smooth for every smooth curve $\gamma:(-\epsilon,\epsilon)\to M$.
+\end{thm}
+\begin{proof}
+    One direction is the chain rule. Suppose that $f$ takes smooth curves to smooth curves.
+
+    \emph{Step 1: a curve through a sequence.} Let $U\subset\bbR^n$ be open, $\bf{x}_0\in U$, $\bf{v}\in\bbR^n$, $\epsilon_k=2^{-k^2}$ and $t_k=2^{-k}$. If $\lVert\bf{x}_k-\bf{x}_0\rVert\leq\epsilon_k$ for all $k\geq1$, then there is a smooth curve $\gamma$ in $U$ with $\gamma(0)=\bf{x}_0$ such that, for all large $k$,
+    \[\gamma(t)=\bf{x}_k+\epsilon_k(t-t_k)\bf{v}\qquad\text{for $t$ near $t_k$.}\]
+    Namely, let $\eta:\bbR\to[0,1]$ be a smooth function supported in $\left(-\frac14,\frac14\right)$ and equal to $1$ near $0$ (Lemma~\ref{lem smooth bumps}), and set
+    \[\gamma(t)=\bf{x}_0+\sum_{k\geq1}\eta\left(2^k(t-t_k)\right)\left(\bf{x}_k-\bf{x}_0+\epsilon_k(t-t_k)\bf{v}\right).\]
+    The supports of the summands are disjoint, and the $j$-th derivative of the $k$-th summand is bounded by a constant (depending on $j$) times $2^{jk}\epsilon_k=2^{jk-k^2}$. So the series converges uniformly with all derivatives, and $\gamma$ is smooth. For small $\lvert t\rvert$, it stays in $U$.
+
+    \emph{Step 2: $f$ is continuous.} Otherwise, in a chart around some point $\bf{x}_0$, there are $\bf{x}_k$ as in Step 1 such that the points $f(\bf{x}_k)$ stay outside a neighborhood of $f(\bf{x}_0)$. For the curve $\gamma$ of Step 1 with $\bf{v}=0$, we have $f(\gamma(t_k))=f(\bf{x}_k)$, so $f\circ\gamma$ is not continuous at $0$, a contradiction. Now we can work in charts of $M$ and $N$ and with one component of $f$ at a time, so let $f:U\to\bbR$ with $U\subset\bbR^n$ open.
+
+    \emph{Step 3: directional derivatives are locally bounded.} Since $f$ is smooth along straight lines, the derivatives
+    \[\partial_{\bf{v}}^jf(\bf{x})=\restr{\frac{\dd^j}{\dd t^j}}{t=0}f(\bf{x}+t\bf{v})\]
+    exist for all $\bf{x}\in U$, $\bf{v}\in\bbR^n$ and $j\geq1$. For fixed $\bf{v}$ and $j$, this function of $\bf{x}$ is bounded near every $\bf{x}_0\in U$. Otherwise, there are points $\bf{x}_k$ with $\lVert\bf{x}_k-\bf{x}_0\rVert\leq\epsilon_k$ and $\left\lvert\partial_{\bf{v}}^jf(\bf{x}_k)\right\rvert\geq k\,\epsilon_k^{-j}$. For the curve $\gamma$ of Step 1,
+    \[\left\lvert(f\circ\gamma)^{(j)}(t_k)\right\rvert=\epsilon_k^j\left\lvert\partial_{\bf{v}}^jf(\bf{x}_k)\right\rvert\geq k\]
+    for all large $k$, although $t_k\to0$ and $(f\circ\gamma)^{(j)}$ is continuous at $0$, a contradiction.
+
+    \emph{Step 4: smoothing.} Let $\varphi\geq0$ be a smooth function supported in the unit ball of $\bbR^n$ with $\int\varphi=1$. Near $\bf{x}_0$ and for small $\delta>0$, the averages
+    \[f_\delta(\bf{x})=\int f(\bf{x}-\delta\bf{y})\,\varphi(\bf{y})\,\dd\bf{y}=\delta^{-n}\int f(\bf{z})\,\varphi\left(\frac{\bf{x}-\bf{z}}{\delta}\right)\dd\bf{z}\]
+    are smooth, since we can differentiate the second integral in $\bf{x}$, and $f_\delta\to f$ uniformly near $\bf{x}_0$ as $\delta\to0$, since $f$ is continuous. We claim that every partial derivative of $f_\delta$ is bounded near $\bf{x}_0$ uniformly in $\delta$. For the derivatives $\partial_{\bf{v}}^jf_\delta$, consider the iterated differences $\Delta_t^jf$, where $(\Delta_tf)(\bf{x})=f(\bf{x}+t\bf{v})-f(\bf{x})$. Applying the mean value theorem $j$ times on the line through $\bf{x}$ in the direction of $\bf{v}$, we get $\left\lvert\Delta_t^jf\right\rvert\leq C\lvert t\rvert^j$ near $\bf{x}_0$, where $C$ is the bound from Step 3. Averaging preserves this inequality, so $\left\lvert\Delta_t^jf_\delta\right\rvert\leq C\lvert t\rvert^j$. Dividing by $\lvert t\rvert^j$ and letting $t\to0$, we obtain $\left\lvert\partial_{\bf{v}}^jf_\delta\right\rvert\leq C$. All other partial derivatives of the smooth functions $f_\delta$ are linear combinations of these by the polarization identity
+    \[j!\,\partial_{\bf{v}_1}\cdots\partial_{\bf{v}_j}=\sum_{\varnothing\neq S\subset\{1,\ldots,j\}}(-1)^{j-\lvert S\rvert}\,\partial_{\bf{v}_S}^j,\qquad \bf{v}_S=\sum_{i\in S}\bf{v}_i.\]
+    So, on a small closed ball around $\bf{x}_0$, the functions $f_\delta$ together with their partial derivatives of any given order are bounded and equicontinuous. By the Arzel\`a-Ascoli Theorem~\ref{thm Arzela-Ascoli} and a diagonal argument, for some sequence $\delta_i\to0$ the functions $f_{\delta_i}$ converge uniformly with all partial derivatives. Their limit is $f$, so $f$ is smooth near $\bf{x}_0$.
+\end{proof}
 
 
 \section{Tangent spaces}\label{sec tangent spaces}

@@ -1190,7 +1190,7 @@ The following follows straightforwardly from the properties of push-forwards fro
     Then $\Re\left(\wb{\bf{q}}X_l(\bf{q})\right)=0$ and $\Re\left(\widebar[0.8]{X_l(\bf{q})}X_j(\bf{q})\right)=\delta_{lj}$. Hence the $X_l$ restrict to vector fields on $\bbS^3$ and they are pointwise linearly independent. In the case of $\bbS^7$, the proof is analogous, with quaternions replaced by octonions.
 \end{proof}
 
-\begin{rem}
+\begin{rem}\label{rem parallelizable spheres}
     The proof of the above proposition carries over to the unit spheres of $\bbC^k$, $\bbH^k$ and $\bbO^k$, where $\bbO$ denotes the octonions. Thus, for $r=2,4,8$ and $k=1,2,\ldots$, there exist $r-1$ pointwise linearly independent vector fields on $\bbS^{rk-1}$. In case $k=1$, these vector fields constitute a global frame, whereas in the other cases just a global $(r-1)$-frame. Establishing whether these $(r-1)$-frames extend to full frames on odd-dimensional spheres is non-trivial. On the other hand, on an even-dimensional sphere, every vector field has a zero (Hairy Ball Theorem).
 
     The question of the parallelizability of the spheres $\bbS^n$ was open until the early 20th century when the Hurwitz-Radon-Eckmann theorem established the following. Let $n\in\mathbb{N}$, then $n$ can be uniquely written in the form $n=k\cdot 2^\nu$ with $k$ odd, $\nu=4b+c$, $0\leq c\leq 3$. Define $\rho(n)=8b+2^c$ (independent of $k$). Then the sphere $\bbS^{n-1}$ has $\rho(n)-1$ linearly independent vector fields and there is no larger global frame. 
@@ -3984,10 +3984,10 @@ The most important for us special case applies to the bracket of bundle endomorp
 \begin{rem}\label{ex frolicher curvature and torsion}
     Two particularly important cases related to the phenomena of curvature and torsion, respectively, are  Fr\"olicher-Nijenhuis brackets of a certain operator with itself:
     \begin{enumerate}
-        \item $P\in\Omega^1(M;\T M)$ such that $P\circ P=P$. Then $[P,P]=2R+2\wb{R}$, where $R,\wb{R}\in\Omega^2(M;\T M)$ are given by 
-        \[R(X,Y)=P[(I-P)X,(I-P)Y],\quad \wb{R}(X,Y)=(I-P)[PX,PY],\]
-        with $I=\id_{\T M}$. In this case it is easy to show the so called \emph{Bianchi identities}:\index{Equation!Bianchi identity} 
-        \[\left[P,R+\wb{R}\right]=0,\quad [R,P]=\frac14i_{[P,P]}[P,P]=i_R \wb{R}+i_{\wb{R}}R.\]
+        \item $P\in\Omega^1(M;\T M)$ such that $P\circ P=P$. Then $[P,P]=-2\left(R+\wb{R}\right)$, where $R,\wb{R}\in\Omega^2(M;\T M)$ are given by 
+        \[R(X,Y)=-P[(I-P)X,(I-P)Y],\quad \wb{R}(X,Y)=-(I-P)[PX,PY],\]
+        with $I=\id_{\T M}$ (the signs of $R$ and $\wb{R}$ in \cite{Kolar} are the opposite). In this case it is easy to show the so called \emph{Bianchi identities}:\index{Equation!Bianchi identity} 
+        \[\left[P,R+\wb{R}\right]=0,\quad [R,P]=-\frac14i_{[P,P]}[P,P]=-i_R \wb{R}-i_{\wb{R}}R.\]
         \item $J\in\Omega^1(M;\T M)$ such that $J\circ J=-\id_{\T M}$ (i.e., an almost complex structure). Then 
         \[[J,J](X,Y)=2([JX,JY]-[X,Y]-J[X,JY]-J[JX,Y]).\]
         The vector-valued $2$-form $\frac{1}{2}[J,J]$ is called the \emph{Nijenhuis tensor} of $J$. More generally for any $L\in \Omega^1(M;\T M)$, the $2$-form $\mathcal{N}_L\coloneqq \frac12[L,L]$ is called the \emph{Nijenhuis torsion} of $L$.\index{Nijenhuis tensor}\index{Torsion!Nijenhuis}
