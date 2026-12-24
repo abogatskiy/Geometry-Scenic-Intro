@@ -1,0 +1,23 @@
+% Riemann-Hilbert problem of scattering: the jump on the real line, and its two triangular factors on separate lines.
+\begin{tikzpicture}[>=stealth,font=\small]
+    \begin{scope}
+        \draw[thick] (-2.3,0) -- (2.3,0) node[below left] {$\mathbb{R}$};
+        \draw[thick,->] (-2.3,0) -- (0.1,0);
+        \node at (-1.7,1.2) {$M_+$};
+        \node at (-1.7,-1.2) {$M_-$};
+        \node at (0.35,0.62) {$\begin{pmatrix}1-\lvert r\rvert^2&-\overline{r}\mathrm{e}^{-2\mathrm{i}\theta}\\r\mathrm{e}^{2\mathrm{i}\theta}&1\end{pmatrix}$};
+    \end{scope}
+    \begin{scope}[shift={(6,0)}]
+        \draw[thick] (-2.6,0.8) -- (2.6,0.8);
+        \draw[thick,->] (-2.6,0.8) -- (0.1,0.8);
+        \draw[thick] (-2.6,-0.8) -- (2.6,-0.8);
+        \draw[thick,->] (-2.6,-0.8) -- (0.1,-0.8);
+        \draw[dashed] (-2.6,0) -- (2.6,0) node[right] {$\mathbb{R}$};
+        \node at (-2.1,1.4) {$M$};
+        \node at (-2.1,0.38) {$\mu$};
+        \node at (-2.1,-0.42) {$\mu$};
+        \node at (-2.1,-1.4) {$M$};
+        \node at (0.6,1.42) {$\begin{pmatrix}1&0\\r\mathrm{e}^{2\mathrm{i}\theta}&1\end{pmatrix}$};
+        \node at (0.6,-1.42) {$\begin{pmatrix}1&-\overline{r}\mathrm{e}^{-2\mathrm{i}\theta}\\0&1\end{pmatrix}$};
+    \end{scope}
+\end{tikzpicture}

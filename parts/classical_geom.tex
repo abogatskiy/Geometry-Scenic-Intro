@@ -5938,7 +5938,7 @@ The bracket in the Maurer-Cartan equation is not special to complex geometry.
 
 In dimension one the two previous \chap s meet. A complex structure on an oriented surface is the same thing as a conformal class of Riemannian metrics, and its integrability is automatic (\S\ref{sec: conformal complex structures}). So a Riemann surface has no local invariants, and the questions about it are questions of classification: which Riemann surfaces there are, and how many holomorphic sections their line bundles have. In this dimension both have complete answers, and both come from choosing a metric in the conformal class and applying \Chap~\ref{ch riemannian geom}.
 
-The first answer is uniformization (\S\ref{sec: uniformization compact riemann surfaces}): every compact Riemann surface carries a conformal metric of constant curvature, so it is a quotient of one of three Klein geometries. Finding the metric means solving one equation for the conformal factor; the rest is the classification of complete Cartan space forms from \Chap~\ref{ch: cartan geom}, so the global classification of Riemann surfaces is reduced to the local theory of Cartan geometries plus one analytic step. In other words, a manifold glued by arbitrary holomorphic maps can, in dimension one, be reglued by elements of a finite-dimensional group, and what remains of the complex structure is the monodromy, a representation of the fundamental group. The second answer is the Riemann-Roch theorem (\S\ref{sec: riemann roch}), which computes the number of holomorphic sections of a line bundle, up to a correction, from its degree and the genus. It is proved with the heat kernel exactly as the Gauss-Bonnet theorem was at the end of \Chap~\ref{ch riemannian geom} (Example~\ref{ex mckean singer surface}): an analytic count turns out to be topological. Genus one, where everything is explicit, is treated in \S\ref{sec: elliptic curves}. The starred sections at the end, on Fuchsian equations and isomonodromic deformations, on determinants of Laplacians and on surfaces in $\bbE^3$, branch off the main line. We follow \cite{JostRS} and \cite{Gervais}.
+The first answer is uniformization (\S\ref{sec: uniformization compact riemann surfaces}): every compact Riemann surface carries a conformal metric of constant curvature, so it is a quotient of one of three Klein geometries. Finding the metric means solving one equation for the conformal factor; the rest is the classification of complete Cartan space forms from \Chap~\ref{ch: cartan geom}, so the global classification of Riemann surfaces is reduced to the local theory of Cartan geometries plus one analytic step. In other words, a manifold glued by arbitrary holomorphic maps can, in dimension one, be reglued by elements of a finite-dimensional group, and what remains of the complex structure is the monodromy, a representation of the fundamental group. The second answer is the Riemann-Roch theorem (\S\ref{sec: riemann roch}), which computes the number of holomorphic sections of a line bundle, up to a correction, from its degree and the genus. It is proved with the heat kernel exactly as the Gauss-Bonnet theorem was at the end of \Chap~\ref{ch riemannian geom} (Example~\ref{ex mckean singer surface}): an analytic count turns out to be topological. Genus one, where everything is explicit, is treated in \S\ref{sec: elliptic curves}. The starred sections at the end, on Fuchsian equations and isomonodromic deformations, on Riemann-Hilbert problems, solitons and inverse scattering, on determinants of Laplacians and on surfaces in $\bbE^3$, branch off the main line. We follow \cite{JostRS} and \cite{Gervais}.
 
 
 
@@ -6487,7 +6487,7 @@ Elliptic functions appear as soon as one integrates a mechanical system with a q
 
 \section{(*) Fuchsian equations and isomonodromic deformations}\label{sec: isomonodromy}
 
-In the uniformization of compact Riemann surfaces, a complex structure was traded for a flat connection, and the only global invariant of a flat connection is its monodromy (Definition~\ref{defn monodromy flat}). On $\CP^1$ there is no monodromy, but there is as soon as points are removed, and then flat connections are nothing but linear differential equations with rational coefficients. This \sect\ asks how far such an equation is determined by its monodromy, and how it changes when the punctures move and the monodromy does not. It branches off from \S\ref{sec: uniformization compact riemann surfaces}. We follow \cite{Bolibrukh} for systems and their deformations and \cite[Chs.~IV, IX]{Gervais} for second-order equations. The equations of Airy, Bessel and the harmonic oscillator at the end show what has to be added to the monodromy at an irregular singular point.
+In the uniformization of compact Riemann surfaces, a complex structure was traded for a flat connection, and the only global invariant of a flat connection is its monodromy (Definition~\ref{defn monodromy flat}). On $\CP^1$ there is no monodromy, but there is as soon as points are removed, and then flat connections are nothing but linear differential equations with rational coefficients. This \sect\ asks how far such an equation is determined by its monodromy, and how it changes when the punctures move and the monodromy does not. It branches off from \S\ref{sec: uniformization compact riemann surfaces}. We follow \cite{Bolibrukh} for systems and their deformations and \cite[Chs.~IV, IX]{Gervais} for second-order equations.
 
 Throughout, $a_1,\ldots,a_n$ are distinct points of $\CP^1$, the \emph{punctures}, and $L$ is a holomorphic function on $\CP^1\setminus\{a_1,\ldots,a_n,\infty\}$ with values in $\frakgl_r(\bbC)$. The system
 \[\frac{\dd Y}{\dd z}=L(z)Y\label{eq linear system}\]
@@ -6781,8 +6781,10 @@ The equation looks less forbidding on the elliptic curve $E_t$ of \eqref{eq lege
     A complex structure and a flat bundle can be deformed separately. In \S\ref{sec: deformations complex structures}, the smooth manifold stayed and the complex structure moved. Here the complex structure of the punctured sphere moves and the flat bundle stays, and since the equation is a holomorphic description of the flat bundle, it has to move too. For three punctures nothing can move, and this is why the hypergeometric equation is computable: its exponents determine its monodromy, its solutions and its triangles. For four punctures, the only modulus $t$ becomes a time, and a linear problem with constant monodromy turns into a nonlinear equation of motion for a point on the elliptic curve $E_t$.
 \end{intu*}
 
-\PRLsep
 
+\section{(*) Riemann-Hilbert problems and solitons}\label{sec: riemann-hilbert solitons}
+
+A Fuchsian equation is encoded in constant matrices, its monodromy, and by Theorem~\ref{thm plemelj} it can be recovered from them. This \sect\ asks the same of equations with irregular singular points: which constants have to be added to the monodromy, and how is the equation recovered? The answer has a consequence for nonlinear equations. If the constants are kept fixed and the exponents at the irregular point move, the coefficients of the linear equation move according to a nonlinear one, just as Schlesinger's equations came from moving punctures. The nonlinear equations obtained in this way are those of \S\ref{sec: zero curvature}, and the simplest solutions are the solitons of \Chap~\ref{chap curves and surfaces}. For Riemann-Hilbert problems we follow \cite[Introduction; Ch.~2, \S\S~1.4-1.6; Ch.~3, \S~1]{FIKN} and \cite{DeiftRHP}, for solitons \cite{TerngUhlenbeck} and \cite[\S\S~12.8, 13.6]{babelon}, and for Amsler's surface \cite[\S~5.1]{BobenkoEitner}.
 
 What happens at irregular singular points, where the monodromy is not enough? The simplest examples are the equations $y''=Qy$ with a polynomial $Q$. Their only singular point is $\infty$, their solutions are holomorphic on $\bbC$, and there is no monodromy at all. They are projective connections with $q=-2Q$. If $q$ were constant, the solutions would be exponentials, so let us choose a coordinate in which it almost is. For $\zeta=\int\sqrt Q\,\dd z$ and $w=\sqrt{\zeta'}\,y=Q^{1\slash4}y$, the transformation law \eqref{eq projective connection transformation} turns $y''=Qy$ into
 \[\frac{\dd^2w}{\dd\zeta^2}=(1+\rho)w,\qquad\rho=\frac{\{\zeta,z\}}{2Q}.\label{eq wkb coordinate}\]
@@ -6833,6 +6835,12 @@ The solution of the lemma is \emph{subdominant} on the ray $\zeta>0$: it decays 
     The number $E$ is an eigenvalue iff there is a solution that decays on both ends of the real line, i.e., $B_0$ is a multiple of $B_2=B_0+s_1B_1$, or $s_1=0$. Then $\rme^{2\pi\rmi\nu}=1$, so $\nu$ is an integer. Moreover, $B_0=B_2$ then has the asymptotics $z^\nu\rme^{-z^2\slash4}$ in all directions, so $\rme^{z^2\slash4}B_0$ is a holomorphic function on $\bbC$ that grows like $z^\nu$, a polynomial of degree $\nu$, and $\nu\geq0$. Conversely, let $\nu\geq0$ be an integer. Then $s_1=0$ or $s_2=0$; in the second case, $\rme^{-z^2\slash4}B_1$ would in the same way be a polynomial of degree $-\nu-1<0$. So $s_1=0$, and the eigenvalues are exactly
     \[E=\nu+\tfrac12,\qquad\nu=0,1,2,\ldots,\]
     with the Hermite functions $B_0$ as the eigenfunctions. In terms of the WKB solutions, $\nu\in\bbZ$ says that $y_\pm$ are single-valued on a loop around both turning points: the factor $\rme^{-\int\sqrt Q\,\dd z}$ contributes $\rme^{2\pi\rmi E}$, and $Q^{-1\slash4}$ contributes $-1$, a phase $-\frac\pi2$ for each turning point, which is the origin of the $\frac12$ in $E$.
+
+    The product $s_1s_2$ is determined by the monodromy, but the individual multipliers are not. For $\Re\nu<0$ there is an integral formula,
+    \[B_0(z)=\frac{\rme^{-z^2\slash4}}{\Gamma(-\nu)}\int_0^\infty\rme^{-z\tau-\tau^2\slash2}\,\tau^{-\nu-1}\,\dd\tau.\]
+    Indeed, applying $\partial_z^2-z\partial_z+\nu$ to the integral, we integrate the derivative of $-\rme^{-z\tau-\tau^2\slash2}\tau^{-\nu}$ and get $0$, so the right-hand side solves the equation; and the substitution $\tau=u\slash z$ shows that it is asymptotic to $z^\nu\rme^{-z^2\slash4}$ for $z\to+\infty$. For $z=-x$, $x\to+\infty$, the integrand is concentrated near its maximum, close to $\tau=x$, so $B_0(-x)\sim\frac{\sqrt{2\pi}}{\Gamma(-\nu)}x^{-\nu-1}\rme^{x^2\slash4}$. On the other hand, $B_0=B_2-s_1B_1$, where $B_2$ is subdominant on this ray and $B_1\sim-\rme^{-\rmi\pi\nu}x^{-\nu-1}\rme^{x^2\slash4}$. Comparing, and finding $s_2$ from the product and the reflection formula $\Gamma(-\nu)\Gamma(1+\nu)=-\frac\pi{\sin\pi\nu}$, we get
+    \[s_1=\frac{\sqrt{2\pi}\,\rme^{\rmi\pi\nu}}{\Gamma(-\nu)},\qquad s_2=\frac{\rmi\sqrt{2\pi}\,\rme^{-2\pi\rmi\nu}}{\Gamma(1+\nu)}.\label{eq parabolic multipliers}\]
+    Both sides are holomorphic in $\nu$, so these formulas hold for all $\nu$. The zeros of $s_1$ are the eigenvalues again.
 \end{example}
 
 \begin{example}[Bessel's equation]\label{ex bessel}\index{Equation!Bessel}
@@ -6861,7 +6869,524 @@ For Bessel's equation there is no such cut, and $S_+S_-$ is the inverse of the m
     \caption{Jumps of piecewise defined fundamental solutions. Left: a Fuchsian system with three punctures, cut from a regular point $m$ to the punctures; $G_i$ are the monodromy matrices for a base point above the punctures, and $G_3G_2G_1=\rmI_r$. Middle: Airy's equation, with Stokes matrices on the three thick rays and the cut of $y_\pm$ (dashed). Right: Bessel's equation, with the puncture $0$ and Stokes matrices on two rays. Between the curves, the pairs of solutions that form the first row of $Y$ are given. All curves are oriented by the arrows.}\label{fig riemann-hilbert}
 \end{figure}
 
-The \emph{Riemann-Hilbert problem}\index{Riemann-Hilbert problem} in the wider sense is to find $Y$ from the curves, the jumps and the behavior of $Y$ at the punctures and at $\infty$. The equation then comes for free: since the jumps are constant, $L=Y'Y^{-1}$ has no jumps, so it is holomorphic outside the punctures, and its poles are controlled by the behavior of $Y$. The solution is unique for the same reason as in Theorem~\ref{thm plemelj}(1): for two solutions, $R=Y_2Y_1^{-1}$ has no jumps. In this form, isomonodromic deformations are families of Riemann-Hilbert problems with constant jumps on moving curves.
+Can the equation be recovered from the curves and the jumps, together with the behavior of $Y$ at the punctures and at $\infty$? If $Y$ can be found, the equation comes for free: since the jumps are constant, $L=Y'Y^{-1}$ has no jumps, so it is holomorphic outside the punctures, and its poles are controlled by the behavior of $Y$. In this form, the isomonodromic deformations of \S\ref{sec: isomonodromy} are families of problems with constant jumps on moving curves. At an irregular singular point $Y$ contains exponentials. We divide them out, at the price of jumps that are no longer constant, and get a problem of the following kind.
+
+\begin{defn}[Riemann-Hilbert problem]\label{defn riemann-hilbert}\index{Riemann-Hilbert problem}
+    Let $\varSigma\subset\bbC$ be a finite union of oriented segments and rays; their endpoints and intersections are the \emph{vertices}. Let $G:\varSigma\to\GL_r(\bbC)$ be continuous outside the vertices. A solution of the Riemann-Hilbert problem with the contour $\varSigma$ and the jump $G$ is a holomorphic function $M:\bbC\setminus\varSigma\to\Mat_r(\bbC)$ that is continuous up to $\varSigma$ from each side outside the vertices, is bounded near the vertices, and satisfies
+    \[M_+=M_-G\text{ on }\varSigma,\qquad M(z)\to\rmI_r\text{ as }z\to\infty.\]
+    Here $M_+$ and $M_-$ are the boundary values from the left and from the right.
+\end{defn}
+
+\begin{prop}[{{\cite[Thm.~3.21]{DeiftRHP}}}]\label{prop riemann-hilbert unique}
+    If $\det G=1$, then a solution $M$ has $\det M=1$, and there is at most one solution.
+\end{prop}
+\begin{proof}
+    A function that is continuous on an open set and holomorphic outside a segment is holomorphic: its integrals over the boundaries of small triangles vanish by continuity, so locally it has a primitive, which is holomorphic, and so is its derivative by Corollary~\ref{cor holomorphic consequences}(1). Bounded isolated singularities are removable, as in the proof of Theorem~\ref{thm plemelj}(1). Since $\det M_+=\det M_-$, the function $\det M$ is therefore holomorphic on $\bbC$. It tends to $1$ at $\infty$, so it is $1$ by Liouville's theorem. For two solutions, $M_2M_1^{-1}$ has no jump either, since $M_2G(M_1G)^{-1}=M_2M_1^{-1}$ on $\varSigma$, so it is $\rmI_r$ in the same way.
+\end{proof}
+
+Now let the exponents move. Put $\sigma_3=\diag(1,-1)$, and let $\theta(z;x,t)$ be a polynomial in $z$ whose coefficients depend on parameters $x,t$. Suppose that the jump is $\rme^{-\rmi\theta\sigma_3}G_0\rme^{\rmi\theta\sigma_3}$, where $G_0(z)$ does not depend on $x,t$. Then the jump of
+\[\varPsi=M\rme^{-\rmi\theta\sigma_3}\]
+is $G_0$, so $U=\varPsi_x\varPsi^{-1}$ and $V=\varPsi_t\varPsi^{-1}$ have no jumps. They are holomorphic on $\bbC$ and grow like polynomials, so they \emph{are} polynomials in $z$. This is the argument of Theorem~\ref{thm isomonodromic schlesinger}, with $x,t$ in place of the punctures. Since $\varPsi_{xt}=\varPsi_{tx}$, we get a zero-curvature representation with the spectral parameter $z$, and with it a nonlinear equation for the coefficients. Which equation it is depends only on $\theta$. For $\theta=xz+4tz^3$, a phase whose choice is explained by the linear equation $v_t+v_{xxx}=0$ with the solutions $\rme^{-2\rmi\theta}$, it is the following one.
+
+\begin{lem}\label{lem mkdv riemann-hilbert}\index{Equation!modified Korteweg-de Vries}\index{Korteweg-de Vries equation!modified}
+    Let $\theta=xz+4tz^3$ and $\varepsilon=\pm1$. Let $M(z;x,t)$ be an invertible $2\times2$ matrix, smooth in $x,t$, such that $U$ and $V$ are polynomials in $z$, and suppose that for $z=\rmi y$, $y\to+\infty$,
+    \[M=\rmI_2+\frac{m_1}z+\frac{m_2}{z^2}+\frac{m_3}{z^3}+O(z^{-4}),\]
+    where the coefficients depend smoothly on $x,t$ and the expansion can be differentiated in $x$ and $t$. If
+    \[v=2\rmi(m_1)_{12}=-2\rmi\varepsilon(m_1)_{21},\]
+    then $v$ solves the \emph{modified Korteweg-de Vries equation}
+    \[v_t-6\varepsilon v^2v_x+v_{xxx}=0,\label{eq mkdv}\]
+    and with $Q=\left(\begin{smallmatrix}0&1\\\varepsilon&0\end{smallmatrix}\right)$
+    \[U=-\rmi z\sigma_3+vQ,\qquad V=-4\rmi z^3\sigma_3+4z^2vQ+2\rmi z\left(v_x\sigma_3Q-\varepsilon v^2\sigma_3\right)+(2\varepsilon v^3-v_{xx})Q.\label{eq mkdv lax}\]
+\end{lem}
+\begin{proof}
+    Let $S=M\sigma_3M^{-1}=\varPsi\sigma_3\varPsi^{-1}=\sigma_3+\frac{S_1}z+\frac{S_2}{z^2}+\frac{S_3}{z^3}+O(z^{-4})$. Then
+    \[U=M_xM^{-1}-\rmi zS,\qquad V=M_tM^{-1}-4\rmi z^3S.\]
+    The first terms are $O(z^{-1})$, and $U$, $V$ are polynomials, so $U=-\rmi(z\sigma_3+S_1)$ and $V=-4\rmi(z^3\sigma_3+z^2S_1+zS_2+S_3)$. Here $S_1=[m_1,\sigma_3]$ is off-diagonal with the entries $-2(m_1)_{12}=\rmi v$ and $2(m_1)_{21}=\rmi\varepsilon v$, i.e., $S_1=\rmi vQ$.
+
+    The other $S_j$ follow from the two identities
+    \[S^2=\rmI_2,\qquad S_x=[U,S].\]
+    Note that $Q^2=\varepsilon\rmI_2$ and $\sigma_3Q=-Q\sigma_3$. In the second identity, the coefficient of $z^{-j}$ is $(S_j)_x=-\rmi[\sigma_3,S_{j+1}]+v[Q,S_j]$, which gives the off-diagonal part of $S_{j+1}$, and the first identity gives the diagonal part. For $j=1$ we get $\rmi v_xQ=-\rmi[\sigma_3,S_2]$ and $\sigma_3S_2+S_2\sigma_3=-S_1^2=\varepsilon v^2\rmI_2$, so
+    \[S_2=\tfrac12\left(\varepsilon v^2\sigma_3-v_x\sigma_3Q\right).\]
+    For $j=2$, the off-diagonal part of the second identity is $-\frac12v_{xx}\sigma_3Q=-\rmi[\sigma_3,S_3]-\varepsilon v^3\sigma_3Q$, and $\sigma_3S_3+S_3\sigma_3=-(S_1S_2+S_2S_1)=0$, since $Q$ anticommutes with $\sigma_3$ and $\sigma_3Q$. So
+    \[S_3=\tfrac\rmi2\left(\varepsilon v^3-\tfrac12v_{xx}\right)Q.\]
+    This proves \eqref{eq mkdv lax}. The zero-curvature condition $U_t-V_x+[U,V]=0$ holds since $\varPsi_{xt}=\varPsi_{tx}$, and its constant term is
+    \[\left(v_t-(2\varepsilon v^3-v_{xx})_x\right)Q=\left(v_t-6\varepsilon v^2v_x+v_{xxx}\right)Q=0.\qedhere\]
+\end{proof}
+
+The equation with $\varepsilon=1$ is called \emph{defocusing}, and the one with $\varepsilon=-1$ \emph{focusing}. The equation of the lemma was not put in; it is what the flatness of $\varPsi$ says about the first coefficient of $M$.
+
+The simplest problems of this kind have no jumps at all. Then $M$ is a rational function of the spectral parameter, and the data are the points where it is singular and its kernels there. For the sine-Gordon equation, it is convenient to multiply $M$ by a scalar function and work with polynomials. Recall the matrices $A(\mu)$, $B(\mu)$ of Proposition~\ref{prop backlund linear}. For $u=0$, the equations $\varPsi_x=A\varPsi$, $\varPsi_y=B\varPsi$ have the solution
+\[E(\mu)=\diag\left(\rme^{-\xi\slash2},\rme^{\xi\slash2}\right),\qquad\xi=\mu x+\mu^{-1}y,\]
+so the exponents are $\pm\frac12\xi$, with irregular singular points $\mu=\infty$ and $\mu=0$. Let $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, and note that $JE(\mu)J^{-1}=E(-\mu)$.
+
+\begin{thm}[Solitons {{\cite{TerngUhlenbeck}, \cite[\S~12.8]{babelon}}}]\label{thm solitons dressing}\index{Soliton}\index{Dressing}
+    Let $\mu_1,\ldots,\mu_N$ be nonzero real numbers with distinct $\lvert\mu_k\rvert$, and $c_1,\ldots,c_N\in\bbR^2\setminus\{0\}$.
+    \begin{enumerate}
+        \item For all $x,y\in\bbR$ there is a unique polynomial $P(\mu)=\mu^N\rmI_2+\cdots$ with coefficients in $\Mat_2(\bbR)$ such that $\varPsi=PE$ satisfies
+        \[\varPsi(\mu_k)c_k=0,\qquad\varPsi(-\mu_k)Jc_k=0,\qquad k=1,\ldots,N.\label{eq soliton kernels}\]
+        \item There is a solution $u$ of the sine-Gordon equation $u_{xy}=\sin u\cos u$ on $\bbR^2$, unique up to adding multiples of $\pi$, such that $\varPsi_x=A(\mu)\varPsi$ and $\varPsi_y=B(\mu)\varPsi$. It is called an \emph{$N$-soliton}.
+        \item If $u'$ is the solution for the first $N-1$ pairs $(\mu_k,c_k)$, then for a suitable choice of the multiple of $\pi$, $u$ is the B\"acklund transform of $u'$ given by Proposition~\ref{prop backlund linear}(2) with $\mu=\mu_N$ and $\bf{y}=\varPsi'(\mu_N)c_N$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Let $N=1$ and $w=E(\mu_1)c_1$. Then $JE(\mu_1)c_1=E(-\mu_1)Jc_1$, so $P=\mu+S$ has to satisfy $Sw=-\mu_1w$ and $SJw=\mu_1Jw$. Since $Jw\perp w$, this means $S=-\mu_1R_w$, where $R_w$ is the reflection of the plane in the line spanned by $w$. In general, let $P'$ be the polynomial for the first $N-1$ pairs, and suppose that
+    \[JP'(\mu)J^{-1}=(-1)^{N-1}P'(-\mu),\qquad\det P'(\mu)=\prod_{k<N}(\mu^2-\mu_k^2).\label{eq soliton symmetry}\]
+    Then $w'=P'(\mu_N)E(\mu_N)c_N\neq0$, and we put
+    \[P=\left(\mu-\mu_NR_{w'}\right)P'(\mu).\label{eq soliton recursion}\]
+    The conditions for $k<N$ hold since they hold for $P'$. For $k=N$, the first one is $(\mu_N-\mu_NR_{w'})w'=0$, and by \eqref{eq soliton symmetry} $P'(-\mu_N)E(-\mu_N)Jc_N=\pm Jw'$, which is annihilated by $-\mu_N-\mu_NR_{w'}$. The reflection $R_{w'}$ is symmetric with trace $0$, so it anticommutes with $J$, and its eigenvalues are $\pm1$. So \eqref{eq soliton symmetry} holds for $P$, with $N$ in place of $N-1$.
+
+    For uniqueness, let $P_1,P_2$ be two such polynomials. The determinant of each is monic of degree $2N$ and vanishes at $\pm\mu_k$, so it is $\prod_k(\mu^2-\mu_k^2)$. Hence $P_1P_2^{-1}$ has at most simple poles, at the points $\pm\mu_k$. The residue of $P_2^{-1}$ at such a point is a multiple of the adjugate matrix of $P_2$ there, whose image lies in the kernel of $P_2$. This kernel is a line, because the determinant has a simple zero, and it is prescribed by \eqref{eq soliton kernels}, so it is annihilated by $P_1$. So $P_1P_2^{-1}$ has no poles. It tends to $\rmI_2$ as $\mu\to\infty$, and $P_1=P_2$.
+
+    (2) By \eqref{eq soliton recursion}, $P$ is smooth in $x,y$. Since $c_k$ and $Jc_k$ are constant, the derivatives $\varPsi_x$, $\varPsi_y$ also satisfy \eqref{eq soliton kernels}, and the same argument shows that $\varPsi_x\varPsi^{-1}$ and $\varPsi_y\varPsi^{-1}$ have no poles at $\pm\mu_k$. For $\mu\to\infty$ we have $PE_xE^{-1}P^{-1}=-\frac\mu2P\sigma_3P^{-1}$, so by Liouville's theorem
+    \[\varPsi_x\varPsi^{-1}=-\tfrac\mu2\sigma_3+C,\qquad\varPsi_y\varPsi^{-1}=\tfrac1\mu D,\qquad D=-\tfrac12P(0)\sigma_3P(0)^{-1}.\]
+    Here $C$ is a real commutator with $\sigma_3$, so it is off-diagonal, and by \eqref{eq soliton symmetry} $\varPsi(-\mu)=\pm J\varPsi(\mu)J^{-1}$, so $C$ commutes with $J$. Hence $C=qJ$ for a function $q$. By \eqref{eq soliton recursion}, $P(0)$ is a nonzero multiple of a product of reflections, so $-2D$ is a reflection, smooth in $x,y$, and
+    \[D=\frac12\begin{pmatrix}-\cos2u&\sin2u\\\sin2u&\cos2u\end{pmatrix}\]
+    for a smooth function $u$ on $\bbR^2$, unique up to multiples of $\pi$: $-2D$ is the reflection in the line at the angle $-u$. The coefficient of $\mu^{-1}$ in the zero-curvature condition is $D_x=q[J,D]$, and differentiating the formula for $D$ gives $D_x=u_x[J,D]$. Since $[J,D]=2JD\neq0$, we have $q=u_x$. So $\varPsi_x\varPsi^{-1}=A(\mu)$, $\varPsi_y\varPsi^{-1}=B(\mu)$, and Proposition~\ref{prop backlund linear}(1) gives the equation for $u$.
+
+    (3) Let $\alpha$ be the angle of the line spanned by $w'=\varPsi'(\mu_N)c_N$. By \eqref{eq soliton recursion}, $P(0)$ is a multiple of $R_{w'}P'(0)$, and conjugation by $R_{w'}$ takes the reflection in the line at the angle $-u'$ to the one in the line at the angle $2\alpha+u'$. So, up to multiples of $\pi$,
+    \[u=-2\alpha-u'.\label{eq soliton angle}\]
+    For $\bf{y}=w'=(a,b)$, $2\arctan(a\slash b)=\pi-2\alpha$ up to multiples of $2\pi$, so this is the solution $2\arctan(a\slash b)-u'$ of Proposition~\ref{prop backlund linear}(2).
+\end{proof}
+
+So multisolitons are obtained by successive B\"acklund transformations, and the permutability of these transformations, for any number of them, needs no computation: the conditions \eqref{eq soliton kernels} have no order. The points $\pm\mu_k$, where $\varPsi$ degenerates and its equation in $x$ and $y$ does not, are apparent singularities in the sense of Remark~\ref{rem apparent singularity}, but now in the spectral parameter.
+
+\begin{example}[One and two solitons]\label{ex one two solitons}
+    Let $t_k=\rme^{\xi_k}$, $\xi_k=\mu_kx+\mu_k^{-1}y$, and $c_k=(1,1)$. The line spanned by $E(\mu_k)c_k$ has the angle $\alpha_k$ with $\tan\alpha_k=t_k$. For $N=1$, \eqref{eq soliton angle} with $u'=0$ gives the kink $u=-2\alpha_1=-2\arctan\rme^{\xi_1}$ of \eqref{eq SGE 1-soliton}. For $N=2$, the vector $w'=(\mu_2-\mu_1R_{w_1})w_2$, $w_i=E(\mu_i)c_i$, has the components $(\mu_2-\mu_1)\cos(\alpha_2-\alpha_1)$ along $w_1$ and $(\mu_2+\mu_1)\sin(\alpha_2-\alpha_1)$ across it, up to the common factor $\lVert w_2\rVert$. So its angle $\alpha$ satisfies $\tan(\alpha-\alpha_1)=\frac{\mu_2+\mu_1}{\mu_2-\mu_1}\tan(\alpha_2-\alpha_1)$, and
+    \[u=-2\alpha+2\alpha_1=-2\arctan\left(\frac{\mu_1+\mu_2}{\mu_2-\mu_1}\cdot\frac{t_2-t_1}{1+t_1t_2}\right).\]
+    This is the $2$-soliton \eqref{eq sge 2-soliton} up to the sign, which is a symmetry of the equation. The coefficient $\frac{\mu_1+\mu_2}{\mu_2-\mu_1}$, which describes the interaction of the two solitons, is a ratio of stretching factors of a linear map, along $w_1$ and across it.
+\end{example}
+
+\begin{example}[Solitons of the modified KdV equation]\label{ex mkdv solitons}
+    Only the exponent has to be changed. For $\xi=\mu x-\mu^3t$, part (1) of the theorem holds as before, and $M=\mu^{-N}P$ satisfies the conditions of Lemma~\ref{lem mkdv riemann-hilbert} with $z=-\frac\rmi2\mu$, since $-\rmi\theta=-\frac12\xi$ and $\varPsi_x\varPsi^{-1}$, $\varPsi_t\varPsi^{-1}$ are polynomials for the same reason as in part (2). If $P=\mu^N+p\mu^{N-1}+\cdots$, then $m_1=-\frac\rmi2p$, and by \eqref{eq soliton symmetry} $JpJ^{-1}=-p$, so $p$ is symmetric. So $\varepsilon=-1$, and
+    \[v=p_{12}\]
+    is a real solution of the focusing equation $v_t+6v^2v_x+v_{xxx}=0$. For $N=1$ and $c_1=(1,1)$ we have $p=-\mu_1R_w$, where the line of $w$ has the angle $\alpha$ with $\tan\alpha=\rme^\xi$, so
+    \[v=-\mu_1\sin2\alpha=-\mu_1\operatorname{sech}\left(\mu_1x-\mu_1^3t\right).\]
+    The soliton travels with the speed $\mu_1^2$: as for the KdV equation (Example~\ref{ex kdv zero curvature}), its height and its speed are determined by the position of the singularity in the spectral parameter.
+\end{example}
+
+\begin{xca}[Loops]\label{xca mkdv curves}
+    Let a plane curve $\gamma$ with the frame $e_1,e_2$ and curvature $\kappa$ of Example~\ref{ex curves in E2} move by
+    \[\gamma_t=-\kappa_se_2-\tfrac12\kappa^2e_1.\]
+    \begin{enumerate}
+        \item Show that the motion preserves the arclength $s$, and that $\kappa_t+\frac32\kappa^2\kappa_s+\kappa_{sss}=0$, so $v=\frac12\kappa$ solves the focusing modified KdV equation.
+        \item Show that the curve of the $1$-soliton, $\kappa=2\mu\operatorname{sech}(\mu s)$, has the total curvature $\int\kappa\,\dd s=2\pi$, so it is a loop with a common asymptotic line at both ends, and that it moves along this line without changing its shape. Draw it.
+    \end{enumerate}
+\end{xca}
+
+Solitons keep their shape under translations. The sine-Gordon equation has another one-parameter group of symmetries, the Lie transformations $(x,y)\mapsto(\lambda x,\lambda^{-1}y)$, and they act on the spectral parameter too. What are the solutions invariant under these? Here the linear equation in the spectral parameter, which was in the background so far, comes to the front.
+
+\begin{prop}[{{\cite[Prop.~5.1.1]{BobenkoEitner}}}]\label{prop self-similar sine-gordon}\index{Equation!Painlev\'e}
+    Let $f$ be a smooth function on an open interval $I\ni0$, and $u(x,y)=f(xy)$ on $D=\{(x,y):xy\in I\}$.
+    \begin{enumerate}
+        \item $u$ solves the sine-Gordon equation iff
+        \[\tau f''(\tau)+f'(\tau)=\sin f(\tau)\cos f(\tau).\label{eq self-similar sge}\]
+        For every $f(0)\in\bbR$ there is a unique smooth solution, and it is defined on all of $\bbR$.
+        \item In this case the frames of Proposition~\ref{prop sine-gordon zero curvature} can be chosen so that
+        \[\lambda\,\partial_\lambda F=F\left(yV(\lambda)-xU(\lambda)\right).\label{eq self-similar lambda}\]
+        This is a linear equation on $\bbC^\times$ with irregular singular points $\lambda=0,\infty$ if $xy\neq0$. Its monodromy around $0$ is trivial for all $x,y$.
+        \item With $F$ the frame at $\lambda=1$, the pseudospherical surface of $u$ is, up to a motion,
+        \[\bf{x}=F\begin{pmatrix}(x+y)\cos f\\(y-x)\sin f\\-2\tau f'(\tau)\end{pmatrix},\qquad\tau=xy.\label{eq amsler position}\]
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) We have $u_x=yf'$ and $u_{xy}=f'+xyf''$. Since the left-hand side of \eqref{eq self-similar sge} is $(\tau f')'$, a smooth $f$ is a solution iff
+    \[f(\tau)=f(0)+\int_0^\tau\frac1\rho\int_0^\rho\sin f\cos f\,\dd\sigma\,\dd\rho.\]
+    The function $\sin f\cos f=\frac12\sin2f$ has the Lipschitz constant $1$, so the $k$-th difference of successive approximations is at most a constant times $\frac{\lvert\tau\rvert^k}{(k!)^2}$, and they converge for all $\tau$, uniformly on bounded intervals. The solution is smooth, since $\frac1\rho\int_0^\rho h\,\dd\sigma=\int_0^1h(\rho r)\,\dd r$ is as smooth as $h$.
+
+    (2) The solution is invariant under Lie transformations, so by the proof of Proposition~\ref{prop sine-gordon zero curvature}(1), $\eta(\lambda)$ is the pullback of $\eta(1)$ by $\ell_\lambda(x,y)=(\lambda^{-1}x,\lambda y)$ for $\lambda>0$. So if $F_1$ is a frame for $\lambda=1$, then $F(x,y,\lambda)=F_1(\lambda^{-1}x,\lambda y)$ is a frame for $\lambda$. Differentiating, we get \eqref{eq self-similar lambda}, since $U(\lambda)=\lambda^{-1}(U(1)\circ\ell_\lambda)$ and $V(\lambda)=\lambda(V(1)\circ\ell_\lambda)$. In other words, on $D\times(0,\infty)$ the $1$-form
+    \[\eta(\lambda)+\left(yV(\lambda)-xU(\lambda)\right)\frac{\dd\lambda}\lambda=F^{-1}\dd F\]
+    is flat. Its curvature is a Laurent polynomial in $\lambda$, so it is flat for all $\lambda\in\bbC^\times$, and the frames $F$ continue to frames on the universal cover of $D\times\bbC^\times$. Continuing $F$ along a loop around $\lambda=0$, we get $gF$ with a matrix $g$ which does not depend on $x,y$. For $x=y=0$, $F$ does not depend on $\lambda$ by \eqref{eq self-similar lambda}, so $g=\rmI_3$.
+
+    (3) By Sym's formula and \eqref{eq self-similar lambda}, $A_{\bf{x}}=-(\partial_\lambda F)F^{-1}=F\left(xU(1)-yV(1)\right)F^{-1}$ at $\lambda=1$, and $xU(1)-yV(1)=A_{\bf{b}}$, where $\bf{b}$ is the column in \eqref{eq amsler position}, since $xu_x+yu_y=2\tau f'$.
+\end{proof}
+
+So self-similar solutions are isomonodromic: $x$ and $y$ move the exponents of a linear equation in $\lambda$ and change neither its monodromy, which is trivial, nor its Stokes matrices \cite[\S~5.1]{BobenkoEitner}. Accordingly, \eqref{eq self-similar sge} is a Painlev\'e equation. For $q=\rme^{2\rmi f}$ it becomes
+\[q''=\frac{(q')^2}q-\frac{q'}\tau+\frac{q^2-1}{2\tau},\]
+a special case of the \emph{third Painlev\'e equation}. Near the solution $f=0$ it is linear, $\tau f''+f'=f$, and in the variable $r=2\sqrt{-\tau}$ this is Bessel's equation of Example~\ref{ex bessel} with $\nu=0$.
+
+\begin{example}[Amsler's surface {{\cite[\S~5.1]{BobenkoEitner}}}]\label{ex amsler surface}\index{Amsler's surface}\index{Surface!Amsler}
+    The surface \eqref{eq amsler position} contains two straight lines. For $y=0$, $f=f(0)$ and $U(1)=A_{\bf{a}}$ with $\bf{a}=(\cos f(0),-\sin f(0),0)$ is constant. If $F=\rmI_3$ at the origin, then $F=\rme^{xU(1)}$ is a rotation about $\bf{a}$, and \eqref{eq amsler position} gives $\bf{x}=x\bf{a}$. Similarly, for $x=0$ we get $\bf{x}=y\left(\cos f(0),\sin f(0),0\right)$. The lines meet at the angle $2f(0)$. Conversely, every pseudospherical surface containing two intersecting straight lines is of this form \cite[Thm.~5.1.2]{BobenkoEitner}.
+
+    The surface is singular where $\sin2f=0$ (Figure~\ref{fig amsler surface}). In the variable $r=2\sqrt{\lvert\tau\rvert}$, \eqref{eq self-similar sge} is the equation
+    \[f_{rr}+\tfrac1rf_r=\pm\tfrac12\sin2f\]
+    of a pendulum with friction, with the sign of $\tau$. For $0<f(0)<\frac\pi2$, the pendulum oscillates about the equilibrium $f=\frac\pi2$ for $\tau>0$ and about $f=0$ for $\tau<0$, passing through it infinitely many times, so there are infinitely many cuspidal edges \cite[Cor.~5.1.4]{BobenkoEitner}.
+\end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/amsler}
+    \caption{Amsler's surface with perpendicular lines, $f(0)=\frac\pi4$, computed from \eqref{eq amsler position}. The two straight lines on it are drawn thick. The thin curves are the first cuspidal edges, $f=\frac\pi2$ and $f=0$, where this part of the surface ends; the rest of the boundary is where the drawing was cut off.}\label{fig amsler surface}
+\end{figure}
+
+\begin{rem}
+    Fuchsian equations occur in the theory of surfaces as well. The Bonnet surfaces of \Chap~\ref{chap curves and surfaces}, which can be bent without changing the mean curvature, fall into several types. For the type B of \cite[\S~3.4.1]{BobenkoEitner}, the mean curvature depends on one real variable, and in suitable coordinates the equations of the frame are a system \eqref{eq linear system} with four Fuchsian punctures $0,1,x,\infty$, isomonodromic in $x$. So these surfaces are given by solutions of the sixth Painlev\'e equation of Theorem~\ref{thm painleve vi} \cite[Thm.~3.4.1]{BobenkoEitner}.
+\end{rem}
+
+
+\section{(*) Inverse scattering and nonlinear steepest descent}\label{sec: nonlinear steepest descent}
+
+Solitons are the solutions of Riemann-Hilbert problems without jumps. What do the jumps describe, and what can be said about a solution when it is not explicit? In this \sect\ the jumps turn out to be a nonlinear Fourier transform of the initial data, and the solution can be computed asymptotically by moving the contour, as an oscillating integral is computed by moving the path of integration through the critical points of the exponent. We carry this out for the second Painlev\'e equation. We follow \cite[Lectures~1-4]{DeiftRHP} and \cite[Part~One, Ch.~II, \S\S~1-3]{FaddeevTakhtajan} for inverse scattering, \cite[Ch.~9, \S~4]{FIKN} for the second Painlev\'e equation, and \cite{DeiftZhouAnnounce,DeiftZhou}, where the method was introduced, for steepest descent.
+
+Throughout, we consider the defocusing equation, \eqref{eq mkdv} with $\varepsilon=1$, which has no solitons, and $Q=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. A function on $\bbR$ is called \emph{rapidly decreasing} if it is smooth and all its derivatives are $O(\lvert x\rvert^{-k})$ for all $k$.
+
+The linear equation $v_t+v_{xxx}=0$ is solved by the Fourier transform, which turns the evolution in time into a multiplication by a phase:
+\[v(x,t)=\frac1\pi\int_\bbR\wb{r(z)}\,\rme^{-2\rmi\theta(z;x,t)}\,\dd z,\qquad\theta=xz+4tz^3,\label{eq linearized mkdv}\]
+where $r$ is determined by $v(x,0)$. For the nonlinear equation, we replace the exponentials $\rme^{\pm\rmi xz}$ by the solutions of the linear equation of Lemma~\ref{lem mkdv riemann-hilbert},
+\[\psi_x=(-\rmi z\sigma_3+vQ)\psi,\label{eq scattering problem}\]
+at a fixed time. Let $v$ be real and rapidly decreasing. For $x\to\pm\infty$ the solutions approach combinations of the exponentials, and we compare the two ends, as we compared the solutions on different rays in Example~\ref{ex airy}. The \emph{Jost solutions}\index{Jost solution} are the matrices $\varPsi^\pm=(\psi_1^\pm,\psi_2^\pm)$ of solutions with
+\[\varPsi^\pm\rme^{\rmi xz\sigma_3}\to\rmI_2\qquad(x\to\pm\infty),\qquad z\in\bbR.\]
+To construct them, let for example $\varphi=\rme^{\rmi zx}\psi_1^-$. It is the solution of the integral equations
+\[\varphi_1(x)=1+\int_{-\infty}^xv\varphi_2\,\dd y,\qquad\varphi_2(x)=\int_{-\infty}^x\rme^{2\rmi z(x-y)}v\varphi_1\,\dd y.\label{eq jost integral}\]
+For $\Im z\geq0$ the exponential is bounded by $1$, so the iterations starting with $(1,0)$ converge as in Lemma~\ref{lem subdominant solution}, with $\lvert\varphi_i\rvert\leq\exp\int\lvert v\rvert$. So $\psi_1^-$ is defined for $\Im z\geq0$, continuous there and holomorphic for $\Im z>0$. The same holds for $\psi_2^+$, while $\psi_2^-$ and $\psi_1^+$ are defined for $\Im z\leq0$. The coefficients of \eqref{eq scattering problem} are traceless, so $\det\varPsi^\pm=1$. If $\psi(x,z)$ is a solution of \eqref{eq scattering problem}, then so are $Q\wb{\psi\left(x,\wb z\right)}$ and $\wb{\psi\left(x,-\wb z\right)}$, since $Q\sigma_3Q=-\sigma_3$ and $v$ is real. Hence $\psi_2^\pm=Q\wb{\psi_1^\pm}$ for real $z$, and
+\[\varPsi^-=\varPsi^+\begin{pmatrix}\alpha&\wb\beta\\\beta&\wb\alpha\end{pmatrix},\qquad\lvert\alpha\rvert^2-\lvert\beta\rvert^2=1,\qquad\alpha(-z)=\wb{\alpha(z)},\quad\beta(-z)=\wb{\beta(z)}.\label{eq scattering matrix}\]
+
+\begin{defn}[Reflection coefficient]\label{defn reflection coefficient}\index{Reflection coefficient}\index{Inverse scattering}
+    The reflection coefficient of $v$ is the function $r=\beta\slash\alpha$ on $\bbR$.
+\end{defn}
+
+By \eqref{eq scattering matrix}, $\lvert r\rvert^2=1-\lvert\alpha\rvert^{-2}<1$ and $r(-z)=\wb{r(z)}$. The name comes from the solution $\psi_1^-\slash\alpha=\psi_1^++r\psi_2^+$: on the right it is the sum of a wave $\rme^{-\rmi zx}$ and a reflected wave $r\,\rme^{\rmi zx}$, and on the left only a transmitted wave is left. Letting $x\to\infty$ in \eqref{eq jost integral}, we find
+\[\alpha=1+\int_\bbR v\varphi_2\,\dd y,\qquad\beta=\int_\bbR\rme^{-2\rmi zy}\,v\varphi_1\,\dd y.\label{eq alpha beta}\]
+For small $v$, $\varphi_1\approx1$ and $\alpha\approx1$, so $r$ is approximately the Fourier transform of $v$, the one of \eqref{eq linearized mkdv}. Like the Fourier transform, it preserves the class of functions that we consider.
+
+\begin{lem}\label{lem reflection decreasing}
+    The reflection coefficient $r$ is rapidly decreasing, and $\sup\lvert r\rvert<1$.
+\end{lem}
+\begin{proof}
+    Eliminating $\varphi_2$ from \eqref{eq jost integral}, we see that $z$ enters the equation for $\varphi_1$ only in the factor $\rme^{2\rmi z(y-y')}v(y)v(y')$, $y'<y$. Its derivatives in $z$ are integrable, uniformly in $z$, so $\varphi_1$ is smooth in $z$ with bounded derivatives. For a rapidly decreasing $h$, let $\beta_h=\int\rme^{-2\rmi zy}h\varphi_1\,\dd y$; it also has bounded derivatives in $z$. Integrating by parts and using $\varphi_1'=v\varphi_2$ and $(\rme^{-2\rmi zy}\varphi_2)'=\rme^{-2\rmi zy}v\varphi_1$, we get
+    \[2\rmi z\beta_h=\int\rme^{-2\rmi zy}(h'\varphi_1+hv\varphi_2)\,\dd y=\beta_{\wt h},\qquad\wt h=h'+v\int_y^\infty hv.\]
+    The function $\wt h$ is again rapidly decreasing: for $y\to-\infty$ because of the factor $v$. By induction, all products $z^k\beta_h$ have bounded derivatives, so $\beta=\beta_v$ is rapidly decreasing. In the same way $\alpha$ is smooth with bounded derivatives, and $\lvert\alpha\rvert\geq1$, so $r$ is rapidly decreasing. Since $\lvert r\rvert<1$ and $r\to0$ at infinity, $\sup\lvert r\rvert<1$.
+\end{proof}
+
+For real $z$ there are four Jost functions. Those that extend to $\Im z>0$ and those that extend to $\Im z<0$ give two fundamental solutions, whose quotient on the real line is a jump.
+
+\begin{prop}[{{\cite[Part~One, Ch.~II, \S\S~1, 2]{FaddeevTakhtajan}}}]\label{prop scattering jump}
+    The matrix
+    \[M=\left(\psi_1^-\slash\alpha,\psi_2^+\right)\rme^{\rmi xz\sigma_3}\quad(\Im z>0),\qquad M(z)=Q\wb{M\left(\wb z\right)}Q\quad(\Im z<0),\]
+    is the solution of the Riemann-Hilbert problem on $\bbR$, oriented from left to right, with the jump
+    \[\rme^{-\rmi xz\sigma_3}\begin{pmatrix}1-\lvert r\rvert^2&-\wb r\\r&1\end{pmatrix}\rme^{\rmi xz\sigma_3}=\begin{pmatrix}1&-\wb r\rme^{-2\rmi xz}\\0&1\end{pmatrix}\begin{pmatrix}1&0\\r\rme^{2\rmi xz}&1\end{pmatrix},\label{eq scattering jump}\]
+    and $v=2\rmi\lim zM_{12}$ as $z=\rmi y$, $y\to+\infty$.
+\end{prop}
+\begin{proof}
+    Since $\psi_1^-=\alpha\psi_1^++\beta\psi_2^+$, we have $\alpha=\det(\psi_1^-,\psi_2^+)$, which extends to a continuous function on $\Im z\geq0$, holomorphic for $\Im z>0$. It has no zeros there. On the real line $\lvert\alpha\rvert\geq1$. If $\alpha(z)=0$ and $\Im z>0$, then $\psi=\psi_1^-$ is a multiple of $\psi_2^+$, so it decays exponentially at both ends, and it satisfies $H\psi=z\psi$ with
+    \[H=\rmi\sigma_3\partial_x-\rmi v\,\sigma_3Q.\]
+    But $H$ is symmetric for the $L^2$ inner product, since $\rmi\sigma_3Q$ is a Hermitian matrix, so $z\lVert\psi\rVert^2=\langle H\psi,\psi\rangle$ would be real.
+
+    So $M$ is holomorphic off $\bbR$ and continuous up to $\bbR$. Integrating by parts in the second equation of \eqref{eq jost integral}, we get $\varphi_2=O(z^{-1})$, so $\varphi_1\to1$ and $\alpha\to1$ as $z\to\infty$, $\Im z\geq0$. Similarly $\chi=\rme^{-\rmi zx}\psi_2^+$ satisfies
+    \[\chi_1(x)=-\int_x^\infty\rme^{2\rmi z(y-x)}v\chi_2\,\dd y=\frac{v(x)\chi_2(x)}{2\rmi z}+\frac1{2\rmi z}\int_x^\infty\rme^{2\rmi z(y-x)}(v\chi_2)'\,\dd y,\]
+    and $\chi_2\to1$. So $M\to\rmI_2$, and for $z=\rmi y$ the last integral tends to $0$, which gives the formula for $v$. Finally, for real $z$, $\psi_1^-\slash\alpha=\psi_1^++r\psi_2^+$, and applying $\psi\mapsto Q\wb\psi$ to it, we get $\psi_2^-\slash\wb\alpha=\psi_2^++\wb r\psi_1^+$. Hence
+    \[M_+=\varPsi^+\begin{pmatrix}1&0\\r&1\end{pmatrix}\rme^{\rmi xz\sigma_3},\qquad M_-=\varPsi^+\begin{pmatrix}1&\wb r\\0&1\end{pmatrix}\rme^{\rmi xz\sigma_3},\]
+    and $M_-^{-1}M_+$ is \eqref{eq scattering jump}.
+\end{proof}
+
+The proof shows the meaning of the two triangular factors: between $M_-$ and $M_+$, there is the matrix $\varPsi^+\rme^{\rmi xz\sigma_3}$, whose columns extend to different half-planes. Figure~\ref{fig rh scattering} shows the jump and its factorization.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/rh_scattering}
+    \caption{The Riemann-Hilbert problem of scattering. Left: the contour $\bbR$ with its jump. Right: if the entries of the two triangular factors extend holomorphically to a strip, each factor can be placed on its own line, with the matrix $\mu$ between them; on the dashed line $\bbR$ there is no jump anymore. Here $\theta=xz+4tz^3$. All lines are oriented by the arrows.}\label{fig rh scattering}
+\end{figure}
+
+Now let $v$ evolve. By Lemma~\ref{lem mkdv riemann-hilbert}, all we have to do is to replace the phase $xz$ by $\theta=xz+4tz^3$, i.e., $r$ by $r\,\rme^{8\rmi tz^3}$: in terms of the reflection coefficient, the nonlinear equation is linear, and it is the same linear equation as for the Fourier transform. What remains is to solve the Riemann-Hilbert problem. The main tool is the \emph{Cauchy integral}\index{Cauchy integral} of a function on the contour,
+\[Cf(z)=\frac1{2\pi\rmi}\int_\varSigma\frac{f(\zeta)}{\zeta-z}\,\dd\zeta,\qquad z\notin\varSigma.\]
+
+\begin{lem}\label{lem cauchy projections}
+    Let $\varSigma=\bbR$ and $f\in L^2(\bbR)$.
+    \begin{enumerate}
+        \item On every line $\Im z=y\neq0$, the $L^2$ norm of $Cf$ is at most $\lVert f\rVert$. For $y\to\pm0$, $Cf$ converges in $L^2$ to functions $C_\pm f$ with
+        \[C_+f-C_-f=f,\qquad\lVert C_\pm f\rVert\leq\lVert f\rVert.\]
+        \item If $f$ has a derivative $f'\in L^2(\bbR)$, then $Cf$ is continuous up to $\bbR$ from both sides, tends to $0$ as $z\to\infty$, and $(C_\pm f)'=C_\pm f'$.
+    \end{enumerate}
+\end{lem}
+\begin{proof}
+    Let $f(s)=\int_\bbR\wh f(k)\rme^{\rmi ks}\,\dd k$. For $\Im z>0$ we have $\frac1{\rmi(s-z)}=\int_0^\infty\rme^{\rmi k(z-s)}\,\dd k$, so
+    \[Cf(z)=\int_0^\infty\wh f(k)\rme^{\rmi kz}\,\dd k\quad(\Im z>0),\qquad Cf(z)=-\int_{-\infty}^0\wh f(k)\rme^{\rmi kz}\,\dd k\quad(\Im z<0).\]
+    So $C_+f$ and $-C_-f$ are the parts of $f$ with positive and negative frequencies, and (1) follows since the Fourier transform is an isometry up to a constant. In (2), $(1+\lvert k\rvert)\wh f$ is in $L^2$, so $\wh f$ is integrable by the Cauchy-Schwarz inequality, and the integrals converge uniformly up to the real line. They tend to $0$ at infinity since this holds, by integration by parts, if $\wh f$ is a smooth function with compact support in $\bbR\setminus\{0\}$, and such functions are dense in $L^1$.
+\end{proof}
+
+For $1\times1$ matrices the logarithm turns the jump into an additive one, and the Cauchy integral solves the problem at once.
+
+\begin{example}[Wiener-Hopf factorization]\label{ex wiener-hopf}\index{Wiener-Hopf factorization}
+    Let $G:\bbR\to\bbC^\times$ be continuous with $G\to1$ at infinity.
+    \begin{enumerate}
+        \item If $G=\rme^g$ with $g,g'\in L^2(\bbR)$, then the Riemann-Hilbert problem $M_+=M_-G$ has the unique solution
+        \[M=\rme^{Cg},\label{eq wiener-hopf}\]
+        since $C_+g-C_-g=g$, and the quotient of two solutions has no jump. So $G=M_-^{-1}M_+$ is a product of two functions without zeros, one holomorphic for $\Im z<0$ and the other for $\Im z>0$. In the same way, for a constant jump $G>0$ on the segment $[-1,1]$,
+        \[M=\rme^{C\log G}=\left(\frac{z-1}{z+1}\right)^{\frac{\log G}{2\pi\rmi}}.\label{eq wiener-hopf segment}\]
+        \item A logarithm with $g\to0$ at both ends exists iff the winding number $n$ of $G$ around $0$ is $0$. In general, $\omega=\frac{z-\rmi}{z+\rmi}$ has the winding number $1$ on $\bbR$, so $G=\omega^n\rme^g$. If $M$ is a solution and $N=M\rme^{-Cg}$, then for $n>0$ the function equal to $(z+\rmi)^nN$ for $\Im z>0$ and to $(z-\rmi)^nN$ for $\Im z<0$ has no jump, so it is a polynomial $z^n+\cdots$, and every such polynomial gives a solution. For $n<0$, in the same way $(z-\rmi)^{\lvert n\rvert}N$ and $(z+\rmi)^{\lvert n\rvert}N$ are a polynomial $z^{\lvert n\rvert}+\cdots$ with zeros of order $\lvert n\rvert$ at both points $\pm\rmi$, which is impossible. So the solutions form an affine space of dimension $n$ if $n\geq0$, and there are none if $n<0$: the size of the solution space is determined by the topology of $G$, as for the sections of the line bundle $\calO(n)$ on $\CP^1$.
+        \item This is not a coincidence. Suppose that a jump $G:\bbR\to\GL_k(\bbC)$ extends holomorphically to a neighborhood of $\bbR\cup\{\infty\}$ in $\CP^1$. Then $G$ is the transition function of a holomorphic vector bundle over $\CP^1$, glued from trivial bundles over two slightly enlarged half-planes. If $\det G$ has the winding number $0$, then a solution $M$ has $\det M\neq0$ by (1), so $G=M_-^{-1}M_+$ says that $M_\pm$ define a holomorphic frame of this bundle. So the problem has a solution iff the bundle is trivial, and by Grothendieck's theorem (Remark~\ref{rem higher rank bundles}) the obstruction consists of the integers $a_1,\ldots,a_k$. For $k\geq2$ they can be nonzero even though their sum, the winding number of $\det G$, is $0$. This is why the existence of a solution needs an additional argument for matrices, such as $\lvert r\rvert<1$ in the following theorem.
+    \end{enumerate}
+\end{example}
+
+\begin{thm}[Inverse scattering {{\cite[Lectures~1-3]{DeiftRHP}}}]\label{thm inverse scattering}\index{Theorem!inverse scattering}
+    Let $v_0$ be a real rapidly decreasing function with the reflection coefficient $r$, and $\theta=xz+4tz^3$.
+    \begin{enumerate}
+        \item For all $x,t\in\bbR$, the Riemann-Hilbert problem on $\bbR$ with the jump
+        \[\begin{pmatrix}1&-\wb r\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\begin{pmatrix}1&0\\r\rme^{2\rmi\theta}&1\end{pmatrix}\]
+        has a unique solution $M$.
+        \item $v=2\rmi\lim zM_{12}$, $z=\rmi y$, $y\to+\infty$, is a real smooth function of $x,t\in\bbR$ with $v_t-6v^2v_x+v_{xxx}=0$ and $v(\cdot,0)=v_0$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Uniqueness is Proposition~\ref{prop riemann-hilbert unique}. For existence, we look for the matrix $\mu$ between the two factors, $M_-=\mu\left(\begin{smallmatrix}1&\wb r\rme^{-2\rmi\theta}\\0&1\end{smallmatrix}\right)$, $M_+=\mu\left(\begin{smallmatrix}1&0\\r\rme^{2\rmi\theta}&1\end{smallmatrix}\right)$. Let $(a,b)$ be its first row. Then $M_{11}$ jumps by $r\rme^{2\rmi\theta}b$ and $M_{12}$ by $-\wb r\rme^{-2\rmi\theta}a$, so we put
+    \[M_{11}=1+C\left(r\rme^{2\rmi\theta}b\right),\qquad M_{12}=-C\left(\wb r\rme^{-2\rmi\theta}a\right),\label{eq rh row}\]
+    and since $a=(M_{11})_-$ and $b=(M_{12})_+$, we have to solve the equations
+    \[a=1+C_-\left(r\rme^{2\rmi\theta}b\right),\qquad b=-C_+\left(\wb r\rme^{-2\rmi\theta}a\right)\label{eq rh singular integral}\]
+    for $(a-1,b)\in L^2(\bbR)^2$. By Lemma~\ref{lem cauchy projections}(1), the right-hand sides define a contraction with the constant $\sup\lvert r\rvert<1$, so there is a unique solution by Theorem~\ref{thm contraction}. The difference quotients of $(a-1,b)$ in $z$ satisfy equations of the same form, with a translated $r\rme^{2\rmi\theta}$ and other inhomogeneous terms, which are bounded in $L^2$ since $r\rme^{2\rmi\theta}$ is rapidly decreasing. So $(a-1,b)$ has a derivative in $L^2$, and by Lemma~\ref{lem cauchy projections}(2) the functions \eqref{eq rh row} are continuous up to $\bbR$, have the right jumps, and tend to $1$ and $0$ at $\infty$. The second row is defined by $M_{22}(z)=\wb{M_{11}\left(\wb z\right)}$, $M_{21}(z)=\wb{M_{12}\left(\wb z\right)}$, i.e.
+    \[M(z)=Q\wb{M\left(\wb z\right)}Q.\label{eq rh symmetry}\]
+    This symmetry takes the jump to itself, since it exchanges the two sides of $\bbR$, and $G^{-1}=Q\wb GQ$ for the jump $G$.
+
+    (2) The operators in \eqref{eq rh singular integral} depend smoothly on $x,t$ in the operator norm, since the derivatives of $\rme^{2\rmi\theta}$ are $\rme^{2\rmi\theta}$ times polynomials in $z$, and $r$ is rapidly decreasing. Hence $(a-1,b)$ and its derivative in $z$ depend smoothly on $x,t$ as elements of $L^2$. Expanding $\frac1{\zeta-z}$ in \eqref{eq rh row}, we get the expansion of Lemma~\ref{lem mkdv riemann-hilbert}, in particular
+    \[v=2\rmi(m_1)_{12}=\frac1\pi\int_\bbR\wb{r(\zeta)}\,\rme^{-2\rmi\theta(\zeta)}\,a(\zeta)\,\dd\zeta.\label{eq v from rh}\]
+    The functions $M_x$, $M_t$ are also given by Cauchy integrals, so they are continuous up to $\bbR$ and tend to $0$ at $\infty$. Therefore $U+\rmi z\sigma_3=M_xM^{-1}-\rmi z(M\sigma_3M^{-1}-\sigma_3)$ and $V+4\rmi z^3\sigma_3$ are holomorphic on $\bbC$ and grow more slowly than $z$ and $z^3$, so $U$ and $V$ are polynomials.
+
+    Since $r(-z)=\wb{r(z)}$ and $\theta(-z)=-\theta(z)$ for real $z$, $\wb{M\left(-\wb z\right)}$ solves the same problem, so it is $M$, and $\wb{m_1}=-m_1$. By \eqref{eq rh symmetry}, $(m_1)_{21}=\wb{(m_1)_{12}}=-(m_1)_{12}$. So $v$ is real and satisfies the condition of Lemma~\ref{lem mkdv riemann-hilbert} with $\varepsilon=1$, and the lemma gives the equation. For $t=0$, $M$ is the matrix of Proposition~\ref{prop scattering jump} for $v_0$ by uniqueness, so $v(\cdot,0)=v_0$.
+\end{proof}
+
+Comparing \eqref{eq v from rh} with \eqref{eq linearized mkdv}, we see that the nonlinearity is contained in the factor $a$, which is $1$ up to terms quadratic in $r$.
+
+\begin{rem}
+    For the focusing equation and for the KdV equation, $\alpha$ can have zeros with $\Im z>0$, and $M$ has poles there. So a general solution has both kinds of data, jumps and poles, and the poles are the solitons of \S\ref{sec: riemann-hilbert solitons} \cite[Part~One, Ch.~II]{FaddeevTakhtajan}. For KdV, they correspond to the bound states of Example~\ref{ex kdv zero curvature}.
+\end{rem}
+
+The defocusing equation is related to the KdV equation by a simple substitution. Both equations are invariant under scalings, so we can look for solutions that are invariant too, as we did for the sine-Gordon equation.
+
+\begin{example}[From KdV to Painlev\'e II {{\cite[\S~4.4.1]{DunajskiIS}}}]\label{ex painleve ii}
+    For a function $v(x,t)$, let $u=v^2+v_x$ (the \emph{Miura transformation}\index{Miura transformation}). A direct computation gives
+    \[u_t-6uu_x+u_{xxx}=(2v+\partial_x)\left(v_t-6v^2v_x+v_{xxx}\right),\]
+    so solutions of the defocusing modified Korteweg-de Vries equation $v_t-6v^2v_x+v_{xxx}=0$ give solutions $u$ of \eqref{eq kdv}. The modified equation is invariant under the scalings $(x,t,v)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}v)$, and as in \S\ref{sec: symmetry reduction pdes} we look for invariant solutions,
+    \[v(x,t)=(3t)^{-1\slash3}\,w(\zeta),\qquad\zeta=(3t)^{-1\slash3}x.\]
+    Then $v_t=-(3t)^{-4\slash3}(w+\zeta w')$, and the equation becomes $w'''-6w^2w'-(\zeta w)'=0$. Integrating once,
+    \[w''=2w^3+\zeta w+\alpha\]
+    with a constant $\alpha$: this is the \emph{second Painlev\'e equation}. If the term $\zeta w$ is replaced by $cw$ with a constant $c$, $w$ is an elliptic function; so here, too, a Painlev\'e equation is an equation for elliptic functions with a coefficient that moves with the time.
+\end{example}
+
+For the potential $u=v^2+v_x$, the Schr\"odinger operator of Example~\ref{ex kdv zero curvature} factors, $-\partial_x^2+v^2+v_x=(\partial_x+v)(-\partial_x+v)$. This is a product of an operator and its adjoint, so it has no negative eigenvalues, and the solitons of KdV are not of the form $v^2+v_x$ with a smooth rapidly decreasing $v$.
+
+What is the reflection coefficient of a solution invariant under scalings? The phase $\theta=xz+4tz^3$ does not change under $(x,t,z)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}z)$. So $r$ should be invariant under $z\mapsto\lambda^{-1}z$, and the simplest choice is a real constant $r=s$. This is not a rapidly decreasing function, and the jump does not tend to $\rmI_2$ at infinity. But now its factors are holomorphic functions, and we can place each factor on a line where it decays, as in Figure~\ref{fig rh scattering}. We take $t=\frac13$, so that $\zeta=x$ in Example~\ref{ex painleve ii}. From now on
+\[\theta=xz+\tfrac43z^3,\]
+and we consider the Riemann-Hilbert problem with the contour $\Im z=\pm c$, $c>0$, both lines oriented from left to right, and the jumps
+\[\begin{pmatrix}1&0\\s\rme^{2\rmi\theta}&1\end{pmatrix}\text{ for }\Im z=c,\qquad\begin{pmatrix}1&-s\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\text{ for }\Im z=-c.\label{eq pii jumps}\]
+For $z=y\pm\rmi c$, we have $\Im\theta=\pm\left(xc+4cy^2-\frac43c^3\right)$, so the off-diagonal entries decrease like $\rme^{-8cy^2}$.
+
+\begin{prop}[{{\cite[Thm.~5.1]{FIKN}}}]\label{prop pii riemann-hilbert}\index{Equation!Painlev\'e}
+    Let $-1<s<1$. For every $x\in\bbR$, the problem \eqref{eq pii jumps} has a unique solution $M$, and
+    \[w(x)=2\rmi\lim_{z\to\infty}zM_{12}\]
+    is a real smooth function on $\bbR$ which does not depend on $c$ and satisfies the second Painlev\'e equation $w''=2w^3+xw$. For $x\to+\infty$,
+    \[w(x)=s\,\mathrm{Ai}(x)+O\left(\rme^{-2x^{3\slash2}}\right).\]
+\end{prop}
+\begin{proof}
+    Let $L_\pm$ be the lines $\Im z=\pm c$. As in \eqref{eq rh row}, the first row $(a,b)$ of a solution satisfies
+    \[a(z)=1+\frac1{2\pi\rmi}\int_{L_+}\frac{s\rme^{2\rmi\theta}b}{\zeta-z}\,\dd\zeta,\qquad b(z)=-\frac1{2\pi\rmi}\int_{L_-}\frac{s\rme^{-2\rmi\theta}a}{\zeta-z}\,\dd\zeta,\label{eq pii integral equations}\]
+    where $a$ is holomorphic off $L_+$ and $b$ off $L_-$; conversely, solutions of these equations give a row with the right jumps, and the second row is given by \eqref{eq rh symmetry}. These are equations for $a-1$ on $L_-$ and $b$ on $L_+$. Their kernels are smooth, since the lines are disjoint, and square integrable because of the exponentials. An operator with such a kernel is the sum of an operator of norm less than $1$ and one of finite rank. So by linear algebra, the equations have a unique solution if the homogeneous ones, without the term $1$, have only the solution $0$.
+
+    Let $(a,b)$ be a solution of the homogeneous equations. Then $a$ is holomorphic for $\Im z<c$, $b$ for $\Im z>-c$, and both are $O(z^{-1})$ between smaller lines. Moving the paths of integration to $\bbR$, where $\lvert\rme^{\pm2\rmi\theta}\rvert=1$, we get
+    \[a=C_-\left(s\rme^{2\rmi\theta}b\right),\qquad b=-C_+\left(s\rme^{-2\rmi\theta}a\right)\]
+    on $\bbR$, hence $\lVert a\rVert\leq\lvert s\rvert\lVert b\rVert\leq s^2\lVert a\rVert$ in $L^2(\bbR)$. So $a=b=0$ on $\bbR$ and therefore everywhere.
+
+    The operators depend smoothly on $x$, so $M$ and $w$ do too. If $c$ is replaced by $c'<c$, the solutions correspond to each other by multiplication with the jump matrices between the lines, so $M$ does not change near $z=\rmi y$, $y\to\infty$. As in the proof of Theorem~\ref{thm inverse scattering}, $w$ is real. For $t>0$, let $\lambda=(3t)^{1\slash3}$. Then $M(\lambda z;\lambda^{-1}x)$ solves the problem with $\theta=xz+4tz^3$ on the lines $\Im z=\pm\lambda^{-1}c$. Lemma~\ref{lem mkdv riemann-hilbert} applies to it, for the same reasons as before, and so $v(x,t)=\lambda^{-1}w(\lambda^{-1}x)$ solves the modified KdV equation. By Example~\ref{ex painleve ii}, $w''=2w^3+xw+\alpha$ with a constant $\alpha$.
+
+    By \eqref{eq pii integral equations},
+    \[w(x)=\frac s\pi\int_{L_-}\rme^{-2\rmi\theta}a\,\dd\zeta.\label{eq pii w integral}\]
+    For $x>0$, let us choose the lines through the critical points of $\theta$, where $4z^2=-x$, i.e., $c=\frac12\sqrt x$. Then $\Im\theta=\pm\left(\frac13x^{3\slash2}+2\sqrt x\,y^2\right)$ on them. For $x\geq1$, the distance of the lines is at least $1$, so by \eqref{eq pii integral equations}
+    \[\sup_{L_+}\lvert b\rvert\leq K\rme^{-\frac23x^{3\slash2}}\sup_{L_-}\lvert a\rvert,\qquad\sup_{L_-}\lvert a-1\rvert\leq K\rme^{-\frac23x^{3\slash2}}\sup_{L_+}\lvert b\rvert\]
+    with a constant $K$, so $a=1+O\left(\rme^{-\frac43x^{3\slash2}}\right)$ on $L_-$. Inserting this into \eqref{eq pii w integral}, we get
+    \[w(x)=\frac s\pi\int_{L_-}\rme^{-2\rmi\theta}\,\dd z+O\left(\rme^{-2x^{3\slash2}}\right)=\frac s{2\pi}\int_{\Im\zeta=\sqrt x}\rme^{\rmi\left(\frac13\zeta^3+x\zeta\right)}\,\dd\zeta+O\left(\rme^{-2x^{3\slash2}}\right),\]
+    where $\zeta=-2z$. Let $I(x)$ be the last integral divided by $2\pi$. The path can be any line $\Im\zeta=c'>0$, so we may differentiate under the integral sign, and $I''-xI=0$, since $-(\zeta^2+x)$ times the exponential is a derivative. On the line $\zeta=u+\rmi\sqrt x$ the exponent is $-\frac23x^{3\slash2}-\sqrt x\,u^2+\frac\rmi3u^3$, so
+    \[I(x)=\frac{\rme^{-\frac23x^{3\slash2}}}{2\pi}\int_\bbR\rme^{-\sqrt x\,u^2+\frac\rmi3u^3}\,\dd u\sim\frac{x^{-1\slash4}}{2\sqrt\pi}\rme^{-\frac23x^{3\slash2}},\]
+    and by Example~\ref{ex airy} $I=\mathrm{Ai}$, the only solution of Airy's equation with these asymptotics. Finally, $w\to0$ faster than any power of $x$, so $w''\to\alpha$, and $\alpha=0$, since otherwise $w$ would grow like $\frac12\alpha x^2$.
+\end{proof}
+
+The proof contains the method of \emph{steepest descent}\index{Steepest descent} for Airy's integral: the path goes through a critical point of the exponent, in the direction in which the integrand decreases fastest, so that only a neighborhood of this point matters. The same choice of the contour in the Riemann-Hilbert problem made its jumps exponentially close to $\rmI_2$. What happens for $x\to-\infty$? For Airy's function, the two critical points become real, and each contributes an oscillating term, which gives the connection formula of Example~\ref{ex airy}. Let us do the same with the Riemann-Hilbert problem. For $x<0$, put
+\[z=z_0\zeta,\qquad z_0=\tfrac12\sqrt{\lvert x\rvert},\qquad\tau=4z_0^3=\tfrac12\lvert x\rvert^{3\slash2},\qquad\theta=\tau\left(\tfrac13\zeta^3-\zeta\right).\label{eq pii rescaled}\]
+The critical points are $\zeta=\pm1$ and the large parameter is $\tau$. Figure~\ref{fig steepest descent} (left) shows the sign of $\Im\theta$. Outside of $[-1,1]$, the first jump matrix of \eqref{eq pii jumps} is close to $\rmI_2$ above the real line and the second one below it, as we need. Between the critical points, however, both are large there. For this interval we use the other order of the triangular factors. With $\rho=\frac s{1-s^2}$,
+\[\begin{pmatrix}1&-s\\0&1\end{pmatrix}\begin{pmatrix}1&0\\s&1\end{pmatrix}=\begin{pmatrix}1&0\\\rho&1\end{pmatrix}\begin{pmatrix}1-s^2&0\\0&\frac1{1-s^2}\end{pmatrix}\begin{pmatrix}1&-\rho\\0&1\end{pmatrix},\label{eq ldu factorization}\]
+and the diagonal factor, which does not depend on $\theta$, stays on $[-1,1]$. It is removed by the solution \eqref{eq wiener-hopf segment} of the scalar problem with the jump $1-s^2$, a function with the simplest monodromy (Example~\ref{ex simplest monodromy}):
+\[\delta(\zeta)=\left(\frac{\zeta-1}{\zeta+1}\right)^{\rmi\nu},\qquad\nu=-\frac1{2\pi}\log(1-s^2)\geq0,\label{eq pii delta}\]
+with the branch that tends to $1$ at $\infty$. On the two sides of $(-1,1)$ the argument of the fraction is $\pm\pi$, so $\delta_+=\rme^{-2\pi\nu}\delta_-=(1-s^2)\delta_-$. The functions $\delta^{\pm1}$ are bounded, since $\lvert\delta\rvert=\rme^{-\nu\arg}$.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/steepest_descent}
+    \caption{Steepest descent for \eqref{eq pii jumps}. In the gray regions $\Im\theta>0$, so $\rme^{2\rmi\theta}$ is small, and in the white ones $\rme^{-2\rmi\theta}$ is small. Left: for $x>0$, the lines through the critical points $\pm\frac\rmi2\sqrt x$ (dots), with the jumps \eqref{eq pii jumps}. Right: for $x<0$, in the coordinate $\zeta$, the contour through the critical points $\pm1$ with the jumps \eqref{eq pii deformed}, whose triangular factors are placed where they are small. On the dashed segment there was the diagonal factor, removed by $\delta$.}\label{fig steepest descent}
+\end{figure}
+
+Let $\varSigma_0$ be the contour of Figure~\ref{fig steepest descent} (right): the four rays $\pm1+\rme^{\rmi\phi}\bbR_+$ that leave $1$ at the angles $\phi=\pm\frac\pi4$ and $-1$ at the angles $\phi=\pm\frac{3\pi}4$, and the square with the vertices $\pm1,\pm\rmi$, all oriented from left to right. Continue the solution $M$ from above $L_+$ down to the real line and from below $L_-$ up to it. The continuations have on $\bbR$ the jump that is the product of the two jumps in \eqref{eq pii jumps}. Now let $T=M\delta^{-\sigma_3}$, where $\delta^{\sigma_3}=\diag(\delta,\delta^{-1})$, outside the regions between $\varSigma_0$ and $\bbR$, and
+\[\begin{gathered}
+    T=M\begin{pmatrix}1&0\\-s\rme^{2\rmi\theta}&1\end{pmatrix}\delta^{-\sigma_3}\text{ (upper rays)},\qquad T=M\begin{pmatrix}1&\rho\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\delta^{-\sigma_3}\text{ (upper sides)},\\
+    T=M\begin{pmatrix}1&0\\\rho\rme^{2\rmi\theta}&1\end{pmatrix}\delta^{-\sigma_3}\text{ (lower sides)},\qquad T=M\begin{pmatrix}1&-s\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\delta^{-\sigma_3}\text{ (lower rays)}
+\end{gathered}\]
+in the regions between $\bbR$ and the indicated parts of $\varSigma_0$. By \eqref{eq ldu factorization} and the jump of $\delta$, $T$ has no jump on $\bbR$. It tends to $\rmI_2$ at $\infty$ and is bounded, so $T$ solves the Riemann-Hilbert problem with the contour $\varSigma_0$ and the jumps
+\[\begin{gathered}
+    \begin{pmatrix}1&0\\s\delta^{-2}\rme^{2\rmi\theta}&1\end{pmatrix}\text{ (upper rays)},\qquad\begin{pmatrix}1&-\rho\delta^2\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\text{ (upper sides)},\\
+    \begin{pmatrix}1&0\\\rho\delta^{-2}\rme^{2\rmi\theta}&1\end{pmatrix}\text{ (lower sides)},\qquad\begin{pmatrix}1&-s\delta^2\rme^{-2\rmi\theta}\\0&1\end{pmatrix}\text{ (lower rays)}.
+\end{gathered}\label{eq pii deformed}\]
+On $\varSigma_0$ all off-diagonal entries are at most a constant times $\rme^{-\tau\kappa u^2}$, where $u$ is the distance to the nearer of the points $\pm1$ and $\kappa>0$ is a constant. For example, on the ray $\zeta=1+u\rme^{\rmi\pi\slash4}$ we have $\Im\theta=\tau\left(u^2+\frac{u^3}{3\sqrt2}\right)$, and on the side $\zeta=1+u\rme^{3\pi\rmi\slash4}$, $0\leq u\leq\sqrt2$, $\Im\theta=-\tau u^2\left(1-\frac u{3\sqrt2}\right)\leq-\frac23\tau u^2$.
+
+So for large $\tau$ only small neighborhoods of the two critical points matter. There the phase is quadratic, like the exponent $\frac{z^2}4$ of parabolic cylinder functions, and the jumps are triangular matrices, like Stokes matrices. In fact, the local problem is solved by Example~\ref{ex parabolic cylinder}, with the monodromy $\rme^{2\pi\nu}=\frac1{1-s^2}$.
+
+\begin{lem}\label{lem parabolic parametrix}
+    Let $0<\lvert s\rvert<1$, and let $\nu,\rho$ be as above. There is a function $X(\eta)$, holomorphic outside the four rays $\arg\eta=\pm\frac\pi4,\pm\frac{3\pi}4$, continuous up to the rays from each side and bounded near $0$, with $\det X=1$, with the jumps, for the rays oriented from left to right and $\lvert\arg\eta\rvert<\pi$ in the powers,
+    \begin{align*}
+        \arg\eta&=\tfrac\pi4:\ \begin{pmatrix}1&0\\s\eta^{-2\rmi\nu}\rme^{\rmi\eta^2\slash2}&1\end{pmatrix},&\arg\eta&=\tfrac{3\pi}4:\ \begin{pmatrix}1&-\rho\eta^{2\rmi\nu}\rme^{-\rmi\eta^2\slash2}\\0&1\end{pmatrix},\\
+        \arg\eta&=-\tfrac\pi4:\ \begin{pmatrix}1&-s\eta^{2\rmi\nu}\rme^{-\rmi\eta^2\slash2}\\0&1\end{pmatrix},&\arg\eta&=-\tfrac{3\pi}4:\ \begin{pmatrix}1&0\\\rho\eta^{-2\rmi\nu}\rme^{\rmi\eta^2\slash2}&1\end{pmatrix},
+    \end{align*}
+    and with
+    \[X=\rmI_2+\frac1\eta\begin{pmatrix}0&\xi\\\wb\xi&0\end{pmatrix}+O(\eta^{-2}),\qquad\xi=\frac{\sqrt{2\pi}\,\rme^{-\pi\nu\slash2}\rme^{-\rmi\pi\slash4}}{s\,\Gamma(-\rmi\nu)},\qquad\lvert\xi\rvert^2=\nu,\label{eq parametrix expansion}\]
+    as $\eta\to\infty$. In each sector, the expansion also holds for the analytic continuation of $X$ to a slightly larger sector.
+\end{lem}
+\begin{proof}
+    Let $B_k(z)$ be the solutions of Example~\ref{ex parabolic cylinder}, with $\rmi\nu$ in place of $\nu$, and $z=\rme^{\rmi\pi\slash4}\eta$, so that $B_1$, $B_2$, $B_{-1}$, $B_0$ are subdominant on the rays $\arg\eta=\frac\pi4,\frac{3\pi}4,-\frac{3\pi}4,-\frac\pi4$. We look for $X$ in the form
+    \[X=\varPhi\,\eta^{-\rmi\nu\sigma_3}\rme^{\rmi\eta^2\sigma_3\slash4}.\]
+    Then $\varPhi$ must have the constant jumps obtained by omitting all powers and exponentials, i.e., the Stokes matrices. Let $\kappa_0=\rme^{\pi\nu\slash4}$ and $\kappa_1=\kappa_0s_1\slash s$. The first row of $\varPhi$ is, in the sectors containing the directions $\arg\eta=0$, $\frac\pi2$, $-\frac\pi2$,
+    \[(\kappa_0B_0,\kappa_1B_1),\qquad(\kappa_0B_2,\kappa_1B_1),\qquad(\kappa_0B_0,\kappa_1B_{-1}),\]
+    and in the remaining sector it is $(\kappa_0B_2,\kappa_1B_3)$ for $\Im\eta>0$ and $(\kappa_0B_{-2},\kappa_1B_{-1})$ for $\Im\eta<0$. Since $B_{k+4}=\rme^{\mp2\pi\nu}B_k$, with the upper sign for even $k$, the two rows of the remaining sector differ by the factors by which $\eta^{\pm\rmi\nu}$ jumps on the negative axis, so $X$ has no jump there.
+
+    By \eqref{eq stokes multiplier} the jumps of $\varPhi$ are triangular. On $\arg\eta=\frac\pi4$, $\kappa_0B_2=\kappa_0B_0+\kappa_0s_1B_1=\kappa_0B_0+s\,\kappa_1B_1$, as required. On the other rays, the required relations are
+    \[\kappa_1s_2=\rho\kappa_0,\qquad\kappa_1s_0=-s\kappa_0,\qquad-\kappa_0s_{-1}=\rho\kappa_1.\]
+    The first one says $s_1s_2=s\rho=\frac1{1-s^2}-1$, which is the relation $1+s_1s_2=\rme^{2\pi\nu}$ of Example~\ref{ex parabolic cylinder}. The periodicity of $B_k$ and the relations for $B_3$, $B_4$ in that example give $s_{k+2}=-\rme^{-2\pi\nu}s_k$ for odd $k$ and $s_{k+2}=-\rme^{2\pi\nu}s_k$ for even $k$. So $s_0s_1=-\rme^{-2\pi\nu}s_1s_2=-s^2$ and $s_{-1}=-\rme^{2\pi\nu}s_1=-\frac{s_1}{1-s^2}$, which are the other two.
+
+    The first row of $X$ follows from the asymptotics of $B_k$. By Lemma~\ref{lem subdominant solution}, they hold for $\left\lvert\arg z-\frac{\pi k}2\right\rvert<\frac{3\pi}4$, with a relative error $O(z^{-2})$, which covers each of the sectors with a margin. So
+    \[X_{11}=1+O(\eta^{-2}),\qquad X_{12}=\kappa_1\rme^{\pi\nu\slash4}\rme^{-\rmi\pi\slash4}\eta^{-1}+O(\eta^{-3})=\frac\xi\eta+O(\eta^{-3})\]
+    by the formula \eqref{eq parabolic multipliers} for $s_1$. From $\lvert\Gamma(\rmi\nu)\rvert^2=\frac\pi{\nu\sinh\pi\nu}$, we get $\lvert\xi\rvert^2=\frac{2\nu\rme^{-\pi\nu}\sinh\pi\nu}{s^2}=\nu\,\frac{1-\rme^{-2\pi\nu}}{s^2}=\nu$. The second row of $\varPhi$ is defined by
+    \[\varPhi_{2j}=\frac1{\rmi\xi}\left(\varPhi_{1j}'+\tfrac{\rmi\eta}2\varPhi_{1j}\right),\qquad j=1,2.\]
+    It has the same jumps as the first. Differentiating the asymptotics, which is allowed by Cauchy's estimates, we find $X_{21}=\frac{\rmi\nu}{\rmi\xi}\eta^{-1}+O(\eta^{-3})=\frac{\wb\xi}\eta+O(\eta^{-3})$ and $X_{22}=1+O(\eta^{-2})$. Finally, $\det X=\det\varPhi$ is $\frac1{\rmi\xi}$ times a Wronskian of two solutions of the same equation $y''=Qy$, so it is constant, and equal to $1$ by the asymptotics.
+\end{proof}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/parabolic_parametrix}
+    \caption{The local problem. Left: the jumps of $\varPhi$ in the proof of Lemma~\ref{lem parabolic parametrix}, which are Stokes matrices of parabolic cylinder functions; between the rays, the functions in the first row of $\varPhi$ are given, up to the factors $\kappa_0,\kappa_1$. On the dashed line, $\varPhi$ has the jump $(1-s^2)^{\sigma_3}$ and $X$ has none. Right: the contour of the remaining problem for $R$ in the proof of Theorem~\ref{thm ablowitz-segur}. The jumps on the squares around $\pm1$ differ from $\rmI_2$ by $O(\tau^{-1\slash2})$, and on the other curves by exponentially small terms.}\label{fig parabolic parametrix}
+\end{figure}
+
+It remains to show that small jumps have a small effect.
+
+\begin{lem}[Small jumps]\label{lem small jumps}
+    Let $\varSigma$ be a finite union of segments and rays that have at most endpoints in common.
+    \begin{enumerate}
+        \item There is a constant $c_\varSigma$ such that $\lVert(Cf)_\pm\rVert\leq c_\varSigma\lVert f\rVert$ in $L^2(\varSigma)$ for all $f\in L^2(\varSigma)$ for which $Cf$ is continuous up to $\varSigma$ from each side outside the vertices.
+        \item Let $R$ be a solution of the Riemann-Hilbert problem with the contour $\varSigma$ and a jump $G$, such that $(1+\lvert\zeta\rvert)(G-\rmI_r)$ is integrable and square integrable. If $\lVert G-\rmI_r\rVert\leq\epsilon$ in $L^2$ and in $L^\infty$, and $c_\varSigma\epsilon\leq\frac12$, then
+        \[\lim_{z\to\infty}z(R(z)-\rmI_r)=-\frac1{2\pi\rmi}\int_\varSigma(G-\rmI_r)\,\dd\zeta+O(\epsilon^2),\]
+        for $z\to\infty$ along a ray not parallel to a ray of $\varSigma$, with a constant that depends only on $c_\varSigma$.
+    \end{enumerate}
+\end{lem}
+\begin{proof}
+    (1) Let $f$ be supported on one piece $\ell$. On $\ell$ itself, the estimate is Lemma~\ref{lem cauchy projections}(1) for the line containing $\ell$. On another piece $\ell'$, there are three cases. If $\ell'$ is parallel to $\ell$, the same lemma applies. If $\ell$ and $\ell'$ lie on lines that intersect, and $\ell$, $\ell'$ have a common endpoint $o$ and form an angle $\phi\in(0,\pi)$, then for points at the distances $p$ and $q$ from $o$
+    \[\lvert\zeta-z\rvert^2=(p+q)^2\sin^2\tfrac\phi2+(p-q)^2\cos^2\tfrac\phi2\geq(p+q)^2\sin^2\tfrac\phi2.\]
+    If they have no common endpoint, they are disjoint, and $\lvert\zeta-z\rvert\geq\kappa(p+q)$ with some $\kappa>0$ and an arbitrary point $o$. So in both cases it is enough to bound the operator with the kernel $\frac1{p+q}$ on $L^2(0,\infty)$. Since $\int_0^\infty\frac{q^{-1\slash2}}{p+q}\,\dd q=\pi p^{-1\slash2}$, the Cauchy-Schwarz inequality gives
+    \[\left(\int\frac{\lvert f(q)\rvert}{p+q}\,\dd q\right)^2\leq\int\frac{q^{-1\slash2}}{p+q}\,\dd q\int\frac{q^{1\slash2}\lvert f(q)\rvert^2}{p+q}\,\dd q=\pi p^{-1\slash2}\int\frac{q^{1\slash2}\lvert f(q)\rvert^2}{p+q}\,\dd q,\]
+    and integrating over $p$, we get at most $\pi^2\lVert f\rVert^2$.
+
+    (2) By Cauchy's formula in each component of the complement of $\varSigma$, $R=\rmI_r+C(R_+-R_-)=\rmI_r+C\left(R_-(G-\rmI_r)\right)$. By (1),
+    \[\lVert R_--\rmI_r\rVert\leq c_\varSigma\left(\epsilon\lVert R_--\rmI_r\rVert+\epsilon\right),\]
+    so $\lVert R_--\rmI_r\rVert\leq2c_\varSigma\epsilon$. Now $z(R-\rmI_r)$ tends to $-\frac1{2\pi\rmi}\int R_-(G-\rmI_r)\,\dd\zeta$, and replacing $R_-$ by $\rmI_r$ we make an error of at most $2c_\varSigma\epsilon^2$ by the Cauchy-Schwarz inequality.
+\end{proof}
+
+\begin{thm}[Ablowitz-Segur {{\cite[Thm.~10.2(1)]{FIKN}, \cite{DeiftZhouPII}}}]\label{thm ablowitz-segur}\index{Theorem!Ablowitz-Segur}
+    Let $-1<s<1$, and let $w$ be the solution of $w''=2w^3+xw$ on $\bbR$ with $w(x)\sim s\,\mathrm{Ai}(x)$ as $x\to+\infty$ given by Proposition~\ref{prop pii riemann-hilbert}. Let $d$ be the number with
+    \[d^2=-\frac1\pi\log(1-s^2)\label{eq ablowitz-segur amplitude}\]
+    and the sign of $s$. Then for $x\to-\infty$
+    \[w(x)=\frac d{\lvert x\rvert^{1\slash4}}\sin\left(\tfrac23\lvert x\rvert^{3\slash2}-\tfrac34d^2\log\lvert x\rvert-\phi\right)+O\left(\lvert x\rvert^{-1}\right),\]
+    where
+    \[\phi=\tfrac32d^2\log2+\arg\Gamma\left(1-\tfrac\rmi2d^2\right)-\tfrac\pi4.\label{eq ablowitz-segur phase}\]
+\end{thm}
+\begin{proof}
+    For $s=0$ we have $w=0$. Let $s\neq0$, and note that $\nu=\frac12d^2$. We compare $T$ with the solution of the local problem. In the disc $\lvert\zeta-1\rvert<\frac34$, the function
+    \[\eta=\sqrt{4\tau}\,(\zeta-1)\sqrt{1+\tfrac13(\zeta-1)}\qquad\text{satisfies}\qquad\theta=-\tfrac23\tau+\tfrac14\eta^2.\]
+    So there $\delta^{-2}\rme^{2\rmi\theta}=k(\zeta)\,\eta^{-2\rmi\nu}\rme^{\rmi\eta^2\slash2}$ with the holomorphic function
+    \[k(\zeta)=\left(\sqrt{4\tau}\,(\zeta+1)\sqrt{1+\tfrac13(\zeta-1)}\right)^{2\rmi\nu}\rme^{-\frac43\rmi\tau},\qquad k(1)=(16\tau)^{\rmi\nu}\rme^{-\frac43\rmi\tau}.\]
+    The functions $k^{\pm1}$ are bounded, uniformly in $\tau$, since $\lvert(4\tau)^{\rmi\nu}\rvert=1$. Hence the matrix
+    \[P=k^{-\sigma_3\slash2}X(\eta(\zeta))k^{\sigma_3\slash2}\]
+    has the same jumps on $\varSigma_0$ near $1$ as $T$. Here in each sector between the arms of $\varSigma_0$ we take the function $X$ of the corresponding sector, continued analytically if necessary: the angles of $\eta$ and $\zeta-1$ differ by at most $\frac12\arcsin\frac14$. For $\zeta$ near $-1$, let $P(\zeta)=\wb{P\left(-\wb\zeta\right)}$. Since $\theta\left(-\wb\zeta\right)=-\wb{\theta(\zeta)}$ and $\delta\left(-\wb\zeta\right)=\wb{\delta(\zeta)}$, $T$ has the same symmetry, so $P$ has the same jumps as $T$ near $-1$ too.
+
+    Take the squares of side $1$ with the centers $\pm1$ and the sides perpendicular to the arms of $\varSigma_0$, oriented counterclockwise. They lie in the discs above and are disjoint. Let $R=TP^{-1}$ inside the squares and $R=T$ outside. Inside, $R$ has no jumps, and it is bounded at $\pm1$, hence holomorphic there. So $R$ solves a Riemann-Hilbert problem on the contour that consists of the squares and the part of $\varSigma_0$ outside them (Figure~\ref{fig parabolic parametrix}, right). This contour does not depend on $\tau$. On the squares, the jump is $P^{-1}$, and $\lvert\eta\rvert$ is at least a constant times $\sqrt\tau$, so by \eqref{eq parametrix expansion}
+    \[P^{-1}=\rmI_2-\frac1\eta\begin{pmatrix}0&k^{-1}\xi\\k\wb\xi&0\end{pmatrix}+O(\tau^{-1})\]
+    near $1$; on the rest of the contour, the jumps are exponentially close to $\rmI_2$, in $L^1$, $L^2$ and $L^\infty$. So Lemma~\ref{lem small jumps} applies with $\epsilon=O(\tau^{-1\slash2})$. The integral of $\frac1\eta k^{-1}\xi$ over the square around $1$ is $2\pi\rmi$ times the residue at $\zeta=1$, which is $(4\tau)^{-1\slash2}k(1)^{-1}\xi$, and by symmetry, the square around $-1$ contributes minus the complex conjugate. Therefore
+    \[\lim_{\zeta\to\infty}\zeta R_{12}=\frac1{\sqrt{4\tau}}\left(k(1)^{-1}\xi-\wb{k(1)^{-1}\xi}\right)+O(\tau^{-1})=\frac{\rmi}{\sqrt\tau}\Im\left(k(1)^{-1}\xi\right)+O(\tau^{-1}).\]
+
+    For $\zeta=\rmi y$, $y\to+\infty$, we have $R=T=M\delta^{-\sigma_3}$ and $\delta\to1$, so $\lim\zeta M_{12}=\lim\zeta R_{12}$. Since $z=z_0\zeta$, $z_0=\frac12\lvert x\rvert^{1\slash2}$ and $\tau=\frac12\lvert x\rvert^{3\slash2}$,
+    \[w(x)=2\rmi z_0\lim\zeta M_{12}=-\sqrt2\,\lvert x\rvert^{-1\slash4}\Im\left(k(1)^{-1}\xi\right)+O\left(\lvert x\rvert^{-1}\right).\]
+    Here $\lvert k(1)^{-1}\xi\rvert=\sqrt\nu=\frac{\lvert d\rvert}{\sqrt2}$, which gives the amplitude. Since $\Gamma(-\rmi\nu)=\frac\rmi\nu\Gamma(1-\rmi\nu)$, for $s>0$ the argument of $k(1)^{-1}\xi$ is
+    \[\tfrac43\tau-\nu\log(16\tau)-\tfrac\pi4-\tfrac\pi2-\arg\Gamma(1-\rmi\nu)=\left(\tfrac23\lvert x\rvert^{3\slash2}-\tfrac34d^2\log\lvert x\rvert-\phi\right)-\pi,\]
+    because $\nu\log(16\tau)=\frac12d^2\left(3\log2+\frac32\log\lvert x\rvert\right)$. For $s<0$, $\xi$ changes the sign. This is the claim.
+\end{proof}
+
+This is a connection formula like that of Example~\ref{ex airy}, but for a nonlinear equation: a single number $s$ describes the solution at both ends of the line (Figure~\ref{fig painleve ii}). For small $s$, $d\approx\frac s{\sqrt\pi}$ and $\phi\approx-\frac\pi4$, and we get back $s$ times the asymptotics of Airy's function. The amplitude $d$ comes from the product of two Stokes multipliers of the local problem, i.e., from its monodromy, and the phase from the individual ones.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/painleve_ii}
+    \caption{The solution $w$ of Theorem~\ref{thm ablowitz-segur} for $s=0.9$ (solid), its asymptotics for $x\to-\infty$ (dashed), and the function $s\,\mathrm{Ai}$ (dotted), which approximates it for $x\to+\infty$. The oscillations of $w$ have a larger amplitude than those of $s\,\mathrm{Ai}$ and are shifted.}\label{fig painleve ii}
+\end{figure}
+
+\begin{rem}[Long times {{\cite{DeiftZhouAnnounce,DeiftZhou}}}]
+    For a solution of the modified KdV equation with rapidly decreasing initial data, the critical points of $\theta=xz+4tz^3$ are $\pm z_0$, $z_0=\sqrt{\frac{\lvert x\rvert}{12t}}$, for $x<0$. The same method, with $r(z_0)$ in place of $s$, shows that for $t\to\infty$ the solution is a wave train with an amplitude of order $t^{-1\slash2}$ where $x<0$ is of order $t$, that it is close to a self-similar solution, given by a second Painlev\'e function with $s=r(0)$, where $\lvert x\rvert$ is at most of order $t^{1\slash3}$, and that it decreases rapidly where $x>0$ is of order $t$.
+\end{rem}
+
+\begin{intu*}
+    Special functions such as Airy's are given by integrals of exponentials over contours, and their behavior at infinity is found by moving the contour to the critical points. The solutions of integrable equations are given by Riemann-Hilbert problems with exponentials in the jumps, and everything carries over: the critical points, the deformation of the contour, and the local model at a critical point, a Gaussian integral for the former and parabolic cylinder functions for the latter. In this sense, the second Painlev\'e equation is the nonlinear counterpart of Airy's equation, and the third one of Bessel's (compare \cite[Introduction]{FIKN}). The nonlinear equations themselves arise from data that are constant while the exponents or the singular points move: moving punctures give Schlesinger's equations, kernels at points of the spectral parameter give solitons, and jumps give the general solutions.
+\end{intu*}
+
+\begin{appl}[Optimal filters {{\cite{WienerFilter}}}]\label{appl wiener filter}\index{Wiener filter}
+    A receiver records $x(t)=s(t)+n(t)$, a signal with noise, and has to estimate $s(t)$ from the past of $x$ alone, by a linear filter
+    \[\wh s(t)=\int_0^\infty h(u)\,x(t-u)\,\dd u.\]
+    This is the task of every device that works in real time, such as a tracking radar or a noise-cancelling headphone. Suppose that the signal is random with mean $0$, and that the expectation $\langle s(t)s(t-u)\rangle=k(u)$ does not depend on $t$. Let the noise be independent of the signal and \emph{white}, i.e., its values at different times are uncorrelated: $\langle n(t)n(t-u)\rangle$ is the $\delta$-function, in suitable units. Which $h$ minimizes the mean square error $\langle(s-\wh s)^2\rangle$? As for every least squares problem, the error has to be orthogonal to all the data used, $\langle(s(t)-\wh s(t))\,x(t-u)\rangle=0$ for $u>0$, i.e.
+    \[h(u)+\int_0^\infty k(u-y)h(y)\,\dd y=k(u),\qquad u>0.\label{eq wiener-hopf equation}\]
+    If the equation held for all $u\in\bbR$, with the integral over $\bbR$, the Fourier transform would solve it. That would be a filter that knows the future. The restriction to $u>0$ makes it a \emph{Wiener-Hopf equation}, and a scalar Riemann-Hilbert problem.
+
+    Let $K(z)=\int_\bbR k(u)\rme^{\rmi uz}\,\dd u$ be the spectral density of the signal, a nonnegative even function, and suppose that $\log(1+K)$ and its derivative are in $L^2(\bbR)$. Put $h=0$ for $u<0$. Then $H(z)=\int_0^\infty h(u)\rme^{\rmi uz}\,\dd u$ is holomorphic for $\Im z>0$. The two sides of \eqref{eq wiener-hopf equation} differ by a function which vanishes for $u>0$, so its transform $H_-=H(1+K)-K$ is holomorphic for $\Im z<0$. In other words,
+    \[1-H_-=(1-H)(1+K),\]
+    and $M=1-H$ for $\Im z>0$, $M=1-H_-$ for $\Im z<0$ solves the problem with the jump $(1+K)^{-1}$. Its winding number is $0$, since $1+K>0$, and by \eqref{eq wiener-hopf}
+    \[1-H=\rme^{-C\log(1+K)}\qquad(\Im z>0).\]
+    So the optimal filter is found by one integration. The error is read off at infinity, like the function $v$ in Theorem~\ref{thm inverse scattering}: by orthogonality and \eqref{eq wiener-hopf equation}, it is $\langle(s-\wh s)s\rangle=k(0)-\int_0^\infty hk\,\dd u=h(0)$, and comparing the coefficients of $z^{-1}$, where $H=\frac{\rmi h(0)}z+\cdots$, we get
+    \[\min\langle(s-\wh s)^2\rangle=\frac1{2\pi}\int_\bbR\log\left(1+K(z)\right)\dd z.\]
+    For example, let $k(u)=c\,\rme^{-a\lvert u\rvert}$, a signal that forgets its past at the rate $a$. Then
+    \[1+K=\frac{z^2+b^2}{z^2+a^2},\quad b=\sqrt{a^2+2ac},\qquad1-H=\frac{z+\rmi a}{z+\rmi b},\qquad h(u)=(b-a)\rme^{-bu}.\]
+    The best filter is an exponentially weighted average of the past, whose memory $\frac1b$ is the shorter the stronger the signal, and the error is $b-a$. It satisfies $\frac{\dd\wh s}{\dd t}=-b\,\wh s+(b-a)x$, so it can be updated without storing the past. Extended to several variables and to coefficients that depend on time, this is the Kalman filter used in navigation.
+\end{appl}
+
+\begin{appl}[The darkening of the Sun towards its edge {{\cite{Chandrasekhar}}}]\label{appl milne}\index{Milne's problem}\index{Limb darkening}
+    The disc of the Sun is darker near its edge than in the center, because near the edge we see light that leaves the surface at a small angle and comes from higher, cooler layers. How much darker? Model the outer layers by a half-space, with the depth $x>0$ measured in mean free paths of light. Matter at the depth $x$ absorbs the light that arrives there and emits the same amount $f(x)$ equally in all directions. The light emitted at the depth $y$ at an angle with cosine $\mu$ to the vertical is weakened by the factor $\rme^{-\lvert x-y\rvert\slash\mu}$ on its way to $x$. Averaging over the directions, we get \emph{Milne's equation}
+    \[f(x)=\int_0^\infty k(x-y)f(y)\,\dd y,\quad x>0,\qquad k(u)=\frac12\int_0^1\rme^{-\lvert u\rvert\slash\mu}\,\frac{\dd\mu}\mu,\label{eq milne}\]
+    and the light that leaves the surface in the direction $\mu$ has the intensity
+    \[I(\mu)=\frac1\mu\int_0^\infty f(y)\,\rme^{-y\slash\mu}\,\dd y=\frac1\mu F\left(\frac\rmi\mu\right),\qquad F(z)=\int_0^\infty f(y)\,\rme^{\rmi yz}\,\dd y.\]
+    The equation is linear, but the Fourier transform alone does not solve it, because of the boundary, and it does not reduce to a differential equation, because the transform of $k$ is not a rational function:
+    \[K(z)=\int_\bbR k(u)\,\rme^{\rmi uz}\,\dd u=\int_0^1\frac{\dd\mu}{1+\mu^2z^2}=\frac{\arctan z}z.\]
+    It was for this equation that Wiener and Hopf invented their method in 1931.
+
+    Let $f$ be a solution with at most linear growth, and let $f=0$ for $x<0$. Then $f-k\ast f$ vanishes for $x>0$ and is $O(\rme^x)$ for $x\to-\infty$, so $F(1-K)=F_-$, where $F$ is holomorphic for $\Im z>0$ and $F_-$ for $\Im z<1$. Since $1-K\approx\frac13z^2$ near $0$, we write
+    \[1-K=\frac{z^2}{z^2+1}\,\rme^g.\]
+    On $\bbR$, $g$ is a real even function with $g,g'\in L^2$, and Example~\ref{ex wiener-hopf}(1) gives $\rme^g=M_-^{-1}M_+$ with $M=\rme^{Cg}$. So the function that is equal to
+    \[\frac{z^2}{z+\rmi}\,M\,F\quad(\Im z>0),\qquad(z-\rmi)\,M\,F_-\quad(\Im z<0)\]
+    has no jump. It is bounded, since $F$ and $F_-$ are $O(z^{-1})$ for $z\to\infty$, so it is a constant $c$, and
+    \[F=c\,\frac{z+\rmi}{z^2}\,\rme^{-Cg}.\]
+    Conversely, this $F$ is the transform of a solution. So $f$ is unique up to a factor, the total amount of light, and for $z=\frac\rmi\mu$ we get, since $g$ is even,
+    \[\frac{I(\mu)}{I(0)}=(1+\mu)\exp\left(-\frac\mu\pi\int_0^\infty\frac{g(s)}{1+\mu^2s^2}\,\dd s\right),\qquad g(s)=\log\left(\left(1-\frac{\arctan s}s\right)\left(1+\frac1{s^2}\right)\right).\]
+    At the edge of the disc, $\mu=0$, and in the center, $\mu=1$. Computing one integral, we find $I(0)\slash I(1)=0.3439\ldots$: the edge is about a third as bright as the center.
+\end{appl}
+
+\begin{appl}[Compressing sums and integrals {{\cite{TownsendTrogdonOlver}}}]\label{appl gauss quadrature}\index{Gauss quadrature}\index{Orthogonal polynomial}
+    An integral $\int h\rho\,\dd x$ with a given positive weight $\rho$, or a sum $\sum_jm_jh(y_j)$ over millions of data points $y_j$ with positive weights $m_j$, often has to be computed for many functions $h$, each of which is expensive to evaluate. We would like to replace it by a sum with only a few terms,
+    \[\int_\bbR h(x)\rho(x)\,\dd x\approx\sum_{k=1}^nw_kh(x_k),\]
+    where the nodes $x_k$ and weights $w_k$ do not depend on $h$. By Cauchy's formula it is enough to do this for the functions $h(x)=\frac1{z-x}$. So the problem is to approximate the function $\int\frac{\rho(x)}{z-x}\,\dd x$ of $z$, or a rational function $\sum_j\frac{m_j}{z-y_j}$ with a huge number of poles, by a rational function with $n$ poles,
+    \[\int_\bbR\frac{\rho(x)}{z-x}\,\dd x\approx\frac{q(z)}{p(z)}=\sum_{k=1}^n\frac{w_k}{z-x_k},\]
+    as well as possible for $z\to\infty$. This is a Riemann-Hilbert problem \cite[Lecture~4]{DeiftRHP}. Let $\rho$ be rapidly decreasing, and let $M$ be holomorphic off $\bbR$ with
+    \[M_+=M_-\begin{pmatrix}1&\rho\\0&1\end{pmatrix}\text{ on }\bbR,\qquad M(z)\begin{pmatrix}z^{-n}&0\\0&z^n\end{pmatrix}\to\rmI_2\quad(z\to\infty).\label{eq fokas-its-kitaev}\]
+    The entry $p=M_{11}$ has no jump, so it is a polynomial $z^n+\cdots$, and $M_{12}=C(p\rho)$. The expansion $C(p\rho)=-\frac1{2\pi\rmi}\sum_jz^{-j-1}\int x^jp(x)\rho(x)\,\dd x$ has to begin with $z^{-n-1}$, so $p$ is orthogonal to all polynomials of lower degree for the inner product $\int fg\rho\,\dd x$: it is the $n$-th \emph{orthogonal polynomial} of the weight $\rho$. Moreover,
+    \[p(z)\int\frac{\rho(x)}{z-x}\,\dd x=q(z)-2\pi\rmi M_{12}(z),\qquad q(z)=\int\frac{p(z)-p(x)}{z-x}\,\rho(x)\,\dd x,\]
+    and $q$ is a polynomial. So the error of the approximation by $\frac qp$ is $-2\pi\rmi\frac{M_{12}}{M_{11}}=O(z^{-2n-1})$. Comparing the coefficients of $z^{-j-1}$, we see that the formula with $n$ terms is exact for $h=x^j$, $j\leq2n-1$ (Gauss). The zeros $x_k$ of $p$ are real and distinct: otherwise $p$ would change its sign at fewer than $n$ points, and $p$ times the product of $x-x_k$ over these points would have a nonzero integral, contradicting orthogonality. For a sum over points $y_j$, the jump is replaced by poles at the $y_j$, and the rest is the same. For example, for $10^5$ random points in $[-1,1]$ with random weights, $n=5$, $10$ and $15$ terms reproduce $\sum_j\frac{m_j}{z-y_j}$ at $z=\frac32$ with the relative errors $9\cdot10^{-5}$, $6\cdot10^{-9}$ and $4\cdot10^{-13}$.
+
+    The number $n$ enters \eqref{eq fokas-its-kitaev} only through the condition at infinity, so it is a large parameter like $\tau$ above, and steepest descent computes $p$ for large $n$. For the weight $\rho=\rme^{-x^2\slash2}$ the result can be read off Example~\ref{ex parabolic cylinder}: $p\,\rme^{-x^2\slash4}$ is the Hermite function with the energy $n+\frac12$. Between its turning points $\pm x_0$, $x_0=2\sqrt{n+\frac12}$, it is a standing wave with the phase shift of Example~\ref{ex airy}, so the zeros $x_1>x_2>\cdots$ are approximately the solutions of
+    \[\int_{x_k}^{x_0}\sqrt{n+\tfrac12-\tfrac{x^2}4}\,\dd x=\pi\left(k-\tfrac14\right).\]
+    Already for $n=10$ the largest error is about $0.01$. With such approximations, improved by further terms and by Newton's method, nodes and weights are computed at a cost proportional to $n$, also for weights $\rme^{-V(x)}$ for which no differential equation is known and the Riemann-Hilbert problem is solved numerically.
+\end{appl}
+
+\begin{rem}[Numerical solution {{\cite{TrogdonOlver}}}]
+    Steepest descent also turns Riemann-Hilbert problems into a numerical method. On the deformed contours the jumps are smooth, decay rapidly and do not oscillate, so the integral equations can be replaced by linear systems of moderate size. For example, \eqref{eq pii integral equations} with a few hundred points on each line gives $w(x)$ with eight digits, for each $x$ separately, without solving a differential equation from a starting point.
+\end{rem}
+
+\begin{rem}[Optical filters {{\cite{SkaarGratings}}}]
+    In an optical fiber whose refractive index is modulated periodically with a slowly varying amplitude $v(x)$, a wave travelling forward and its reflection satisfy \eqref{eq scattering problem}, up to normalizations, where $z$ measures the distance of the frequency from the resonance, and $r(z)$ is the reflection coefficient. To design a filter which reflects prescribed frequencies is to find $v$ from $r$. The focusing analogue is the design of pulses in Application~\ref{appl slr}.
+\end{rem}
 
 
 \section{(*) Determinants of Laplacians}\label{sec: determinants of laplacians}
@@ -7036,7 +7561,7 @@ The Dirichlet energy depends only on the conformal structure, by Proposition~\re
 The same computation applies to hypersurfaces in $\bbE^{n+1}$. For a minimal surface, $W$ is a traceless symmetric endomorphism of a $2$-dimensional space, so it anticommutes with the rotation $\sfJ$ by $\frac\pi2$, and $\dd\bf{n}=-\dd\bf{x}\circ W$ is conjugate-linear, if $\T_{\bf{n}}\bbS^2$ and $\T_{\bf{x}}\varSigma$, which are parallel, are both oriented by $\bf{n}$. So the Gauss map of a minimal surface is antiholomorphic for the complex structure of $\bbS^2$ given by its outer normal, and holomorphic after composing with a reflection, as in Corollary~\ref{cor weierstrass-enneper}, where it is the meromorphic function $g$ of the Weierstrass data, together with the holomorphic $1$-form $\theta$. In both cases the holomorphic data are the ones of this \chap: for a minimal surface, a meromorphic function and a holomorphic $1$-form, and for constant mean curvature, a holomorphic quadratic differential and a solution of the Gauss equation, or equivalently a harmonic map to $\bbS^2$.
 
 \begin{rem}
-    Harmonic maps from surfaces to symmetric spaces such as $\bbS^2$ are integrable systems in the same sense: their equations are the flatness of a loop of connections, and the harmonic maps of finite type, including the Gauss maps of tori of constant mean curvature, are given by theta functions on spectral curves \cite[\S\S~5-11]{BobenkoCMC}. The loop group construction of all of them from holomorphic data, and their relation to Hitchin's self-duality equations, are developed in \cite[Ch.~11]{Helein}.
+    Harmonic maps from surfaces to symmetric spaces such as $\bbS^2$ are integrable systems in the same sense: their equations are the flatness of a loop of connections, and the harmonic maps of finite type, including the Gauss maps of tori of constant mean curvature, are given by theta functions on spectral curves \cite[\S\S~5-11]{BobenkoCMC}. The loop group construction of all of them from holomorphic data, and their relation to Hitchin's self-duality equations, are developed in \cite[Ch.~11]{Helein}. The surfaces of constant mean curvature with a rotationally symmetric metric, the \emph{Smyth surfaces}\index{Surface!Smyth}, are the counterpart of Amsler's surface (Example~\ref{ex amsler surface}): they too are given by solutions of the third Painlev\'e equation \cite[\S~5.2]{BobenkoEitner}.
 \end{rem}
 
 
@@ -8236,17 +8761,7 @@ On the reduced space there are three relations among the $H_i$: since $\sum_jA_j
     is symmetric in $i$ and $j$. So locally it is $\dd\log\tau$ for a function $\tau$, the \emph{tau function} of the solution. By a theorem of Miwa, $\tau$ extends to a holomorphic function on the universal cover of $\{a\in\bbC^n:a_i\neq a_j\text{ for }i\neq j\}$, and the solution $A(a)$ to a meromorphic one, with poles only at the zeros of $\tau$. So the singularities of solutions that depend on the initial conditions are only poles.
 \end{rem}
 
-Painlev\'e equations also appear as reductions of integrable partial differential equations, in the same way as elliptic functions. The travelling waves of Example~\ref{ex cnoidal waves} are the solutions of the Korteweg-de Vries equation invariant under a group of translations. Solutions invariant under scalings lead to a Painlev\'e equation.
-
-\begin{example}[From KdV to Painlev\'e II {{\cite[\S~4.4.1]{DunajskiIS}}}]\label{ex painleve ii}
-    For a function $v(x,t)$, let $u=v^2+v_x$ (the \emph{Miura transformation}\index{Miura transformation}). A direct computation gives
-    \[u_t-6uu_x+u_{xxx}=(2v+\partial_x)\left(v_t-6v^2v_x+v_{xxx}\right),\]
-    so solutions of the \emph{modified Korteweg-de Vries equation} $v_t-6v^2v_x+v_{xxx}=0$ give solutions $u$ of \eqref{eq kdv}. The modified equation is invariant under the scalings $(x,t,v)\mapsto(\lambda x,\lambda^3t,\lambda^{-1}v)$, and as in \S\ref{sec: symmetry reduction pdes} we look for invariant solutions,
-    \[v(x,t)=(3t)^{-1\slash3}\,w(\zeta),\qquad\zeta=(3t)^{-1\slash3}x.\]
-    Then $v_t=-(3t)^{-4\slash3}(w+\zeta w')$, and the equation becomes $w'''-6w^2w'-(\zeta w)'=0$. Integrating once,
-    \[w''=2w^3+\zeta w+\alpha\]
-    with a constant $\alpha$: this is the \emph{second Painlev\'e equation}. If the term $\zeta w$ is replaced by $cw$ with a constant $c$, $w$ is an elliptic function; so here, too, a Painlev\'e equation is an equation for elliptic functions with a coefficient that moves with the time.
-\end{example}
+The sixth equation is not the only Painlev\'e equation that arises from integrable systems. The travelling waves of Example~\ref{ex cnoidal waves} are the solutions of the Korteweg-de Vries equation invariant under a group of translations, and they are elliptic functions. Solutions invariant under scalings lead to the second Painlev\'e equation instead (Example~\ref{ex painleve ii}).
 
 
 \section{Geodesic flow, caustics and the Maslov index}\label{sec: caustics maslov}\label{sec: wave fronts}

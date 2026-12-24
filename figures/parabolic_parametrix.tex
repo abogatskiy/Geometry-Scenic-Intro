@@ -1,0 +1,43 @@
+% Left: constant jumps of Phi on the rays arg eta = +-pi/4, +-3pi/4 (oriented left to right), first rows between them.
+% Right: contour for R: squares of side 1 around +-1 with sides at 45 degrees, and the contour of steepest_descent.tex outside them.
+\begin{tikzpicture}[>=stealth,font=\small]
+    \begin{scope}
+        \draw[dashed] (-2.2,0) -- (0,0);
+        \draw[thick] (-1.7,-1.7) -- (1.7,1.7) (-1.7,1.7) -- (1.7,-1.7);
+        \draw[thick,->] (-1.7,1.7) -- (-0.9,0.9);
+        \draw[thick,->] (-1.7,-1.7) -- (-0.9,-0.9);
+        \draw[thick,->] (0,0) -- (1,1);
+        \draw[thick,->] (0,0) -- (1,-1);
+        \fill (0,0) circle[radius=0.05];
+        \node at (1.35,0) {$B_0,B_1$};
+        \node at (0,1.35) {$B_2,B_1$};
+        \node at (0,-1.35) {$B_0,B_{-1}$};
+        \node at (-1.5,0.33) {$B_2,B_3$};
+        \node at (-1.5,-0.33) {$B_{-2},B_{-1}$};
+        \node at (2.1,2.15) {$\begin{pmatrix}1&0\\s&1\end{pmatrix}$};
+        \node at (-2.1,2.15) {$\begin{pmatrix}1&-\rho\\0&1\end{pmatrix}$};
+        \node at (2.1,-2.15) {$\begin{pmatrix}1&-s\\0&1\end{pmatrix}$};
+        \node at (-2.1,-2.15) {$\begin{pmatrix}1&0\\\rho&1\end{pmatrix}$};
+    \end{scope}
+    \begin{scope}[shift={(6.7,0)},scale=1.25]
+        \foreach \e in {1,-1} {
+            \draw[very thick] ({\e+0.7071},0) -- (\e,0.7071) -- ({\e-0.7071},0) -- (\e,-0.7071) -- cycle;
+            \draw[very thick,->] ({\e+0.7071},0) -- ({\e+0.17},0.5371);
+            \fill (\e,0) circle[radius=0.035];
+            \foreach \d in {1,-1} {
+                \draw[thick] ({\e*1.3536},{\d*0.3536}) -- ({\e*2.35},{\d*1.35});
+                \draw[thick] ({\e*0.6464},{\d*0.3536}) -- (0,\d);
+            }
+        }
+        \foreach \d in {1,-1} {
+            \draw[thick,->] (-2.35,{\d*1.35}) -- (-1.8,{\d*0.8});
+            \draw[thick,->] (1.3536,{\d*0.3536}) -- (1.95,{\d*0.95});
+            \draw[thick,->] (-0.6464,{\d*0.3536}) -- (-0.25,{\d*0.75});
+            \draw[thick,->] (0,\d) -- (0.37,{\d*0.63});
+        }
+        \node[below] at (-1,-0.02) {$-1$};
+        \node[below] at (1,-0.02) {$1$};
+        \node at (1,1.0) {$P^{-1}$};
+        \node at (-1,1.0) {$P^{-1}$};
+    \end{scope}
+\end{tikzpicture}
