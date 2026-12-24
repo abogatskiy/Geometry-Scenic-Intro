@@ -3351,9 +3351,9 @@ First we define integrals of top forms (i.e., forms of the top degree) on $\bbR^
 Now we can use local charts and the invariance of differentials to define integrals of top forms on oriented manifolds.
 
 \begin{defn}[Integral of a top form]
-    Let $M$ be an oriented $n$-manifold (with or without a boundary) and let $\{U_\alpha,\varphi_\alpha\}$ be a positively oriented atlas for it (i.e., all $\varphi_\alpha$'s are orientation-preserving, where the standard orientation on $\bbR^n$ is assumed). If $\omega\in\Omega^n(M)$ and $\supp\omega\subset U_\alpha$, then we define
+    Let $M$ be an oriented $n$-manifold (with or without a boundary) and let $\{U_\alpha,\varphi_\alpha\}$ be a positively oriented atlas for it (i.e., all $\varphi_\alpha$'s are orientation-preserving, where the standard orientation on $\bbR^n$ is assumed). If $\omega\in\Omega^n(M)$ has compact support $\supp\omega\subset U_\alpha$, then we define
     \[\int_M \omega= \int_{U_\alpha}\omega \coloneqq \int_{\varphi_\alpha( U_\alpha)}(\varphi_\alpha)_\ast \omega.\]
-    Finally, letting $\{\chi_\alpha\}$ be a \gls{pou} subordinate to the atlas, we define for all $\omega\in\Omega^n(M)$
+    Finally, letting $\{\chi_\alpha\}$ be a \gls{pou} subordinate to the atlas, we define for all $\omega\in\Omega^n(M)$ with compact support (so for all $\omega$ if $M$ is compact)
     \[\int_M \omega\coloneqq \sum_\alpha \int_{U_\alpha}\chi_\alpha\cdot\omega.\]
     Also, if the dimension is zero, $m=0$, we define integrals of functions (zero-forms) on $M$ as $\int_{M^0}f=\sum_{p\in M}(\pm f(p))$, where the sign in front of $f(p)$ depends of on the orientation of the corresponding point.
 \end{defn}
@@ -3376,7 +3376,7 @@ Now we can use local charts and the invariance of differentials to define integr
 
 
 \begin{prop}[Invariance of integrals]
-    For a diffeomorphism $f:M\to N$ between two oriented manifolds,
+    For a diffeomorphism $f:M\to N$ between two connected oriented $n$-manifolds and $\omega\in\Omega^n(N)$ with compact support,
     \[\int_M f^\ast \omega=\sign(\det f) \int_N \omega.\]
     The sign of the determinant here is computed w.r.t.\ any two positive volume forms on $M$ and $N$.
 \end{prop}
@@ -3414,7 +3414,7 @@ The following is the famous Generalized Stokes Theorem, perhaps more appropriate
 \end{rem}
 
 \begin{cor}
-    If $M$ is a \emph{closed} manifold\index{Closed manifold} (compact and $\partial M=\varnothing$), then for any $\alpha\in\Omega^p(M)$, $\beta\in\Omega^{n-p}(M)$, and $X\in\fX(M)$ the following version of integration by parts holds:
+    If $M$ is an oriented \emph{closed} manifold\index{Closed manifold} (compact and $\partial M=\varnothing$), then for any $\alpha\in\Omega^p(M)$, $\beta\in\Omega^{n-p}(M)$, and $X\in\fX(M)$ the following version of integration by parts holds:
     \[\int_M (\Lie_X \alpha)\wedge\beta=-\int_M \alpha\wedge\Lie_X\beta.\]
 \end{cor}
 \begin{proof}
@@ -3424,7 +3424,7 @@ The following is the famous Generalized Stokes Theorem, perhaps more appropriate
 \end{proof}
 Applying Cartan's magic formula to a volume form $\sfv\in\Omega^n(M)$, we have $\Lie_X\sfv=\dd i_X\sfv$. Here, $i_X\sfv$ is an $(n-1)$-form, whose restriction to any $(n-1)$-submanifold $S<M$ is a top form on $S$ known as the \emph{flux of $X$ through $S$} (it can be interpreted as a scalar if $S$ carries a volume form as well). Thus we get the following general form of the divergence theorem.
 \begin{cor}[Gauss-Ostrogradskii/Divergence theorem/Gauss law]\label{cor divergence theorem}\index{Theorem!Gauss-Ostrogradskii}
-    Let $X\in\fX(M)$ be a vector field, $\sfv\in\Omega^n(M)$ a volume form, and $i:\partial M\hookrightarrow M$ the inclusion map for the boundary. Then 
+    Let $X\in\fX(M)$ be a vector field with compact support (any vector field if $M$ is compact), $\sfv\in\Omega^n(M)$ a volume form, and $i:\partial M\hookrightarrow M$ the inclusion map for the boundary. Then 
     \[\int_{\partial M}i^\ast(i_X\sfv)=\int_M (\div_{\sfv}X)\sfv.\]
 \end{cor}
 The next version of integration by parts is an exercise.

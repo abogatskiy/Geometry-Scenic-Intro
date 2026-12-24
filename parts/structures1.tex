@@ -350,9 +350,9 @@ The following lemma shows that the universal cover of a homogeneous space is its
     It is now easy to check that this action induces a free $K$-action.
 \end{rem}
 
-The above lemma, combined with Theorem~\ref{prop locally klein}, allows us to conclude that all \emph{complete} locally Klein geometries, in fact, give rise to Klein manifolds, albeit with a different model geometry. In this sense these two notions are almost equivalent (however this is not an equivalence of categories).
-\begin{cor}[{\cite[Cor.~19.8]{McKayCartan}}]\label{cor complete loc klein geom}
-    If $(P\to M,\eta)$ is a complete locally Klein geometry of type $(G,H)$, then it naturally induces a Klein manifold structure on $M$ of type $(\varGamma,\wt{G},H'_0)$ for some $\varGamma<\wt{G}$ such that $\varGamma\cong\pi_1(M,m)$. In particular, $M\cong \varGamma\bslash \wt{G}\slash H_0'$.
+The above lemma, combined with Theorem~\ref{prop locally klein}, allows us to conclude that all \emph{complete} locally Klein geometries are quotients of the universal covering homogeneous space by discrete groups of automorphisms, just as complete Klein manifolds are quotients of $G\slash H$ by discrete subgroups of $G$. In this sense these two notions are almost equivalent (however this is not an equivalence of categories).
+\begin{cor}[{\cite[Thm.~5.3]{Sharpe}, \cite[Cor.~19.8]{McKayCartan}}]\label{cor complete loc klein geom}
+    If $(P\to M,\eta)$ is a complete locally Klein geometry of type $(G,H)$ on a connected manifold $M$, then it is isomorphic to a quotient $\varGamma\bslash\widetilde{G\slash H}$, where $\widetilde{G\slash H}$ carries the geometry pulled back from $G\slash H$, and $\varGamma\cong\pi_1(M,m)$ is a discrete group of automorphisms of this geometry acting freely and properly on $\widetilde{G\slash H}$, and each $\gamma\in\varGamma$ covers the left translation of $G\slash H$ by $\hol(\gamma)$. In particular, if $G\slash H$ is simply connected, then $\varGamma=\hol(\pi_1(M,m))$ is a subgroup of $G$, and $M$ is a Klein manifold of type $(\varGamma,G,H)$.
 \end{cor}
 
 Now we can try to give a local bundle-free definition of Klein manifolds. Since $\varGamma\bslash G\slash H$ is locally diffeomorphic to $G\slash H$, and these local diffeomorphisms are unique up to the action of an element of $\varGamma<G$, we can propose the following definition, illustrated in Figure~\ref{fig:klein}. Unfortunately, it is only equivalent to the previous definition when $(G,H)$ is effective, i.e., when the action of $H$ on $G\slash H$ is faithful. This explains, in part, why Klein's classic definition assumed effectiveness.
@@ -4663,8 +4663,8 @@ The classical applications of moving frames to curves and surfaces in Euclidean,
     \end{enumerate}
     The method is not tied to particular groups or geometries: it applies to essentially every (namely, locally effective) Lie group action on $M$, and to all submanifolds except a small (non-generic) and precisely characterized set of ``totally singular'' submanifolds on which no moving frame of any order exists. These submanifolds are characterized by having too many symmetries, and dividing by the symmetries reduces their congruence problem to one of the same kind for a smaller group. This generality is what makes it so amenable to deriving general and powerful results about equivalence problems.
 
-    Two groups are at work here, not one. A submanifold $S=i(X)$ is given by an immersion $i:X\to M$, and congruence allows both a transformation $g\in G$ and a change $\psi$ of the parameters. So we are classifying immersions under the product $G\times\mathpzc{Diff}(X)$, whose factors act by
-    \[i\mapsto g\circ i\circ\psi^{-1}\]
+    Two groups are at work here, not one. A submanifold $S=i(X)$ is given by an immersion $i:X\to M$, and congruence allows both a transformation $g\in G$ and a change $\psi$ of the parameters. So we are classifying immersions under the action of $G\times\mathpzc{Diff}(X)$, whose factors act by
+    \[(g,\psi)\cdot i= g\circ i\circ\psi^{-1}\]
     and commute with each other. The method treats them separately and in different ways.
     \begin{itemize}
         \item \emph{Dividing by $\mathpzc{Diff}(X)$ at the level of jets} (the beginning of step~2). The jets of submanifolds are the jets of immersions up to reparametrizations, so all functions on $\rmJ^r$ are invariant under $\mathpzc{Diff}(X)$ from the start. On $\rmJ^r$ only $G$ is left.
@@ -14227,9 +14227,9 @@ One can prove directly that the quantity $V-E+F$ is independent of the triangula
 
 The most immediate implications of this theorem are the connections between the bounds on the values of $K$ and the topology of $\varSigma$. For example, if $\varSigma$ admits a flat metric, then it must be (homeomorphic to) a torus, and if it admits a metric of everywhere positive curvature, then it must be a sphere. If $K$ is everywhere negative, then an upper bound on its values puts a lower bound on the genus $g>0$.
 
-The following corollary has to do with the degree of the Gauss map. If $M$ and $N$ are both compact $n$-manifolds, then the \emph{(Brouwer) degree} of a map $f:M\to N$ is defined by the formula \index{Degree (Brouwer)}
+The following corollary has to do with the degree of the Gauss map. If $M$ and $N$ are closed oriented $n$-manifolds and $N$ is connected, then the \emph{(Brouwer) degree} of a map $f:M\to N$ is defined by the formula \index{Degree (Brouwer)}
 \[\int_M f^\ast \omega=\deg f\cdot \int_N\omega\]
-for any $\omega\in\Omega^n(N)$. For non-compact manifolds, the degree can also be defined for proper maps by requiring that $\omega$ have compact support. For now, we will not prove the surprising fact that $\deg f$ is an integer independent of $\omega$. In the case of $M=N=\bbS^n$, the degree is exactly the corresponding element of the homotopy group $\pi_n(\bbS^n)\cong\bbZ$ (where the generator of the group is given by the identity map).
+for any $\omega\in\Omega^n(N)$. For non-compact manifolds, the degree can also be defined for proper maps by requiring that $\omega$ have compact support. It is a surprising fact that $\deg f$ does not depend on $\omega$ and is an integer; it will be proved in Proposition~\ref{prop degree integer}, by counting the preimages of a point. In the case of $M=N=\bbS^n$, the degree is exactly the corresponding element of the homotopy group $\pi_n(\bbS^n)\cong\bbZ$ (where the generator of the group is given by the identity map).
 
 \begin{cor}[{{\cite[Thm.~6.10]{Spivak3}}}]
     Let $\varSigma\subset\bbE^3$ be an embedded oriented closed surface and let $e_3:\varSigma\to \bbS^2$ be its Gauss map (normal vector). Then 
@@ -14258,7 +14258,7 @@ One can prove directly that $\ind X=\chi(\varSigma)$ for any admissible $X$, as 
 \end{figure}
 
 \begin{thm}[Poincar\'e (1881) {{\cite[Thm.~6.9]{Spivak3}}}]\label{thm poincare-hopf}
-    On a closed Riemannian surface $(\varSigma,\sfg)$ with Gaussian curvature $K$ and canonical area form $\sfv_\sfg$, let $X$ be a smooth vector fields with only isolated zeros. Then 
+    On a closed oriented Riemannian surface $(\varSigma,\sfg)$ with Gaussian curvature $K$ and canonical area form $\sfv_\sfg$, let $X$ be a smooth vector fields with only isolated zeros. Then 
     \[\int_\varSigma K\sfv_\sfg=2\pi \ind X.\]
     In particular, $\ind X$ is independent of $X$ and hence is a topological invariant of $\varSigma$ equal to the Euler characteristic $\chi(\varSigma)$.
 \end{thm}

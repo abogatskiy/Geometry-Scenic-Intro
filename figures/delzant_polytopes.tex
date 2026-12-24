@@ -1,0 +1,50 @@
+% Moment polytopes: (a) CP^2, (b) S^2xS^2, (c) Hirzebruch surface k=2, (d) a triangle violating the lattice condition.
+\begin{tikzpicture}[>=stealth,x=0.95cm,y=0.95cm,every node/.style={font=\small}]
+    % (a) triangle
+    \begin{scope}
+        \fill[black!10] (0,0)--(2,0)--(0,2)--cycle;
+        \foreach \i in {-1,...,3} \foreach \j in {-1,...,2} \fill[gray] (\i,\j) circle (0.7pt);
+        \draw[thick] (0,0)--(2,0)--(0,2)--cycle;
+        \draw[->] (0,1)--(-0.75,1);
+        \draw[->] (1,0)--(1,-0.75);
+        \draw[->] (1,1)--(1.75,1.75);
+        \foreach \p in {(0,0),(2,0),(0,2)} \fill \p circle (2pt);
+        \node at (1,-1.6) {(a) $\CP^2$};
+    \end{scope}
+    % (b) rectangle
+    \begin{scope}[xshift=6.2cm]
+        \fill[black!10] (0,0) rectangle (3,2);
+        \foreach \i in {-1,...,4} \foreach \j in {-1,...,3} \fill[gray] (\i,\j) circle (0.7pt);
+        \draw[thick] (0,0) rectangle (3,2);
+        \draw[->] (0,1)--(-0.75,1);
+        \draw[->] (1.5,0)--(1.5,-0.75);
+        \draw[->] (3,1)--(3.75,1);
+        \draw[->] (1.5,2)--(1.5,2.75);
+        \foreach \p in {(0,0),(3,0),(3,2),(0,2)} \fill \p circle (2pt);
+        \node at (1.5,-1.6) {(b) $\bbS^2\times\bbS^2$};
+    \end{scope}
+    % (c) trapezoid, normal (1,2)
+    \begin{scope}[yshift=-5cm]
+        \fill[black!10] (0,0)--(3,0)--(1,1)--(0,1)--cycle;
+        \foreach \i in {-1,...,3} \foreach \j in {-1,...,2} \fill[gray] (\i,\j) circle (0.7pt);
+        \draw[thick] (0,0)--(3,0)--(1,1)--(0,1)--cycle;
+        \draw[->] (0,0.5)--(-0.75,0.5);
+        \draw[->] (1.5,0)--(1.5,-0.75);
+        \draw[->] (0.5,1)--(0.5,1.75);
+        \draw[->] (2,0.5)--(2.6,1.7);
+        \foreach \p in {(0,0),(3,0),(1,1),(0,1)} \fill \p circle (2pt);
+        \node at (1,-1.6) {(c) Hirzebruch, $k=2$};
+    \end{scope}
+    % (d) not Delzant
+    \begin{scope}[xshift=6.2cm,yshift=-5cm]
+        \fill[black!10] (0,0)--(2,0)--(0,1)--cycle;
+        \foreach \i in {-1,...,4} \foreach \j in {-1,...,2} \fill[gray] (\i,\j) circle (0.7pt);
+        \draw[thick] (0,0)--(2,0)--(0,1)--cycle;
+        \draw[->] (0,0.5)--(-0.75,0.5);
+        \draw[->] (1,0)--(1,-0.75);
+        \draw[->] (1,0.5)--(1.6,1.7);
+        \foreach \p in {(0,0),(2,0)} \fill \p circle (2pt);
+        \draw[thick,fill=white] (0,1) circle (3pt);
+        \node at (1.5,-1.6) {(d) not Delzant};
+    \end{scope}
+\end{tikzpicture}

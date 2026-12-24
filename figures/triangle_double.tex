@@ -1,0 +1,35 @@
+% Left: a circular triangle T and its mirror image; sides with equal numbers of ticks are glued.
+% Right: the z-plane; the sides become the intervals (0,1), (1,infinity), (-infinity,0) of the real line.
+\begin{tikzpicture}[>=stealth]
+    \begin{scope}
+        \filldraw[fill=gray!25,thick] (0,0.4) to[bend left=18] (2.4,0.4) to[bend left=18] (1.2,2.5) to[bend left=18] cycle;
+        \filldraw[fill=white,thick] (0,-0.4) to[bend right=18] (2.4,-0.4) to[bend right=18] (1.2,-2.5) to[bend right=18] cycle;
+        \node at (1.2,1.2) {$T$};
+        \node at (1.2,-1.2) {$\overline T$};
+        \node[left] at (0,0.4) {$w_0$};
+        \node[right] at (2.4,0.4) {$w_1$};
+        \node[above] at (1.2,2.5) {$w_\infty$};
+        % ticks: one on w0w1, two on w1w_infty, three on w_inftyw0
+        \foreach \s in {1,-1} {
+            \draw (1.2,{\s*0.49}) -- (1.2,{\s*0.70});
+            \begin{scope}[shift={(1.633,{\s*1.353})},rotate={\s*(-60)}]
+                \draw (-0.04,-0.1) -- (-0.04,0.1) (0.04,-0.1) -- (0.04,0.1);
+            \end{scope}
+            \begin{scope}[shift={(0.767,{\s*1.353})},rotate={\s*60}]
+                \draw (-0.08,-0.1) -- (-0.08,0.1) (0,-0.1) -- (0,0.1) (0.08,-0.1) -- (0.08,0.1);
+            \end{scope}
+        }
+    \end{scope}
+    \draw[->] (3.2,0) -- (4.3,0) node[midway,above] {$z$};
+    \begin{scope}[shift={(7.4,0)}]
+        \fill[gray!25] (-2.5,0) rectangle (3.2,2.2);
+        \draw[thick] (-2.5,0) -- (3.2,0);
+        \fill (-0.35,0) circle[radius=0.05] node[below=2pt] {$0$};
+        \fill (1.05,0) circle[radius=0.05] node[below=2pt] {$1$};
+        \draw (0.35,-0.1) -- (0.35,0.1);
+        \draw (2.08,-0.1) -- (2.08,0.1) (2.16,-0.1) -- (2.16,0.1);
+        \draw (-1.5,-0.1) -- (-1.5,0.1) (-1.42,-0.1) -- (-1.42,0.1) (-1.34,-0.1) -- (-1.34,0.1);
+        \node at (0.35,1.2) {$z(T)$};
+        \node at (0.35,-1.2) {$z(\overline T)$};
+    \end{scope}
+\end{tikzpicture}

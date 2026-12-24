@@ -1,0 +1,45 @@
+% Three Riemann-Hilbert problems. Curves are oriented; Y_+ (left) = Y_- (right) G.
+% Left: cuts from a regular point m to three punctures. Middle: Airy, rays at 0, 120, 240 degrees and the cut at 300 degrees.
+% Right: Bessel, rays at 90 and 270 degrees. Jump relations were checked numerically.
+\begin{tikzpicture}[>=stealth,font=\small]
+    \begin{scope}[shift={(0,-1.5)}]
+        \foreach \a/\b/\i in {-1.3/2.5/1,0/2.8/2,1.3/2.5/3} {
+            \draw[thick] (0,0) -- (\a,\b);
+            \draw[thick,->] (0,0) -- ({0.6*\a},{0.6*\b});
+            \fill (\a,\b) circle[radius=0.05] node[above] {$a_\i$};
+        }
+        \node at (-1.12,1.3) {$G_1$};
+        \node at (-0.27,1.95) {$G_2$};
+        \node at (1.12,1.3) {$G_3$};
+        \fill (0,0) circle[radius=0.05] node[below] {$m$};
+    \end{scope}
+    \begin{scope}[shift={(4.2,0)}]
+        \foreach \a in {0,120,240} {
+            \draw[very thick] (0,0) -- (\a:1.75);
+            \draw[very thick,->] (0,0) -- (\a:1.15);
+        }
+        \draw[dashed] (0,0) -- (300:1.75);
+        \draw[->] (300:1.05) -- (300:1.15);
+        \fill (0,0) circle[radius=0.05];
+        \node[right] at (0:1.75) {$S_-$};
+        \node[above] at (120:1.75) {$S_+$};
+        \node[below] at (240:1.75) {$S_-$};
+        \node[below] at (300:1.75) {$N$};
+        \node at (55:1.2) {$B_0,B_1$};
+        \node at (180:1.15) {$B_2,B_1$};
+        \node at (270:1.35) {$B_2,B_3$};
+        \node at (330:1.45) {$B_0,B_{-1}$};
+    \end{scope}
+    \begin{scope}[shift={(8.6,0)}]
+        \foreach \a in {90,270} {
+            \draw[very thick] (0,0) -- (\a:1.75);
+            \draw[very thick,->] (0,0) -- (\a:1.15);
+        }
+        \filldraw[fill=white] (0,0) circle[radius=0.06];
+        \node at (0.25,0) {$0$};
+        \node[above] at (90:1.75) {$S_-$};
+        \node[below] at (270:1.75) {$S_+$};
+        \node at (-0.85,0.5) {$B_0,B_1$};
+        \node at (0.95,0.5) {$B_2,B_1$};
+    \end{scope}
+\end{tikzpicture}
