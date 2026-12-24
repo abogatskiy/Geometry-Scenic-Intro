@@ -1,0 +1,37 @@
+% Two-particle Toda lattice: geodesic x=c tanh(ct), y=c/cosh(ct) of the half-plane, c=0.7, and q_1=ln y, q_2=-ln y. Exact formulas.
+\begin{tikzpicture}[>=stealth,font=\small]
+    \def\c{0.7}
+    \begin{scope}[scale=3]
+        \draw[->] (-0.9,0) -- (0.95,0) node[below] {$x$};
+        \draw[->] (0,0) -- (0,0.95) node[left] {$y$};
+        \foreach \t in {-3,-2,-1,1,2,3} {
+            \pgfmathsetmacro{\px}{\c*tanh(\c*\t)}
+            \pgfmathsetmacro{\py}{\c/cosh(\c*\t)}
+            \draw[dotted] (\px,\py) -- (0,\py);
+        }
+        \draw[thick] (\c,0) arc[start angle=0,end angle=180,radius=\c];
+        \foreach \t in {-3,...,3} {
+            \pgfmathsetmacro{\px}{\c*tanh(\c*\t)}
+            \pgfmathsetmacro{\py}{\c/cosh(\c*\t)}
+            \fill (\px,\py) circle[radius=0.018];
+        }
+        \node[below] at (-\c,0) {$-c$};
+        \node[below] at (\c,0) {$c$};
+    \end{scope}
+    \begin{scope}[shift={(6.6,1.4)},xscale=0.75,yscale=0.8]
+        \draw[->] (-3.6,0) -- (3.8,0) node[below] {$t$};
+        \draw[->] (0,-2.3) -- (0,2.4) node[left] {$q$};
+        \foreach \s in {1,-1} {
+            \draw[dashed] (0,{\s*ln(2*\c)}) -- (3.5,{\s*(ln(2*\c)-\c*3.5)});
+            \draw[dashed] (0,{\s*ln(2*\c)}) -- (-3.5,{\s*(ln(2*\c)-\c*3.5)});
+            \draw[thick] plot[domain=-3.5:3.5,samples=61] (\x,{\s*ln(\c/cosh(\c*\x))});
+        }
+        \foreach \t in {-3,...,3} {
+            \pgfmathsetmacro{\q}{ln(\c/cosh(\c*\t))}
+            \fill (\t,\q) ellipse[x radius=0.072,y radius=0.0675];
+            \fill (\t,-\q) ellipse[x radius=0.072,y radius=0.0675];
+        }
+        \node[right] at (3.5,2.05) {$q_2$};
+        \node[right] at (3.5,-2.05) {$q_1$};
+    \end{scope}
+\end{tikzpicture}

@@ -7575,7 +7575,7 @@ The ease with which this equation is solved has a second consequence. Every func
 
 Each kind of object has a normal form, and these theorems mark the stages of the \chap: points (Darboux's Theorem~\ref{thm darboux symplectic}), homogeneous spaces, which are coadjoint orbits up to coverings (Proposition~\ref{prop homogeneous hamiltonian}), Lagrangian submanifolds (Weinstein's Theorem~\ref{thm weinstein neighborhood}), complete sets of commuting functions (the Liouville-Arnold Theorem~\ref{thm liouville-arnold}), and torus actions of the largest possible dimension (Delzant's Theorem~\ref{thm delzant}).
 
-Plan of the \chap: the linear algebra, Darboux's theorem, and the existence and classification of symplectic forms; mechanics and Noether's theorem; momentum maps, reduction and torus actions, which produce most examples, including coadjoint orbits; Lagrangian submanifolds; integrable systems, where the elliptic curves of \S\ref{sec: elliptic curves} and the zero-curvature equations of \S\ref{sec: zero curvature} return; and the geodesic flow, which leads back to the caustics, indices and wave fronts of \S\S\ref{sec: jacobi fields}--\ref{sec: focal points}. The starred sections on isomonodromic deformations, on toric manifolds, on field theories and on the Virasoro group branch off. The main sources are Bryant's lectures \cite[Lectures~4-8]{BryantLieSymp} for the symplectic geometry proper, \cite[\S\S~1.1-1.4]{BGG} (Bryant, Griffiths and Grossman's ``Exterior Differential Systems and Euler-Lagrange Partial Differential Equations'') for the variational calculus in the language of \Chap~\ref{chap: EDSs}, and \cite[Chs.~8, 12]{RS1} for Lagrangian submanifolds and caustics.
+Plan of the \chap: the linear algebra, Darboux's theorem, and the existence and classification of symplectic forms; mechanics and Noether's theorem; momentum maps, reduction and torus actions, which produce most examples, including coadjoint orbits; Lagrangian submanifolds; integrable systems, where the elliptic curves of \S\ref{sec: elliptic curves} and the zero-curvature equations of \S\ref{sec: zero curvature} return; and the geodesic flow, which leads back to the caustics, indices and wave fronts of \S\S\ref{sec: jacobi fields}--\ref{sec: focal points}. The starred sections on factorization in groups and Poisson-Lie groups, on isomonodromic deformations, on toric manifolds, on field theories and on the Virasoro group branch off. The main sources are Bryant's lectures \cite[Lectures~4-8]{BryantLieSymp} for the symplectic geometry proper, \cite[\S\S~1.1-1.4]{BGG} (Bryant, Griffiths and Grossman's ``Exterior Differential Systems and Euler-Lagrange Partial Differential Equations'') for the variational calculus in the language of \Chap~\ref{chap: EDSs}, and \cite[Chs.~8, 12]{RS1} for Lagrangian submanifolds and caustics.
 
 
 \section{Symplectic linear algebra}\label{sec: symplectic linear algebra}
@@ -8687,6 +8687,291 @@ The mechanism of Example~\ref{ex pendulum elliptic}, a quadrature on an elliptic
 \begin{rem}
     The Lax operator of a cnoidal wave, $L=-\partial_x^2+2\wp(x+\rmi\omega_2)+\mathrm{const}$, is the Lam\'e operator. Its spectrum on $L^2(\bbR)$ consists of two bands separated by a single gap, and its \emph{spectral curve}\index{Spectral curve}, which parametrizes the Bloch solutions $\psi(x+2\omega_1)=\mu\psi(x)$ of $L\psi=\lambda\psi$, is the elliptic curve itself (Hermite). The finite-gap solutions of KdV generalize this to higher genus: their spectral curves are hyperelliptic curves of genus $g$, and the solutions are written by theta functions of $g$ variables on the Jacobian of the curve; a good account is \cite{DubrovinRS}, with the theta functions in \cite[Ch.~II]{MumfordTata}.
 \end{rem}
+
+\section{(*) Factorization in groups}\label{sec: factorization in groups}
+
+This \sect\ gives a second answer to the question of where commuting integrals come from, and it also solves the equations. It branches off from \S\ref{sec: integrable systems}. The most natural Hamiltonians on the dual $\frakg^\ast$ of a Lie algebra are the $\Ad^\ast$-invariant functions, such as $\tr L^k$ on matrices. They Poisson-commute with everything, but for this very reason they generate no motion: they are Casimir functions of the Lie-Poisson structure (Proposition~\ref{prop lie-poisson}). To set them in motion, we need another Poisson structure on the same space, and a group that splits into two factors provides one. We follow \cite[Lectures~2, 3]{SemenovR}.
+
+\begin{defn}[Split Lie group]\label{defn split group}\index{Lie group!split}\index{Classical r-matrix@Classical $r$-matrix}
+    A splitting of a Lie group $G$ is a pair of connected Lie subgroups $G_+,G_-$ whose Lie algebras satisfy $\frakg=\frakg_+\oplus\frakg_-$ as vector spaces. For $A\in\frakg$, let $A=A_++A_-$ with $A_\pm\in\frakg_\pm$. The \emph{$r$-bracket} on $\frakg$ is
+    \[[A,B]_r=[A_+,B_+]-[A_-,B_-],\]
+    and $\{f,g\}_r(\eta)=\eta\left([\dd f_\eta,\dd g_\eta]_r\right)$ is its Lie-Poisson structure on $\frakg^\ast$.
+\end{defn}
+
+The $r$-bracket is a Lie bracket, that of $\frakg_+\times\frakg_-$ with the sign reversed on the second factor. In terms of the difference $r:A\mapsto A_+-A_-$ of the two projections, called a \emph{classical $r$-matrix}, it is $[A,B]_r=\frac12\left([rA,B]+[A,rB]\right)$. The vector space $\frakg$ with both of its brackets is called a \emph{Lie dialgebra}.
+
+\begin{thm}[Adler-Kostant-Symes {{\cite[Thms.~2.5, 2.8]{SemenovR}}}]\label{thm factorization}\index{Theorem!Adler-Kostant-Symes}\index{Factorization in groups}
+    Let $G_\pm$ be a splitting of $G$, and let $\varphi,\psi\in C^\infty(\frakg^\ast)$ be $\Ad^\ast$-invariant.
+    \begin{enumerate}
+        \item $\{\varphi,\psi\}_r=0$.
+        \item The Hamiltonian equation of $\varphi$ for the $r$-bracket is
+        \[\dot\eta=\ad^\ast_{A_+}\eta=-\ad^\ast_{A_-}\eta,\qquad A=\dd\varphi_\eta.\]
+        \item Let $\eta(t)$ be its solution on an interval $I\ni0$ with $\eta(0)=\eta_0$, and let $A=\dd\varphi_{\eta_0}$. There are smooth curves $g_\pm:I\to G_\pm$ with $g_\pm(0)=e$ and
+        \[\rme^{tA}=g_-(t)^{-1}g_+(t),\label{eq group factorization}\]
+        and for all such curves
+        \[\eta(t)=\Ad^\ast_{g_+(t)}\eta_0=\Ad^\ast_{g_-(t)}\eta_0.\]
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    Differentiating $\varphi\left(\Ad^\ast_{\rme^{tC}}\eta\right)=\varphi(\eta)$, we get $\eta([A,C])=0$ for $A=\dd\varphi_\eta$ and all $C\in\frakg$, i.e., $\ad^\ast_A\eta=0$. Differentiating in $\eta$ instead, $\dd\varphi_{\Ad^\ast_g\eta}=\Ad_g\dd\varphi_\eta$.
+
+    (1), (2) For every function $f$, one of the two terms of the $r$-bracket vanishes by the first identity, and
+    \[\{f,\varphi\}_r(\eta)=\tfrac12\eta\left([\dd f_\eta,rA]\right)=\dd f_\eta\left(\ad^\ast_{rA\slash2}\eta\right).\]
+    Here $\frac12rA=A_+-\frac12A=\frac12A-A_-$, and $\ad^\ast_A\eta=0$, which proves (2). For $f=\psi$, the remaining term vanishes too.
+
+    (3) Let $A(t)=\dd\varphi_{\eta(t)}$, and let $g_\pm$ be the solutions of the linear equations
+    \[\dot g_+=\rmR_{g_+\ast}A(t)_+,\qquad\dot g_-=-\rmR_{g_-\ast}A(t)_-,\qquad g_\pm(0)=e.\]
+    Then $\Ad^\ast_{g_+(t)}\eta_0$ solves the same linear equation $\dot\zeta=\ad^\ast_{A(t)_+}\zeta$ as $\eta(t)$, so they are equal, and in the same way $\eta(t)=\Ad^\ast_{g_-(t)}\eta_0$. By the second identity above, $A(t)=\Ad_{g_-(t)}A$. So $h=g_-^{-1}g_+$ satisfies
+    \[\dot h=\rmR_{h\ast}\Ad_{g_-}^{-1}\left(A(t)_-+A(t)_+\right)=\rmR_{h\ast}A,\]
+    i.e., $h(t)=\rme^{tA}$. Conversely, let $g_\pm$ be any curves with \eqref{eq group factorization}, and let $\zeta=\Ad^\ast_{g_+}\eta_0$. Since $\rme^{tA}$ fixes $\eta_0$, also $\zeta=\Ad^\ast_{g_-}\eta_0$ and $\dd\varphi_\zeta=\Ad_{g_-}A$. Differentiating $g_-\rme^{tA}=g_+$, we find that $\dd\varphi_\zeta$ is the sum of $\rmR_{g_+\ast}^{-1}\dot g_+\in\frakg_+$ and $-\rmR_{g_-\ast}^{-1}\dot g_-\in\frakg_-$. So $\dot\zeta=\ad^\ast_{(\dd\varphi_\zeta)_+}\zeta$, and $\zeta=\eta$ by uniqueness.
+\end{proof}
+
+An $\Ad$-invariant inner product $(\cdot,\cdot)$ on $\frakg$, of any signature, identifies $\frakg^\ast$ with $\frakg$ and $\ad^\ast$ with $\ad$. The equation becomes a Lax equation
+\[\dot L=[A_+,L]=-[A_-,L],\qquad L(t)=\Ad_{g_+(t)}L_0=\Ad_{g_-(t)}L_0,\label{eq split lax}\]
+for a point $L$ of $\frakg$. For $\varphi(L)=\frac12(L,L)$, $A$ is $L$ itself. The nonlinear equation has been reduced to an exponential and a factorization, and the solution exists for as long as the factorization does.
+
+\begin{rem}[Straight motion {{\cite[Thm.~2.12]{SemenovR}}}]\label{rem straight motion}
+    The one-parameter group $\rme^{tA}$ is itself a motion in a phase space. As in Example~\ref{ex rigid body momentum}, let $\T^\ast G\cong G\times\frakg^\ast$ by $\alpha\mapsto(g,\alpha\circ\rmL_{g\ast})$. An invariant function $\varphi$ defines the Hamiltonian $H(g,\eta)=\varphi(\eta)$, which is invariant under left and right translations, so $\eta$ is constant along its motions, and they are $g(t)=g\,\rme^{tA}$ with $A=\dd\varphi_\eta$. The group $G_-\times G_+$ acts by these symmetries, $(k,h)\cdot(g,\eta)=(kgh^{-1},\Ad^\ast_h\eta)$. If every $g\in G$ is uniquely $g=g_-^{-1}g_+$, then
+    \[(g,\eta)\mapsto\Ad^\ast_{g_+}\eta\]
+    is the projection onto the space of orbits, which is therefore $\frakg^\ast$, and a computation at $g=e$ shows that the bracket of invariant functions is the $r$-bracket. Theorem~\ref{thm factorization}(3) says that the projection maps straight motions to solutions of the Lax equation: the complicated motion is the shadow of a simple one, as for the reduced spaces of \S\ref{sec: symplectic reduction}.
+\end{rem}
+
+The factorization best known from linear algebra is Gram-Schmidt orthogonalization: every real matrix $h$ with $\det h>0$ is uniquely $h=QR$ with $Q\in\SO_n$ and $R$ in the group $\mathrm{B}_n$ of upper triangular matrices with positive diagonal entries. So $G_+=\mathrm{B}_n$ and $G_-=\SO_n$ is a splitting of $\GL_n^+(\bbR)$, with $g_+=R$ and $g_-=Q^{-1}$. The skew part $L_-$ of a symmetric matrix $L$ has the entries $L_{ij}$ below the diagonal and $-L_{ij}$ above it. We take $(A,B)=\tr(AB)$ and $\varphi=\frac12\tr L^2$.
+
+\begin{prop}[Gram-Schmidt flow]\label{prop gram-schmidt flow}
+    Let $L_0\in\Sym_n(\bbR)$, and let $\rme^{tL_0}=Q(t)R(t)$ be the Gram-Schmidt factorization.
+    \begin{enumerate}
+        \item The solution of $\dot L=[L,L_-]$ with $L(0)=L_0$ is
+        \[L(t)=Q(t)^{-1}L_0Q(t)=R(t)L_0R(t)^{-1}.\]
+        It is symmetric and is defined for all $t$.
+        \item For $t\to\pm\infty$, $L(t)$ converges to diagonal matrices whose entries are the eigenvalues of $L_0$.
+        \item Suppose that $L_0$ is tridiagonal, i.e., $L_{ij}=0$ for $\lvert i-j\rvert>1$, and that $a_i=L_{i,i+1}>0$. Then so is $L(t)$, the eigenvalues are distinct, and they are in decreasing order in the limit $t\to\infty$ and in increasing order in the limit $t\to-\infty$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) This is \eqref{eq split lax}, and the factorization exists for all $t$.
+
+    (2) Let $b_i=L_{ii}$. The diagonal entries of $[L,L_-]$ give $\dot b_i=2\sum_{j>i}L_{ij}^2-2\sum_{j<i}L_{ij}^2$, so
+    \[\frac{\dd}{\dd t}(b_1+\cdots+b_k)=2\sum_{i\leq k<j}L_{ij}^2\geq0.\]
+    The entries of $L=Q^{-1}L_0Q$ are bounded, and so are their derivatives. Hence the monotone functions $b_1+\cdots+b_k$ converge for $t\to\pm\infty$, the integrals of $L_{ij}^2$, $i\neq j$, over $\bbR$ are finite, and since the derivatives of $L_{ij}^2$ are bounded, $L_{ij}\to0$. The limit is diagonal, and it has the same characteristic polynomial as $L_0$.
+
+    (3) $RL_0R^{-1}$ has no entries below the subdiagonal, and it is symmetric, so it is tridiagonal, with $a_i(t)=a_i(0)R_{i+1,i+1}\slash R_{ii}>0$. An eigenvector of such a matrix is determined by its first component, since the $i$-th equation expresses the $(i+1)$-st component by the previous ones. So the eigenspaces are lines, and the eigenvalues are distinct. The entry $(i,i+1)$ of the equation is $\dot a_i=a_i(b_{i+1}-b_i)$. As $a_i\to0$ for $t\to\infty$, the limit of $b_{i+1}-b_i$ cannot be positive, and it is not $0$. For $t\to-\infty$ the signs are reversed.
+\end{proof}
+
+Tridiagonal matrices describe a mechanical system. Consider $n$ particles of unit mass on a line, with positions $q_i$, in which neighbors repel each other with an exponential force:
+\[H=\frac12\sum_{i=1}^np_i^2+\sum_{i=1}^{n-1}\rme^{q_i-q_{i+1}}.\label{eq toda}\]
+This is the (open) \emph{Toda lattice}\index{Toda lattice}. Let $L(q,p)$ be the tridiagonal symmetric matrix with
+\[b_i=-\tfrac12p_i,\qquad a_i=\tfrac12\rme^{(q_i-q_{i+1})\slash2}.\]
+
+\begin{thm}[Toda lattice {{\cite[Chs.~5-7]{Guest}, \cite[\S~2.2.1]{SemenovQC}}}]\label{thm toda}\index{Integrable system!Toda lattice}
+    \begin{enumerate}
+        \item Along the motions of the Toda lattice, $L$ follows the Gram-Schmidt flow. If $\Delta_k(t)$ is the upper left $k\times k$ minor of $\rme^{2tL(0)}$ and $\Delta_0=1$, then
+        \[q_i(t)=q_i(0)+\ln\frac{\Delta_{i-1}(t)}{\Delta_i(t)}.\]
+        \item The Toda lattice is integrable, with the integrals $F_k=\tr L^k$, $k=1,\ldots,n$. In particular, $H=2\tr L^2$.
+        \item (Moser) The velocities have limits for $t\to\pm\infty$, all distinct, and the particles exchange them:
+        \[p_i(+\infty)=p_{n+1-i}(-\infty).\]
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Hamilton's equations are $\dot q_i=p_i$ and $\dot p_i=\rme^{q_{i-1}-q_i}-\rme^{q_i-q_{i+1}}$, without the terms that contain $q_0$ or $q_{n+1}$. In terms of $a_i,b_i$, they give
+    \[\dot a_i=a_i(b_{i+1}-b_i),\qquad\dot b_i=2(a_i^2-a_{i-1}^2),\]
+    which are the entries of $\dot L=[L,L_-]$ computed in the proof of Proposition~\ref{prop gram-schmidt flow}. By the proof of Theorem~\ref{thm factorization}(3), $\dot RR^{-1}=L_+$, whose diagonal entries are $b_i$, so $\dot q_i=-2b_i=-2\frac{\dd}{\dd t}\ln R_{ii}$. Finally, $R^\top R=\rme^{2tL(0)}$ gives $\Delta_k=(R_{11}\cdots R_{kk})^2$, so $R_{ii}^2=\Delta_i\slash\Delta_{i-1}$.
+
+    (2) We compare the canonical bracket of $\bbR^{2n}$ with the $r$-bracket. For $A\in\frakgl_n(\bbR)$ let $\ell_A(L)=\tr(AL)$, so that $\{\ell_A,\ell_B\}_r=\ell_{[A,B]_r}$. We claim that, as functions of $(q,p)$,
+    \[\{\ell_A\circ L,\ell_B\circ L\}=\tfrac14\ell_{[A,B]_r}\circ L.\]
+    The functions $\ell_A$ with $A\in\frakso_n$, or with $A$ in the span $\frakn'$ of the matrices $E_{ij}$, $j\geq i+2$, vanish on tridiagonal symmetric matrices, and $[A,B]_r\in\frakso_n\oplus\frakn'$ for all $B$ in both cases. So only the functions $b_i=\ell_{E_{ii}}$ and $a_i=\ell_{E_{i,i+1}}$ remain, for which the $r$-bracket is the commutator. The nonzero brackets are
+    \[\{b_i,a_i\}=-\tfrac12\{p_i,a_i\}=\tfrac14a_i,\qquad\{b_{i+1},a_i\}=-\tfrac14a_i,\]
+    in agreement with the commutators
+    \[[E_{ii},E_{i,i+1}]=E_{i,i+1},\quad[E_{i+1,i+1},E_{i,i+1}]=-E_{i,i+1},\quad[E_{i,i+1},E_{i+1,i+2}]=E_{i,i+2}\in\frakn'.\]
+    This proves the claim. By the Leibniz rule, $\{f\circ L,g\circ L\}=\frac14\{f,g\}_r\circ L$ for all $f,g$, and the $F_k$ commute by Theorem~\ref{thm factorization}(1). As $a_i\to0$, $F_k$ and its derivatives converge to those of $\sum_i\left(-\frac12p_i\right)^k$, whose differentials are independent if the $p_i$ are distinct (the Vandermonde determinant). So the $\dd F_k$ are independent at some point. They are analytic, so they are independent on a dense open set. The formula for $H$ is $2\sum_ib_i^2+4\sum_ia_i^2$.
+
+    (3) This is Proposition~\ref{prop gram-schmidt flow}(3), since $p_i=-2b_i$.
+\end{proof}
+
+The level sets of $F$ are not compact, and instead of winding around tori the particles escape to infinity. Far from each other they move freely, so all that is left of the interaction is the way in which the velocities are exchanged, together with a shift of the positions, as for solitons.
+
+\begin{example}[Two particles and the hyperbolic plane]\label{ex toda hyperbolic}
+    Let $n=2$ and let the center of mass rest at $0$, so $q_1=-q_2=u$ and $\ddot u=-\rme^{2u}$. The straight motion of Remark~\ref{rem straight motion} can be seen here. In the half-plane $\bbU^2=\{(x,y):y>0\}$, the geodesic Hamiltonian $\frac12y^2(p_x^2+p_y^2)$ does not depend on $x$, so $p_x$ is constant along geodesics, and reduction by the translations in $x$ at $p_x=1$ gives a system with one degree of freedom. In terms of $u=\ln y$ and its momentum $p_u=yp_y$, its Hamiltonian is
+    \[\tfrac12\left(p_u^2+\rme^{2u}\right),\]
+    with the equation $\ddot u=-\rme^{2u}$. So the particles are at $\pm\ln y$, where $y$ is the height of a point moving along a geodesic (Figure~\ref{fig toda}). The geodesic with $p_x=1$ and speed $c$ is the semicircle
+    \[x=c\tanh(ct),\qquad y=\frac c{\cosh(ct)},\]
+    up to translations in $x$ and $t$, and the particles turn around when it reaches its top. For $n$ particles, the hyperbolic plane is replaced by the space $\GL_n^+(\bbR)\slash\SO_n$ of inner products on $\bbR^n$, and the translations by the upper triangular matrices with $1$ on the diagonal.
+\end{example}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/toda}
+    \caption{Two particles of the Toda lattice. Left: a geodesic in the half-plane with speed $c=0.7$, with dots at the times $t=-3,\ldots,3$ and their heights $y$ (dotted). Right: the positions $q_1=\ln y$ (lower curve) and $q_2=-\ln y$ (upper curve) of the particles as functions of $t$, with dots at the same times. The dashed lines are the free motions with velocities $\pm c$ before and after the encounter.}\label{fig toda}
+\end{figure}
+
+\begin{appl}[Computing eigenvalues {{\cite{Symes}}}]\label{appl qr algorithm}\index{QR algorithm}
+    How does a computer find the eigenvalues of a large symmetric matrix $A$? The roots of the characteristic polynomial are of no help, since they are extremely sensitive to rounding errors in its coefficients. The standard method, the \emph{QR algorithm}, looks like a trick: factor and multiply in the opposite order,
+    \[A_k=Q_kR_k,\qquad A_{k+1}=R_kQ_k,\]
+    where $Q_k$ is orthogonal and $R_k\in\mathrm{B}_n$. Repeat. The matrices $A_k$ converge to a diagonal matrix with the eigenvalues on the diagonal.
+
+    To see why, let $A$ be positive definite, which can be achieved by adding a multiple of $\rmI_n$, and let $L_0=\ln A$. In Proposition~\ref{prop gram-schmidt flow}, the factorization at the time $t=1$ is $A=\rme^{L_0}=QR$, so
+    \[\rme^{L(1)}=Q^{-1}AQ=RQ.\]
+    So a step of the algorithm is the Gram-Schmidt flow during a unit of time, $A_k=\rme^{L(k)}$ if we start with $A_0=A$, and it converges by part (2) of the proposition. The algorithm watches an integrable system at integer times, while the particles separate according to their velocities.
+
+    In practice, $A$ is first conjugated by reflections to a tridiagonal matrix, for which a step takes only a number of operations proportional to $n$. Since $A_{k+1}=R_kA_kR_k^{-1}$, each step multiplies the entry $(i,i+1)$ by the quotient of the consecutive diagonal entries of $R_k$. If these entries of $A$ are positive, they remain so while they tend to $0$, so the eigenvalues appear in decreasing order $\lambda_1>\cdots>\lambda_n$, and the factor tends to $\lambda_{i+1}\slash\lambda_i$. To make the last ratio small, one subtracts from $A_k$ a multiple of $\rmI_n$ close to $\lambda_n$ before the factorization, and adds it back afterwards.
+\end{appl}
+
+In the integrable equations of \S\ref{sec: riemann-hilbert solitons}, the matrices depend on a spectral parameter $\lambda$. So the group should consist of functions of $\lambda$ on a circle $\lvert\lambda\rvert=\rho$ with values in $\GL_n(\bbC)$, a \emph{loop group}\index{Loop group}, with pointwise multiplication. A Laurent series splits into two parts,
+\[X(\lambda)=X_+(\lambda)+X_-(\lambda),\qquad X_+=\sum_{j\geq0}X_j\lambda^j,\qquad X_-=\sum_{j<0}X_j\lambda^j,\]
+and so $G_+$ should consist of the loops that extend holomorphically to the inside of the circle, and $G_-$ of those that extend holomorphically to the outside, with the value $\rmI_n$ at $\infty$. The proof of Theorem~\ref{thm factorization}(3) works for each $\lambda$ separately, so its statement for loops can be formulated directly in terms of functions of $\lambda$.
+
+\begin{prop}[{{\cite[Prop.~3.10]{SemenovR}}}]\label{prop loop factorization}\index{Riemann-Hilbert problem}
+    Let $L(\lambda,t)$ and $X(\lambda,t)$ be $n\times n$ matrices, holomorphic in $\lambda$ for $\rho<\lvert\lambda\rvert<\infty$ and smooth in $t\in I$, $0\in I$, with
+    \[L_t=[X_+,L],\qquad X_t=[X_+,X],\qquad[X,L]=0.\]
+    Then for all $t\in I$ there are unique invertible matrices $g_+(\lambda,t)$, holomorphic for $\lambda\in\bbC$, and $g_-(\lambda,t)$, holomorphic for $\rho<\lvert\lambda\rvert\leq\infty$, such that
+    \[\rme^{tX(\lambda,0)}=g_-(\lambda,t)^{-1}g_+(\lambda,t),\qquad g_-(\infty,t)=\rmI_n,\]
+    and $L(\lambda,t)=g_\pm(\lambda,t)L(\lambda,0)g_\pm(\lambda,t)^{-1}$.
+\end{prop}
+\begin{proof}
+    Let $g_\pm$ be the solutions of $\partial_tg_+=X_+g_+$ and $\partial_tg_-=-X_-g_-$ that are equal to $\rmI_n$ at $t=0$. They are holomorphic where $X_+$, respectively $X_-$, is, and since $X_-(\infty)=0$, $g_-(\infty,t)=\rmI_n$. Since $X$ commutes with $L$ and with itself, $L_t=-[X_-,L]$ and $X_t=-[X_-,X]$ too, so $L$ and $X$ are conjugated by $g_+$ and by $g_-$, and $g_-^{-1}g_+=\rme^{tX(\lambda,0)}$ follows as in Theorem~\ref{thm factorization}(3). For another such pair $\wt g_\pm$, $\wt g_+g_+^{-1}=\wt g_-g_-^{-1}$ is holomorphic on $\CP^1$ with the value $\rmI_n$ at $\infty$, so it is $\rmI_n$ by Liouville's theorem.
+\end{proof}
+
+The function that is equal to $g_+$ inside a circle and to $g_-$ outside it solves a Riemann-Hilbert problem, with the circle as the contour and the jump $\rme^{tX(\lambda,0)}$. For $n=1$, it is solved by splitting the exponent, as in Example~\ref{ex wiener-hopf}. In general, the factors describe a trivialization of the holomorphic vector bundle over $\CP^1$ with the transition function $\rme^{tX(\lambda,0)}$. In \S\ref{sec: riemann-hilbert solitons}, the matrices $X$ were constant and diagonal, and $\rme^{tX}$ acted by conjugation on a fixed jump $G_0$; the solitons came from rational matrices, for which the factorization is linear algebra.
+
+\begin{example}[The rigid body {{\cite[\S~3.1]{babelon}}}]\label{ex rigid body factorization}\index{Rigid body}
+    Consider a rigid body in $\bbR^n$ that rotates about its fixed center of mass. Let $R(t)\in\SO_n$ be its position and $\Omega=R^{-1}\dot R\in\frakso_n$ its angular velocity in the body frame. If the body has the density $\varrho$, its kinetic energy is
+    \[\frac12\int\lVert\Omega\bf{x}\rVert^2\varrho\,\dd^nx=-\frac12\tr(\Omega J\Omega),\qquad J=\int\bf{x}\bf{x}^\top\varrho\,\dd^nx.\]
+    We choose the axes so that $J=\diag(J_1,\ldots,J_n)$, and assume $J_i>0$. With the invariant inner product $-\frac12\tr(AB)$ on $\frakso_n$, the energy is $\frac12(\Omega,M)$ for the body angular momentum
+    \[M=J\Omega+\Omega J,\qquad\text{i.e.,}\quad M_{ij}=(J_i+J_j)\Omega_{ij},\]
+    and the equation of Example~\ref{ex rigid body momentum} is $\dot M=[M,\Omega]$. For $n=3$, the principal moments of inertia are $J_2+J_3$, $J_3+J_1$, $J_1+J_2$.
+
+    The traces of powers of $M$ give only the integrals that are constant on coadjoint orbits. But Manakov observed that the equation is equivalent to a Lax equation with a parameter,
+    \[\dot L=[L,\lambda J+\Omega],\qquad L=\lambda J^2+M,\]
+    since the coefficient of $\lambda$ in the commutator, $[J^2,\Omega]+[M,J]$, vanishes. So all coefficients of the polynomials $\tr(\lambda J^2+M)^k$ are conserved. Where does $\lambda J+\Omega$ come from? For large $\lvert\lambda\rvert$, let $S(\lambda)$ be the square root of $\lambda^{-1}L=J^2+\lambda^{-1}M$ whose eigenvalues have positive real parts. It is unique, and it is holomorphic at $\lambda=\infty$ with the value $J$. If $S=J+\lambda^{-1}S_1+\cdots$, then $JS_1+S_1J=M$, so $S_1=\Omega$, and
+    \[X=-\lambda S(\lambda)\quad\text{has}\quad X_+=-(\lambda J+\Omega).\]
+    As $L$ moves by conjugation, its unique square root moves by the same conjugation, i.e., $X_t=[X_+,X]$. It is defined for $\lvert\lambda\rvert>\rho$, where $\rho$ does not depend on $t$ because $\lVert M\rVert$ is constant. So Proposition~\ref{prop loop factorization} applies, and it gives the position of the body as well: at $\lambda=0$ the equation $\partial_tg_+=X_+g_+$ is $\partial_tg_+=-\Omega g_+$, which is the equation of $R^{-1}$. If $R(0)=\rmI_n$, then
+    \[R(t)=g_+(0,t)^{-1},\qquad\exp\left(-t\lambda\sqrt{J^2+\lambda^{-1}M(0)}\right)=g_-(\lambda,t)^{-1}g_+(\lambda,t).\]
+    A freely rotating body solves a Riemann-Hilbert problem.
+\end{example}
+
+In a field theory with one space dimension, a group element depends on two variables, and factorization appears in the solution itself. In light-cone coordinates $x,y$, the classical equation of the Wess-Zumino-Witten model of conformal field theory for a function $g(x,y)$ with values in $G$ is
+\[\partial_x\left(g^{-1}\partial_yg\right)=0.\label{eq wzw}\]
+Then $g^{-1}\partial_yg=\beta(y)$. If $b$ solves $b^{-1}b'=\beta$, then $\partial_y(gb^{-1})=0$, so the solutions on a rectangle are the products
+\[g(x,y)=a(x)b(y)\]
+of arbitrary $G$-valued functions, one moving to the left and one to the right. For $G=\bbR$ this is d'Alembert's solution of the wave equation.
+
+\begin{example}[Liouville's equation {{\cite[\S~12.1]{babelon}}}]\label{ex liouville factorization}\index{Equation!Liouville}
+    Let $G=\SL_2(\bbR)$. If the entry $u=g_{11}$ is positive, then $g$ has the \emph{Gauss decomposition}\index{Gauss decomposition}
+    \[g=\begin{pmatrix}1&0\\\ast&1\end{pmatrix}\begin{pmatrix}u&0\\0&u^{-1}\end{pmatrix}\begin{pmatrix}1&\ast\\0&1\end{pmatrix}.\]
+    What equation does the diagonal factor satisfy? For $g=a(x)b(y)$, let $(\psi_1,\psi_2)$ be the first row of $a$ and $(\chi_1,\chi_2)$ the first column of $b$. Then $u=\psi_1\chi_1+\psi_2\chi_2$, and by the multiplicativity of the determinant,
+    \[\partial_x\partial_y\ln u=\frac{uu_{xy}-u_xu_y}{u^2}=\frac1{u^2}\det\begin{pmatrix}\psi_1&\psi_2\\\psi_1'&\psi_2'\end{pmatrix}\det\begin{pmatrix}\chi_1&\chi_1'\\\chi_2&\chi_2'\end{pmatrix}.\]
+    If the two Wronskians are constants with the product $-\frac12$, then $z=-2\ln u$ solves Liouville's equation $z_{xy}=\rme^z$. We can take
+    \[(\psi_1,\psi_2)=\frac{(X,1)}{\sqrt{X'}},\qquad(\chi_1,\chi_2)=\frac{(1,Y)}{\sqrt{2Y'}},\qquad u=\frac{X+Y}{\sqrt{2X'Y'}}\]
+    for functions $X(x)$, $Y(y)$ with positive derivatives, and this is the general solution \eqref{eq Liouville general solution}. In Example~\ref{ex 7.3.6 Ivey} it came from Darboux integrability, whose invariants have a meaning here too. Since the Wronskian of $\psi_1,\psi_2$ is constant, both functions solve the same equation $\psi''=w(x)\psi$, and so does $u$ as a function of $x$. So
+    \[z_{xx}-\tfrac12z_x^2=-\frac{2u_{xx}}u=-2w(x)\]
+    is a function of $x$ only, the invariant $f(x)$ of \eqref{eq 7.14 Ivey}. It is the Schwarzian derivative of $X=\psi_1\slash\psi_2$ (Proposition~\ref{prop schwarzian cartan}), and in physics it is a component of the energy-momentum tensor.
+\end{example}
+
+\begin{intu*}
+    In all these examples the motion in the big group is a one-parameter subgroup, or a product of two independent waves, and there is nothing to solve. The nonlinear equation describes one factor of this motion, or its projection to a smaller space. All of its difficulty lies in the factorization, which is linear algebra for matrices and a Riemann-Hilbert problem for loops.
+\end{intu*}
+
+
+\section{(*) Poisson-Lie groups}\label{sec: poisson-lie groups}
+
+In \S\ref{sec: factorization in groups}, the group carried the factorization and its Lie algebra the Poisson structure. Can the group itself carry a Poisson structure that is compatible with its multiplication? We follow \cite[Lectures~4, 5]{SemenovR}, and find the splittings again at the end. The dual $\frakg^\ast$ of a Lie algebra suggests what to ask for. It is a group under addition, and the Lie-Poisson structure is linear, so the sum $\frakg^\ast\times\frakg^\ast\to\frakg^\ast$ respects the brackets: $\{\ell_A,\ell_B\}(\eta+\zeta)=\{\ell_A,\ell_B\}(\eta)+\{\ell_A,\ell_B\}(\zeta)$. A \emph{Poisson map}\index{Poisson!map} is a map $F:M\to N$ of Poisson manifolds with $\{f\circ F,g\circ F\}=\{f,g\}\circ F$, and on a product $M\times N$ we take the bracket that is computed in each variable separately and added.
+
+\begin{defn}[Poisson-Lie group]\label{defn poisson-lie group}\index{Poisson-Lie group}\index{Lie group!Poisson}
+    A Poisson-Lie group is a Lie group $G$ with a Poisson structure for which the multiplication $G\times G\to G$ is a Poisson map.
+\end{defn}
+
+What does such a structure look like infinitesimally? A Poisson bracket is given by a skew bilinear form on each cotangent space. Moving it to $e$ by right translations, we get a function $\varPi$ on $G$ with values in the space $\bigwedge\nolimits^2\frakg$ of skew bilinear forms on $\frakg^\ast$:
+\[\{f,h\}(g)=\varPi(g)\left(\rmR_g^\ast\dd f,\rmR_g^\ast\dd h\right).\label{eq poisson tensor translated}\]
+Since $\rmR_{gh}=\rmR_h\circ\rmR_g$ and $\rmL_g\circ\rmR_h=\rmR_{gh}\circ\Ad_g$ at $e$, where $\Ad_g$ acts on $\T_eG$, multiplicativity means
+\[\varPi(gh)=\varPi(g)+\Ad_g\varPi(h),\label{eq poisson cocycle}\]
+i.e., $\varPi$ is a \emph{$1$-cocycle} of $G$ with values in $\bigwedge\nolimits^2\frakg$. (We met the same identity, with values in $\frakg^\ast$, in the proof of Proposition~\ref{prop momentum map obstructions}(3), for the failure of a momentum map to be equivariant.) In particular $\varPi(e)=0$. So a Poisson-Lie group of positive dimension is never symplectic, and to first order at $e$ the bracket is described by its linear part. The linear part of a Poisson structure at a zero is a Lie-Poisson structure on the tangent space, so $\frakg^\ast$ becomes a Lie algebra:
+\[[\dd f_e,\dd h_e]_\ast=\dd\{f,h\}_e,\qquad\text{i.e.,}\quad[\xi,\zeta]_\ast(A)=\delta_A(\xi,\zeta),\]
+where $\delta=\dd\varPi_e:\frakg\to\bigwedge\nolimits^2\frakg$. The Jacobi identity holds, since $\dd\{\{f,h\},k\}_e=[[\dd f_e,\dd h_e]_\ast,\dd k_e]_\ast$. So there are two brackets again, but this time on a Lie algebra and on its dual.
+
+\begin{defn}[Lie bialgebra]\label{defn lie bialgebra}\index{Lie bialgebra}
+    A Lie bialgebra is a finite-dimensional Lie algebra $\frakg$ with a Lie bracket $[\cdot,\cdot]_\ast$ on $\frakg^\ast$ such that $\delta_A(\xi,\zeta)=[\xi,\zeta]_\ast(A)$ satisfies
+    \[\delta_{[A,B]}=A\cdot\delta_B-B\cdot\delta_A,\qquad A,B\in\frakg,\label{eq bialgebra cocycle}\]
+    where $(A\cdot\beta)(\xi,\zeta)=-\beta(\ad^\ast_A\xi,\zeta)-\beta(\xi,\ad^\ast_A\zeta)$ is the action of $\frakg$ on $\bigwedge\nolimits^2\frakg$.
+\end{defn}
+
+\begin{thm}[Drinfeld {{\cite[Thm.~4.11]{SemenovR}}}]\label{thm drinfeld bialgebra}\index{Theorem!Drinfeld}
+    The bracket $[\cdot,\cdot]_\ast$ of a Poisson-Lie group $G$ makes $\frakg$ a Lie bialgebra. If $G$ is connected, it determines the Poisson structure, and if $G$ is connected and simply connected, every Lie bialgebra structure on $\frakg$ comes from a Poisson-Lie structure on $G$.
+\end{thm}
+\begin{proof}
+    By \eqref{eq poisson cocycle}, $\varPi(g^{-1})=-\Ad_g^{-1}\varPi(g)$ and
+    \[\varPi(ghg^{-1})=\varPi(g)+\Ad_g\varPi(h)-\Ad_{ghg^{-1}}\varPi(g).\]
+    For $h=\rme^{sB}$, the derivative at $s=0$ is $\delta_{\Ad_gB}=\Ad_g\delta_B-(\Ad_gB)\cdot\varPi(g)$, and for $g=\rme^{tA}$, the derivative of this at $t=0$ is \eqref{eq bialgebra cocycle}, since $\varPi(e)=0$.
+
+    The derivative of $\varPi\left(g\rme^{tA}\right)=\varPi(g)+\Ad_g\varPi\left(\rme^{tA}\right)$ at $t=0$ is $\Ad_g\delta_A$. So all derivatives of $\varPi$ are determined by $\delta$, and on a connected group $\varPi$ is determined by $\delta$. This holds for cocycles with values in any representation; in particular, a cocycle with $\delta=0$ vanishes.
+
+    Now let $\frakg$ be a Lie bialgebra. By \eqref{eq bialgebra cocycle}, $A\mapsto(\delta_A,A)$ is a homomorphism from $\frakg$ to the semidirect product $\bigwedge\nolimits^2\frakg\rtimes\frakg$, where $\bigwedge\nolimits^2\frakg$ is an abelian ideal. If $G$ is simply connected, it integrates to a homomorphism $G\to\bigwedge\nolimits^2\frakg\rtimes G$ by Theorem~\ref{thm second principle}. It has the form $g\mapsto(\varPi(g),g)$, and being a homomorphism means \eqref{eq poisson cocycle}. So \eqref{eq poisson tensor translated} defines a multiplicative bracket, and only the Jacobi identity has to be proved. The Jacobiator
+    \[\{\{f,h\},k\}+\{\{h,k\},f\}+\{\{k,f\},h\}\]
+    is skew and a derivation in each argument (Example~\ref{ex poisson r3}), so by right translations it is given by a function $\varTheta:G\to\bigwedge\nolimits^3\frakg$. The Jacobiator of the bracket on $G\times G$ is the sum of those in the two variables, because in coordinates it is a sum of products of a coefficient of the bracket with a derivative of another, and the coefficients for one variable do not depend on the other. So $\varTheta$ is a cocycle too. Its derivative at $e$ is the Jacobiator of $[\cdot,\cdot]_\ast$, which vanishes. Hence $\varTheta=0$.
+\end{proof}
+
+The definition of a Lie bialgebra looks asymmetric, with one bracket differentiating the other. We now recover the symmetry, and with it splittings as in Definition~\ref{defn split group}. On $\frakd=\frakg\oplus\frakg^\ast$, consider the inner product
+\[\langle A+\xi,B+\zeta\rangle=\xi(B)+\zeta(A),\]
+for which both summands are isotropic.
+
+\begin{prop}[Drinfeld double {{\cite[Thm.~5.1]{SemenovR}}}]\label{prop drinfeld double}\index{Drinfeld double}\index{Manin triple}
+    Let $\frakg$ and $\frakg^\ast$ have Lie brackets. There is a unique skew bilinear bracket on $\frakd$ that extends both of them and for which $\langle\cdot,\cdot\rangle$ is invariant. It satisfies the Jacobi identity iff $\frakg$ is a Lie bialgebra. So if $\frakg$ is a Lie bialgebra, then so is $\frakg^\ast$, with the bracket of $\frakg^{\ast\ast}=\frakg$.
+\end{prop}
+\begin{proof}
+    Invariance requires $\langle[A,\xi],B\rangle=-\xi([A,B])$ and $\langle[A,\xi],\zeta\rangle=[\xi,\zeta]_\ast(A)$, so
+    \[[A,\xi]=\ad^\ast_A\xi-\ad^\ast_\xi A,\qquad\text{where}\quad\zeta(\ad^\ast_\xi A)=-[\xi,\zeta]_\ast(A),\]
+    and this bracket is invariant. By invariance, the Jacobi identity is equivalent to the vanishing of
+    \[T(U,V,W,Z)=\langle[U,V],[W,Z]\rangle+\langle[V,W],[U,Z]\rangle+\langle[W,U],[V,Z]\rangle,\]
+    which is skew in all four arguments. If three of them lie in $\frakg$ or three in $\frakg^\ast$, it vanishes, because the Jacobi identity holds there. What remains is $T(A,B,\xi,\zeta)$. Since the summands are isotropic,
+    \[\langle[B,\xi],[A,\zeta]\rangle=-\langle\ad^\ast_B\xi,\ad^\ast_\zeta A\rangle-\langle\ad^\ast_\xi B,\ad^\ast_A\zeta\rangle=\delta_A(\zeta,\ad^\ast_B\xi)+\delta_B(\xi,\ad^\ast_A\zeta).\]
+    With the same formula for the third term, we obtain
+    \[T(A,B,\xi,\zeta)=\left(\delta_{[A,B]}-A\cdot\delta_B+B\cdot\delta_A\right)(\xi,\zeta).\]
+    The last statement holds since the condition on $\frakd$ is symmetric in $\frakg$ and $\frakg^\ast$.
+\end{proof}
+
+Conversely, let $\frakd=\frakg_+\oplus\frakg_-$ be a Lie algebra split into two subalgebras that are isotropic for an invariant nondegenerate inner product, a \emph{Manin triple}. The inner product identifies $\frakg_-$ with $\frakg_+^\ast$, and $\frakg_+$ becomes a Lie bialgebra. So Lie bialgebras are the same as splittings with isotropic factors, and the factorization problem in the big group describes the Poisson structure.
+
+\begin{thm}[Dressing action {{\cite[Props.~5.21, 5.22]{SemenovR}}}]\label{thm dressing action}\index{Dressing}
+    Let $D$ be a Lie group with the Lie algebra $\frakd=\frakg\oplus\frakg^\ast$ of a Lie bialgebra, and let $G,G^\ast$ be the connected Lie subgroups with the Lie algebras $\frakg,\frakg^\ast$. Let $P$ and $P_\ast$ be the projections of $\frakd$ onto $\frakg$ and $\frakg^\ast$.
+    \begin{enumerate}
+        \item The Poisson-Lie structure on $G$ with this Lie bialgebra is given by
+        \[\varPi(g)(\xi,\zeta)=-\left\langle P\Ad_g^{-1}\xi,P_\ast\Ad_g^{-1}\zeta\right\rangle.\]
+        \item Suppose that $G\times G^\ast\to D$, $(g,k)\mapsto gk$, is a diffeomorphism. For $k\in G^\ast$ and $g\in G$, let $k\cdot g\in G$ be the first factor of $kg\in D$:
+        \[kg=(k\cdot g)k',\qquad k'\in G^\ast.\]
+        This is an action of $G^\ast$ on $G$, and its orbits are the symplectic leaves of $G$, i.e., the sets of points that can be reached from each other along Hamiltonian flows.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) The formula is skew, since $\left\langle\Ad_g^{-1}\xi,\Ad_g^{-1}\zeta\right\rangle=\langle\xi,\zeta\rangle=0$ and both summands of $\frakd$ are isotropic. To check \eqref{eq poisson cocycle}, let $\Ad_g^{-1}\xi=A+\xi'$ and $\Ad_g^{-1}\zeta=B+\zeta'$, where $\xi'=\Ad^\ast_{g^{-1}}\xi$ and $\zeta'=\Ad^\ast_{g^{-1}}\zeta$ because $\langle\cdot,\cdot\rangle$ is invariant. Since $\Ad_h^{-1}$ preserves $\frakg$,
+    \[\varPi(gh)(\xi,\zeta)=-\left\langle\Ad_h^{-1}A+P\Ad_h^{-1}\xi',P_\ast\Ad_h^{-1}\zeta'\right\rangle=-\langle A,\zeta'\rangle+\varPi(h)(\xi',\zeta'),\]
+    and the two terms are $\varPi(g)(\xi,\zeta)$ and $(\Ad_g\varPi(h))(\xi,\zeta)$. The derivative at $e$ is $\langle P[A,\xi],\zeta\rangle=\langle[A,\xi],\zeta\rangle=[\xi,\zeta]_\ast(A)$, as required. On the universal covering group of $G$, the same formula therefore gives the Poisson-Lie structure of Theorem~\ref{thm drinfeld bialgebra}, so the Jacobi identity holds, and it is a local property.
+
+    (2) The space $G$ is identified with $D\slash G^\ast$, and the action is the one by left translations. Let $\xi\in\frakg^\ast$. Differentiating $\rme^{t\xi}g=g(t)k(t)$ at $t=0$, we get $\Ad_g^{-1}\xi=\rmL_{g\ast}^{-1}\dot g(0)+\dot k(0)$, so the action has the fundamental vector fields
+    \[\xi_\ast(g)=\rmL_{g\ast}P\Ad_g^{-1}\xi.\]
+    On the other hand, let $f$ be a function with $\rmR_g^\ast\dd f=\xi$. For every $h$ with $\rmR_g^\ast\dd h=\zeta$,
+    \[X_fh=\{h,f\}=-\varPi(g)(\xi,\zeta)=\left\langle P\Ad_g^{-1}\xi,\Ad_g^{-1}\zeta\right\rangle=\zeta\left(\Ad_gP\Ad_g^{-1}\xi\right),\]
+    i.e., $X_f(g)=\rmR_{g\ast}\Ad_gP\Ad_g^{-1}\xi=\xi_\ast(g)$. So at each point the Hamiltonian vector fields span the tangent space of the orbit. An integral curve $g(t)$ of $X_f$ satisfies $\dot g=\xi(t)_\ast(g)$ with $\xi(t)=\rmR_{g(t)}^\ast\dd f$, so $g(t)=k(t)\cdot g(0)$ for the solution of $\dot k=\rmR_{k\ast}\xi(t)$, $k(0)=e$, and it stays in the orbit. The points that can be reached from a given one thus form an open subset of its orbit. The orbit is connected, and it is a disjoint union of such subsets, so there is only one.
+\end{proof}
+
+The name comes from the theory of solitons, where the action of loops on solutions by factorization ``dresses'' the zero solution (Theorem~\ref{thm solitons dressing}); its Poisson geometry is described in \cite[\S\S~7.6, 7.7]{SemenovR}.
+
+\begin{example}[Coadjoint orbits]\label{ex dressing coadjoint}
+    For every Lie algebra $\frakg$, the zero bracket on $\frakg^\ast$ makes $\frakg$ a Lie bialgebra, and $\varPi=0$ on $G$. By Proposition~\ref{prop drinfeld double}, $\frakg^\ast$ is a Lie bialgebra too, with the bracket of $\frakg$ on its dual. The corresponding Poisson-Lie group is the vector space $\frakg^\ast$ with its Lie-Poisson structure. Here $D=\frakg^\ast\rtimes G$, and $h\eta=\left(\Ad^\ast_h\eta\right)h$ for $h\in G$ and $\eta\in\frakg^\ast$, so the dressing action is the coadjoint action. Theorem~\ref{thm dressing action}(2) says that the symplectic leaves of $\frakg^\ast$ are the coadjoint orbits of $G$.
+\end{example}
+
+\begin{example}[Compact groups]\label{ex poisson-lie su_n}\index{Lie group!Poisson}
+    Gram-Schmidt orthogonalization of complex matrices splits $D=\SL_n(\bbC)$ into $G=\SU_n$ and the group $G^\ast$ of upper triangular matrices of determinant $1$ with positive diagonal entries. The inner product
+    \[\langle A,B\rangle=\Im\tr(AB)\]
+    on $\fraksl_n(\bbC)$, regarded as a real Lie algebra, is invariant and nondegenerate. Both subalgebras are isotropic: $\tr(AB)$ is real if $A$ and $B$ are skew-Hermitian, and it is $\sum_iA_{ii}B_{ii}$ with real $A_{ii},B_{ii}$ if they are triangular. So $\SU_n$ is a Poisson-Lie group, its dual is a triangular group, and the dressing action is defined by Gram-Schmidt orthogonalization. (Over $\bbR$, the splitting used for the Toda lattice does not define a Lie bialgebra, since $\tr(AB)$ does not vanish on $\frakso_n$.) At diagonal matrices $\varPi=0$, since $\Ad_g$ preserves the triangular matrices, so each of them is a symplectic leaf.
+
+    For $n=2$, let $g\in\SU_2$ have the first column $(\alpha,\beta)$, $\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1$, which determines $g$. For
+    \[k=\begin{pmatrix}r&z\\0&r^{-1}\end{pmatrix},\qquad r>0,\ z\in\bbC,\]
+    the first column of $k\cdot g$ is the normalized vector $(r\alpha+z\beta,r^{-1}\beta)$. If $\beta\neq0$, the argument of $\beta$ does not change, while $\alpha\slash\beta$ becomes $r^2\alpha\slash\beta+rz$, which can be any complex number. So the symplectic leaves of $\SU_2\cong\bbS^3$ are the points of the circle $\beta=0$ and the open discs $\arg\beta=\const$, each of which has this circle as its boundary, like the pages of a book around its binding.
+\end{example}
+
+\begin{rem}[Loops and quantum groups]
+    The splitting of loops has the same form. On Laurent polynomials with values in a simple Lie algebra $\frakg$ with the Killing form $\sfK$, the inner product $\Res_{\lambda=0}\sfK(X,Y)\,\dd\lambda$ is invariant, and the polynomials in $\lambda$ and the polynomials in $\lambda^{-1}$ without constant term are isotropic subalgebras. The projections are given by Cauchy integrals, i.e., by the kernel $\frac1{\lambda-\mu}$, the \emph{rational $r$-matrix}, which contains the Poisson brackets of many integrable systems \cite[\S~3.3]{SemenovR}. Poisson-Lie groups are the classical limits of quantum groups, in the same way as symplectic manifolds are the classical limits of quantum mechanical systems; \cite[\S~4]{SemenovQC} explains the quantum side of this \sect.
+\end{rem}
+
 
 \section{(*) Isomonodromic deformations as Hamiltonian systems}\label{sec: isomonodromy hamiltonian}
 
